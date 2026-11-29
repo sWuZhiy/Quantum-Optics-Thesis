@@ -438,36 +438,84 @@ g_{\rm equal}^2(T,h)=\frac{\omega h^2}{16A_T(h)}.
 \[
 D_g(h)=A_T(h)\left[\frac{g_{\rm equal}^2(T,h)}{g^2}-1\right].
 \]
-因此对同一个候选 $h$，$g<g_{\rm equal}$ 时它高于正常态，$g=g_{\rm equal}$ 时等能，
-$g>g_{\rm equal}$ 时它低于正常态。最早击败正常态的候选给出
+这里的 $h$ 是把自由能曲线重参数化后的\textbf{扫描坐标}，不是原模型中独立可调的外场。对每个实际
+$g$ 都有 $h=4g\varphi$；若计算时固定同一个 $h$ 比较不同 $g$，对应的试探位移
+$\varphi=h/(4g)$ 会随 $g$ 改变。真正的平衡位置 $\varphi_{\rm eq}(g)$ 需要在每个 $g$ 下重新做
+全局极小化，相应 $h_{\rm eq}(g)=4g\varphi_{\rm eq}(g)$ 一般也随 $g$ 改变。
+
+对指定的扫描坐标 $h$，$g<g_{\rm equal}$ 时该点高于正常态，$g=g_{\rm equal}$ 时等能，
+$g>g_{\rm equal}$ 时低于正常态。因此正常态首次可能失去全局最低地位的耦合定义为
 \[
 g_{\rm onset}(T)=\inf_{h>0}g_{\rm equal}(T,h).
 \]
 
-\textbf{步骤 4 —— 极小位置给出跳变大小。} 若下确界在有限 $h^\ast>0$ 取得，则临界处
-$\varphi$ 从 $0$ 跳到 $h^\ast/(4g_{\rm onset})$，是\textbf{一级跃迁候选}。而且内点极小满足
+\textbf{步骤 4 —— 下包络及平衡序参量。} 这里 $\inf$ 表示\textbf{下确界}：所有
+$g_{\rm equal}(h)$ 的最大下界，不要求被某个 $h>0$ 真正取到。例如
+$g_{\rm equal}(h)=g_c+ch^2$（$c>0$）在 $h>0$ 没有最小值，但下确界是
+$\lim_{h\to0}g_{\rm equal}(h)=g_c$。因此 $g_{\rm onset}$ 就是
+$g_{\rm equal}(h)$ 曲线的全局下包络。
+
+定义平衡腔位移（即超辐射序参量）为
+\[
+\varphi_{\rm eq}(T,g)\in
+\operatorname*{arg\,min}_{\varphi\ge0}\Phi_T(\varphi).
+\]
+若下确界在有限 $h^\ast>0$ 取得，则在 $g=g_{\rm onset}$ 处，正常态 $\varphi=0$ 与有限位移
+$\varphi^\ast=h^\ast/(4g_{\rm onset})$ 等能。通过全局检查后，跨过边界时
+$\varphi_{\rm eq}$ 从 $0$ 切换到有限 $\varphi^\ast$，这是\textbf{一级跃迁候选}。而且内点极小满足
 $\partial_hg_{\rm equal}(h^\ast)=0$；结合 $D_g(h^\ast)=0$ 可得
 $\partial_hD_g(h^\ast)=0$，所以这个有限场候选同时是自由能驻点。仍须检查二阶导数、全部其他
 驻点和数值收敛，才能称为全局一级边界。
 
-若下确界只在 $h\to0$ 取得，则 $\varphi$ 从零连续萌生，$g_{\rm onset}$ 退化为 3.3 的
-$g_{\rm local}$；在四次项稳定且不存在远处更低极小的前提下，这是\textbf{连续（二级）}跃迁。
-所以不是"不同 $h$ 区间"任意决定阶数，而是 $g_{\rm equal}(h)$ 的\textbf{全局最低点在端点
-$h\to0$ 还是内点 $h^\ast>0$}决定序参量连续出现还是有限跳变。
+若下确界只在 $h\to0$ 取得，则对应的试探位移也满足
+$\varphi=h/(4g_{\rm onset})\to0$；在四次项稳定且不存在远处更低极小的前提下，
+$\varphi_{\rm eq}$ 从零连续出现，是\textbf{连续（二级）}跃迁，且
+$g_{\rm onset}=g_{\rm local}$。所以决定阶数的不是任意划分 $h$ 区间，而是全局下包络位于端点
+$h\to0$ 还是有限内点 $h^\ast>0$。
 
-\textbf{步骤 5 —— 与 Landau 系数接轨。} 若
+\textbf{步骤 5 —— 与 Landau 系数接轨。} 由 $h\mapsto-h$ 对称性，
+$f_{\rm spin}(T,h)$ 是偶函数。若它在零场解析，则
 \[
 f_{\rm spin}(T,h)=f_0+a_2h^2+a_4h^4+a_6h^6+O(h^8),
 \]
-则
+其中
+\[
+a_{2n}=\frac{1}{(2n)!}
+\left.\frac{\partial^{2n}f_{\rm spin}}{\partial h^{2n}}\right|_{h=0},
+\qquad n=1,2,3.
+\]
+代入 $h=4g\varphi$，自由能泛函变成
+\[
+\Phi_T(\varphi)-\Phi_T(0)
+=r\varphi^2+u\varphi^4+v\varphi^6+O(\varphi^8),
+\]
+\[
+r=\omega+16g^2a_2,\qquad
+u=256g^4a_4,\qquad
+v=4096g^6a_6.
+\]
+另一方面，等能曲线在零场附近为
 \[
 g_{\rm equal}^2(T,h)=
 \frac{\omega}{16[-a_2-a_4h^2-a_6h^4+O(h^6)]}.
 \]
-$a_4>0$ 时曲线通常从 $h=0$ 向上，支持连续转变；$a_4<0$ 时曲线先向下，可能形成有限
-$h^\ast$ 极小并产生一级转变；$a_4=0$、$a_6>0$ 是两者的局部分界。注意 $g_{\rm equal}$ 只找
-"正常态首次失去全局优势"，不给两个非零位移相之间的边界，也不单独证明热三临界点（后者还需
-阶段 3 的系数推导与阶段 6 的全局验证）。
+若 $u>0$，则 $r>0$ 时 $\varphi_{\rm eq}=0$；$r<0$ 时
+\[
+\varphi_{\rm eq}^2=-\frac{r}{2u}\longrightarrow0
+\qquad(r\to0^-),
+\]
+所以序参量在 $r=0$ 连续出现。若 $u<0$、$v>0$，有限位移极小可以在 $r$ 仍为正时与正常态
+等能。令 $x=\varphi^2>0$，等能和驻点条件分别为
+\[
+r+ux+vx^2=0,\qquad r+2ux+3vx^2=0,
+\]
+联立得到
+\[
+x=\varphi_\ast^2=-\frac{u}{2v},\qquad r=\frac{u^2}{4v},
+\]
+故跨界时序参量有有限跳跃。$r=0$、$u=0$、$v>0$，等价于临界线上
+$a_4=0$、$a_6>0$，是局部三临界条件。所有这些局部判断仍须排除远处更低极小；而
+$g_{\rm equal}$ 也不给两个非零位移相之间的边界。
 
 \subsection{有限搜索上界}
 
