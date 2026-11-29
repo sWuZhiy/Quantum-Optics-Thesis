@@ -448,6 +448,17 @@ $g>g_{\rm equal}$ 时低于正常态。因此正常态首次可能失去全局�
 \[
 g_{\rm onset}(T)=\inf_{h>0}g_{\rm equal}(T,h).
 \]
+这个定义可直接由 $D_g$ 的符号证明。若 $g<g_{\rm onset}$，则对所有 $h>0$ 都有
+$g<g_{\rm equal}(h)$，因而 $D_g(h)>0$：每个非零位移点都高于正常态。反之，若
+$g>g_{\rm onset}$，根据下确界的定义，总能找到某个 $h>0$ 使
+$g>g_{\rm equal}(h)$，于是 $D_g(h)<0$：至少存在一个非零位移点低于正常态。因此
+$g_{\rm onset}$ 是从``所有非零点都不能降低自由能''转为``某个非零点可以降低自由能''的阈值。
+
+这也说明整条 $g_{\rm equal}(h)$ 曲线\textbf{不是}物理相界：曲线上每一点只表示一个扫描坐标
+$h$ 与正常态等能；固定 $T$ 时，只有它的全局下包络才可能给出正常相边界。对单个 $h$，
+$D_g(h)>0$ 不能排除别的 $h'$ 已有 $D_g(h')<0$；$D_g(h)=0$ 也不能排除第三个分支更低；
+而只要存在某个 $h$ 使 $D_g(h)<0$，就足以断定正常态不再是全局平衡态，但真正的平衡 $h$
+仍要由全局极小化确定。
 
 \textbf{步骤 4 —— 下包络及平衡序参量。} 这里 $\inf$ 表示\textbf{下确界}：所有
 $g_{\rm equal}(h)$ 的最大下界，不要求被某个 $h>0$ 真正取到。例如
@@ -499,6 +510,15 @@ v=4096g^6a_6.
 g_{\rm equal}^2(T,h)=
 \frac{\omega}{16[-a_2-a_4h^2-a_6h^4+O(h^6)]}.
 \]
+由于自由能对线性场是凹函数，$a_2\le0$；在非退化情形记 $B=-a_2>0$，则
+\[
+g_{\rm local}^2=\frac{\omega}{16B},\qquad
+g_{\rm equal}^2(T,h)=g_{\rm local}^2
+\left[1+\frac{a_4}{B}h^2+O(h^4)\right].
+\]
+所以 $a_4>0$ 时等能曲线从 $h=0$ 向上，零场端点是局部最低点；$a_4<0$ 时曲线先向下，
+零场端点不再给最低阈值，可能在有限 $h$ 形成更低的内点极小。这是 $g_{\rm equal}$ 图形与
+Landau 四次系数之间的直接联系。
 若 $u>0$，则 $r>0$ 时 $\varphi_{\rm eq}=0$；$r<0$ 时
 \[
 \varphi_{\rm eq}^2=-\frac{r}{2u}\longrightarrow0
@@ -535,24 +555,44 @@ g_{\rm equal}^2\ge\frac{\omega h^2}{16\cdot h/2}=\frac{\omega h}{8}.
 若 $h\ge8g_{\rm ref}^2/\omega$，则 $g_{\rm equal}^2\ge g_{\rm ref}^2$，即 $g_{\rm equal}\ge g_{\rm ref}$。
 故任何比参考值 $g_{\rm ref}$ 更小的等能耦合只能在 $h<8g_{\rm ref}^2/\omega$ 内取得。
 
-\textbf{步骤 3 —— $g_{\rm ref}$ 怎样选。} $g_{\rm ref}$ 不是哈密顿量参数，也不是新的相界；它是
-已经掌握的一个\textbf{可行候选上界}。一般可先在某个 $h_{\rm ref}$ 计算
-$g_{\rm ref}=g_{\rm equal}(h_{\rm ref})$。本项目生产计算采用更自然的初值
+\textbf{步骤 3 —— $g_{\rm ref}$ 是什么，怎样进入算法。} 目标是求
+$\inf_{h>0}g_{\rm equal}(h)$，原始定义域一直延伸到无穷。$g_{\rm ref}$ 不是哈密顿量参数、
+不是新的相界，也不是对真实 $g$ 的额外假设；它只是当前已经知道的一个\textbf{阈值上界}：
+我们已经知道真正的 $g_{\rm onset}$ 不会大于它。例如任取一个有限 $h_{\rm ref}$，都有
 \[
-g_{\rm ref}=g_{\rm local},\qquad h_{\max}=\frac{8g_{\rm local}^2}{\omega},
+g_{\rm onset}\le g_{\rm equal}(h_{\rm ref})\equiv g_{\rm ref}.
 \]
-因为 3.3 将证明 $\lim_{h\to0}g_{\rm equal}(h)=g_{\rm local}$。若粗扫又找到有限场候选
-$g_{\rm equal}(h_1)<g_{\rm local}$，可把 $g_{\rm ref}$ 更新为这个更小值，再缩紧上界重扫。
-直观地说，这是一种有证明支撑的``逐步缩小 $h$ 扫描范围''：当前最好候选 $g_{\rm ref}$ 越小，
-$h_{\max}=8g_{\rm ref}^2/\omega$ 就越小。不过每次收紧后仍须保留 $h\to0$ 端点，并搜索新区间内的
-\textbf{全部}局部极小；不能只围绕上一次找到的 $h^\ast$ 缩窗，否则可能漏掉另一条更低分支。
+结合步骤 2，所有 $h\ge8g_{\rm ref}^2/\omega$ 都满足
+$g_{\rm equal}(h)\ge g_{\rm ref}\ge g_{\rm onset}$，所以这些大 $h$ 点不可能改进当前最好上界，
+可以\textbf{整段安全排除}。这不是凭经验截断，而是分支限界（branch and bound）式的严格筛除。
+
+本项目用零场极限作为初值：
+\[
+g_{\rm ref}^{(0)}=g_{\rm local},\qquad
+h_{\max}^{(0)}=\frac{8[g_{\rm ref}^{(0)}]^2}{\omega},
+\]
+因为 3.3 将证明 $\lim_{h\to0}g_{\rm equal}(h)=g_{\rm local}$，故
+$g_{\rm onset}\le g_{\rm local}$。实际搜索按以下闭环进行：
+\begin{enumerate}
+  \item 在整个 $[0,h_{\max}^{(k)}]$ 上做粗网格、局部极小定位和端点 $h\to0$ 检查；
+  \item 若找到更小值 $g_{\rm best}<g_{\rm ref}^{(k)}$，令
+  $g_{\rm ref}^{(k+1)}=g_{\rm best}$；
+  \item 更新 $h_{\max}^{(k+1)}=8[g_{\rm ref}^{(k+1)}]^2/\omega$，再对新的完整区间重扫；
+  \item 直到上界、全部局部极小的位置和最低值在提高分辨率后不再改变。
+\end{enumerate}
+因此 ``逐步缩小 $h$ 扫描范围'' 的准确含义是：\textbf{只有发现了更低的等能阈值，才用证明过的
+不等式缩小右端点}。它不是任意减小 $h$，也不是让物理解中的 $h_{\rm eq}$ 人为变小。每次收紧后
+仍须保留 $h\to0$ 端点并搜索新区间内的\textbf{全部}局部极小；不能只围绕上一次找到的
+$h^\ast$ 缩窗，否则可能漏掉另一条更低分支。
 
 \textbf{与阶段 1 的 $\varphi\in[0,g/\omega]$ 区分}：前者是 $\Phi_T$ 全局极小所在域（单调性证明），
 这里是"可能给出更小等能耦合的 $h$ 上界"（针对 $g_{\rm equal}$ 搜索，通常更紧），两者互补。
 
 \subsection{局部阈值 $g_{\rm local}$}
 
-\textbf{问题}：正常态在 $g$ 多大时局部失稳（曲率消失）？这只需零场 $h=0$ 的经典链。
+\textbf{问题}：正常态在 $g$ 多大时局部失稳（曲率消失）？这里不求有限 $h$ 下完整的量子链，
+只求 $f_{\rm spin}(T,h)$ 在 $h=0$ 的二阶曲率。这个曲率是零场静态横向响应，可以完全还原成
+经典 Ising 链的局域构型平均；这正是本节能够解析化的原因。
 
 \textbf{步骤 1 —— 拆成零场哈密顿量与微扰。} 写成
 \[
@@ -560,28 +600,50 @@ H_{\rm spin}(h)=H_0+hV,\qquad
 H_0=J\sum_i\sigma_i^z\sigma_{i+1}^z+\frac\Delta2\sum_i\sigma_i^z,
 \qquad V=\frac12\sum_i\sigma_i^x.
 \]
-$H_0$ 在 $\sigma^z$ 基底中纯对角；而 $V$ 每作用一次翻转一个自旋。
+$H_0$ 在 $\sigma^z$ 基底中纯对角，是一条经典一维 Ising 链；而 $V$ 每作用一次翻转一个自旋。
+全局绕 $z$ 轴旋转 $\pi$ 会使 $V\mapsto-V$ 而保持 $H_0$ 不变，因此
+$f_{\rm spin}(T,h)=f_{\rm spin}(T,-h)$、$\langle V\rangle_0=0$。所以零场展开没有 $h$ 的奇次项，
+求局部阈值只需把 $h^2$ 系数算清楚。
 
-\textbf{步骤 2 —— 零场转移矩阵。} 把每个格点的纵场能量平均分到相邻两个键，定义
+\textbf{步骤 2 —— 零场转移矩阵。} 令 $\sigma_i^z$ 的本征值为 $s_i=\pm1$。把每个格点的
+纵场能量平均分到相邻两个键，单键能量为
+\[
+\varepsilon(a,b)=Jab+\frac{\Delta}{4}(a+b),
+\qquad H_0=\sum_i\varepsilon(s_i,s_{i+1}).
+\]
+因此定义转移矩阵
 \[
 K(a,b)=\exp\big\{-\beta\big[J\,ab+\Delta(a+b)/4\big]\big\},\qquad a,b=\pm1,
 \]
-周期链有 $Z_{0,N}=\operatorname{Tr}K^N$。$K$ 是实对称正矩阵；若最大本征值为 $\lambda$，则
+按 $(+1,-1)$ 排列，它显式写成
+\[
+K=\begin{pmatrix}
+e^{-\beta(J+\Delta/2)} & e^{\beta J}\\
+e^{\beta J} & e^{-\beta(J-\Delta/2)}
+\end{pmatrix}.
+\]
+周期链的每个经典构型权重正好是相邻矩阵元的乘积，故
+$Z_{0,N}=\operatorname{Tr}K^N$。$K$ 是实对称正矩阵；由 Perron--Frobenius 定理，其最大
+本征值 $\lambda>0$ 唯一并控制热力学极限：
 $Z_{0,N}\sim\lambda^N$，从而
 \[
 f_{\rm spin}(T,0)=-T\ln\lambda.
 \]
 
-\textbf{步骤 3 —— 三自旋概率。} 令 $Kv=\lambda v$、$v^{\mathsf T}v=1$，取分量为正的
-Perron 矢。无限链连续三自旋 $(a,s,b)$ 的概率为
+\textbf{步骤 3 —— 为什么需要三自旋概率。} 翻转中央自旋 $s_i$ 时，能量变化只取决于它自身和
+左右邻居，所以只需知道连续三自旋 $(a,s,b)=(s_{i-1},s_i,s_{i+1})$ 的平衡概率。令
+$Kv=\lambda v$、$v^{\mathsf T}v=1$，取分量为正的 Perron 矢。把长度为三的固定片段嵌入
+无限转移矩阵链，片段左、右两端分别给出 $v_a$、$v_b$，两个内部键给出 $K_{as}K_{sb}$，故
 \[
 P(a,s,b)=\frac{v_a K_{as}K_{sb}v_b}{\lambda^2},
 \qquad
 \sum_{a,s,b}P(a,s,b)=\frac{v^{\mathsf T}K^2v}{\lambda^2}=1.
 \]
+因此 $P$ 已经包含零场经典链的全部最近邻关联，并非独立自旋概率的乘积。
 
 \textbf{步骤 4 —— 翻转能量差。} $\sigma_i^x$ 把中央自旋 $s$ 翻到 $-s$，只改变纵场和
-左右两个交换键，所以
+左右两个交换键。纵场项的变化是 $-\Delta s$，左、右交换键的变化分别为
+$-2Jas$、$-2Jsb$，所以
 \[
 \begin{aligned}
 \delta E(a,s,b)
@@ -589,51 +651,73 @@ P(a,s,b)=\frac{v_a K_{as}K_{sb}v_b}{\lambda^2},
 &=-s\big[\Delta+2J(a+b)\big].
 \end{aligned}
 \]
+$\delta E$ 可以为正、负或零：正值表示该翻转产生较高能中间态，负值表示产生较低能中间态；
+后面的虚时间权重对三种情况都适用。三自旋概率 $P(a,s,b)$ 告诉我们每种局域环境在热平衡中
+出现的频率，$\delta E(a,s,b)$ 则给出该环境对横向响应的能量代价。
 
 \textbf{步骤 5 —— 配分函数的 Kubo 展开。} 在虚时间相互作用表象中，
 \[
 \frac{Z(h)}{Z_0}=\left\langle\mathcal T_\tau
 \exp\left[-h\int_0^\beta V(\tau)\,d\tau\right]\right\rangle_0.
 \]
-$h\to-h$ 对称性给 $\langle V\rangle_0=0$，所以一阶项消失。保留二阶连通项，
+$h\to-h$ 对称性给 $\langle V\rangle_0=0$，所以一阶项消失。自由能需要展开
+$\ln Z(h)$ 而不是 $Z(h)$ 本身；到二阶时
+\[
+\ln\frac{Z(h)}{Z_0}
+=\frac{h^2}{2}\int_0^\beta d\tau_1\int_0^\beta d\tau_2\,
+\langle\mathcal T_\tau V(\tau_1)V(\tau_2)\rangle_{0,c}+O(h^4).
+\]
+这里下标 $c$ 表示连通相关；由于 $\langle V\rangle_0=0$，它与普通二点函数相同。再用虚时间
+平移不变性把双重积分化为 $\beta\int_0^\beta d\tau$，并利用 $T\beta=1$，得到
 \[
 f_{\rm spin}(T,h)=f_{\rm spin}(T,0)
 -\frac{h^2}{2N}\int_0^\beta d\tau\,
 \langle V(\tau)V(0)\rangle_0+O(h^4).
 \]
+因此本节的核心任务已经缩成：计算零场经典系综中的虚时间横向二点函数。
 
 \textbf{步骤 6 —— 为什么二阶只需同点双翻。} 展开
-$V(\tau)V(0)=\frac14\sum_{i,j}\sigma_i^x(\tau)\sigma_j^x(0)$。若 $i\ne j$，两个不同自旋
-各翻一次，最终构型与初态不同，在 $H_0$ 的对角迹中贡献为零；只有 $i=j$ 时，同一个自旋翻两次
-才回到原构型。固定局域环境 $(a,s,b)$ 后，
+$V(\tau)V(0)=\frac14\sum_{i,j}\sigma_i^x(\tau)\sigma_j^x(0)$。零场热迹可写成
+$\sum_{\boldsymbol s}\langle\boldsymbol s|\cdots|\boldsymbol s\rangle$。若 $i\ne j$，两个不同自旋
+各翻一次，最终构型与初态 $|\boldsymbol s\rangle$ 不同，对角矩阵元为零；只有 $i=j$ 时，
+同一个自旋翻两次才回到原构型。这是二阶只剩同点项的选择规则，并不表示高阶也只有同点过程：
+四阶时不同格点可以各翻偶数次，正是下一阶段需要处理的内容。
+
+固定局域环境 $(a,s,b)$ 后，第一次翻转在虚时间区间 $\tau$ 内把能量从 $E$ 改为
+$E+\delta E$，所以相对传播权重是 $e^{-\tau\delta E}$：
 \[
 \frac14\langle a,s,b|\sigma_i^x(\tau)\sigma_i^x(0)|a,s,b\rangle
 =\frac14e^{-\delta E(a,s,b)\tau}.
 \]
-其虚时间积分是
+其虚时间积分定义响应核
 \[
-\int_0^\beta e^{-\delta E\tau}\,d\tau
+R_\beta(\delta E):=\int_0^\beta e^{-\delta E\tau}\,d\tau
 =\frac{1-e^{-\beta\delta E}}{\delta E},
 \qquad
-\lim_{\delta E\to0}\frac{1-e^{-\beta\delta E}}{\delta E}=\beta.
+R_\beta(0):=\lim_{\delta E\to0}R_\beta(\delta E)=\beta.
 \]
+$R_\beta(\delta E)$ 对任意实 $\delta E$ 都为正；$\delta E=0$ 处的表面 $0/0$ 是可去奇点，
+数值上必须用该极限或稳定的 \texttt{expm1} 实现。
 
 \textbf{步骤 7 —— 得到 $Q$、磁化率与自旋自由能曲率。} 对所有三自旋构型加权，定义
 \[
 Q(T,J,\Delta)=\sum_{a,s,b}P(a,s,b)
-\frac{1-e^{-\beta\delta E(a,s,b)}}{\delta E(a,s,b)}.
+R_\beta\!\big(\delta E(a,s,b)\big).
 \]
-于是
+这是单次局域翻转响应核在零场经典热分布中的平均。因为 $P\ge0$、$\sum P=1$ 且
+$R_\beta>0$，所以 $Q>0$。利用平移不变性，$N$ 个同点项完全相同，于是
 \[
 \frac1N\int_0^\beta d\tau\,\langle V(\tau)V(0)\rangle_0=\frac Q4,
 \qquad
 f_{\rm spin}(T,h)=f_{\rm spin}(T,0)-\frac Q8h^2+O(h^4).
 \]
-按前述正向磁化大小 $m_x=-\langle s^x\rangle_h$ 定义静态横向磁化率，
+与 3.1 的 Landau 记号比较可读出 $a_2=-Q/8<0$。按前述正向磁化大小
+$m_x=-\langle s^x\rangle_h=-\partial_hf_{\rm spin}$ 定义静态横向磁化率，
 \[
 m_x(h)=\chi_xh+O(h^3),\qquad \chi_x=-\frac{\partial^2f_{\rm spin}}{\partial h^2}\bigg|_{h=0}
 =\frac Q4.
 \]
+所以同一个 $Q$ 同时给出零场横向磁化率、自旋自由能的二次系数和腔正常态的局部曲率。
 
 \textbf{步骤 8 —— 代回腔泛函并求局部阈值。} 用 $h=4g\varphi$，
 \[
@@ -648,16 +732,33 @@ $\omega-2g^2Q>0$ 时正常态是局部极小；等于零时曲率消失；小于
 \[
 g_{\rm local}(T)=\sqrt{\frac{\omega}{2Q}}.
 \]
+这里 ``局部'' 的含义很具体：只检查 $\varphi=0$ 附近的二次曲率，不比较远处有限
+$\varphi$ 极小。如果四次项为负，远处极小可以在曲率仍为正时先变成全局最低，因此一级边界可能
+满足 $g_{\rm onset}<g_{\rm local}$；只有连续边界才有 $g_{\rm onset}=g_{\rm local}$。
 
 \textbf{两个校验极限}：$J=0$ 时 $g_{\rm local}^2=\omega\Delta/[4\tanh(\Delta/(2T))]$（标准 Dicke
 结果\cite{Peng2019Unified}）；$T\to0$（铁磁极化）时 $g_{\rm local}^2\to\omega(\Delta-4J)/4$，对应
 Koziol 的零温二次系数消失条件\cite{Koziol2026Criticality}。
 
 由 $A_T(h)=Qh^2/8+O(h^4)$ 还立即得到
-$\lim_{h\to0}g_{\rm equal}(T,h)=g_{\rm local}(T)$，这闭合了 3.1--3.3 的关系。
+$\lim_{h\to0}g_{\rm equal}(T,h)=g_{\rm local}(T)$：
+\[
+\lim_{h\to0}g_{\rm equal}^2(T,h)
+=\lim_{h\to0}\frac{\omega h^2}{16[Qh^2/8+O(h^4)]}
+=\frac{\omega}{2Q}.
+\]
+这闭合了 3.1--3.3 的关系，也解释了 3.2 为什么可以用 $g_{\rm local}$ 初始化
+$g_{\rm ref}$。
 
-\textbf{物理含义}：$g_{\rm local}$ 只是正常态局部失稳阈值，一级跃迁可发生在 $g<g_{\rm local}$
-（负四次系数时势垒先于曲率消失出现），故 $g_{\rm local}\neq$ 真实一级边界——这正是 3.1 的
-$g_{\rm equal}$ 要做的。
+\textbf{步骤 9 —— 数值实现与自检。} 对每组 $(T,J,\Delta)$，实现顺序应固定为：构造 $2\times2$
+矩阵 $K$；求最大本征值 $\lambda$ 与归一化正 Perron 矢 $v$；枚举八种 $(a,s,b)$ 并检查
+$\sum P=1$；计算 $\delta E$ 和稳定响应核 $R_\beta$；求和得到 $Q$；最后输出
+$\chi_x=Q/4$ 与 $g_{\rm local}=\sqrt{\omega/(2Q)}$。最低限度的自检包括
+\[
+P(a,s,b)\ge0,\qquad \sum P=1,\qquad Q>0,\qquad
+\lim_{h\to0}g_{\rm equal}(h)=g_{\rm local},
+\]
+以及上述 $J=0$、$T\to0$ 两个解析极限。这里得到的是可复核的局部阈值；真实一级边界仍必须
+返回 3.1，对整个 $h$ 区间做全局等能搜索。
 
 \end{document}
