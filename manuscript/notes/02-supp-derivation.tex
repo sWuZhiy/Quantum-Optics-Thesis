@@ -333,15 +333,19 @@ $\sigma^x\to-\sigma^x$、$\sigma^y\to-\sigma^y$、$\sigma^z\to\sigma^z$）把 $H
 $\Phi_T(-\varphi)=\Phi_T(\varphi)$。物理上是超辐射相变的 $Z_2$ 对称（腔相位翻转 $\pi$
 等价），故只需搜 $\varphi\ge0$（$h\ge0$）。
 
-\textbf{性质 2 —— 有限搜索域（横磁化有界）。} 自由能对场的导数是负磁化：
+\textbf{性质 2 —— 有限搜索域（横磁化有界）。} 本文约定
+$H_{\rm spin}(h)=H_0+h\sum_i s_i^x$。因此热力学 Hellmann--Feynman 关系是
 \[
-\frac{\partial f_{\rm spin}}{\partial h}=-\frac1N\Big\langle\frac{\partial H_{\rm spin}}
-{\partial h}\Big\rangle=-\frac1N\Big\langle\frac12\sum_i\sigma_i^x\Big\rangle=-\langle s^x\rangle,
+\frac{\partial f_{\rm spin}}{\partial h}=\frac1N\Big\langle\frac{\partial H_{\rm spin}}
+{\partial h}\Big\rangle=\frac1N\Big\langle\frac12\sum_i\sigma_i^x\Big\rangle
+=\langle s^x\rangle_h .
 \]
-单位点横磁化 $|\langle s^x\rangle|\le1/2$。代入 $\Phi_T(\varphi)=\omega\varphi^2+f_{\rm spin}(T,4g\varphi)$ 求导
+对 $h\ge0$，正号横场使物理期望 $\langle s^x\rangle_h\le0$。为避免把场方向的符号混入
+``磁化大小''，定义 $m_x(h)=-\langle s^x\rangle_h\ge0$，且 $0\le m_x\le1/2$。代入
+$\Phi_T(\varphi)=\omega\varphi^2+f_{\rm spin}(T,4g\varphi)$ 求导，
 \[
 \frac{d\Phi_T}{d\varphi}=2\omega\varphi+4g\,\frac{\partial f_{\rm spin}}{\partial h}\bigg|_{h=4g\varphi}
-=2\omega\varphi-4g\langle s^x\rangle_{4g\varphi}
+=2\omega\varphi-4g m_x(4g\varphi)
 \ge 2\omega\varphi-4g\cdot\frac12=2\omega\varphi-2g .
 \]
 当 $\varphi\ge g/\omega$：$d\Phi_T/d\varphi\ge0$，$\Phi_T$ 在 $[g/\omega,\infty)$ 单调不减。
@@ -353,9 +357,8 @@ $\varphi\in[0,g/\omega]$，这是第一个有限搜索上界（阶段 2 给出�
 $R_z(\pi)$（绕 z 轴转 $180^\circ$，把 $\sigma^x\to-\sigma^x$）：这个旋转是系统对称性（交换和
 纵场都不变，只有横场变号），所以自由能对 $h$ 偶、进而对 $\varphi$ 偶——$\varphi\to-\varphi$
 是腔相位翻转 $\pi$，即超辐射 $Z_2$ 对称的两个等价方向。性质 2 的
-$\partial f_{\rm spin}/\partial h=-\langle s^x\rangle$ 是热力学 Hellmann--Feynman 定理：
-自由能对外场参数的偏导等于"广义力"（横向磁化）的负期望值。物理上横场越强自旋越往 $x$ 倒、
-$\langle s^x\rangle$ 越大、自由能越下降；而 $|\langle s^x\rangle|\le1/2$ 的有界性就是"自旋
+$\partial f_{\rm spin}/\partial h=\langle s^x\rangle_h=-m_x(h)$ 是热力学 Hellmann--Feynman 定理。
+物理上横场越强，自旋越沿负 $x$ 方向极化，$m_x$ 越大、自由能越下降；而 $m_x\le1/2$ 的有界性就是"自旋
 收益有限、腔成本无界"的定量来源。
 
 \subsection{本阶段输出}
@@ -400,8 +403,9 @@ $\langle n\rangle/N\propto N^{-\alpha}$ 是真渐近还是假交叉"未判清。
 阶段 1 把不可解的原问题翻译成可操作的优化问题，产出三样：辅助哈密顿量 $H_{\rm spin}(h)$、
 自由能泛函 $\Phi_T(\varphi)=\omega\varphi^2+f_{\rm spin}(T,4g\varphi)$、以及两个性质（偶函数与
 有限搜索域）。本阶段的三个判据就是\textbf{对这三样产出做分析}：$g_{\rm equal}$ 比较
-$\Phi_T(\varphi)$ 与 $\Phi_T(0)$（用产出②）；有限上界复用 $\partial f_{\rm spin}/\partial h
-=-\langle s^x\rangle$（用产出③）；$g_{\rm local}$ 用 $H_{\rm spin}(0)$ 的经典转移矩阵（用产出①
+$\Phi_T(\varphi)$ 与 $\Phi_T(0)$（用产出 2）；有限上界复用
+$m_x=-\partial f_{\rm spin}/\partial h=-\langle s^x\rangle_h$（用产出 3）；
+$g_{\rm local}$ 用 $H_{\rm spin}(0)$ 的经典转移矩阵（用产出 1
 的零场极限）。一句话：阶段 1 造"自由能机器"，阶段 2 用它找相变边界。
 
 \subsection{等能判据 $g_{\rm equal}$}
@@ -409,38 +413,71 @@ $\Phi_T(\varphi)$ 与 $\Phi_T(0)$（用产出②）；有限上界复用 $\parti
 \textbf{问题}：正常态（$\varphi=0$）在什么耦合 $g$ 下首次失去全局优势？这决定一级跃迁的
 边界，与 Gammelmark--Mølmer 的有限温自由能比较同类\cite{Gammelmark2011Thermal}。
 
-\textbf{步骤 1 —— 自由能差。} 比较 $\Phi_T(\varphi)$ 与 $\Phi_T(0)$，记
+\textbf{步骤 1 —— 每个 $h$ 代表一个候选超辐射态。} 固定 $T,J,\Delta,\omega$ 与实际耦合
+$g$，横场和腔位移一一对应为 $h=4g\varphi$。因此扫描 $h\ge0$ 等价于扫描所有
+$\varphi\ge0$ 的候选态。比较 $\Phi_T(\varphi)$ 与正常态 $\Phi_T(0)$，记
 \[
 A_T(h)=f_{\rm spin}(T,0)-f_{\rm spin}(T,h)\ge0
 \]
-为正常态（$h=0$）与横场 $h$ 的自旋自由能差（非负：$h=0$ 是 $f_{\rm spin}$ 的最小点）。
+为自旋从横场 $h$ 获得的自由能收益。这里的非负性来自：$f_{\rm spin}(T,h)$ 对 $h$ 是偶函数，
+又是线性场的凹函数，所以 $h=0$ 是 $f_{\rm spin}$ 关于 $h$ 的\textbf{最大点}，而不是最小点。
 
 \textbf{步骤 2 —— 换变量。} 由 $\varphi=h/(4g)$，
 \[
-\Phi_T(\varphi)-\Phi_T(0)=\omega\varphi^2-A_T(4g\varphi)=\frac{\omega h^2}{16g^2}-A_T(h),
+D_g(h):=\Phi_T\!\left(\frac{h}{4g}\right)-\Phi_T(0)
+=\frac{\omega h^2}{16g^2}-A_T(h),
 \]
 第一项是腔的能量成本，第二项是自旋从横场 $h$ 获得的收益。
 
-\textbf{步骤 3 —— 等能条件。} 令上式为零，即正常态与位移 $\varphi=h/(4g)$ 态自由能相等：
+\textbf{步骤 3 —— 对指定 $h$ 解等能耦合。} 令 $D_g(h)=0$，即正常态与位移
+$\varphi=h/(4g)$ 的候选态自由能相等：
 \[
-g_{\rm equal}^2(h)=\frac{\omega h^2}{16A_T(h)},\qquad g_{\rm onset}(T)=\inf_{h>0}g_{\rm equal}(T,h).
+g_{\rm equal}^2(T,h)=\frac{\omega h^2}{16A_T(h)}.
+\]
+利用等能定义，自由能差还可写成
+\[
+D_g(h)=A_T(h)\left[\frac{g_{\rm equal}^2(T,h)}{g^2}-1\right].
+\]
+因此对同一个候选 $h$，$g<g_{\rm equal}$ 时它高于正常态，$g=g_{\rm equal}$ 时等能，
+$g>g_{\rm equal}$ 时它低于正常态。最早击败正常态的候选给出
+\[
+g_{\rm onset}(T)=\inf_{h>0}g_{\rm equal}(T,h).
 \]
 
-\textbf{物理含义}：若下确界在有限 $h^\ast$ 取得，则 $g=g_{\rm equal}(h^\ast)$ 处正常态与一个有限
-位移态等能、序参量跳变，是\textbf{一级跃迁候选}；若只在 $h\to0$ 取得，则退化为正常态局部失稳
-阈值（2.3 的 $g_{\rm local}$），是\textbf{连续（二级）}。注意 $g_{\rm equal}$ 只找"正常态首次
-失去全局优势"的耦合，不给两个非零位移相之间的边界，也不单独证明热三临界点（后者需阶段 3 的
-$a_4$ 与阶段 6 的全局验证）。
+\textbf{步骤 4 —— 极小位置给出跳变大小。} 若下确界在有限 $h^\ast>0$ 取得，则临界处
+$\varphi$ 从 $0$ 跳到 $h^\ast/(4g_{\rm onset})$，是\textbf{一级跃迁候选}。而且内点极小满足
+$\partial_hg_{\rm equal}(h^\ast)=0$；结合 $D_g(h^\ast)=0$ 可得
+$\partial_hD_g(h^\ast)=0$，所以这个有限场候选同时是自由能驻点。仍须检查二阶导数、全部其他
+驻点和数值收敛，才能称为全局一级边界。
+
+若下确界只在 $h\to0$ 取得，则 $\varphi$ 从零连续萌生，$g_{\rm onset}$ 退化为 3.3 的
+$g_{\rm local}$；在四次项稳定且不存在远处更低极小的前提下，这是\textbf{连续（二级）}跃迁。
+所以不是"不同 $h$ 区间"任意决定阶数，而是 $g_{\rm equal}(h)$ 的\textbf{全局最低点在端点
+$h\to0$ 还是内点 $h^\ast>0$}决定序参量连续出现还是有限跳变。
+
+\textbf{步骤 5 —— 与 Landau 系数接轨。} 若
+\[
+f_{\rm spin}(T,h)=f_0+a_2h^2+a_4h^4+a_6h^6+O(h^8),
+\]
+则
+\[
+g_{\rm equal}^2(T,h)=
+\frac{\omega}{16[-a_2-a_4h^2-a_6h^4+O(h^6)]}.
+\]
+$a_4>0$ 时曲线通常从 $h=0$ 向上，支持连续转变；$a_4<0$ 时曲线先向下，可能形成有限
+$h^\ast$ 极小并产生一级转变；$a_4=0$、$a_6>0$ 是两者的局部分界。注意 $g_{\rm equal}$ 只找
+"正常态首次失去全局优势"，不给两个非零位移相之间的边界，也不单独证明热三临界点（后者还需
+阶段 3 的系数推导与阶段 6 的全局验证）。
 
 \subsection{有限搜索上界}
 
 目的：给 $g_{\rm equal}$ 的连续搜索一个可证明的有限域，不必扫到无穷。
 
-\textbf{步骤 1 —— $A_T(h)\le h/2$。} 用微积分基本定理和横磁化有界（阶段 1 性质 2 的
-$\partial f_{\rm spin}/\partial h=-\langle s^x\rangle$）：
+\textbf{步骤 1 —— $A_T(h)\le h/2$。} 用微积分基本定理和横磁化大小
+$m_x(h)=-\partial_hf_{\rm spin}(T,h)=-\langle s^x\rangle_h\in[0,1/2]$：
 \[
 A_T(h)=f_{\rm spin}(0)-f_{\rm spin}(h)=-\int_0^h\frac{\partial f_{\rm spin}}{\partial h'}\,dh'
-=\int_0^h\langle s^x\rangle_{h'}\,dh'\le\int_0^h\frac12\,dh'=\frac h2.
+=\int_0^h m_x(h')\,dh'\le\int_0^h\frac12\,dh'=\frac h2.
 \]
 
 \textbf{步骤 2 —— 上界。} 代入 $g_{\rm equal}^2=\omega h^2/(16A_T)$：
@@ -450,6 +487,18 @@ g_{\rm equal}^2\ge\frac{\omega h^2}{16\cdot h/2}=\frac{\omega h}{8}.
 若 $h\ge8g_{\rm ref}^2/\omega$，则 $g_{\rm equal}^2\ge g_{\rm ref}^2$，即 $g_{\rm equal}\ge g_{\rm ref}$。
 故任何比参考值 $g_{\rm ref}$ 更小的等能耦合只能在 $h<8g_{\rm ref}^2/\omega$ 内取得。
 
+\textbf{步骤 3 —— $g_{\rm ref}$ 怎样选。} $g_{\rm ref}$ 不是哈密顿量参数，也不是新的相界；它是
+已经掌握的一个\textbf{可行候选上界}。一般可先在某个 $h_{\rm ref}$ 计算
+$g_{\rm ref}=g_{\rm equal}(h_{\rm ref})$。本项目生产计算采用更自然的初值
+\[
+g_{\rm ref}=g_{\rm local},\qquad h_{\max}=\frac{8g_{\rm local}^2}{\omega},
+\]
+因为 3.3 将证明 $\lim_{h\to0}g_{\rm equal}(h)=g_{\rm local}$。若粗扫又找到有限场候选
+$g_{\rm equal}(h_1)<g_{\rm local}$，可把 $g_{\rm ref}$ 更新为这个更小值，再缩紧上界重扫。
+直观地说，这是一种有证明支撑的``逐步缩小 $h$ 扫描范围''：当前最好候选 $g_{\rm ref}$ 越小，
+$h_{\max}=8g_{\rm ref}^2/\omega$ 就越小。不过每次收紧后仍须保留 $h\to0$ 端点，并搜索新区间内的
+\textbf{全部}局部极小；不能只围绕上一次找到的 $h^\ast$ 缩窗，否则可能漏掉另一条更低分支。
+
 \textbf{与阶段 1 的 $\varphi\in[0,g/\omega]$ 区分}：前者是 $\Phi_T$ 全局极小所在域（单调性证明），
 这里是"可能给出更小等能耦合的 $h$ 上界"（针对 $g_{\rm equal}$ 搜索，通常更紧），两者互补。
 
@@ -457,36 +506,97 @@ g_{\rm equal}^2\ge\frac{\omega h^2}{16\cdot h/2}=\frac{\omega h}{8}.
 
 \textbf{问题}：正常态在 $g$ 多大时局部失稳（曲率消失）？这只需零场 $h=0$ 的经典链。
 
-\textbf{步骤 1 —— 零场经典链。} $h=0$ 时 $H_{\rm spin}(0)=J\sum_i\sigma_i^z\sigma_{i+1}^z
-+(\Delta/2)\sum_i\sigma_i^z$ 对易、纯对角。转移矩阵
+\textbf{步骤 1 —— 拆成零场哈密顿量与微扰。} 写成
+\[
+H_{\rm spin}(h)=H_0+hV,\qquad
+H_0=J\sum_i\sigma_i^z\sigma_{i+1}^z+\frac\Delta2\sum_i\sigma_i^z,
+\qquad V=\frac12\sum_i\sigma_i^x.
+\]
+$H_0$ 在 $\sigma^z$ 基底中纯对角；而 $V$ 每作用一次翻转一个自旋。
+
+\textbf{步骤 2 —— 零场转移矩阵。} 把每个格点的纵场能量平均分到相邻两个键，定义
 \[
 K(a,b)=\exp\big\{-\beta\big[J\,ab+\Delta(a+b)/4\big]\big\},\qquad a,b=\pm1,
 \]
-最大本征值 $\lambda$ 给精确自由能 $f_{\rm spin}(T,0)=-T\ln\lambda$。
-
-\textbf{步骤 2 —— 三自旋概率。} 归一化 Perron 矢 $v$ 给无限链三自旋概率
+周期链有 $Z_{0,N}=\operatorname{Tr}K^N$。$K$ 是实对称正矩阵；若最大本征值为 $\lambda$，则
+$Z_{0,N}\sim\lambda^N$，从而
 \[
-P(a,s,b)=\frac{v_a K_{as}K_{sb}v_b}{\lambda^2}.
+f_{\rm spin}(T,0)=-T\ln\lambda.
 \]
 
-\textbf{步骤 3 —— 翻转能量差。} 中央自旋 $s$ 翻到 $-s$ 的能量变化（纵场 + 两个交换键）：
+\textbf{步骤 3 —— 三自旋概率。} 令 $Kv=\lambda v$、$v^{\mathsf T}v=1$，取分量为正的
+Perron 矢。无限链连续三自旋 $(a,s,b)$ 的概率为
 \[
-\delta E(a,s,b)=-s\big[\Delta+2J(a+b)\big].
+P(a,s,b)=\frac{v_a K_{as}K_{sb}v_b}{\lambda^2},
+\qquad
+\sum_{a,s,b}P(a,s,b)=\frac{v^{\mathsf T}K^2v}{\lambda^2}=1.
 \]
 
-\textbf{步骤 4 —— Kubo 二阶响应。} 把横场 $(h/2)\sum_i\sigma_i^x$ 当微扰。横场翻转中央自旋，
-其虚时间传播子 $e^{-\delta E\,\tau}$ 在 $\tau\in[0,\beta]$ 积分给 $(1-e^{-\beta\delta E})/\delta E$，
-对所有三自旋构型按概率加权：
+\textbf{步骤 4 —— 翻转能量差。} $\sigma_i^x$ 把中央自旋 $s$ 翻到 $-s$，只改变纵场和
+左右两个交换键，所以
 \[
-Q(T,J,\Delta)=\sum_{a,s,b}P(a,s,b)\frac{1-e^{-\beta\delta E}}{\delta E},\qquad \chi_x=\frac Q4,
+\begin{aligned}
+\delta E(a,s,b)
+&=E(a,-s,b)-E(a,s,b)\\
+&=-s\big[\Delta+2J(a+b)\big].
+\end{aligned}
 \]
-其中 $\delta E=0$ 时分数取极限 $\beta$。
 
-\textbf{步骤 5 —— 曲率与失稳阈值。} 腔泛函在 $\varphi=0$ 附近展开：
+\textbf{步骤 5 —— 配分函数的 Kubo 展开。} 在虚时间相互作用表象中，
 \[
-\Phi_T(\varphi)=\Phi_T(0)+\big[\omega-2g^2Q\big]\varphi^2+O(\varphi^4),
+\frac{Z(h)}{Z_0}=\left\langle\mathcal T_\tau
+\exp\left[-h\int_0^\beta V(\tau)\,d\tau\right]\right\rangle_0.
 \]
-二次系数 $\omega-2g^2Q$ 变号即正常态失稳，于是
+$h\to-h$ 对称性给 $\langle V\rangle_0=0$，所以一阶项消失。保留二阶连通项，
+\[
+f_{\rm spin}(T,h)=f_{\rm spin}(T,0)
+-\frac{h^2}{2N}\int_0^\beta d\tau\,
+\langle V(\tau)V(0)\rangle_0+O(h^4).
+\]
+
+\textbf{步骤 6 —— 为什么二阶只需同点双翻。} 展开
+$V(\tau)V(0)=\frac14\sum_{i,j}\sigma_i^x(\tau)\sigma_j^x(0)$。若 $i\ne j$，两个不同自旋
+各翻一次，最终构型与初态不同，在 $H_0$ 的对角迹中贡献为零；只有 $i=j$ 时，同一个自旋翻两次
+才回到原构型。固定局域环境 $(a,s,b)$ 后，
+\[
+\frac14\langle a,s,b|\sigma_i^x(\tau)\sigma_i^x(0)|a,s,b\rangle
+=\frac14e^{-\delta E(a,s,b)\tau}.
+\]
+其虚时间积分是
+\[
+\int_0^\beta e^{-\delta E\tau}\,d\tau
+=\frac{1-e^{-\beta\delta E}}{\delta E},
+\qquad
+\lim_{\delta E\to0}\frac{1-e^{-\beta\delta E}}{\delta E}=\beta.
+\]
+
+\textbf{步骤 7 —— 得到 $Q$、磁化率与自旋自由能曲率。} 对所有三自旋构型加权，定义
+\[
+Q(T,J,\Delta)=\sum_{a,s,b}P(a,s,b)
+\frac{1-e^{-\beta\delta E(a,s,b)}}{\delta E(a,s,b)}.
+\]
+于是
+\[
+\frac1N\int_0^\beta d\tau\,\langle V(\tau)V(0)\rangle_0=\frac Q4,
+\qquad
+f_{\rm spin}(T,h)=f_{\rm spin}(T,0)-\frac Q8h^2+O(h^4).
+\]
+按前述正向磁化大小 $m_x=-\langle s^x\rangle_h$ 定义静态横向磁化率，
+\[
+m_x(h)=\chi_xh+O(h^3),\qquad \chi_x=-\frac{\partial^2f_{\rm spin}}{\partial h^2}\bigg|_{h=0}
+=\frac Q4.
+\]
+
+\textbf{步骤 8 —— 代回腔泛函并求局部阈值。} 用 $h=4g\varphi$，
+\[
+\begin{aligned}
+f_{\rm spin}(T,4g\varphi)
+&=f_{\rm spin}(T,0)-2g^2Q\varphi^2+O(\varphi^4),\\
+\Phi_T(\varphi)
+&=\Phi_T(0)+\big[\omega-2g^2Q\big]\varphi^2+O(\varphi^4).
+\end{aligned}
+\]
+$\omega-2g^2Q>0$ 时正常态是局部极小；等于零时曲率消失；小于零时正常态局部失稳。因此
 \[
 g_{\rm local}(T)=\sqrt{\frac{\omega}{2Q}}.
 \]
@@ -495,8 +605,11 @@ g_{\rm local}(T)=\sqrt{\frac{\omega}{2Q}}.
 结果\cite{Peng2019Unified}）；$T\to0$（铁磁极化）时 $g_{\rm local}^2\to\omega(\Delta-4J)/4$，对应
 Koziol 的零温二次系数消失条件\cite{Koziol2026Criticality}。
 
+由 $A_T(h)=Qh^2/8+O(h^4)$ 还立即得到
+$\lim_{h\to0}g_{\rm equal}(T,h)=g_{\rm local}(T)$，这闭合了 3.1--3.3 的关系。
+
 \textbf{物理含义}：$g_{\rm local}$ 只是正常态局部失稳阈值，一级跃迁可发生在 $g<g_{\rm local}$
-（负四次系数时势垒先于曲率消失出现），故 $g_{\rm local}\neq$ 真实一级边界——这正是 2.1 的
+（负四次系数时势垒先于曲率消失出现），故 $g_{\rm local}\neq$ 真实一级边界——这正是 3.1 的
 $g_{\rm equal}$ 要做的。
 
 \end{document}
