@@ -46,6 +46,8 @@
   文件名用 ASCII（英文/拼音简写），中文主题写在 `\title` 与 notes/README 索引里——本机 biber
   不认中文文件名。编译在项目根目录用 latexmk（`-outdir=build`），临时目录指到
   `manuscript/notes/build` 规避 `C:\Windows\Temp` 权限问题。
+- 针对现有 PDF 的概念答疑或推导讨论，先在对话中呈现解释。只有用户**明确要求补充或更改 PDF**时，
+  才修改相应 `.tex` 并重新编译；单纯提问、截图标注或询问理解不视为修改授权。
 
 ## 科学规范
 
