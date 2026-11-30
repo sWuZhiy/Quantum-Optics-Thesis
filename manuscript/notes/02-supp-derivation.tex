@@ -421,6 +421,16 @@ A_T(h)=f_{\rm spin}(T,0)-f_{\rm spin}(T,h)\ge0
 \]
 为自旋从横场 $h$ 获得的自由能收益。这里的非负性来自：$f_{\rm spin}(T,h)$ 对 $h$ 是偶函数，
 又是线性场的凹函数，所以 $h=0$ 是 $f_{\rm spin}$ 关于 $h$ 的\textbf{最大点}，而不是最小点。
+凹性可由 Gibbs 变分式直接看出：在有限链上，
+\[
+f_N(T,h)=\min_{\rho}\frac{1}{N}
+\big\{\operatorname{Tr}(\rho H_0)+h\operatorname{Tr}(\rho V)-T S(\rho)\big\},
+\qquad S(\rho)=-\operatorname{Tr}(\rho\ln\rho).
+\]
+对任意固定的密度矩阵 $\rho$，花括号关于 $h$ 是直线；所有这些直线的逐点最小值是凹函数。
+热力学极限仍保持凹性。零场的 $h\mapsto-h$ 对称性再给出 $f_{\rm spin}(T,h)\le
+f_{\rm spin}(T,0)$。注意这里是量子自旋，自旋算符与 $H_0$ 不必对易；不能把二阶导数
+简单写成普通的等时方差，3.3 将用虚时间响应计算它。
 
 \textbf{步骤 2 —— 换变量。} 由 $\varphi=h/(4g)$，
 \[
@@ -471,18 +481,28 @@ $g_{\rm equal}(h)$ 曲线的全局下包络。
 \varphi_{\rm eq}(T,g)\in
 \operatorname*{arg\,min}_{\varphi\ge0}\Phi_T(\varphi).
 \]
-若下确界在有限 $h^\ast>0$ 取得，则在 $g=g_{\rm onset}$ 处，正常态 $\varphi=0$ 与有限位移
-$\varphi^\ast=h^\ast/(4g_{\rm onset})$ 等能。通过全局检查后，跨过边界时
-$\varphi_{\rm eq}$ 从 $0$ 切换到有限 $\varphi^\ast$，这是\textbf{一级跃迁候选}。而且内点极小满足
-$\partial_hg_{\rm equal}(h^\ast)=0$；结合 $D_g(h^\ast)=0$ 可得
-$\partial_hD_g(h^\ast)=0$，所以这个有限场候选同时是自由能驻点。仍须检查二阶导数、全部其他
-驻点和数值收敛，才能称为全局一级边界。
+这里 $\operatorname*{arg\,min}$ 返回\textbf{达到最小自由能的位移位置}，不同于
+$\min_\varphi\Phi_T$ 返回的\textbf{最小自由能数值}。若有两个位置同为全局最低，
+$\operatorname*{arg\,min}$ 是包含两者的集合；写 $\in$ 是因为相界上可能共存。
+
+若下确界在有限 $h^\ast>0$ 取得，则在 $g=g_{\rm onset}$ 时
+$D_g(h^\ast)=0$，对应 $\varphi^\ast=h^\ast/(4g_{\rm onset})>0$。又因为所有
+$h$ 都满足 $g_{\rm equal}(h)\ge g_{\rm onset}$，所以此时 $D_g(h)\ge0$；因此
+$\varphi=0$ 与 $\varphi^\ast$ 同为\textbf{全局最低点}。在光滑的内点还必有
+$\partial_hg_{\rm equal}(h^\ast)=0$，结合 $D_g(h^\ast)=0$ 得
+$\partial_hD_g(h^\ast)=0$。这是驻点条件，不需要额外把它当作等能假设。
+
+从边界的正常侧接近时，平衡位移为 $0$；从超辐射侧接近时，若所选的全局最低分支趋于
+$\varphi^\ast>0$，平衡位移便有有限跳跃，称为\textbf{一级跃迁}。这里保留“候选”一词，
+是因为实际计算只能近似确定 $g_{\rm equal}$ 的全局下确界：须检查有限 $h$ 驻点是极小点、
+没有漏掉更低分支、端点处理正确且结果随数值精度收敛，才能把计算信号确认为全局一级边界。
 
 若下确界只在 $h\to0$ 取得，则对应的试探位移也满足
 $\varphi=h/(4g_{\rm onset})\to0$；在四次项稳定且不存在远处更低极小的前提下，
 $\varphi_{\rm eq}$ 从零连续出现，是\textbf{连续（二级）}跃迁，且
 $g_{\rm onset}=g_{\rm local}$。所以决定阶数的不是任意划分 $h$ 区间，而是全局下包络位于端点
-$h\to0$ 还是有限内点 $h^\ast>0$。
+$h\to0$ 还是有限内点 $h^\ast>0$。这里的“二级候选”还要求零场附近的四次项为正；
+若四次项恰为零而六次项为正，则可能是三临界点，不能把它混称为普通二级点。
 
 \textbf{步骤 5 —— 与 Landau 系数接轨。} 由 $h\mapsto-h$ 对称性，
 $f_{\rm spin}(T,h)$ 是偶函数。若它在零场解析，则
@@ -518,7 +538,7 @@ g_{\rm equal}^2(T,h)=g_{\rm local}^2
 \]
 所以 $a_4>0$ 时等能曲线从 $h=0$ 向上，零场端点是局部最低点；$a_4<0$ 时曲线先向下，
 零场端点不再给最低阈值，可能在有限 $h$ 形成更低的内点极小。这是 $g_{\rm equal}$ 图形与
-Landau 四次系数之间的直接联系。
+Landau 四次系数之间的直接联系；\textbf{零场附近的走势不能代替全局搜索}。
 若 $u>0$，则 $r>0$ 时 $\varphi_{\rm eq}=0$；$r<0$ 时
 \[
 \varphi_{\rm eq}^2=-\frac{r}{2u}\longrightarrow0
@@ -534,8 +554,11 @@ r+ux+vx^2=0,\qquad r+2ux+3vx^2=0,
 x=\varphi_\ast^2=-\frac{u}{2v},\qquad r=\frac{u^2}{4v},
 \]
 故跨界时序参量有有限跳跃。$r=0$、$u=0$、$v>0$，等价于临界线上
-$a_4=0$、$a_6>0$，是局部三临界条件。所有这些局部判断仍须排除远处更低极小；而
-$g_{\rm equal}$ 也不给两个非零位移相之间的边界。
+$a_4=0$、$a_6>0$，是局部三临界条件：二级边界的零位移萌生与一级边界的有限位移跳跃
+在这里接合。实际绘图时，固定其余参数、逐个 $T$ 求 $g_{\rm onset}(T)$，便得到
+\textbf{正常相对非零位移相的全局边界}；再查看每个边界点的最低位置 $h^\ast$ 是否趋零，
+并检查 $r,u,v$ 的符号，才能判断二级段、一级段和三临界候选。三临界的最终确认还需
+排除远处更低极小并核查数值收敛。$g_{\rm equal}$ 本身不给两个非零位移相之间的边界。
 
 \subsection{有限搜索上界}
 
