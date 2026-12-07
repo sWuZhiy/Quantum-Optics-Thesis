@@ -613,9 +613,17 @@ $h^\ast$ 缩窗，否则可能漏掉另一条更低分支。
 
 \subsection{局部阈值 $g_{\rm local}$}
 
-\textbf{问题}：正常态在 $g$ 多大时局部失稳（曲率消失）？这里不求有限 $h$ 下完整的量子链，
-只求 $f_{\rm spin}(T,h)$ 在 $h=0$ 的二阶曲率。这个曲率是零场静态横向响应，可以完全还原成
-经典 Ising 链的局域构型平均；这正是本节能够解析化的原因。
+\textbf{问题与路线}：固定 $T,J,\Delta,\omega$，从小到大增加 $g$ 时，正常态 $\varphi=0$
+何时不再是\emph{局部}自由能极小？只要比较零附近足够小的位移，不必先求所有有限 $h$ 下的
+完整量子链。记 $\Phi_T(\varphi)-\Phi_T(0)=r\varphi^2+O(\varphi^4)$：$r>0$ 时微小位移
+升高自由能；$r<0$ 时任意足够小的非零位移都能降低自由能。$r=0$ 仅表示二次曲率消失，
+是否仍为局部最低要看四次及更高阶项。因此本节计算的是\textbf{二次曲率过零的阈值}
+$g_{\rm local}$，不是正常态与远处非零态交换全局最低的 $g_{\rm onset}$。
+
+推导顺序为：零场哈密顿量 $H_0$ $\to$ 每条键的能量 $\varepsilon$ $\to$ 转移矩阵 $K$
+$\to$ 三自旋概率 $P$ $\to$ 翻转能差 $\delta E$ $\to$ 横向响应 $Q$
+$\to$ 腔自由能曲率 $r$。前四项描述\emph{没有横场时}各自旋构型出现的概率；
+$Q$ 则告诉我们施加\emph{很小的}横场后自由能如何变化。
 
 \textbf{步骤 1 —— 拆成零场哈密顿量与微扰。} 写成
 \[
@@ -628,12 +636,25 @@ $H_0$ 在 $\sigma^z$ 基底中纯对角，是一条经典一维 Ising 链；而 
 $f_{\rm spin}(T,h)=f_{\rm spin}(T,-h)$、$\langle V\rangle_0=0$。所以零场展开没有 $h$ 的奇次项，
 求局部阈值只需把 $h^2$ 系数算清楚。
 
-\textbf{步骤 2 —— 零场转移矩阵。} 令 $\sigma_i^z$ 的本征值为 $s_i=\pm1$。把每个格点的
-纵场能量平均分到相邻两个键，单键能量为
+\textbf{步骤 2 —— 从哈密顿量构造零场转移矩阵。} 令 $\sigma_i^z$ 的本征值为
+$s_i=\pm1$，则 $H_0$ 的一个经典构型 $\boldsymbol{s}$ 的能量是
+\[
+E_0(\boldsymbol{s})=J\sum_i s_i s_{i+1}+\frac{\Delta}{2}\sum_i s_i.
+\]
+转移矩阵要把构型的总权重写成相邻自旋对的权重之积，因此把每个格点的纵场能量
+$\Delta s_i/2$ 平均分给左右两条键：每条相邻键各记 $\Delta s_i/4$。
+把相邻自旋 $a,b$ 分到同一条键，定义它的\emph{单键能量}
 \[
 \varepsilon(a,b)=Jab+\frac{\Delta}{4}(a+b),
 \qquad H_0=\sum_i\varepsilon(s_i,s_{i+1}).
 \]
+这里的“单键”是记账单位，不代表新相互作用。周期链中每个 $s_i$ 同时出现在
+$(s_{i-1},s_i)$ 与 $(s_i,s_{i+1})$ 两条键上，所以求和后其纵场系数确实是
+$\Delta/4+\Delta/4=\Delta/2$，恰好还原 $H_0$。例如三格周期链的纵场总项为
+$\Delta[(s_1+s_2)+(s_2+s_3)+(s_3+s_1)]/4
+=\Delta(s_1+s_2+s_3)/2$。
+
+令 $\beta=1/T$。一条键的玻尔兹曼权重就是该键能量的 $e^{-\beta\varepsilon}$，
 因此定义转移矩阵
 \[
 K(a,b)=\exp\big\{-\beta\big[J\,ab+\Delta(a+b)/4\big]\big\},\qquad a,b=\pm1,
@@ -645,8 +666,17 @@ e^{-\beta(J+\Delta/2)} & e^{\beta J}\\
 e^{\beta J} & e^{-\beta(J-\Delta/2)}
 \end{pmatrix}.
 \]
-周期链的每个经典构型权重正好是相邻矩阵元的乘积，故
-$Z_{0,N}=\operatorname{Tr}K^N$。$K$ 是实对称正矩阵；由 Perron--Frobenius 定理，其最大
+例如 $K_{++}=e^{-\beta(J+\Delta/2)}$，因为两个自旋都取 $+1$；
+$K_{+-}=e^{\beta J}$，因为 $a+b=0$，纵场在这条键上的份额抵消。
+沿周期链相乘得到
+\[
+\prod_{i=1}^{N}K(s_i,s_{i+1})=e^{-\beta E_0(\boldsymbol{s})},
+\qquad s_{N+1}=s_1.
+\]
+再对所有构型求和，矩阵乘法的中间指标恰好枚举了所有自旋，于是
+$Z_{0,N}=\sum_{\boldsymbol{s}}e^{-\beta E_0(\boldsymbol{s})}
+=\operatorname{Tr}K^N$。$K$ 的每个矩阵元都严格为正且 $K$ 实对称；由
+Perron--Frobenius 定理，其最大
 本征值 $\lambda>0$ 唯一并控制热力学极限：
 $Z_{0,N}\sim\lambda^N$，从而
 \[
@@ -655,14 +685,22 @@ f_{\rm spin}(T,0)=-T\ln\lambda.
 
 \textbf{步骤 3 —— 为什么需要三自旋概率。} 翻转中央自旋 $s_i$ 时，能量变化只取决于它自身和
 左右邻居，所以只需知道连续三自旋 $(a,s,b)=(s_{i-1},s_i,s_{i+1})$ 的平衡概率。令
-$Kv=\lambda v$、$v^{\mathsf T}v=1$，取分量为正的 Perron 矢。把长度为三的固定片段嵌入
-无限转移矩阵链，片段左、右两端分别给出 $v_a$、$v_b$，两个内部键给出 $K_{as}K_{sb}$，故
+$Kv=\lambda v$、$v^{\mathsf T}v=1$，取分量为正的 Perron 矢。先在有限周期链中固定
+$(a,s,b)$：两条被固定的键给出 $K_{as}K_{sb}$，其余 $N-2$ 条键从 $b$ 接回 $a$，
+给出 $(K^{N-2})_{ba}$。所以这个片段的概率是
+\[
+P_N(a,s,b)=\frac{K_{as}K_{sb}(K^{N-2})_{ba}}{\operatorname{Tr}K^N}.
+\]
+当 $N\to\infty$，正矩阵的最大本征值占优，
+$K^{N-2}\sim\lambda^{N-2}vv^{\mathsf T}$ 且
+$\operatorname{Tr}K^N\sim\lambda^N$，于是
 \[
 P(a,s,b)=\frac{v_a K_{as}K_{sb}v_b}{\lambda^2},
 \qquad
 \sum_{a,s,b}P(a,s,b)=\frac{v^{\mathsf T}K^2v}{\lambda^2}=1.
 \]
-因此 $P$ 已经包含零场经典链的全部最近邻关联，并非独立自旋概率的乘积。
+归一化等式可用 $Kv=\lambda v$ 直接检查。因此 $P$ 已经包含零场经典链的最近邻关联，
+不能用三个独立单自旋概率相乘代替。
 
 \textbf{步骤 4 —— 翻转能量差。} $\sigma_i^x$ 把中央自旋 $s$ 翻到 $-s$，只改变纵场和
 左右两个交换键。纵场项的变化是 $-\Delta s$，左、右交换键的变化分别为
@@ -674,11 +712,21 @@ $-2Jas$、$-2Jsb$，所以
 &=-s\big[\Delta+2J(a+b)\big].
 \end{aligned}
 \]
+也可只看两条受影响的单键：
+$\delta E=[\varepsilon(a,-s)-\varepsilon(a,s)]
++[\varepsilon(-s,b)-\varepsilon(s,b)]$，两种算法必须一致。比如 $(a,s,b)=(+1,+1,+1)$
+给出 $\delta E=-(\Delta+4J)$；负号只表示这次翻转可能把能量降低，
+并不表示后面的响应核为负。
 $\delta E$ 可以为正、负或零：正值表示该翻转产生较高能中间态，负值表示产生较低能中间态；
 后面的虚时间权重对三种情况都适用。三自旋概率 $P(a,s,b)$ 告诉我们每种局域环境在热平衡中
 出现的频率，$\delta E(a,s,b)$ 则给出该环境对横向响应的能量代价。
 
 \textbf{步骤 5 —— 配分函数的 Kubo 展开。} 在虚时间相互作用表象中，
+$V(\tau)=e^{\tau H_0}Ve^{-\tau H_0}$，$Z(h)=\operatorname{Tr}e^{-\beta(H_0+hV)}$，
+$Z_0=\operatorname{Tr}e^{-\beta H_0}$，而 $\langle\cdots\rangle_0$ 表示用
+$e^{-\beta H_0}/Z_0$ 作零场热平均。因为 $H_0$ 与 $V$ 一般不对易，
+不能把 $e^{-\beta(H_0+hV)}$ 拆成两个普通指数的乘积；虚时间排序符号
+$\mathcal T_\tau$ 正是处理这种不对易性。由相互作用表象的 Dyson 展开，
 \[
 \frac{Z(h)}{Z_0}=\left\langle\mathcal T_\tau
 \exp\left[-h\int_0^\beta V(\tau)\,d\tau\right]\right\rangle_0.
@@ -697,7 +745,8 @@ f_{\rm spin}(T,h)=f_{\rm spin}(T,0)
 -\frac{h^2}{2N}\int_0^\beta d\tau\,
 \langle V(\tau)V(0)\rangle_0+O(h^4).
 \]
-因此本节的核心任务已经缩成：计算零场经典系综中的虚时间横向二点函数。
+式中的 $1/2$ 来自指数展开的 $2!$，$1/N$ 则因为求的是\emph{每个格点}的自由能。
+因此本节的核心任务已经缩成：计算零场系综中的虚时间横向二点函数。
 
 \textbf{步骤 6 —— 为什么二阶只需同点双翻。} 展开
 $V(\tau)V(0)=\frac14\sum_{i,j}\sigma_i^x(\tau)\sigma_j^x(0)$。零场热迹可写成
@@ -707,20 +756,26 @@ $\sum_{\boldsymbol s}\langle\boldsymbol s|\cdots|\boldsymbol s\rangle$。若 $i\
 四阶时不同格点可以各翻偶数次，正是下一阶段需要处理的内容。
 
 固定局域环境 $(a,s,b)$ 后，第一次翻转在虚时间区间 $\tau$ 内把能量从 $E$ 改为
-$E+\delta E$，所以相对传播权重是 $e^{-\tau\delta E}$：
+$E+\delta E$。具体地，在完整的零场构型 $|\boldsymbol s\rangle$ 上，右边的
+$\sigma_i^x(0)$ 先作用，产生能量为 $E+\delta E$ 的构型；它相对于未翻转构型传播
+$\tau$ 所得的权重比为 $e^{-\tau\delta E}$；左边的 $\sigma_i^x(\tau)$ 再把它翻回。
+因此该构型对相关函数的贡献是
 \[
-\frac14\langle a,s,b|\sigma_i^x(\tau)\sigma_i^x(0)|a,s,b\rangle
-=\frac14e^{-\delta E(a,s,b)\tau}.
+\frac14\langle\boldsymbol s|\sigma_i^x(\tau)\sigma_i^x(0)|\boldsymbol s\rangle
+=\frac14e^{-\delta E(a,s,b)\tau},\qquad 0\le\tau\le\beta.
 \]
-其虚时间积分定义响应核
+前面的 $1/4$ 来自 $V$ 中每个 $\sigma_i^x$ 都带有 $1/2$，而不是翻转的概率。
+将这段虚时间的所有长度 $0\le\tau\le\beta$ 积分，定义响应核
 \[
 R_\beta(\delta E):=\int_0^\beta e^{-\delta E\tau}\,d\tau
 =\frac{1-e^{-\beta\delta E}}{\delta E},
 \qquad
 R_\beta(0):=\lim_{\delta E\to0}R_\beta(\delta E)=\beta.
 \]
-$R_\beta(\delta E)$ 对任意实 $\delta E$ 都为正；$\delta E=0$ 处的表面 $0/0$ 是可去奇点，
-数值上必须用该极限或稳定的 \texttt{expm1} 实现。
+$R_\beta(\delta E)$ 对任意实 $\delta E$ 都为正：即使 $\delta E<0$，积分中的指数仍为正。
+$\delta E=0$ 处的表面 $0/0$ 是可去奇点，数值上须取极限 $\beta$ 或用稳定的
+\texttt{expm1} 实现。故不能把 $\delta E<0$ 的局域构型丢掉；它们虽可能出现概率较低，
+仍对热响应有贡献。
 
 \textbf{步骤 7 —— 得到 $Q$、磁化率与自旋自由能曲率。} 对所有三自旋构型加权，定义
 \[
@@ -742,7 +797,24 @@ m_x(h)=\chi_xh+O(h^3),\qquad \chi_x=-\frac{\partial^2f_{\rm spin}}{\partial h^2}
 \]
 所以同一个 $Q$ 同时给出零场横向磁化率、自旋自由能的二次系数和腔正常态的局部曲率。
 
-\textbf{步骤 8 —— 代回腔泛函并求局部阈值。} 用 $h=4g\varphi$，
+\emph{一个可手算的检查}：取 $J=0$、$\Delta>0$，每个格点独立，零场中
+$s=\pm1$ 的概率为 $p_s=e^{-\beta\Delta s/2}/[2\cosh(\beta\Delta/2)]$，
+翻转能差为 $\delta E_s=-\Delta s$。把两种初始自旋都放进 $Q$，得到
+\[
+Q=p_{-}R_\beta(\Delta)+p_{+}R_\beta(-\Delta)
+=\frac{2\tanh(\beta\Delta/2)}{\Delta}.
+\]
+这里第二项在 $T\to0$ 时\emph{不能}先舍去：虽然 $p_{+}\to0$，但
+$R_\beta(-\Delta)$ 同时增长，二者的乘积仍有有限极限。这说明先把响应核
+与概率相乘、再取低温极限，才不会漏掉二阶系数的一半。代回上式得
+$f_{\rm spin}(T,h)=f_{\rm spin}(T,0)
+-h^2\tanh(\beta\Delta/2)/(4\Delta)+O(h^4)$，
+与单自旋精确能级 $\pm\frac12\sqrt{\Delta^2+h^2}$ 的展开一致。
+
+\textbf{步骤 8 —— 代回腔泛函并求局部阈值。} 阶段 1 已得到
+$\Phi_T(\varphi)=\omega\varphi^2+f_{\rm spin}(T,4g\varphi)$。
+其中腔的正二次项 $\omega\varphi^2$ 反对位移，自旋自由能的负二次项则有利于位移。
+用 $h=4g\varphi$ 代入步骤 7 的展开，
 \[
 \begin{aligned}
 f_{\rm spin}(T,4g\varphi)
@@ -751,13 +823,19 @@ f_{\rm spin}(T,4g\varphi)
 &=\Phi_T(0)+\big[\omega-2g^2Q\big]\varphi^2+O(\varphi^4).
 \end{aligned}
 \]
-$\omega-2g^2Q>0$ 时正常态是局部极小；等于零时曲率消失；小于零时正常态局部失稳。因此
+因此 $r=\omega-2g^2Q$，且 $\Phi_T''(0)=2r$。
+$r>0$ 时，零点附近足够小的位移会\emph{升高}自由能，正常态在局部稳定；
+$r<0$ 时，零点附近任意足够小的非零位移会\emph{降低}自由能，正常态局部失稳。
+$r=0$ 只表示二次曲率刚好消失，零点是否仍为局部最低取决于四次及更高项。
+令 $r=0$ 得到
 \[
 g_{\rm local}(T)=\sqrt{\frac{\omega}{2Q}}.
 \]
-这里 ``局部'' 的含义很具体：只检查 $\varphi=0$ 附近的二次曲率，不比较远处有限
-$\varphi$ 极小。如果四次项为负，远处极小可以在曲率仍为正时先变成全局最低，因此一级边界可能
-满足 $g_{\rm onset}<g_{\rm local}$；只有连续边界才有 $g_{\rm onset}=g_{\rm local}$。
+这里 ``局部'' 的含义很具体：只检查 $\varphi=0$ 附近的微小位移。即使 $r>0$，
+远处有限位移也可能有更低的自由能，所以不能仅凭 $g_{\rm local}$ 断言全局相界。
+若非零位移极小先与正常态等能并取代它，就出现一级边界，通常有
+$g_{\rm onset}<g_{\rm local}$；若最低位移从零连续长出，边界才与
+$g_{\rm local}$ 重合。这个区别正是 3.1 的全局比较与本节局部检查各自的用途。
 
 \textbf{两个校验极限}：$J=0$ 时 $g_{\rm local}^2=\omega\Delta/[4\tanh(\Delta/(2T))]$（标准 Dicke
 结果\cite{Peng2019Unified}）；$T\to0$（铁磁极化）时 $g_{\rm local}^2\to\omega(\Delta-4J)/4$，对应
