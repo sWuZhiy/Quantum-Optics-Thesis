@@ -376,22 +376,26 @@ $\Phi_T(\varphi)$（式~\eqref{eq:Phi}，需极小化的目标函数）、搜索
 
 \subsection{方法边界与两类超辐射极限}
 
-\textbf{(1) 平均场只对腔做，自旋链是精确求解的。} 本阶段的自洽/鞍点只作用于\textbf{腔}
-（冻结成经典位移 $\varphi$），对自旋链 $f_{\rm spin}(T,h)$ 是\textbf{精确}求解的（ED/NLCE/转移
-矩阵，见阶段 5），没有对自旋做平均场。而且腔的鞍点在 $N\to\infty$ 是严格的（单模涨落 $O(1)$
-被 $N$ 稀释），不是漏细节的来源。Leibig 等也做同样的自洽纯自旋映射\cite{Leibig2026SelfConsistent}、
-Hörmann 给同样的自洽泛函\cite{Hormann2026Folds}，所以"自洽/平均场"不是本项目与文献的区别。
+\textbf{(1) 自洽作用于腔，自旋链的求解精度另作判断。} 本阶段将单模腔写成
+位移 $\varphi$，保留自旋链自由能 $f_{\rm spin}(T,h)$ 的完整定义，没有对自旋作单站平均场。
+这\emph{不等于}已在任意 $T,\Delta,h$ 精确算出该自由能：$\Delta=0$ 的零温链可积，
+有限 $N$ 的 ED 精确求该尺寸的谱，而一般有限场的 NLCE/转移矩阵需截断或数值收敛检查
+（见阶段 5）。Leibig 等的零温自洽纯自旋映射\cite{Leibig2026SelfConsistent}、
+Hörmann 的相关自洽表述\cite{Hormann2026Folds}说明这一框架已有先例；本项目的新颖性
+不能仅放在使用自洽映射上。
 
 \textbf{(2) 与文献 DMRG 的区别在自旋求解器与温区，不在框架。} 文献（Leibig 的 NLCE+DMRG、
 Langheld 的 wormhole QMC 到 $L=1024$）是\textbf{零温}、自旋部分用大系统方法；本项目是
 \textbf{有限温}、自旋部分用 ED（$N\le12/14$）/NLCE/转移矩阵。真正的误差来源是自旋求解器的
 有限尺寸/截断，这正是 claims 里"数值诊断级误差"的含义。
 
-\textbf{(3) 鞍点主导的正确性分两层。} $N\to\infty$ 层面：Leibig 已证明热力学极限可映射为自洽
-纯自旋哈密顿量\cite{Leibig2026SelfConsistent}，故腔冻结是\textbf{严格极限结果}，可直接采信。
-有限 $N$ 层面：自洽映射不覆盖腔涨落的 $1/N$ 修正，且\textbf{非鞍点的有限温完整腔+自旋计算
-（纯化有限温 DMRG/SSE）在文献中空缺}——这一层不能解析判断，须未来立独立 DMRG/SSE 基准去交叉
-验证。这是本项目所有结论止步于"数值诊断级"而非"严格证明"的根本原因。
+\textbf{(3) 零温文献证明不能替代有限温论证。} Leibig 等证明的范围是热力学极限
+的零温广延基态性质\cite{Leibig2026SelfConsistent}；不能由此直接推出本项目的
+有限温自由能鞍点已获该文严格证明。有限温腔自洽应由阶段 1 的热迹/鞍点步骤
+单独说明其适用假设，并检查可能的多个竞争鞍点。有限 $N$ 的完整腔涨落又属于
+另一类修正。当前证据等级主要受一般非零 $h$ 自旋自由能的尺寸或截断误差、
+全局极小搜索及局部系数的数值评价限制；独立的完整模型 DMRG/SSE
+可作为以后交叉验证，但其缺位本身不是所有数值结论不严格的唯一原因。
 
 \textbf{(4) 两类超辐射极限。} 本项目（及 Gammelmark/Langheld/Leibig）的超辐射是多自旋
 \textbf{$N\to\infty$ 热力学极限}；而 Chen 等（2021）\cite{Chen2021Antisqueezing} 用反压缩项抵消
@@ -1382,4 +1386,192 @@ $a_{6,\infty}(T^\ast)$ 已有直接的有限维解析表示和稳定的正值数
 “数值强支持的热三临界候选”，不能把零场 Landau 条件
 单独称为已证明的全局三临界点。
 
+\section{阶段 4：零温校准}
+
+\textbf{本阶段的问题。} 前三阶段给出了有限温自由能、全局等能判据与零场
+Landau 系数。把温度降到零时，这套符号和计算程序能否复现已发表的
+一阶线、连续线及其交会点？零温结果只作为校准，不能代替有限温相图。
+本节沿用 $J<0$、$\omega>0$、$\hbar=k_B=1$ 和
+$H_{\rm spin}(h)$（式~\eqref{eq:Hspin}），固定腔--链的轴向约定
+$h=4g\varphi$。
+
+\subsection{从热自由能到零温能量}
+
+先在长度为 $N$ 的链上写配分函数的谱分解。若
+$E_{0,N}(h)$ 是该链基态能、$E_{n,N}(h)$ 是其他本征能，则
+\[
+f_N(T,h)=-\frac{T}{N}\log\sum_n e^{-E_{n,N}(h)/T}
+=\frac{E_{0,N}(h)}{N}
+-\frac{T}{N}\log\sum_n e^{-[E_{n,N}(h)-E_{0,N}(h)]/T}.
+\]
+有限 $N$ 下取 $T\to0^+$，后项趋于零，故
+$f_N(0,h)=E_{0,N}(h)/N$。随后取 $N\to\infty$ 得
+$e_{\rm spin}(0,h)$；本节的零温腔能密度为
+\begin{equation}
+\Phi_0(\varphi)=\omega\varphi^2+e_{\rm spin}(0,4g\varphi),
+\qquad
+\Phi_0(h)=\frac{\omega h^2}{16g^2}+e_{\rm spin}(0,h).
+\label{eq:zero-t-phi}
+\end{equation}
+第二式只是把同一位移用 $h=4g\varphi$ 重写，$h$ 不是
+与 $g$ 独立调节的第二个外场；对于每个固定 $g$，遍历允许的 $h$
+是在寻找实际平衡位移。有限链公式是可计算的中间量，真正的相界
+必须以无限链的能量和全局极小为准。
+
+\subsection[Delta=0：可积链给出的全局一阶基准]{$\Delta=0$：可积链给出的全局一阶基准}
+
+取 $K=-J>0$、$\Gamma=|h|/2$。此时没有纵场；旋转自旋量子化轴
+后作 Jordan--Wigner 变换，周期链的热力学极限可化为独立动量模。
+每个模的准粒子色散是
+\[
+\varepsilon_k=2\sqrt{K^2+\Gamma^2-2K\Gamma\cos k}.
+\]
+基态填满负能量模，故每站能量为
+\begin{equation}
+e_{\rm spin}(0,h)
+=-\frac{1}{2\pi}\int_0^\pi\varepsilon_k\,dk
+=-\frac{1}{\pi}\int_0^\pi
+\sqrt{K^2+\Gamma^2-2K\Gamma\cos k}\,dk,
+\qquad e_{\rm spin}(0,0)=J=-K.
+\label{eq:zero-t-jw}
+\end{equation}
+这里的积分表达式是无限链的精确基准；下面的 $g_c$ 数值
+仍须对积分结果作一维极小化，不是把 $g_c$ 直接解析写成常数。
+
+令 $D_g(h)=\Phi_0(h)-\Phi_0(0)$。在给定的非零 $h$ 上要求
+$D_g(h)=0$，由式~\eqref{eq:zero-t-phi} 逐项移项得到
+\begin{equation}
+\frac{\omega h^2}{16g^2}
+=e_{\rm spin}(0,0)-e_{\rm spin}(0,h),
+\qquad
+g_{\rm equal}^2(h)
+=\frac{\omega h^2}
+{16[e_{\rm spin}(0,0)-e_{\rm spin}(0,h)]}.
+\label{eq:zero-t-equal}
+\end{equation}
+$g_{\rm equal}(h)$ 是某个\emph{试探位移}与零位移等能时所需
+的耦合，不是每个 $h$ 都对应一条实际相界。固定 $h>0$ 时，
+$D_g(h)$ 随 $g$ 增大而下降；在阶段 2 给出的允许搜索域内，
+第一次出现非零位移与正常态等能的位置由
+$g_c=\inf_{h>0}g_{\rm equal}(h)$ 决定。还要确认取到下确界的
+位移是全局极小而非局部极大，并排除其他更低分支。
+
+在 $J=-0.2,\ \omega=1,\ \Delta=0$，式~\eqref{eq:zero-t-jw}
+的积分和全局等能搜索给出
+\[
+g_c=0.40904366821157,\qquad
+h_c\simeq0.58099648120,\qquad
+\varphi_c=\frac{h_c}{4g_c}\simeq0.35509441066.
+\]
+这个 $g_c$ 与 Koziol 的零温基准相符\cite{Koziol2026Criticality}。
+由于首次等能的 $h_c$ 为有限正数，平衡位移在跨过该边界时
+从 $0$ 跳到约 $0.3551$；跳跃只发生在边界处，进入超辐射相后
+$\varphi_{\rm eq}(g)$ 一般继续随 $g$ 变化。
+
+为了和零场局部判据比较，把式~\eqref{eq:zero-t-jw}
+在 $h=0$ 展开：
+\[
+e_{\rm spin}(0,h)=J-\frac{h^2}{16K}+O(h^4),\qquad
+\Phi_0(\varphi)-\Phi_0(0)
+=\left(\omega-\frac{g^2}{K}\right)\varphi^2+O(\varphi^4).
+\]
+所以正常态的\emph{局部}曲率在
+$g_{\rm local}=\sqrt{\omega K}=\sqrt{0.2}\simeq0.4472135955$
+才变号。由于 $g_c<g_{\rm local}$，当有限位移已经在全局上
+与正常态交换优势时，零位移仍是局部极小；
+这是零温一级跃迁先于正常态局部失稳的直接校准。
+
+\subsection[Delta>0：零场系数与三临界端点]{$\Delta>0$：零场系数与三临界端点}
+
+加入纵场后，一般 $h\ne0$ 的链不再由上面的
+Jordan--Wigner 自由模积分求解。对铁磁极化正常态附近的
+小 $h$，可用 Koziol 的零温展开\cite{Koziol2026Criticality}。
+其符号与本节的对应是 $J_{\rm K}=-J$、
+$\epsilon_{\rm K}=\Delta/2$、$h_{\rm K}=h/2$。
+记
+\[
+A=\Delta/2-2J,\qquad B=\Delta/2-J;
+\]
+在 $J<0,\Delta>0$ 时二者为正，零场极化基态能为
+$e_{\rm spin}(0,0)=J-\Delta/2$。完成上述符号替换后，
+\begin{equation}
+e_{\rm spin}(0,h)=J-\frac{\Delta}{2}
+-\frac{h^2}{8A}
++\frac{\Delta/2+J}{128A^3B}h^4+O(h^6).
+\label{eq:zero-t-longitudinal}
+\end{equation}
+这里 $h^2$ 项描述从极化基态出发的横向响应，
+$h^4$ 项还含相邻翻转路径的修正；本节使用已核对的
+零温文献公式作校准，不把这个局部级数当作所有 $h$ 的能量。
+
+把 $h=4g\varphi$ 代入式~\eqref{eq:zero-t-phi}：
+$h^2=16g^2\varphi^2$、$h^4=256g^4\varphi^4$，故
+\begin{equation}
+\Phi_0(\varphi)-\Phi_0(0)
+=\left(\omega-\frac{2g^2}{A}\right)\varphi^2
++\frac{2g^4(\Delta/2+J)}{A^3B}\varphi^4
++O(\varphi^6).
+\label{eq:zero-t-landau}
+\end{equation}
+二次项为零给出
+\[
+g_{\rm local}^2=\frac{\omega A}{2}
+=\frac{\omega(\Delta-4J)}4.
+\]
+四次项的符号由 $\Delta/2+J$ 决定：
+$\Delta<-2J$ 时为负，提示有限位移一级分支可能
+早于局部失稳；$\Delta>-2J$ 时为正，提示位移从零连续出现。
+在 $\Delta_{\rm tc}=-2J$ 处四次项为零，再令二次项为零，
+得到
+\begin{equation}
+g_{\rm tc}^2=-\frac{3\omega J}{2},\qquad
+\Delta_{\rm tc}=-2J.
+\label{eq:zero-t-tc}
+\end{equation}
+按 Koziol 附录 C 换算，在该点总腔能的 $\varphi^6$
+系数为 $7\omega^3/(180J^2)>0$\cite{Koziol2026Criticality}，
+因而零温局部六次展开在该处稳定。它仍要与全局能量比较
+配合，才可判定实际相图。
+
+\subsection{有限场数值交叉核对与适用边界}
+
+以 $J=-0.2,\omega=1$ 为例，式~\eqref{eq:zero-t-tc}
+给出 $(\Delta_{\rm tc},g_{\rm tc})=(0.4,\sqrt{0.3})$。
+在不可积的 $\Delta>0$ 区间，本项目用周期链
+$N=14,16,18$ 的 Lanczos 基态能 $E_{0,N}(h)$ 近似
+$e_{\rm spin}(0,h)$，将它代入式~\eqref{eq:zero-t-equal}
+并对允许的 $h$ 作粗筛与一维细化。所得校准点如下；
+它们的详细参数、代码和收敛诊断见
+\href{../../../results/runs/2026-11-23-ft-tc-zline/README.md}{零温一级线运行记录}。
+\[
+\begin{array}{c|c|c|c|l}
+\Delta & g_c\ \text{或端点} & h_c & g_{\rm local}
+& \text{依据与边界}\\ \hline
+0    &0.4090436682&0.580996&0.447214&\text{精确积分加数值极小}\\
+0.20 &0.49555845&0.61667&0.500000&N=18\text{ 有限链扫描}\\
+0.35 &0.53598325&0.34752&0.536190&N=18\text{ 有限链扫描}\\
+0.40 &0.54772256&\to0&0.547723&\text{解析局部端点}\\
+0.60 &0.59160798&\to0&0.591608&\text{连续侧已发表基准}
+\end{array}
+\]
+当 $\Delta$ 从 $0.20$ 增至 $0.35$，首次等能的
+$h_c$ 逐渐变小，且 $g_{\rm local}-g_c$ 缩小；
+在 $\Delta=0.40$ 的有限网格中报告的微小
+非零 $h_c$ 是搜索下界造成的，解析端点应取 $h\to0$。
+$\Delta=0.60$ 一行取已发表零温连续侧与局部阈值的对照
+\cite{Koziol2026Criticality}，不是本项目在该点完成了
+无限链全局场扫描。
+
+\textbf{本阶段输出与下一阶段接口。} 零温可积积分核对了
+哈密顿量归一化；有限场等能点核对了一阶跃迁与
+局部失稳的区别；$\Delta_{\rm tc}=-2J$ 及其六阶正项
+核对了零温三临界端点。有限链尺寸一致、文献数值吻合
+是交叉验证，不构成严格误差界，也不证明有限温 C04。
+下一阶段要在\emph{同一个} $H_{\rm spin}(h)$ 上计算
+一般 $T>0,\Delta,h$ 的完整 $f_{\rm spin}(T,h)$，
+给出有限场求解器、全局极小搜索与误差控制；
+阶段 3 的零场系数只负责局部交叉核验。
+
+\clearpage
+\printbibliography[title={参考文献}]
 \end{document}
