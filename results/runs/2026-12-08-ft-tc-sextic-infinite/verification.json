@@ -1,0 +1,132 @@
+{
+  "parameters": {
+    "T": 0.257263616274686,
+    "J": -0.2,
+    "Delta": 0.2,
+    "J_zero": 0.0,
+    "afm_case": {
+      "T": 0.4,
+      "J": 0.2,
+      "Delta": 0.3
+    }
+  },
+  "seed": null,
+  "source_sha256": {
+    "ft_tc_sextic_infinite.py": "d73cf30a19a701b0b44c5c2d06ebfdbfcab98cfc602b1570693bfc14ca15387c",
+    "ft_tc_landau_paths.py": "7015a7db748e124942a34e9a50631d39f9a2bab73d197b559b915eb5b9970b8e",
+    "ft_tc_quartic.py": "1510de82509051fc6c8e7ca954cf813015f9debe862ac2c2b6df7a1f09e46203"
+  },
+  "infinite": {
+    "T": 0.257263616274686,
+    "J": -0.2,
+    "Delta": 0.2,
+    "a2": -0.2615856960428417,
+    "a4": 2.0564639293427104e-15,
+    "a6": 0.03749897932324766,
+    "lambda_zero": 3.3237692097565392,
+    "condition_number": 10.334193269641867,
+    "kernel_cache": {
+      "hits": 4811,
+      "misses": 373,
+      "maxsize": null,
+      "currsize": 373
+    }
+  },
+  "existing_quartic": {
+    "a2": -0.2615856960428419,
+    "a4": 2.0261570199409107e-15
+  },
+  "finite_transfer": [
+    {
+      "N": 6,
+      "a2": -0.2615015548660366,
+      "a4": 0.00036082582005555173,
+      "a6": 0.03717311497549202,
+      "difference_from_infinite_a6": -0.0003258643477556389,
+      "independent_path_a6": 0.037173114975490806,
+      "path_transfer_difference": -1.214306433183765e-15
+    },
+    {
+      "N": 8,
+      "a2": -0.2615715367136004,
+      "a4": 5.972133433564824e-05,
+      "a6": 0.03743548711504565,
+      "difference_from_infinite_a6": -6.349220820200951e-05,
+      "independent_path_a6": 0.03743548711504382,
+      "path_transfer_difference": -1.8318679906315083e-15
+    },
+    {
+      "N": 10,
+      "a2": -0.26158332104012094,
+      "a4": 9.85119108775557e-06,
+      "a6": 0.037486905168880695,
+      "difference_from_infinite_a6": -1.2074154366964462e-05
+    },
+    {
+      "N": 12,
+      "a2": -0.26158529789156465,
+      "a4": 1.6236845316875978e-06,
+      "a6": 0.037496719450597904,
+      "difference_from_infinite_a6": -2.2598726497555233e-06
+    },
+    {
+      "N": 16,
+      "a2": -0.2615856848554253,
+      "a4": 4.406178106936143e-08,
+      "a6": 0.037498902800940086,
+      "difference_from_infinite_a6": -7.652230757382306e-08
+    },
+    {
+      "N": 24,
+      "a2": -0.26158569603400966,
+      "a4": 3.2324566356038753e-11,
+      "a6": 0.03749897924294716,
+      "difference_from_infinite_a6": -8.030050235863229e-11
+    },
+    {
+      "N": 32,
+      "a2": -0.2615856960428348,
+      "a4": 2.3763583183515767e-14,
+      "a6": 0.03749897932317302,
+      "difference_from_infinite_a6": -7.464168172433006e-14
+    }
+  ],
+  "J_zero_infinite": {
+    "T": 0.257263616274686,
+    "J": 0.0,
+    "Delta": 0.2,
+    "a2": -0.46280555429150966,
+    "a4": 0.2720494734604614,
+    "a6": -0.2578625116329737,
+    "lambda_zero": 2.1530046450028664,
+    "condition_number": 5.966153842543545,
+    "kernel_cache": {
+      "hits": 46275,
+      "misses": 381,
+      "maxsize": null,
+      "currsize": 381
+    }
+  },
+  "J_zero_closed_a6": -0.257862511632974,
+  "afm_infinite": {
+    "T": 0.4,
+    "J": 0.2,
+    "Delta": 0.3,
+    "a2": -0.2677911166759745,
+    "a4": 0.04647515840589025,
+    "a6": -0.009530193899817236,
+    "lambda_zero": 2.31475777445612,
+    "condition_number": 5.611278089048015,
+    "kernel_cache": {
+      "hits": 51086,
+      "misses": 754,
+      "maxsize": null,
+      "currsize": 754
+    }
+  },
+  "afm_existing_quartic": {
+    "a2": -0.2677911166759745,
+    "a4": 0.04647515840589012
+  },
+  "verification_scope": "Finite-dimensional thermodynamic-limit representation evaluated in floating point; no rigorous positivity interval or global phase check."
+}
