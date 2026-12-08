@@ -905,42 +905,114 @@ H_{\rm spin}(h)=H_0+hV,\quad
 H_0=J\sum_i\sigma_i^z\sigma_{i+1}^z+\frac{\Delta}{2}\sum_i\sigma_i^z,
 \quad V=\frac12\sum_i\sigma_i^x,\quad \beta=\frac1T .
 \]
-记 $f_N(T,h)=-(T/N)\ln Z_N(h)$，则
+\textbf{与阶段 2 的关系。} 第 3 节在式~\eqref{eq:Phi} 使用
+$f_{\rm spin}(T,h)=-\lim_{N\to\infty}(T/N)\ln\operatorname{Tr}e^{-\beta H_{\rm spin}(h)}$，
+并把 $h=4g\varphi$ 代入总腔自由能 $\Phi_T(\varphi)$。本节计算的正是\emph{同一个}
+自旋自由能在 $h=0$ 附近的展开：先把有限链当作计算中间步骤，求出系数并检查
+$N\to\infty$；然后再代回 $\Phi_T$。3.3 求出的 $Q$ 提供二阶核验，3.1 的全局
+等能比较则仍须使用完整的 $f_{\rm spin}(T,h)$，不能由零场有限阶展开取代。
+
+为免混淆，定义 $Z_N(h)=\operatorname{Tr}e^{-\beta H_{\rm spin}(h)}$、
+$Z_0:=Z_N(0)$，并以 $Z_m:=[h^m]Z_N(h)$ 表示 $h^m$ 的系数；
+$[h^m]$ 是“取幂级数系数”，不是另一个物理算符。记
+$f_N(T,h)=-(T/N)\ln Z_N(h)$，则
 \[
 \begin{aligned}
 \frac{Z_N(h)}{Z_0}&=1+z_2h^2+z_4h^4+z_6h^6+O(h^8),\qquad z_m=Z_m/Z_0,\\
 f_N(T,h)&=f_N(T,0)+a_{2,N}h^2+a_{4,N}h^4+a_{6,N}h^6+O(h^8).
 \end{aligned}
 \]
+因此 $a_{m,N}=[h^m]f_N(T,h)=\frac1{m!}\partial_h^m f_N(T,h)|_{h=0}$；
+本节要算的是这些导数的\emph{系数值}，不把 $h^m$ 包含在 $a_{m,N}$ 中。
+奇次系数将由下面的回返条件消失。
 
-\textbf{步骤 1 —— 为什么出现按时间排序的翻转路径。} 在 $\sigma^z$ 构型
-$|\boldsymbol s\rangle$ 上，$H_0$ 是对角的，而 $V$ 中每个 $\sigma_i^x$ 作用一次，
-就把一个 $s_i=\pm1$ 翻成 $-s_i$。虚时间 Dyson 展开把
-$e^{-\beta(H_0+hV)}$ 按 $h$ 的幂次拆开：第 $m$ 阶对应 $m$ 次按虚时间先后发生的
-单格点翻转。求迹时初态必须等于末态，因此每个参与的格点都必须被翻转偶数次；
-奇数阶路径不回返，故 $Z_1=Z_3=Z_5=0$。这里的“路径”是计算配分函数的
-虚时间历史，不是自旋在真实时间里的运动轨迹。
+\textbf{有限链与无限链的分工。} 这里的有限链是与第 3 节\emph{同一自旋
+哈密顿量}的 $N$ 个周期格点版本；因希尔伯特空间有限，它的热迹和每一条
+翻转路径都能精确列出。固定 $T>0$ 与 $h$ 后，先取
+\[
+f_{\rm spin}(T,h)=\lim_{N\to\infty}f_N(T,h),\qquad
+\Phi_T(\varphi)=\omega\varphi^2+f_{\rm spin}(T,4g\varphi),
+\qquad f(T)=\min_\varphi\Phi_T(\varphi).
+\]
+这才是第 3 节用于判相的无限系统自由能。有限 $N$ 且 $T>0$ 时，
+$Z_N(h)>0$，$f_N$ 对实 $h$ 光滑；有限链的圆滑变化和 $a_{m,N}$
+本身不能直接当作尖锐的热力学相界。欲从有限链系数得到无限链 Landau 系数
+$a_m=\frac1{m!}\partial_h^m f_{\rm spin}(T,h)|_{h=0}$，还须检查
+$\lim_{N\to\infty}a_{m,N}=a_m$，即相应导数与热力学极限可交换。
+在本项目中，$a_2$ 与 $a_4$ 已由无限链零场转移矩阵计算并用有限链核对；
+$a_6$ 目前只有有限环序列的收敛数值支持，尚无严格的无限链误差界。
+第 3 节的一、二级边界最终仍由完整 $f_{\rm spin}(T,h)$ 的\emph{全局}
+极小比较确定，而非由有限阶局部系数自动给出。
 
-对一条回返路径，设第 $k$ 次翻转后的构型相对初态能量为
-$d_k=E_k-E_0$，其中 $d_0=d_m=0$。令
-$0=\tau_0<\tau_1<\cdots<\tau_m<\tau_{m+1}=\beta$；
-第 $k$ 个中间构型在时间段 $\tau_{k+1}-\tau_k$ 中传播，因此相对权重是
-$e^{-d_k(\tau_{k+1}-\tau_k)}$。对所有合法时间积分，得到路径核
+\textbf{计算路线。} 先在 $\sigma^z$ 构型基中把 $Z_N(h)$ 按 $h$ 展开；对每个
+有贡献的翻转次序，记录翻转途中各构型的能量并积分其虚时间权重；再对所有
+初始构型按零场玻尔兹曼权重求平均，得到 $z_2,z_4,z_6$。最后对配分函数取
+对数，才得到自由能系数 $a_{2,N},a_{4,N},a_{6,N}$。下文的“节点”是路径上的
+\emph{能量数值}，“核”是该路径的\emph{时间积分权重}，两者都不是新的相互作用。
+
+\textbf{步骤 1 —— 从热迹到按时间排序的回返路径。} 有限温配分函数为何
+取迹已在阶段 1 说明；此处选 $H_0$ 对角的 $\sigma^z$ 构型基来计算它：
+\[
+Z_N(h)=\sum_{\boldsymbol s}
+\langle\boldsymbol s|e^{-\beta(H_0+hV)}|\boldsymbol s\rangle,
+\qquad Z_0=\sum_{\boldsymbol s}e^{-\beta E(\boldsymbol s)}.
+\]
+由于 $H_0$ 与 $V$ 一般不对易，不能把指数拆成两个普通指数。
+用虚时间 Dyson 展开，令 $V(\tau)=e^{\tau H_0}Ve^{-\tau H_0}$，得到
+\[
+e^{-\beta(H_0+hV)}=e^{-\beta H_0}
+\left[1-h\int_0^\beta V(\tau_1)d\tau_1
++h^2\!\int_{0<\tau_1<\tau_2<\beta}
+V(\tau_2)V(\tau_1)d\tau_1d\tau_2+\cdots\right].
+\]
+第 $m$ 阶包含 $m$ 个按 $\tau_1<\cdots<\tau_m$ 排序的 $V$；
+把完整时间立方体改写为有序积分区间时，展开中的 $1/m!$ 已被抵消，
+故不再额外除以 $m!$。$V=\frac12\sum_i\sigma_i^x$
+每作用一次就选一个格点翻转并带来因子 $1/2$。迹只保留末态等于初态
+$|\boldsymbol s\rangle$ 的项，所以每个格点\emph{分别}要翻转偶数次。
+例如两个格点分别翻转 $1$ 次和 $3$ 次，虽然共四次，两者末态仍与初态相反，
+对 $Z_4$ 没有贡献；奇数阶也不能回返，故 $Z_1=Z_3=Z_5=0$。
+这里的“路径”只是计算热迹的虚时间历史，不是自旋的真实时间运动。
+
+固定一个初始构型 $\boldsymbol s$ 和一条有序翻转序列
+$(i_1,\ldots,i_m)$。记 $\boldsymbol s^{(k)}$ 为前 $k$ 次翻转后的构型，
+$d_k:=E(\boldsymbol s^{(k)})-E(\boldsymbol s)$ 为其相对初态的\emph{能量节点}。
+回返条件是 $\boldsymbol s^{(m)}=\boldsymbol s$，因此 $d_0=d_m=0$；
+反过来，两个不同构型可能碰巧等能，故 $d_m=0$ 本身不能替代回返条件。
+令 $0=\tau_0<\tau_1<\cdots<\tau_m<\tau_{m+1}=\beta$。
+第 $k$ 个构型在时间段 $\tau_{k+1}-\tau_k$ 中传播，除去初始构型共同的
+$e^{-\beta E(\boldsymbol s)}$ 后，它的相对权重为
+$e^{-d_k(\tau_{k+1}-\tau_k)}$。把所有中间时刻积分掉，定义\emph{路径核}
 \[
 F_m(d_0,\ldots,d_m)=
 \int_{0<\tau_1<\cdots<\tau_m<\beta}
 \exp\!\left[-\sum_{k=0}^{m}d_k(\tau_{k+1}-\tau_k)\right]
 \,d\tau_1\cdots d\tau_m .
 \]
-该积分可以写成指数函数的 Hermite \emph{合流差商}
+因此，一条路径先给出节点序列 $(d_0,\ldots,d_m)$，再由同一个函数 $F_m$
+把这些节点映成一个数值权重；节点即使相同也不能省略，因为它们对应不同
+时间段。积分与下文的差商表达是\emph{同一个数}：令各时间段长度
+$t_k=\tau_{k+1}-\tau_k$，则 $t_k\ge0$ 且 $\sum_{k=0}^m t_k=\beta$。
+这是 $m+1$ 个指数函数的卷积；对总长度 $\beta$ 作 Laplace 变换得到
+$\prod_{k=0}^m(p+d_k)^{-1}$。当节点互不相同时，部分分式反变换给出
+\[
+F_m(d_0,\ldots,d_m)
+=\sum_{r=0}^{m}\frac{e^{-\beta d_r}}
+{\prod_{\ell\ne r}(d_\ell-d_r)}.
+\]
+这个表达就是指数函数的 Hermite \emph{合流差商}：
 \[
 F_m(d_0,\ldots,d_m)
 =(-1)^m[d_0,\ldots,d_m]\,e^{-\beta x}.
 \]
 方括号表示对变量 $x$ 作差商；多个 $d_k$ 相同时取导数极限，而不是把分母中的
-零直接代入。积分形式说明 $F_m\ge0$，差商形式则便于在高阶计算中重复使用。
-每次翻转从 $V$ 带来 $1/2$，故记号 $\langle\cdots\rangle_0$ 为零场经典构型的
-玻尔兹曼平均时，
+零直接代入。回返路径必有 $d_0=d_m=0$，故实际计算总会遇到这种\emph{合流}
+情形；上面的互异节点公式只用来说明差商从何而来。
+积分形式说明 $F_m\ge0$，差商形式便于高阶计算；读者只按
+积分式理解后续推导也足够。每条回返路径的 Dyson 符号是 $(-1)^m=+1$，因为
+$m=2,4,6$ 均为偶数；再计入每次翻转的 $1/2$。定义零场构型平均
+$\langle A\rangle_0:=Z_0^{-1}\sum_{\boldsymbol s}
+e^{-\beta E(\boldsymbol s)}A(\boldsymbol s)$，便得到
 \[
 z_m=2^{-m}\left\langle\sum_{\text{回返的有序 }m\text{ 次路径}}
 F_m(d_0,\ldots,d_m)\right\rangle_0,\qquad m=2,4,6.
@@ -956,55 +1028,171 @@ B_1(x):=F_2(0,x,0)
 =\frac{\beta x-1+e^{-\beta x}}{x^2},
 \qquad B_1(0)=\frac{\beta^2}{2}.
 \]
-固定两次翻转间隔 $\tau$ 后，第一次翻转还可在长度 $\beta-\tau$ 的区间内
-发生，这就是额外因子的来源。于是
+这里先把两个翻转时刻写成 $0<\tau_1<\tau_2<\beta$，并令间隔
+$\tau=\tau_2-\tau_1$。固定 $\tau$ 时，$\tau_1$ 可在长度 $\beta-\tau$
+的区间内选取，所以两重积分降为上式的一重积分。对 $x\ne0$，
+直接分部积分可得 $(\beta x-1+e^{-\beta x})/x^2$；
+$x=0$ 时直接算 $\int_0^\beta(\beta-\tau)d\tau=\beta^2/2$，
+不能把 $x=0$ 生硬代入分母。每次 $V$ 还带一个 $1/2$，于是
 \[
 z_2=\frac14\left\langle\sum_i B_1(dE_i)\right\rangle_0,
 \qquad a_{2,N}=-\frac{T}{N}z_2.
 \]
-在零场热平均中，把互为单翻前后的两个构型成对，或利用虚时间二点函数
-$C_i(\tau):=\langle e^{-\tau dE_i}\rangle_0$ 的
-$C_i(\tau)=C_i(\beta-\tau)$ 对称性，可得
-$\langle B_1(dE_i)\rangle_0
-=\frac{\beta}{2}\langle R_\beta(dE_i)\rangle_0$。
-取热力学极限后 $\langle R_\beta(dE_i)\rangle_0=Q$，所以
-$a_2=-Q/8$，与 3.3 独立的 Kubo 推导完全一致。
+在零场热平均中，把构型 $\boldsymbol s$ 与翻转 $i$ 后的
+$\boldsymbol s^{(i)}$ 成对。由于
+$dE_i(\boldsymbol s^{(i)})=-dE_i(\boldsymbol s)$，两者权重满足
+\[
+e^{-\beta E(\boldsymbol s)}e^{-\tau dE_i(\boldsymbol s)}
+=e^{-\beta E(\boldsymbol s^{(i)})}
+e^{-(\beta-\tau)dE_i(\boldsymbol s^{(i)})}.
+\]
+把所有构型求和，可得虚时间二点函数
+$C_i(\tau):=\langle e^{-\tau dE_i}\rangle_0$ 的对称性
+$C_i(\tau)=C_i(\beta-\tau)$。沿用 3.3 的
+$R_\beta(x)=\int_0^\beta e^{-\tau x}d\tau
+=(1-e^{-\beta x})/x$（$x=0$ 时取 $\beta$），便有
+\[
+\begin{aligned}
+\langle B_1(dE_i)\rangle_0
+&=\int_0^\beta(\beta-\tau)C_i(\tau)d\tau\\
+&=\frac\beta2\int_0^\beta C_i(\tau)d\tau
+=\frac\beta2\langle R_\beta(dE_i)\rangle_0.
+\end{aligned}
+\]
+平移不变的周期链上每个 $i$ 给同一平均，因此
+$z_2=N\beta\langle R_\beta(dE_i)\rangle_0/8$；代入
+$a_{2,N}=-(T/N)z_2$，用 $T\beta=1$ 得
+$a_{2,N}=-\langle R_\beta(dE_i)\rangle_0/8$。
+取热力学极限后 $\langle R_\beta(dE_i)\rangle_0\to Q$，
+所以 $a_2=-Q/8$，与 3.3 独立的 Kubo 推导一致。
 
 \textbf{步骤 3 —— 四阶路径与最近邻双翻修正。} 四次翻转有两种格点重数：
 同一格点翻四次，或者两格点 $i,j$ 各翻两次。前者的节点为
 $(0,dE_i,0,dE_i,0)$，记其核为 $I_i:=F_4(0,dE_i,0,dE_i,0)$。
-后者有六种有序排列，记六条核之和为 $K_{ij}$。例如
-$i,i,j,j$ 的节点为 $(0,dE_i,0,dE_j,0)$，而 $i,j,i,j$ 的节点为
-$(0,dE_i,dE_{ij},dE_j,0)$；这说明仅知道每个格点最终翻两次还不够，
-中间态能量也必须正确。
-
-若 $i,j$ 不相邻，它们没有共用 Ising 键，六条路径之和可因子化为
-$K_{ij}=B_1(dE_i)B_1(dE_j)$。若 $j=i+1$，分别计算单翻能差时，
-共用键 $Js_is_j$ 的变化被算了两次；但同时翻转两自旋后，该键恢复原值。
-因此真正的双翻能差是
+后者对固定的无序格点对 $i<j$ 有 $4!/(2!2!)=6$ 种不同翻转次序：
+$iijj,ijij,ijji,jiij,jiji,jjii$。定义 $\mathcal P(i^2j^2)$ 为这六种次序，
+并把对应的六个路径核相加，记为
 \[
-dE_{ij}=dE_i+dE_j+4Js_is_j\qquad(j=i+1).
+K_{ij}:=\sum_{\pi\in\mathcal P(i^2j^2)}
+F_4\bigl(d_0(\pi),d_1(\pi),d_2(\pi),d_3(\pi),d_4(\pi)\bigr).
 \]
-必须把这个 $dE_{ij}$ 放回六条路径，不能沿用非相邻的因子化表达。以
-$\sum_{\langle ij\rangle}$ 表示最近邻键，四阶配分函数系数可写为
+这里的节点随初始构型 $\boldsymbol s$ 变化，式中省略了这个共同参数。
+六条路径各自的节点\emph{完整列出}如下，表中 $dE_{ij}$ 表示同时翻转
+$i,j$ 的构型相对初态的能差：
+\[
+\begin{array}{c|c}
+\text{翻转次序}&(d_0,d_1,d_2,d_3,d_4)\\ \hline
+iijj&(0,dE_i,0,dE_j,0)\\
+ijij&(0,dE_i,dE_{ij},dE_j,0)\\
+ijji&(0,dE_i,dE_{ij},dE_i,0)\\
+jiij&(0,dE_j,dE_{ij},dE_j,0)\\
+jiji&(0,dE_j,dE_{ij},dE_i,0)\\
+jjii&(0,dE_j,0,dE_i,0)
+\end{array}
+\]
+例如 $ijij$ 是“初态 $\to$ 只翻 $i$ $\to$ 两者都翻 $\to$
+只翻 $j$ $\to$ 初态”。这六行各代入一次 $F_4$ 后求和，就是上式的
+$K_{ij}$；没有漏掉额外的四阶路径，也没有再乘组合数。
+
+若 $i,j$ 不相邻，它们没有共用 Ising 键，因此任一中间态的
+$dE_{ij}=dE_i+dE_j$。六种翻转次序恰好把两套独立双翻时间积分的
+交织次序全部列出，所以它们的和因子化为
+$K_{ij}=B_1(dE_i)B_1(dE_j)$。若 $i,j$ 在周期链上相邻，
+共用键初始能量是 $Js_is_j$；只翻其中一个自旋后变为
+$-Js_is_j$，单翻能差各包含 $-2Js_is_j$；两者都翻后该键又恢复
+$Js_is_j$，双翻总能差中的这条键贡献为零。
+因此 $dE_i+dE_j$ 对该键多算了 $-4Js_is_j$，必须补回：
+\[
+dE_{ij}=dE_i+dE_j+4Js_is_j\qquad(\langle ij\rangle\text{ 为周期链上的键}).
+\]
+必须把这个 $dE_{ij}$ 放回六条路径，不能沿用非相邻的因子化表达。
+先按“单站四翻”与“两站各双翻”直接相加：
+\[
+z_4=\frac1{2^4}\left\langle\sum_i I_i+\sum_{i<j}K_{ij}\right\rangle_0.
+\]
+为把最近邻修正单独显露出来，在每个两站项中加上又减去
+$B_1(dE_i)B_1(dE_j)$；非相邻格点的差恰好为零。以
+$\sum_{\langle ij\rangle}$ 表示周期链最近邻键，就得到等价写法
 \[
 z_4=\frac1{16}\left\langle
 \sum_i I_i+\sum_{i<j}B_1(dE_i)B_1(dE_j)
 +\sum_{\langle ij\rangle}\bigl[K_{ij}-B_1(dE_i)B_1(dE_j)\bigr]
 \right\rangle_0 .
 \]
-最后一项正是被旧四阶实现漏掉的最近邻修正；它使旧的
+再代入 $a_{4,N}=-(T/N)(z_4-z_2^2/2)$，便有不省略对数扣除项的表达式
+\[
+a_{4,N}=-\frac{T}{16N}\left[
+\left\langle\sum_i I_i+\sum_{i<j}K_{ij}\right\rangle_0
+-\frac12\left\langle\sum_i B_1(dE_i)\right\rangle_0^{\!2}
+\right].
+\]
+第一项汇总四次翻转的所有回返路径；第二项来自自由能所用的
+$\log Z_N$，并非再取一次对路径的热平均。两者相减之后才是四阶自由能系数。
+前述 $z_4$ 等价写法中的最近邻差项被旧四阶实现漏掉；补上后，旧的
 $T^\ast\simeq0.3094$ 失效，故本材料不再使用该旧数值。
 
-\textbf{步骤 4 —— 六阶与 $\log Z$ 的连通组合。} 六次回返路径的格点重数
-只有 $6$、$4+2$、$2+2+2$ 三类。代码逐条枚举各类的有序翻转序列，
-每条仍用实际的 $d_k$ 和同一个 $F_6$ 计算；因此相邻格点带来的中间能量
-变化自然保留，无须预设因子化。高阶计算中相等或接近的能量节点可能造成
-差商相消，现有实现用 60 位 Decimal 精度处理合流节点。
+\textbf{步骤 4 —— 六阶路径怎样变成自由能系数。} 先求配分函数的
+$z_6$，再取 $\log Z_N$；这两步不能合并。六次翻转要回返，每个格点
+必须翻转偶数次，所以站点出现次数只有 $6$、$4+2$、$2+2+2$ 三种分配。
+对固定站点，三类路径的数目分别如下：单站六翻只有 $1$ 个次序；
+指定 $i$ 翻四次、$j\ne i$ 翻两次，有 $6!/(4!2!)=15$ 个次序；
+指定三个不同站点 $i<j<k$ 各翻两次，有 $6!/(2!^3)=90$ 个次序。
+因此有限环上需枚举的有序回返序列总数为
+$N+15N(N-1)+90\binom N3$。这些数目是\emph{翻转次序}数；
+Dyson 积分已经按时间排序，不要再给每条路径乘排列数或除以 $6!$。
 
-$z_4,z_6$ 本身还不是自由能系数：自由能含 $\ln Z_N$，而对数展开会减掉
-由低阶路径重复组合成的部分。逐项展开 $\ln(1+z_2h^2+z_4h^4+z_6h^6)$，
-得到
+对每个初始构型 $\boldsymbol s$，程序按实际次序依次翻转，得到
+七个能量节点，再把它们代入 $F_6$。以 $i$ 翻四次、$j$ 翻两次为例，
+选一条具体的翻转次序 $(i,j,i,j,i,i)$，逐次记录如下：
+\[
+\begin{array}{c|ccccccc}
+\text{翻转次数 }k&0&1&2&3&4&5&6\\ \hline
+\text{已翻奇数次的格点}&\varnothing&i&\{i,j\}&j&\varnothing&i&\varnothing\\
+\text{能量节点 }d_k&0&dE_i&dE_{ij}&dE_j&0&dE_i&0
+\end{array}
+\]
+其中 $dE_{ij}$ 是\emph{两格点同时处于翻转态}的能差；若 $i,j$ 最近邻，
+就须用步骤 3 的 $dE_{ij}=dE_i+dE_j+4Js_is_j$。这说明即使路径的出现次数
+同为 $4+2$，不同次序也可能访问不同中间构型，因而给出不同的路径核。
+定义 $\mathcal R_6$ 为上述三类\emph{全部不同的有序回返序列}，则
+\[
+\mathcal R_6=\{i^6:1\le i\le N\}
+\cup\!\bigcup_{i\ne j}\mathcal P(i^4j^2)
+\cup\!\bigcup_{i<j<k}\mathcal P(i^2j^2k^2),
+\]
+其中 $i^6$ 表示六次都翻 $i$，$\mathcal P$ 表示括号内多重集合的
+\emph{不同}排列。于是六阶配分函数系数被完整指定为
+\[
+z_6=\frac1{2^6}\left\langle
+\sum_{\pi\in\mathcal R_6}F_6\bigl(d_0(\pi),\ldots,d_6(\pi)\bigr)
+\right\rangle_0 .
+\]
+先对固定构型的每条路径算核并求和，再按 $e^{-\beta E(\boldsymbol s)}/Z_0$
+对构型平均，最后乘六次横场插入带来的 $2^{-6}$。这里没有把邻近格点的
+权重预先拆成两个独立因子，因此相邻双翻修正会自动包含在能量节点中。
+计算 $F_6$ 的合流差商时，重复节点（如例子中的三个 $0$）须取导数极限；
+相近节点的递推还可能发生数值相消。实现使用 60 位 Decimal 精度处理这些
+问题，但算术精度本身不构成无限链外推的严格误差界。
+
+接下来才把配分函数系数换成自由能系数。令
+$x=z_2h^2+z_4h^4+z_6h^6$，在 $\ln(1+x)=x-x^2/2+x^3/3+O(x^4)$ 中
+只保留到 $h^6$。逐项相乘时
+\[
+x^2=z_2^2h^4+2z_2z_4h^6+O(h^8),\qquad
+x^3=z_2^3h^6+O(h^8).
+\]
+把这两行代回对数级数，再按 $h^2,h^4,h^6$ 分组：
+\[
+\begin{aligned}
+\ln\frac{Z_N(h)}{Z_0}
+={}&z_2h^2+\left(z_4-\frac{z_2^2}{2}\right)h^4\\
+&+\left(z_6-z_2z_4+\frac{z_2^3}{3}\right)h^6+O(h^8).
+\end{aligned}
+\]
+例如四阶的 $-z_2^2/2$ 扣掉两个二阶贡献相乘的部分；六阶还要扣掉
+二阶与四阶相乘的部分，并加回三次二阶乘积的重复扣除。
+这正是\emph{连通组合}在对数中的代数体现。最后由
+$f_N(T,h)-f_N(T,0)=-(T/N)\ln[Z_N(h)/Z_0]$ 得到
 \[
 \boxed{\begin{aligned}
 a_{2,N}&=-\frac{T}{N}z_2,\\
@@ -1012,6 +1200,21 @@ a_{4,N}&=-\frac{T}{N}\left(z_4-\frac{z_2^2}{2}\right),\\
 a_{6,N}&=-\frac{T}{N}\left(z_6-z_2z_4+\frac{z_2^3}{3}\right).
 \end{aligned}}
 \]
+如果要直接从路径和读出这些系数，定义
+$M_m:=\big\langle\sum_{\pi\in\mathcal R_m}
+F_m(d_0(\pi),\ldots,d_m(\pi))\big\rangle_0$，其中 $\mathcal R_2$、
+$\mathcal R_4$ 是步骤 2、3 已列出的回返序列。由每次插入贡献 $1/2$，
+$z_m=M_m/2^m$，上式等价于
+\[
+\begin{aligned}
+a_{2,N}&=-\frac{T}{4N}M_2,\\
+a_{4,N}&=-\frac{T}{16N}\left(M_4-\frac{M_2^2}{2}\right),\\
+a_{6,N}&=-\frac{T}{64N}\left(M_6-M_2M_4+\frac{M_2^3}{3}\right).
+\end{aligned}
+\]
+这三行给出了从“枚举回返路径并算核”到二、四、六阶自由能系数的完整换算；
+其中 $M_m$ 是\emph{先对路径求和、再对初态热平均}，而 $M_2^2$ 等乘积
+是在求完平均后由 $\log Z_N$ 产生，不能误写成单个路径的平均。
 这些减项也说明为何不能从某一条四翻或六翻路径的符号，直接判断
 $a_4$ 或 $a_6$ 的符号；必须完成所有路径的热平均及对数组合。
 
