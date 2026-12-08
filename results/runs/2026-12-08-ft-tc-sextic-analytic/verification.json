@@ -1,0 +1,46 @@
+{
+  "parameters": {
+    "T": 0.257263616274686,
+    "J": 0.0,
+    "Delta": 0.2,
+    "N": 6,
+    "quadrature_points": 64,
+    "gaps": [
+      -1.0,
+      0.0,
+      0.4,
+      1.2
+    ]
+  },
+  "seed": null,
+  "source_sha256": "7015a7db748e124942a34e9a50631d39f9a2bab73d197b559b915eb5b9970b8e",
+  "single_site_kernel": [
+    {
+      "gap": -1.0,
+      "integral": 32.07122465249506,
+      "divided_difference": 32.07122465249501,
+      "absolute_difference": 4.973799150320701e-14
+    },
+    {
+      "gap": 0.0,
+      "integral": 4.790681329331234,
+      "divided_difference": 4.7906813293312265,
+      "absolute_difference": 7.105427357601002e-15
+    },
+    {
+      "gap": 0.4,
+      "integral": 2.5512753153806056,
+      "divided_difference": 2.5512753153806016,
+      "absolute_difference": 3.9968028886505635e-15
+    },
+    {
+      "gap": 1.2,
+      "integral": 0.8834209047280227,
+      "divided_difference": 0.8834209047280214,
+      "absolute_difference": 1.3322676295501878e-15
+    }
+  ],
+  "independent_spin_a6": -0.257862511632974,
+  "finite_path_a6": -0.25786251163296403,
+  "a6_absolute_difference": 9.992007221626409e-15
+}
