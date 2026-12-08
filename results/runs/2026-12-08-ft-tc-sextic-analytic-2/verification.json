@@ -1,0 +1,46 @@
+{
+  "parameters": {
+    "T": 0.257263616274686,
+    "a": 0.3,
+    "b": 0.7,
+    "c_cases": [
+      0.2,
+      1.0
+    ]
+  },
+  "seed": null,
+  "source_sha256": "7015a7db748e124942a34e9a50631d39f9a2bab73d197b559b915eb5b9970b8e",
+  "class_multiplicities_sum": 15,
+  "class_count": 7,
+  "three_site_ordered_path_count": 90,
+  "three_site_node_multiset_count": 43,
+  "checks": [
+    {
+      "gap_i": 0.3,
+      "gap_j": 0.7,
+      "gap_ij": 0.2,
+      "exhaustive_15": 31.461650273189655,
+      "seven_classes": 31.461650273189655,
+      "absolute_difference": 0.0
+    },
+    {
+      "gap_i": 0.3,
+      "gap_j": 0.7,
+      "gap_ij": 1.0,
+      "exhaustive_15": 22.340167247619686,
+      "seven_classes": 22.340167247619686,
+      "absolute_difference": 0.0,
+      "nonadjacent_factorized": 22.34016724761969,
+      "factorization_absolute_difference": 3.552713678800501e-15
+    }
+  ],
+  "adjacent_42_check": {
+    "J": -0.2,
+    "Delta": 0.2,
+    "N": 8,
+    "adjacent_z6_correction_per_site_infinite": -0.08805722102225946,
+    "adjacent_z6_correction_per_site_finite_transfer": -0.088084903238035,
+    "adjacent_z6_correction_per_site_finite_direct": -0.08808490323803493,
+    "finite_transfer_direct_absolute_difference": 6.938893903907228e-17
+  }
+}
