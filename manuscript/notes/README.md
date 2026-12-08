@@ -48,6 +48,11 @@ latexmk -cd -xelatex -interaction=nonstopmode -halt-on-error -outdir=build manus
 `build` 目录。生成的 PDF 位于 `manuscript/notes/build/<文件名>.pdf`，整个 `build`
 目录不提交 Git。若需清理中间文件，只删除 `build`，不要删除 `.tex` 或引用库。
 
+若 Biber 报系统 DLL 重定位错误，且**本次未新增或修改引用**、已有 `.bbl`
+包含正文全部引用键，可保留 `.bbl`，删除对应的
+`build/<文件名>.fdb_latexmk` 后，用同一命令加 `-bibtex-` 重新编译。
+这只复用现有参考文献缓存；新增或修改引用时必须先修复 Biber，不能用此办法代替。
+
 ## 修改约定
 
 1. 新增论文先在 [`literature/reading-list.md`](../../literature/reading-list.md) 记录出处与
