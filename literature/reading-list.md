@@ -443,3 +443,8 @@ Mendonça 是用户原始选题的重要来源，涉及 Ising/XXZ 和混合变�
 - Langheld 等主文式 (1)；补充材料 §IV 式 (S33)–(S35)、图 S9。优先读这几处，再比较其 Fig. 3–4。
 - Mendonça 等正文式 (1) 及 Ising/XXZ 相图；该文 Ising 区域还需和 [Hörmann 等的 Comment](https://arxiv.org/html/2511.08452) 对照。
 - Zhang 等有效模型式 (10)；Román-Roche 等主文式 (1)–(3) 与附录 A。两者平台不同，不能仅用统一的 $D$ 数值比较。
+
+## 无限链数值方法备查（2026-12-09）
+
+- [Tao Xiang，*Physical Review B* **56**, 5061（1997），DOI 10.1103/PhysRevB.56.5061](https://doi.org/10.1103/PhysRevB.56.5061)：已核对 APS 题名、摘要和方法定位。论文报告将转移矩阵 DMRG 用于一维量子系统的有限温热力学量，并以各向异性自旋 1/2 Heisenberg 链验证；这是本项目未来 TMRG 求无限链自由能的**方法先例**，不是本文模型已被求解的证据。正文公式、误差与实现细节尚待逐页核读。
+- [TeNPy 官方 SpinModel 文档](https://tenpy.readthedocs.io/en/stable/reference/tenpy.models.spins.SpinModel.html)给出自旋算符与 `Jz, hx, hz` 的符号约定；[无限链 DMRG 示例](https://tenpy.readthedocs.io/en/latest/examples/advanced/tfi_phase_transition.html)给出 `bc_MPS='infinite'` 用法。它们支持[数值方法记录](../manuscript/theory/numerics.md)中的可实施映射，但本项目尚未安装或运行 TeNPy。软件文档会更新，实际实施前须核对安装版本。
