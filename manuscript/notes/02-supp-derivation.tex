@@ -14,7 +14,7 @@
 \title{第二阶段补充材料：推导链路与数值实现\\[0.4em]
 \large 从模型建立到热三临界候选与相图拓扑的完整过程}
 \author{Quantum Optics Thesis 工作笔记}
-\date{2026 年 12 月 8 日修订}
+\date{2026 年 12 月 11 日修订}
 
 \begin{document}
 \maketitle
@@ -1571,6 +1571,205 @@ $\Delta=0.60$ 一行取已发表零温连续侧与局部阈值的对照
 一般 $T>0,\Delta,h$ 的完整 $f_{\rm spin}(T,h)$，
 给出有限场求解器、全局极小搜索与误差控制；
 阶段 3 的零场系数只负责局部交叉核验。
+
+\section{阶段 5：有限温数值方法与全局自由能检验}
+
+\textbf{本阶段的问题。} 阶段 3 精确或高精度地处理了 $h=0$ 附近的系数，
+但一级跃迁可以发生在有限 $h$，其位置不能从有限阶零场展开直接读出。
+阶段 4 又说明：在 $\Delta>0$、$h>0$ 时，零温的可积积分一般不再适用。
+因此必须对\emph{每一个待比较的有限横场}求同一个量子链的自由能，
+并将它代回阶段 1 的腔泛函。本节依次交代计算对象、三种现有求解器、
+全域场搜索及其误差边界；具体热三临界数值留给阶段 6。
+
+\subsection{共同计算对象与极限顺序}
+
+固定 $T>0,J,\Delta,h$ 后，冻结腔位移得到
+\begin{equation}
+ H_{{\rm spin},N}(h)=J\sum_{i=1}^{N}\sigma_i^z\sigma_{i+1}^z
+ +\frac{\Delta}{2}\sum_{i=1}^{N}\sigma_i^z
+ +\frac h2\sum_{i=1}^{N}\sigma_i^x,
+ \qquad \sigma_{N+1}^z=\sigma_1^z .
+ \label{eq:stage5-H}
+\end{equation}
+这里 $\hbar=k_B=1$，故 $\beta=1/T$。欲输入腔泛函的量是
+\begin{equation}
+ f_{\rm spin}(T,h)=\lim_{N\to\infty}
+ \left[-\frac{T}{N}\log\operatorname{Tr}
+ e^{-\beta H_{{\rm spin},N}(h)}\right],\qquad
+ \Psi_g(h)=\Phi_T\!\left(\frac{h}{4g}\right)
+ =\frac{\omega h^2}{16g^2}+f_{\rm spin}(T,h).
+ \label{eq:stage5-target}
+\end{equation}
+$\operatorname{Tr}$ 是对 $2^N$ 个自旋态求热权重之和；
+取对数后除以 $N$，再取 $N\to\infty$，得到每个格点的自由能。
+这里的 $N$ 是\emph{物质链长}，不是腔光子截断数；
+求得 $f_{\rm spin}$ 之后才对连续变量 $h$ 比较 $\Psi_g$。
+固定 $M$ 的转移矩阵先令空间 $N\to\infty$，再外推虚时间切片 $M\to\infty$；
+有限链 ED 和簇展开则从有限 $N$ 或 $L$ 逼近同一目标。
+这几种计算的极限和误差来源不同，不能把一个有限链值直接命名为
+无限链热相界。
+
+\subsection{方法一：周期有限链热精确对角化}
+
+\textbf{步骤 1 —— 构造矩阵。} 在 $\sigma^z$ 构型基
+$|s_1,\ldots,s_N\rangle$（$s_i=\pm1$）中，式~\eqref{eq:stage5-H}
+的对角元为 $J\sum_i s_is_{i+1}+(\Delta/2)\sum_i s_i$；
+每个 $(h/2)\sigma_i^x$ 把第 $i$ 位翻转一次，给两个构型之间的
+非对角矩阵元 $h/2$。对角化后得到全部本征值 $E_{k,N}(h)$。
+
+\textbf{步骤 2 —— 做热迹。} 计算
+\begin{equation}
+ Z_N(T,h)=\sum_{k=1}^{2^N}e^{-E_{k,N}(h)/T},\qquad
+ f_N^{\rm per}(T,h)=-\frac{T}{N}\log Z_N(T,h).
+ \label{eq:stage5-ed}
+\end{equation}
+实际程序对 $-E_{k,N}/T$ 用稳定的 log-sum-exp 求和，
+避免低温指数上溢或下溢；$h=0$ 时矩阵本来对角，直接枚举构型即可。
+本项目的 \texttt{ft\_tc\_ed.py} 以 $N\le12$ 为常用热基准；
+外部机器还对关键截面作过 $N=14$ 检查。
+ED 对给定 $N$ 的热迹准确，但有限 $N$ 的自由能是光滑函数，
+不能单独用它宣称热力学相变。先看 $N$ 序列，再与下面的
+无限链方法交叉，才能判断有限尺寸误差是否小于被研究的信号。
+
+\subsection{方法二：开链连续簇展开}
+
+\textbf{步骤 1 —— 使用开放边界。} 记长度 $L$ 的开放链总自由能为
+\[
+F_L(T,h)=-T\log\operatorname{Tr}e^{-H_L^{\rm open}(h)/T},
+\qquad F_0=0.
+\]
+开放链只含 $L-1$ 根 Ising 键。对连续一维簇，令
+\[
+W_1=F_1,\qquad W_L=F_L-2F_{L-1}+F_{L-2}\quad(L\ge2)
+\]
+为扣除所有真子簇后的连通权重。
+
+\textbf{步骤 2 —— 累加到阶数 $L$。} 每个长度的连续簇在无限链中
+每站点出现一次，因而
+\begin{equation}
+ f^{\rm NLCE}_L(T,h)=\sum_{\ell=1}^{L}W_\ell
+ =F_L(T,h)-F_{L-1}(T,h).
+ \label{eq:stage5-nlce}
+\end{equation}
+最后一个等号是逐项相消，\emph{不是}把开放链总自由能简单除以 $L$。
+当前 \texttt{ft\_tc\_nlce.py} 到 $L\le12$，
+保存原始阶数序列，并用最后三个连续阶作 Aitken 加速作为收敛诊断。
+加速值依赖误差近似几何衰减的假设，不能视为严格上界或下界；
+低温、长关联长度或极小自由能差处尤其要同时展示未加速的序列。
+Leibig 等在零温自洽物质模型中采用 NLCE 加 DMRG\cite{Leibig2026SelfConsistent}；
+本项目目前的开放簇由热 ED 计算，并没有实现该文的 DMRG 簇求解器。
+
+\subsection{方法三：虚时间转移矩阵的空间无限链}
+
+把式~\eqref{eq:stage5-H} 分成 $z$ 对角部分 $H_z$
+（其内部各项对易）和横场部分 $H_x=(h/2)\sum_i\sigma_i^x$。
+两部分一般不对易，因此需要控制虚时间切片误差。
+取 $\delta\tau=\beta/M$，Suzuki--Trotter 分解给出
+\begin{equation}
+ Z_{N,M}=\operatorname{Tr}
+ \left(e^{-\delta\tau H_z}e^{-\delta\tau H_x}\right)^M,
+ \qquad \lim_{M\to\infty}Z_{N,M}=Z_N.
+ \label{eq:stage5-trotter}
+\end{equation}
+在每个虚时间切片插入 $\sigma^z$ 基后，
+它变成空间长度 $N$、虚时间高度 $M$ 的二维权重和。
+一个\emph{空间列} $\mathbf{s}=(s_1,\ldots,s_M)$ 有 $2^M$ 种状态。
+把该列的纵场和虚时间翻转权重合为非负数 $w_M(\mathbf{s})$，
+相邻空间列的 Ising 权重为
+\[
+ B_M(\mathbf{s},\mathbf{t})=
+ \prod_{m=1}^{M}e^{-\delta\tau J s_m t_m},\qquad
+ K_M(\mathbf{s},\mathbf{t})=
+ \sqrt{w_M(\mathbf{s})}\,B_M(\mathbf{s},\mathbf{t})
+ \sqrt{w_M(\mathbf{t})}.
+\]
+$w_M$ 可由单站点矩阵元
+$\langle s_m|e^{-\delta\tau(h/2)\sigma^x}|s_{m+1}\rangle$
+和纵场因子构成，$s_{M+1}=s_1$；
+由于自由能对 $h$ 为偶函数，程序用 $|h|$ 对非对角元作等价正权重表示。
+记 $K_M$ 的最大本征值为 $\lambda_M$。固定 $M$ 时
+$Z_{N,M}=\operatorname{Tr}K_M^N$，故先取空间极限得到
+\begin{equation}
+ f_M(T,h)=-T\log\lambda_M,\qquad
+ f_{\rm spin}(T,h)=\lim_{M\to\infty}f_M(T,h).
+ \label{eq:stage5-transfer}
+\end{equation}
+本项目用矩阵--向量乘法和 Perron 迭代求根，不显式形成
+$2^M\times2^M$ 稠密矩阵。热迹可循环改写为对称的 Trotter 分解，
+因此在所检验参数的收敛区间内以 $1/M^2$ 的二次多项式外推；
+同时比较末三点、末四点窗口。这个窗口差衡量拟合敏感性，
+\emph{不构成}已认证的外推误差界。
+现有 \texttt{ft\_tc\_transfer.py} 通常计算到 $M=20$，
+部分对照到 $M=24$；它在每个固定 $M$ 已是\emph{空间无限链}，
+却不等于 $M\to\infty$ 已准确。特别在极小场的重入端点附近，
+窗口漂移大于待测自由能信号，不能用其裁决端点。
+
+\subsection{从自由能数据到平衡相界}
+
+\textbf{步骤 1 —— 单点基准。} $h=0$ 用阶段 2 的 $2\times2$ 经典
+转移矩阵精确给出无限链正常态自由能；$J=0$ 时每站点独立，
+$f_{\rm spin}=-T\log[2\cosh(\sqrt{\Delta^2+h^2}/(2T))]$。
+核对这些极限和有限链 ED 后，才在 $J\ne0,h>0$ 采用上述数值解。
+
+\textbf{步骤 2 —— 比较完整函数。} 固定 $T,\Delta,g,\omega$，
+用式~\eqref{eq:stage5-target} 构造 $\Psi_g(h)$。
+对该固定 $g$，$0\le h\le4g^2/\omega$ 已覆盖全部全局极小值。
+正常态是 $h=0$，每个 $h>0$ 只是\emph{试探}腔位移；
+只有 $\Psi_g$ 的最低驻点才是平衡态。
+数值上扫描整个区间、检出所有可分辨的局部极小与端点，
+在每个括区细化并比较 $\Psi_g$，同时记录亚稳分支。
+驻点满足
+\[
+ \frac{\partial\Psi_g}{\partial h}
+ =\frac{\omega h}{8g^2}+\partial_h f_{\rm spin}(T,h)=0;
+\]
+仅找到自洽解还不等于找到了全局最低解。
+
+\textbf{步骤 3 —— 首次等能的快捷搜索。} 若只关心正常态首次被
+有限位移态超过，可沿用阶段 2 的
+$g_{\rm equal}^2(T,h)=\omega h^2/[16A_T(h)]$。
+先取一个参考点 $g_{\rm ref}=g_{\rm equal}(h_{\rm ref})$，
+再用 $h\le8g_{\rm ref}^2/\omega$ 缩成可证明的有限搜索域。
+当前 \texttt{ft\_tc\_global\_stationary.py} 用
+$g_{\rm local}$ 作参考阈值，先在 $N=10$ 周期 ED 的
+200 点对数场网格检出内点极小，再用 $N=12$ ED 黄金分割细化，
+并以 NLCE 和转移矩阵核查。对数网格照顾小场，
+但只能保证\emph{有限采样分辨率}；黄金分割还预设括区内只有一个极小。
+在 $h\to0$ 时必须用阶段 3 的解析系数核对极限，
+避免相近自由能相减造成有效数字损失。
+该管线用于正常态首次失去全局优势；如果要比较两个
+\emph{非零}位移相，必须回到 $\Psi_g$ 的全部驻点比较。
+
+\subsection{误差预算与当前结论边界}
+
+相界由\emph{两个近等能分支的差}决定，绝对自由能本身看起来
+收敛并不足够。令
+\[
+A_T(h)=f_{\rm spin}(T,0)-f_{\rm spin}(T,h),
+\]
+在固定 $h$ 时小误差满足
+\[
+ \frac{\delta g_{\rm equal}}{g_{\rm equal}}
+ \simeq-\frac{\delta A_T}{2A_T}.
+\]
+故 $h$ 越小、$A_T$ 越小，直接相减和外推越敏感。
+一次可报告的相界检查至少要分别展示：有限链 $N$ 变化、
+NLCE 原始簇阶与加速值、Trotter 切片及拟合窗口、
+场网格和括区细化、不同求解器在\emph{同一} $(T,\Delta,h)$
+上的自由能差。所有这些是\emph{系统误差诊断}，没有认证区间时
+不写成严格误差上界。
+
+现有三方法在若干代表性上支和 $\Delta=0.4001$ 的重入截面
+相互支持；这些运行的参数、源码哈希与分辨率分别见
+\href{../../../results/runs/2026-11-23-ft-tc-stationary/README.md}{全域驻点记录}、
+\href{../../../results/runs/2026-11-23-ft-tc-upperbranch/README.md}{上支复核}及
+\href{../../../results/runs/2026-11-23-ft-tc-reentrant/README.md}{重入预检}。
+更靠近切触端点的自由能差已小到现有双精度／Trotter 外推
+不足以可靠判别；$\Delta=0.40024$ 还出现有限尺寸符号翻转。
+因此\textbf{已实现}的是数值强支持的候选截面，\textbf{尚待实现}
+的是能对整张生产相图给出可信误差预算的高精度响应或有限温
+张量网络等独立方法。阶段 6 会将局部六阶条件与这里的全局
+自由能检验组合，判断热三临界候选能说到什么程度。
 
 \clearpage
 \printbibliography[title={参考文献}]
