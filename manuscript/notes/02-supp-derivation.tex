@@ -1768,8 +1768,201 @@ NLCE 原始簇阶与加速值、Trotter 切片及拟合窗口、
 不足以可靠判别；$\Delta=0.40024$ 还出现有限尺寸符号翻转。
 因此\textbf{已实现}的是数值强支持的候选截面，\textbf{尚待实现}
 的是能对整张生产相图给出可信误差预算的高精度响应或有限温
-张量网络等独立方法。阶段 6 会将局部六阶条件与这里的全局
+张量网络等独立方法。下节将局部六阶条件与这里的全局
 自由能检验组合，判断热三临界候选能说到什么程度。
+
+\section{阶段 6：热三临界候选的定位与验收}
+
+\textbf{本阶段的问题。} 阶段 3 已算出零横场的
+$a_2,a_4,a_6$，阶段 5 建立了任意给定横场下的无限链自由能
+数值路线。本节将两者结合：用局部系数定位候选，再用完整
+自由能检查有限腔位移是否抢先成为平衡态。始终取
+$J=-0.2,\Delta=0.2,\omega=1$、$k_B=\hbar=1$，
+研究平衡有效哈密顿量的热力学极限。在固定 $g$ 时，
+$h=4g\varphi$ 只是试探腔位移 $\varphi$ 的等价坐标；
+扫描 $h$ 是寻找同一个系统的最低自由能，
+不是把 $h$ 当作独立于 $g$ 的外部控制参数。
+
+\subsection{第一步：定位零场的局部接合点}
+
+阶段 3 的展开为
+\begin{equation}
+ \Phi_T(\varphi)-\Phi_T(0)
+ =r\varphi^2+u\varphi^4+v\varphi^6+O(\varphi^8),
+ \quad
+ \begin{cases}
+ r=\omega+16g^2a_2,\\
+ u=256g^4a_4,\\
+ v=4096g^6a_6.
+ \end{cases}
+ \label{eq:stage6-landau}
+\end{equation}
+正常态在零位移附近失去局部稳定性的条件是 $r=0$，即
+\begin{equation}
+ g_{\rm local}^2(T)=-\frac{\omega}{16a_2(T)}.
+ \label{eq:stage6-local}
+\end{equation}
+在这条局部阈值线上，$a_4>0$ 使零位移附近的四次项稳定；
+若没有远场更低极小，平衡位移从零连续出现。
+$a_4<0$ 且 $a_6>0$ 时，有限位移极小可以在 $r>0$
+时先与正常态等能，形成一级跃迁的局部机制。
+两种行为的接合要同时满足 $r=0$、$a_4=0$、$a_6>0$，
+因此单凭四阶系数为零还不能判定三临界。
+
+修正最近邻双翻路径后的无限链 $a_4$ 根给出
+\begin{equation}
+ T^*=0.257263616274686,\qquad
+ g^*=g_{\rm local}(T^*)=0.488802043100057.
+ \label{eq:stage6-candidate}
+\end{equation}
+阶段 3 的 16 态扩展转移矩阵还直接给出无限链
+$a_{6,\infty}(T^*)=0.03749897932324766>0$，
+有限周期环序列作独立核对。这里解析的是\emph{零场六阶系数}
+的有限维表示；正号由数值评价得出，尚无已认证区间下界。
+因此式~\eqref{eq:stage6-candidate} 首先是\emph{局部候选}，
+还需排除完整自由能在远离零场处的抢先极小。
+
+\subsection{第二步：预测一级侧的有限场最低点如何消失}
+
+令 $B=-a_2>0$，
+$A_T(h)=f_{\rm spin}(T,0)-f_{\rm spin}(T,h)$。
+阶段 2 的有限场等能条件为
+\begin{equation}
+ g_{\rm equal}^2(T,h)=\frac{\omega h^2}{16A_T(h)}
+ =\frac{\omega}
+ {16[B-a_4h^2-a_6h^4+O(h^6)]}.
+ \label{eq:stage6-equal}
+\end{equation}
+第一式用\emph{完整} $f_{\rm spin}(T,h)$，第二式仅在小场成立；
+$h\to0$ 时二者趋向 $g_{\rm local}^2$。
+故 $a_4$ 的符号决定等能曲线离开零场时的走势，
+远场是否还有更低值则须检查第一式。
+
+在 $a_4<0,a_6>0$ 的一级侧，设 $y=h^2\ge0$。
+六阶近似的分母为 $D(y)=B-a_4y-a_6y^2$；
+要使 $g_{\rm equal}$ 最小，就要使 $D$ 最大。求导得
+\begin{equation}
+ D'(y)=-a_4-2a_6y=0
+ \quad\Longrightarrow\quad
+ h_{\rm L}^2=-\frac{a_4}{2a_6}>0,\qquad
+ D(h_{\rm L}^2)=B+\frac{a_4^2}{4a_6}.
+ \label{eq:stage6-hlandau}
+\end{equation}
+下标 $\rm L$ 表示\emph{Landau 局部预测}，不是完整自由能
+已求出的精确最低点。由于 $h_{\rm L}^2=O(|a_4|)$，
+式~\eqref{eq:stage6-equal} 分母中未写出的 $O(h^6)$
+在此处是 $O(|a_4|^3)$。代回并用
+$(1+x)^{-1/2}=1-x/2+O(x^2)$ 展开，依次得到
+\begin{equation}
+ g_{\rm equal}(h_{\rm L})
+ =\frac{g_{\rm local}}
+ {\sqrt{1+a_4^2/(4Ba_6)+O(|a_4|^3)}}
+ =g_{\rm local}
+ \left[1-\frac{a_4^2}{8Ba_6}+O(|a_4|^3)\right],
+ \label{eq:stage6-expand}
+\end{equation}
+\begin{equation}
+ g_{\rm local}-g_{\rm equal}(h_{\rm L})
+ =\frac{g_{\rm local}a_4^2}{8Ba_6}+O(|a_4|^3).
+ \label{eq:stage6-scaling}
+\end{equation}
+完整小场函数的高阶项还会把内点极小的位置移动
+$h^2$ 的 $O(a_4^2)$ 量，故其主阶仍由
+式~\eqref{eq:stage6-hlandau} 给出。这里所有系数取同一温度，
+展开在 $a_4\to0^-$ 的邻域使用。
+因此若实际相界由这一支给出，$T\uparrow T^*$ 时
+有限场位置按 $\sqrt{-a_4}$ 退向零场，阈值深度按 $a_4^2$
+消失。这两项可分别与完整自由能计算比较。
+
+在 $T=T^*$，$a_4=0$ 且 $a_6>0$，小场展开变为
+\begin{equation}
+ g_{\rm equal}(T^*,h)-g_{\rm local}(T^*)
+ =\frac{g_{\rm local}a_6}{2B}h^4+O(h^6)>0
+ \qquad(h>0\ \text{足够小}).
+ \label{eq:stage6-h4}
+\end{equation}
+由无限链系数得到的 $h^4$ 前因子约为 $0.0350355$；
+有限环在同一 $T^*$ 仍有微小正 $a_{4,N}$，不能用其
+极小场结果冒充上述无限链渐近式。若全局不存在远场
+抢先分支，固定 $T=T^*$ 并从 $g^*$ 向上增大 $g$，
+式~\eqref{eq:stage6-landau} 还给出
+$\varphi_{\rm eq}^4\simeq-r/(3v)$，即局部三临界标度
+$\varphi_{\rm eq}\propto(g-g^*)^{1/4}$；
+这不是已经独立测得的全局临界指数。
+
+\subsection{第三步：把等能最低点与真实相界联系起来}
+
+固定 $T$，以 $g_c(T)$ 表示正常态首次失去\emph{全局}
+最低自由能地位的耦合。阶段 2 的下确界判据为
+\begin{equation}
+ g_c(T)=\inf_{h>0}g_{\rm equal}(T,h).
+ \label{eq:stage6-onset}
+\end{equation}
+若最低值在有限 $h_c>0$ 取得，还须核查该点是完整
+$\Psi_{g_c}(h)=\omega h^2/(16g_c^2)+f_{\rm spin}(T,h)$
+的全局极小。核查通过后，$h=0$ 与 $h=h_c$ 等能；
+跨界时平衡位移从 $0$ 跳至 $h_c/(4g_c)$，即一级相界。
+若下确界只在 $h\to0$ 取得，且四次项为正、远场
+没有同阈值等能或更低的分支，则 $g_c=g_{\rm local}$
+且平衡位移连续出现。
+这解释了为什么一条任意选取的有限 $h$ 等能曲线
+不是相界，也解释了一级跃迁后的位移无需保持常数：
+每个新的 $g$ 都要求重新求 $\Psi_g$ 的全局最低点。
+
+阶段 2 的磁化界把本截面的搜索限制在
+$0<h\le8g_{\rm local}^2/\omega\simeq1.911$。
+阶段 5 的管线用周期 ED $N=10$ 的 200 点对数场网格
+检测内点极小、$N=12$ 黄金分割细化，并用开链
+NLCE 与空间无限 Trotter 转移矩阵在代表点交叉。
+下表 $h_c^{\rm num}$ 是\emph{该管线分辨到}的内点位置，
+$d^{\rm num}=g_{\rm local}-g_{\rm equal}(h_c^{\rm num})$；
+最后一列与式~\eqref{eq:stage6-scaling} 的局部预测比较。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$T$ & $a_4(T)$ & $h_c^{\rm num}$ & $d^{\rm num}$
+& $d^{\rm num}/d^{\rm L}$\\
+\midrule
+$0.245$ & $-0.004516$ & $0.24183$ & $1.2300\times10^{-4}$ & $1.01$\\
+$0.250$ & $-0.002690$ & $0.18755$ & $4.3916\times10^{-5}$ & $1.00$\\
+$0.255$ & $-0.000841$ & $0.10544$ & $4.0508\times10^{-6}$ & $0.93$\\
+\bottomrule
+\end{tabular}
+\end{center}
+数值、参数和源码哈希见
+\href{../../../results/runs/2026-11-23-ft-tc-stationary/README.md}{全域驻点运行记录}。
+内点位置与阈值深度随 $T\to T^*$ 同时缩小，
+且与局部预测定量接近。在 $T^*$、$0.260$、$0.265$
+的已扫场域，未分辨到低于 $g_{\rm local}$ 的内点极小。
+候选温度附近，网格左端 $h\simeq0.0053$ 的数值伪极小
+仍\emph{高于} $g_{\rm local}$ 约 $3.7\times10^{-7}$，
+不应算作新的一级分支。
+在 $T^*$ 的 $h=0.025,0.05,0.10$ 小场点，
+空间无限 Trotter 外推的 $g_{\rm equal}-g_{\rm local}$
+也保持正号并近似遵循式~\eqref{eq:stage6-h4} 的 $h^4$ 标度。
+
+\subsection{第四步：判定证据能支持到哪里}
+
+在表中的三个有限场最低点，ED 与 NLCE 加速值、
+ED 与 Trotter 外推值的差约为
+$1.2$--$3.4\times10^{-7}$；Trotter 末三点／末四点
+外推窗口差约为 $1.2$--$1.5\times10^{-8}$。
+最小的阈值深度 $4.05\times10^{-6}$ 约为最大跨方法差的
+$12$ 倍。跨方法一致性支持一级侧信号已被分辨，
+但不是严格误差界；这些方法也不是各自独立完成了
+连续全场扫描。有限网格仍可能漏掉极窄内点极小，
+NLCE 加速和 Trotter 外推还带有各自的收敛假设。
+
+由此，目前可称 $(T^*,g^*)$ 为
+\textbf{数值强支持的热三临界候选}：无限链零场根与正
+六阶系数提供局部定位，有限域自由能搜索与多方法交叉
+支持一级侧的有限场最低点退回零场。
+这尚非严格证明的全局三临界点，也不代表整张热相图
+已经完成。若要升级，应为零场根和六阶正性建立可验证
+区间，对近等能完整自由能给出受控误差并更完整地排除
+远场抢先分支，再以独立的热力学极限方法复核关键边界。
+阶段 7 将据此分别陈述高温上支、重入窄袋与切触端点
+的证据级别，不把局部 Landau 端点直接画成已确认相界。
 
 \clearpage
 \printbibliography[title={参考文献}]

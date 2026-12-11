@@ -124,4 +124,6 @@
 | P103 · XXZ 与本项目模型区别 | 用户原话：“XXZ是什么，我们是什么”。 | **已回答**：XXZ 链有等强的最近邻 `xx+yy` 交换和不同强度的 `zz` 耦合；本项目是最近邻 `zz` Ising 链，加纵向 `z` 单体场与集体腔耦合 `x`。它与 Mendonça 等式 (1) 的 Ising 子模型同构（符号映射 `J_z^{(M)}=-4J`），但不属于其 `J_x=J_y=1` 的 XXZ 截面；本项目新增研究对象是该量子 Ising–腔模型的有限温平衡相图，而非新模型。 | 统一符号见[模型](../manuscript/theory/model.md)，原文式 (1)、图 3–4 见[文献清单](../literature/reading-list.md)；未改 PDF 或主张等级。 |
 | P104 · 补充 PDF 下一阶段 | 用户原话：“现在继续补充pdf的下一阶段内容”。 | **已执行**：在现有补充材料追加阶段 5“有限温数值方法与全局自由能检验”，依次讲明共同计算对象、热 ED、开链 NLCE、空间无限 Trotter 转移矩阵、全域场搜索与误差预算；编译为 PDF，阶段 6–7 尚待写。 | 见[补充材料源码](../manuscript/notes/02-supp-derivation.tex)及[PDF](../manuscript/notes/02-supp-derivation.pdf)；本轮未更改 C04 的证据等级。 |
 
+| P105 · 继续补充 PDF 阶段 6 | 用户原话：“继续阶段6的内容”。 | **已执行**：补充热三临界候选的局部判据、有限场最低点退向零场的逐步推导、全局下确界与跃迁阶数的关系，以及现有多方法交叉和证据边界。 | 见[补充材料源码](../manuscript/notes/02-supp-derivation.tex)及[PDF](../manuscript/notes/02-supp-derivation.pdf)；C04 维持“数值强支持的候选”。 |
+
 本机更详细的逐段阅读与用户问题原话保存在 `literature/notes/langheld-2025-wormhole-reading-notes.md`。该笔记及 `assets/` 截图目前未纳入公开 Git 仓库；本页保留无需截图即可理解的观点摘要，公开回查以[文献综述](../literature/reading-list.md)和论文原文为准。
