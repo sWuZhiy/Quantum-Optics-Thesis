@@ -1,0 +1,163 @@
+{
+  "status": "complete",
+  "model": "periodic_mixed_field_ising_translation_sector_ED",
+  "units": "hbar=kB=1",
+  "parameters": {
+    "T": 0.2370823721,
+    "J": -0.2,
+    "Delta": 0.3,
+    "omega": 1.0,
+    "h": 0.191955207331509,
+    "N": 16,
+    "seed": null
+  },
+  "values": {
+    "f_normal_per_site": -0.35311219556980555,
+    "f_finite_field_per_site": -0.3616278205422177,
+    "comparison": {
+      "g_equal": 0.520033885565333,
+      "g_equal_minus_g_local": -2.8417633666899533e-05,
+      "depth_below_g_local": 2.8417633666899533e-05,
+      "N16_minus_N14": 8.040050847313296e-10,
+      "N16_minus_N12": 1.2070317856327506e-08,
+      "N16_minus_NLCE_Aitken": -5.844802419829875e-11,
+      "N16_minus_transfer_last3": 3.5789149865905756e-08,
+      "signal_to_N16_N14_change": 35345.09197338685
+    }
+  },
+  "translation_decomposition": {
+    "method": "complete_translation_sector_spectrum",
+    "hilbert_dimension": 65536,
+    "number_of_translation_orbits": 4116,
+    "sector_dimensions": [
+      4116,
+      4080,
+      4110,
+      4080,
+      4113,
+      4080,
+      4110,
+      4080,
+      4114,
+      4080,
+      4110,
+      4080,
+      4113,
+      4080,
+      4110,
+      4080
+    ],
+    "covered_dimension_with_conjugate_multiplicity": 65536,
+    "sectors_diagonalized": [
+      {
+        "momentum": 0,
+        "multiplicity": 1,
+        "dimension": 4116,
+        "matrix_bytes": 135531648,
+        "hermiticity_residual": 5.551115123125783e-17,
+        "elapsed_seconds": 1.385186800005613
+      },
+      {
+        "momentum": 1,
+        "multiplicity": 2,
+        "dimension": 4080,
+        "matrix_bytes": 266342400,
+        "hermiticity_residual": 6.39734408315113e-17,
+        "elapsed_seconds": 4.155469999997877
+      },
+      {
+        "momentum": 2,
+        "multiplicity": 2,
+        "dimension": 4110,
+        "matrix_bytes": 270273600,
+        "hermiticity_residual": 1.6184142622847341e-16,
+        "elapsed_seconds": 4.194486200009123
+      },
+      {
+        "momentum": 3,
+        "multiplicity": 2,
+        "dimension": 4080,
+        "matrix_bytes": 266342400,
+        "hermiticity_residual": 2.1183523716375092e-16,
+        "elapsed_seconds": 4.088684199989075
+      },
+      {
+        "momentum": 4,
+        "multiplicity": 2,
+        "dimension": 4113,
+        "matrix_bytes": 270668304,
+        "hermiticity_residual": 2.810037859529239e-16,
+        "elapsed_seconds": 4.221970400001737
+      },
+      {
+        "momentum": 5,
+        "multiplicity": 2,
+        "dimension": 4080,
+        "matrix_bytes": 266342400,
+        "hermiticity_residual": 4.742874840267547e-16,
+        "elapsed_seconds": 4.12599919999775
+      },
+      {
+        "momentum": 6,
+        "multiplicity": 2,
+        "dimension": 4110,
+        "matrix_bytes": 270273600,
+        "hermiticity_residual": 3.6188843062238402e-16,
+        "elapsed_seconds": 4.1027513000008184
+      },
+      {
+        "momentum": 7,
+        "multiplicity": 2,
+        "dimension": 4080,
+        "matrix_bytes": 266342400,
+        "hermiticity_residual": 5.721958498152797e-16,
+        "elapsed_seconds": 4.17797019999125
+      },
+      {
+        "momentum": 8,
+        "multiplicity": 1,
+        "dimension": 4114,
+        "matrix_bytes": 135399968,
+        "hermiticity_residual": 0.0,
+        "elapsed_seconds": 1.3796808999904897
+      }
+    ],
+    "max_sector_dimension": 4116,
+    "max_sector_matrix_bytes": 270668304
+  },
+  "memory_preflight": {
+    "dense_full_matrix_gib_avoided": 32.0,
+    "max_sector_dimension_upper_bound": 4116,
+    "max_complex_sector_matrix_gib_upper_bound": 0.25244736671447754,
+    "heuristic_peak_gib_6x_complex_sector": 1.5146842002868652,
+    "required_available_gib": 8.0,
+    "physical_memory_before_case": {
+      "available": true,
+      "total_bytes": 50661564416,
+      "available_bytes": 42744733696,
+      "total_gib": 47.18225860595703,
+      "available_gib": 39.80913543701172
+    }
+  },
+  "runtime": {
+    "elapsed_seconds": 31.94928250000521,
+    "peak_process_memory_bytes": 870531072,
+    "peak_process_memory_gib": 0.8107452392578125,
+    "python": "3.12.16 | packaged by conda-forge | (main, Oct 26 2026, 11:29:01) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "8",
+      "OMP_NUM_THREADS": "8",
+      "MKL_NUM_THREADS": "8",
+      "NUMEXPR_NUM_THREADS": "8"
+    }
+  },
+  "scope": "complete_N16_finite_ring_spectrum_at_fixed_N12_minimum_h; not_N16_global_refinement_or_thermodynamic_limit_proof",
+  "sources_sha256": {
+    "input_json": "74b280ea053a50966019fcbddf793f78acc056b999e231a3e4b6cb415d5c170f",
+    "ft_tc_upperbranch_n16.py": "e4657b62a3bf533b705613ae6a68c132adf16057e0aec97818141312128f74bc",
+    "ft_tc_translation_ed.py": "960229c2735e42841d74b9d6174ef9c990b844fe5aba18f49cb37e82074f51df",
+    "ft_tc_ed.py": "857656d69e7e87a7fb79301dfa001c1b230183d33ddcfaa926619678cc0921f0",
+    "ft_tc_thermal_threshold.py": "81aa8f93755be48e4a68b6aefb879cd2e43892c86bedfec080610a1a8d1ab556"
+  }
+}
