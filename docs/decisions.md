@@ -193,3 +193,10 @@
 - 原因与证据：Hörmann 等对 Ising 相图的 Comment 已被 PRL 接收，原作者 2026 年 arXiv:2607.17934v1 §IV.2 也报告铁磁三临界和窄反铁磁共存区；原文 XXZ 图 4(b) 的 `⟨n⟩/N∝N^(−α)` 仍需在固定参数热力学极限下核查其渐近性。Sur 等（2026）已有腔耦合 XY 临界磁模先例。详细区别、反证条件见[后续预筛](../literature/mendonca-followup-survey.md)。
 - 考虑过的其他方案：立即转向 XXZ 热相图或腔谱学；两者尚缺同模型查重和可行求解器，且 `FT-TC` 已在 P0 中。本轮先补[新颖性备忘](archive/novelty-memo.md)与[方法可行性预审](archive/method-feasibility.md)。
 - 对项目的影响：不改变正式题目与主路线；后续若 C04 被反证，再评估 C08 是否进入活动候选。Reply 当前仅有接收记录，不将未读正文解释为争议已裁决。
+
+## 2026-12-15：Windows 工作机采用 D 盘 Miniforge/OpenBLAS 与 Tailscale 网络层
+
+- 决定：48GB Windows 11 工作机的 Miniforge、项目环境、包缓存、仓库和结果均使用固定 D 盘路径；环境只使用 `conda-forge`，BLAS/LAPACK 固定为 OpenBLAS。远程访问保留 Windows OpenSSH 与现有密钥，另用 Tailscale 提供不随校园网 DHCP 改变的网络地址。
+- 原因与证据：完整 Anaconda 对当前仅需 Python/NumPy 的代码冗余；首次 conda-forge 求解自动选择 MKL 后，最小 `numpy.linalg.eigh` 和项目第 9 项测试发生无 traceback 原生退出，切到 OpenBLAS 后最小基准及 62 项测试全部通过。笔记本无法解析校园网主机名，手工静态设置校内 `10.x` 地址存在冲突风险；Tailscale 地址在设备保持注册时稳定。
+- 考虑过的其他方案：不安装完整 Anaconda；不混装 `defaults` 与 `conda-forge`；不手工固定校园网 DHCP 地址，不开放公网 22 端口。Tailscale Windows 服务会在系统盘保留少量服务配置，用户已接受这一代价，程序主体指定到 `D:\Tailscale`。
+- 对代码、数据或论文的影响：新增 [`environment-windows-worker.yml`](../code/environment-windows-worker.yml)、[工作机说明](../code/README-windows-worker.md)和[首次部署记录](../results/runs/2026-12-15-windows-worker-setup/README.md)。工作机只执行固定提交和任务切片；回传结果仍须按哈希、环境与数值收敛审计后才能进入证据。

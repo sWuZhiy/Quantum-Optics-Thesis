@@ -1,0 +1,48 @@
+# Windows 11 计算工作机首次部署
+
+## 主机与路径
+
+- 主机：`DESKTOP-REV64VG`，远程用户 `wuzhi`；
+- 系统：Windows 11 `10.0.26300`；
+- CPU：AMD Ryzen 7 9700X，8 核 16 线程；
+- 内存：47.18 GiB，部署前空闲 40.94 GiB；
+- D 盘部署前空闲：122.92 GiB；
+- 固定路径见 [`code/README-windows-worker.md`](../../../code/README-windows-worker.md)。
+
+## 可追溯输入
+
+- 项目提交：`388713c`；
+- 传输归档：`Quantum-Optics-Thesis-388713c.zip`；
+- 归档 SHA-256：`a9cefdfe7d2cd67f5e4b511c092f6434813ad38d201b8cfccaa7b8aafb871c5c`；
+- Miniforge Windows 安装器 SHA-256：
+  `9d83983669bc5d3b5dd4c631454bf953c3caf4ac78b9c9ada9971e5b021d83c3`；
+- Tailscale `1.106.6` AMD64 MSI SHA-256：
+  `9b7bef47bc3b6eb717118fc591413321eb0737c59b801c5347ec71dd25cab38b`。
+
+Miniforge 安装器从清华 TUNA 的 `conda-forge/miniforge/LatestRelease` 镜像传输，摘要由
+GitHub 最新发布 API 提供并在执行前核对；Tailscale 来自官方 `pkgs.tailscale.com`，同时
+核对官方 `.sha256`。
+
+## 环境与故障处理
+
+初始纯 `conda-forge` 求解得到 Python `3.12.16`、NumPy `2.5.3` 和 MKL `2026.2.1`。
+Python/NumPy 导入正常，但首次进入 `numpy.linalg.eigh` 时进程无 Python traceback 原生退出，
+项目测试在第 9 项同样退出。故不能把最初显示的 8 个进度点误记为测试通过。
+
+随后在同一环境把 `libblas/libcblas/liblapack` 固定到 OpenBLAS 构建，安装
+`libopenblas 0.3.34`。最小矩阵 `[[2,1],[1,2]]` 的特征值恢复为 `[1,3]`；项目测试完整结果：
+
+```text
+Ran 62 tests in 32.712s
+OK
+```
+
+最终环境规范写入 [`code/environment-windows-worker.yml`](../../../code/environment-windows-worker.yml)。
+这次只完成环境和回归验收，没有生成新的物理数值结果。
+
+## 远程连接状态
+
+Windows OpenSSH 已可通过校园网密钥连接。校园网主机名在笔记本侧不能解析，DHCP 地址可能
+在重启后变化；因此安装 Tailscale 到 `D:\Tailscale`，服务为自动启动。记录编写时设备仍待
+用户完成一次性网页授权；授权后继续使用标准 Windows OpenSSH 和现有 `id_ed25519`，只把
+目标地址改为 Tailscale 稳定 IP/MagicDNS 名，不启用 Windows 不支持的 Tailscale SSH 服务端。

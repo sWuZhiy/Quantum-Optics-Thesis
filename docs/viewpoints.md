@@ -132,4 +132,10 @@
 
 | P109 · 远程主机统一使用 D 盘 | 用户原话：“我们的一切安装都按在远程主机的D盘”。这是已确认的部署路径偏好。 | **已确认**：远程布局固定为 `D:\Miniforge3`、`D:\quantum-optics-env`、`D:\quantum-optics-conda-pkgs` 与 `D:\Quantum-Optics-Thesis`；安装器临时文件也放入 `D:\quantum-optics-setup`，不注册系统 Python、不向全局 PATH 写入 Miniforge。 | 后续 Windows 外部任务包和 SSH 命令均沿用该布局；执行前先检查 D 盘剩余空间和目录权限。 |
 
+| P110 · 查看远端运行进度与结果 | 用户原话：“到时候远程主机运行代码，我怎么看运行进度以及结果呢”。 | **已回答／待随任务实现**：每项长任务使用独立运行目录，持续写 `stdout.log`、`stderr.log`、`status.json`、`progress.json` 和最终 JSON；笔记本可用 `ssh + Get-Content -Wait -Tail` 实时跟踪，完成后用 `scp` 拉回整个目录。 | 正式任务用任务计划程序或独立后台进程，保证 SSH 断开后继续运行；具体任务启动器随下一项生产计算一同预注册，通用约定见 [`code/README-windows-worker.md`](../code/README-windows-worker.md)。 |
+
+| P111 · 校园网动态 IP | 用户说明校园网 IP 可能在主机重启后变化，询问解决方式；在得知 Tailscale Windows 服务会占少量 C 盘后回复“如果内存不多可以接受”（按上下文理解为系统盘占用不多即可接受）。 | **已选择 Tailscale 网络层**：不手工固定校内 DHCP 地址；远端已安装 Tailscale 1.106.6 到 `D:\Tailscale` 并设自动服务，继续使用标准 Windows OpenSSH 与现有密钥。 | 设备仍需用户完成一次性网页授权；笔记本随后安装并登录同一 tailnet，验证 `wuzhi@qopt-worker` 或稳定 `100.x` 地址后，才把校园网 IP 降为备用入口。 |
+
+| P112 · SSH 接管与远端环境验收 | 用户提供 `ssh -i $HOME\.ssh\id_ed25519 wuzhi@10.21.88.143`，授权连接远程 Windows 主机并按既定 D 盘布局部署。 | **已执行**：核对 9700X、47.18 GiB 内存和 D 盘空间；安装 Miniforge、Python 3.12.16、NumPy 2.5.3，部署固定提交 `388713c`。发现并修复 MKL 原生崩溃，OpenBLAS 下 62 项测试全部通过。 | 完整哈希、故障与验收记录见 [`results/runs/2026-12-15-windows-worker-setup`](../results/runs/2026-12-15-windows-worker-setup/README.md)；尚未启动新的科研生产计算。 |
+
 本机更详细的逐段阅读与用户问题原话保存在 `literature/notes/langheld-2025-wormhole-reading-notes.md`。该笔记及 `assets/` 截图目前未纳入公开 Git 仓库；本页保留无需截图即可理解的观点摘要，公开回查以[文献综述](../literature/reading-list.md)和论文原文为准。

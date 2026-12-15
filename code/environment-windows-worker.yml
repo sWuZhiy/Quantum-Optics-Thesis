@@ -1,0 +1,11 @@
+# Reproducible CPU environment for the Windows 11 computation worker.
+# Create with an explicit D: prefix; do not mix defaults with conda-forge.
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.5.3
+  - libblas=*=*openblas
+  - libcblas=*=*openblas
+  - liblapack=*=*openblas
+  - pip
