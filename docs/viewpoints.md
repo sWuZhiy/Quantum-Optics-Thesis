@@ -123,7 +123,9 @@
 | P102 · Mendonça 论文的投稿点 | 用户原话：“Mendonça那篇论文的投稿点在什么呢”。 | **已回答**：该 PRL 的组合贡献是非高斯光场变分与自旋 DMRG 的混合求解框架、Ising／XXZ 交换对零温超辐射的相图影响，尤以作者报告的 XXZ 面内幂律关联与次线性光子数中间区为中心；后续 Comment／Reply 修正 Ising 扫描漏掉的窄 AFM–超辐射共存区和铁磁侧阶数变化，未直接裁决 XXZ 热力学分类。 | 原文式 (1)–(2)、图 3–4 及后续核读见[文献清单](../literature/reading-list.md)与[专题预筛](../literature/mendonca-followup-survey.md)；本轮未更改 C04／C08 状态或 PDF。 |
 | P103 · XXZ 与本项目模型区别 | 用户原话：“XXZ是什么，我们是什么”。 | **已回答**：XXZ 链有等强的最近邻 `xx+yy` 交换和不同强度的 `zz` 耦合；本项目是最近邻 `zz` Ising 链，加纵向 `z` 单体场与集体腔耦合 `x`。它与 Mendonça 等式 (1) 的 Ising 子模型同构（符号映射 `J_z^{(M)}=-4J`），但不属于其 `J_x=J_y=1` 的 XXZ 截面；本项目新增研究对象是该量子 Ising–腔模型的有限温平衡相图，而非新模型。 | 统一符号见[模型](../manuscript/theory/model.md)，原文式 (1)、图 3–4 见[文献清单](../literature/reading-list.md)；未改 PDF 或主张等级。 |
 | P104 · 补充 PDF 下一阶段 | 用户原话：“现在继续补充pdf的下一阶段内容”。 | **已执行**：在现有补充材料追加阶段 5“有限温数值方法与全局自由能检验”，依次讲明共同计算对象、热 ED、开链 NLCE、空间无限 Trotter 转移矩阵、全域场搜索与误差预算；编译为 PDF，阶段 6–7 尚待写。 | 见[补充材料源码](../manuscript/notes/02-supp-derivation.tex)及[PDF](../manuscript/notes/02-supp-derivation.pdf)；本轮未更改 C04 的证据等级。 |
-
 | P105 · 继续补充 PDF 阶段 6 | 用户原话：“继续阶段6的内容”。 | **已执行**：补充热三临界候选的局部判据、有限场最低点退向零场的逐步推导、全局下确界与跃迁阶数的关系，以及现有多方法交叉和证据边界。 | 见[补充材料源码](../manuscript/notes/02-supp-derivation.tex)及[PDF](../manuscript/notes/02-supp-derivation.pdf)；C04 维持“数值强支持的候选”。 |
+| P106 · 补齐阶段 7 | 用户原话：“把下阶段内容补齐”。 | **已执行**：将上支、双根窄袋、切触条件及经验分辨率写入补充材料阶段 7，明确跃迁阶数重入与固定耦合下相重入的区别；八阶段内容补齐，研究验收仍按既有标准。 | 见[补充材料](../manuscript/notes/02-supp-derivation.tex)；证据等级见 [C04](claims.md)。 |
+
+| P107 · 利用另一台 Windows 11 电脑协同计算 | 用户原话：“现在我要利用另一台电脑帮助我计算，有什么推荐的方案吗”；随后澄清“另一台电脑我装的是 Windows 11 系统，不是 Linux”。这是计算执行与回传方式的需求，不改变物理主张或数值验收标准。 | **已回答／建议沿用**：采用“主电脑调度与验收 + Windows 11 工作机按参数切片执行”的外部运行包方案；用 Git 固定代码提交，以独立 Conda `--prefix` 环境运行，每台电脑只处理不重叠参数并写独立运行目录，回传 JSON、环境与哈希后再合并。现有 `N=14` 三点已完成，不重复消耗算力；下一次应在新的生产扫描或独立方法基准定义好参数和误差门槛后再打包。 | Windows PowerShell 的已验证环境与预检模板见 [`code/README-32gb-run.md`](../code/README-32gb-run.md)。不需要 Linux、WSL、CUDA 或共享内存；端点仍不得继续用同类双精度 ED 堆尺寸。 |
 
 本机更详细的逐段阅读与用户问题原话保存在 `literature/notes/langheld-2025-wormhole-reading-notes.md`。该笔记及 `assets/` 截图目前未纳入公开 Git 仓库；本页保留无需截图即可理解的观点摘要，公开回查以[文献综述](../literature/reading-list.md)和论文原文为准。
