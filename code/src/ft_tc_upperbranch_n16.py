@@ -1,10 +1,10 @@
-"""Run exact N=16 translation-sector checks for FT-TC upper-branch minima.
+"""Run exact translation-sector checks for FT-TC upper-branch minima.
 
 Inputs are the audited N=12/N=14 upper-branch upgrade records.  For each slice
-the code evaluates the complete N=16 finite-ring spectrum at the fixed N=12
+the code evaluates a complete finite-ring spectrum at the fixed N=12
 minimum position.  Translation sectors reduce memory without changing the
 Hamiltonian or discarding eigenvalues.  This is still a fixed-h finite-size
-check, not an N=16 global refinement or a thermodynamic-limit proof.
+check, not a new global refinement or a thermodynamic-limit proof.
 """
 
 from __future__ import annotations
@@ -53,46 +53,68 @@ def select_case(payload: dict, source: Path) -> dict:
     if payload.get("status") != "complete":
         raise ValueError(f"input is not complete: {source}")
     parameters = payload["parameters"]
-    check = payload["N14_targeted_check"]
-    lower = payload["values"][0]
-    minimum = lower["minima"][0]
+    if "N14_targeted_check" in payload:
+        check = payload["N14_targeted_check"]
+        lower = payload["values"][0]
+        minimum = lower["minima"][0]
+        return {
+            "source": source,
+            "T": float(check["T"]),
+            "J": float(parameters["J"]),
+            "Delta": float(parameters["Delta"]),
+            "omega": float(parameters["omega"]),
+            "h": float(check["h"]),
+            "g_local": float(lower["g_local"]),
+            "previous_N": 14,
+            "g_previous": float(check["comparison"]["g_equal"]),
+            "g_N12": float(minimum["g_equal"]),
+            "g_NLCE": float(minimum["nlce"]["g_equal_aitken"]),
+            "g_transfer": float(minimum["transfer"]["extrap_last3"]),
+        }
+    values = payload["values"]["comparison"]
+    previous_N = int(parameters["N"])
+    g_previous = float(values["g_equal"])
     return {
         "source": source,
-        "T": float(check["T"]),
+        "T": float(parameters["T"]),
         "J": float(parameters["J"]),
         "Delta": float(parameters["Delta"]),
         "omega": float(parameters["omega"]),
-        "h": float(check["h"]),
-        "g_local": float(lower["g_local"]),
-        "g_N12": float(minimum["g_equal"]),
-        "g_N14": float(check["comparison"]["g_equal"]),
-        "g_NLCE": float(minimum["nlce"]["g_equal_aitken"]),
-        "g_transfer": float(minimum["transfer"]["extrap_last3"]),
+        "h": float(parameters["h"]),
+        "g_local": g_previous + float(values["depth_below_g_local"]),
+        "previous_N": previous_N,
+        "g_previous": g_previous,
+        "g_N12": g_previous - float(values[f"N{previous_N}_minus_N12"]),
+        "g_NLCE": g_previous - float(
+            values[f"N{previous_N}_minus_NLCE_Aitken"]),
+        "g_transfer": g_previous - float(
+            values[f"N{previous_N}_minus_transfer_last3"]),
     }
 
 
-def comparison(case: dict, g_n16: float) -> dict:
-    depth = case["g_local"] - g_n16
-    change = g_n16 - case["g_N14"]
+def comparison(case: dict, g_value: float, N: int) -> dict:
+    depth = case["g_local"] - g_value
+    previous_N = case["previous_N"]
+    change = g_value - case["g_previous"]
     return {
-        "g_equal": g_n16,
-        "g_equal_minus_g_local": g_n16 - case["g_local"],
+        "g_equal": g_value,
+        "g_equal_minus_g_local": g_value - case["g_local"],
         "depth_below_g_local": depth,
-        "N16_minus_N14": change,
-        "N16_minus_N12": g_n16 - case["g_N12"],
-        "N16_minus_NLCE_Aitken": g_n16 - case["g_NLCE"],
-        "N16_minus_transfer_last3": g_n16 - case["g_transfer"],
-        "signal_to_N16_N14_change": (
+        f"N{N}_minus_N{previous_N}": change,
+        f"N{N}_minus_N12": g_value - case["g_N12"],
+        f"N{N}_minus_NLCE_Aitken": g_value - case["g_NLCE"],
+        f"N{N}_minus_transfer_last3": g_value - case["g_transfer"],
+        f"signal_to_N{N}_N{previous_N}_change": (
             None if change == 0.0 else depth / abs(change)),
     }
 
 
-def output_name(delta: float) -> str:
-    return f"upper-D{delta:.8g}".replace(".", "p") + "-n16.json"
+def output_name(delta: float, N: int = 16) -> str:
+    return f"upper-D{delta:.8g}".replace(".", "p") + f"-n{N}.json"
 
 
 def run_case(case: dict, output_path: Path, progress_path: Path,
-             thread_settings: dict, min_available_gib: float) -> dict:
+             thread_settings: dict, min_available_gib: float, N: int) -> dict:
     from ft_tc_32gb_reentrant_ed import peak_process_memory_bytes, physical_memory
     from ft_tc_ed import classical_periodic_free_energy
     from ft_tc_thermal_threshold import equal_coupling
@@ -105,7 +127,7 @@ def run_case(case: dict, output_path: Path, progress_path: Path,
             return existing
         raise RuntimeError(f"inspect incomplete output: {output_path}")
 
-    dimensions = sector_dimensions(16)
+    dimensions = sector_dimensions(N)
     max_dimension = max(dimensions)
     max_complex_matrix_bytes = max_dimension ** 2 * 16
     heuristic_peak_gib = 6 * max_complex_matrix_bytes / GIB
@@ -122,28 +144,28 @@ def run_case(case: dict, output_path: Path, progress_path: Path,
         completed_sectors.append(row)
         _write_json(progress_path, {
             "status": "running", "Delta": case["Delta"],
-            "stage": "N16_translation_sector_diagonalization",
+            "stage": f"N{N}_translation_sector_diagonalization",
             "last_completed_sector": row,
             "completed_unique_sectors": len(completed_sectors),
-            "total_unique_sectors": 9,
+            "total_unique_sectors": N // 2 + 1,
         })
         print(
-            f"Delta={case['Delta']:.8g} sector k={row['momentum']}/16 "
+            f"Delta={case['Delta']:.8g} sector k={row['momentum']}/{N} "
             f"dim={row['dimension']} complete in {row['elapsed_seconds']:.1f} s",
             flush=True)
 
     print(
-        f"Delta={case['Delta']:.8g}: exact N=16 translation-sector ED "
+        f"Delta={case['Delta']:.8g}: exact N={N} translation-sector ED "
         f"at h={case['h']:.12g}", flush=True)
     started = time.perf_counter()
     f0 = classical_periodic_free_energy(
-        case["T"], case["J"], case["Delta"], 16)
+        case["T"], case["J"], case["Delta"], N)
     fh, details = free_energy(
-        case["T"], case["J"], case["Delta"], case["h"], 16,
+        case["T"], case["J"], case["Delta"], case["h"], N,
         return_details=True, progress_callback=report_sector)
-    g_n16 = equal_coupling(case["omega"], case["h"], f0, fh)
-    if g_n16 is None:
-        raise RuntimeError("N=16 finite-field free-energy gain is non-positive")
+    g_value = equal_coupling(case["omega"], case["h"], f0, fh)
+    if g_value is None:
+        raise RuntimeError(f"N={N} finite-field free-energy gain is non-positive")
     elapsed = time.perf_counter() - started
     peak = peak_process_memory_bytes()
     source_dir = Path(__file__).parent
@@ -153,17 +175,18 @@ def run_case(case: dict, output_path: Path, progress_path: Path,
         "units": "hbar=kB=1",
         "parameters": {
             "T": case["T"], "J": case["J"], "Delta": case["Delta"],
-            "omega": case["omega"], "h": case["h"], "N": 16,
+            "omega": case["omega"], "h": case["h"], "N": N,
             "seed": None,
         },
         "values": {
             "f_normal_per_site": f0,
             "f_finite_field_per_site": fh,
-            "comparison": comparison(case, g_n16),
+            "comparison": comparison(case, g_value, N),
         },
         "translation_decomposition": details,
         "memory_preflight": {
-            "dense_full_matrix_gib_avoided": 32.0,
+            "dense_full_matrix_gib_avoided": (
+                ((1 << N) ** 2 * 8) / GIB),
             "max_sector_dimension_upper_bound": max_dimension,
             "max_complex_sector_matrix_gib_upper_bound": (
                 max_complex_matrix_bytes / GIB),
@@ -180,8 +203,8 @@ def run_case(case: dict, output_path: Path, progress_path: Path,
             "thread_environment": thread_settings,
         },
         "scope": (
-            "complete_N16_finite_ring_spectrum_at_fixed_N12_minimum_h; "
-            "not_N16_global_refinement_or_thermodynamic_limit_proof"),
+            f"complete_N{N}_finite_ring_spectrum_at_fixed_N12_minimum_h; "
+            f"not_N{N}_global_refinement_or_thermodynamic_limit_proof"),
         "sources_sha256": {
             "input_json": _sha256(case["source"]),
             "ft_tc_upperbranch_n16.py": _sha256(Path(__file__)),
@@ -200,20 +223,21 @@ def run_case(case: dict, output_path: Path, progress_path: Path,
 def main() -> None:
     project_root = Path(__file__).resolve().parents[2]
     input_dir = project_root / "results/runs/2026-12-15-ft-tc-upperbranch-upgrade"
-    output_dir_default = project_root / "results/runs/2026-12-15-ft-tc-upperbranch-n16"
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, nargs="+", default=[
         input_dir / "upper-D0p38-full-n14.json",
         input_dir / "upper-D0p3-full-n14.json",
     ])
-    parser.add_argument("--output-dir", type=Path, default=output_dir_default)
+    parser.add_argument("--N", type=int, default=16)
+    parser.add_argument("--output-dir", type=Path, default=None)
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--min-available-gib", type=float, default=8.0)
     args = parser.parse_args()
     if args.min_available_gib < 0:
         parser.error("min-available-gib must be non-negative")
     thread_settings = configure_threads(args.threads)
-    output_dir = args.output_dir.resolve()
+    output_dir = (args.output_dir.resolve() if args.output_dir is not None else
+                  project_root / f"results/runs/2026-12-15-ft-tc-upperbranch-n{args.N}")
     status_path = output_dir / "status.json"
     progress_path = output_dir / "progress.json"
     started = time.time()
@@ -234,10 +258,10 @@ def main() -> None:
                 "completed_slices": index - 1, "total_slices": len(cases),
                 "Delta": case["Delta"],
             })
-            output = output_dir / output_name(case["Delta"])
+            output = output_dir / output_name(case["Delta"], args.N)
             outputs.append(str(output.resolve()))
             run_case(case, output, progress_path, thread_settings,
-                     args.min_available_gib)
+                     args.min_available_gib, args.N)
         _write_json(progress_path, {
             "status": "complete", "completed_slices": len(cases),
             "total_slices": len(cases), "outputs": outputs,

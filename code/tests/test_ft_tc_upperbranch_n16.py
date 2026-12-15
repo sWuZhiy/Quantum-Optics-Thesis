@@ -30,17 +30,38 @@ class UpperBranchN16Tests(unittest.TestCase):
     def test_select_case(self):
         case = select_case(self.payload, Path("input.json"))
         self.assertEqual(case["Delta"], 0.38)
-        self.assertEqual(case["g_N14"], 0.499)
+        self.assertEqual(case["g_previous"], 0.499)
 
     def test_comparison(self):
         case = select_case(self.payload, Path("input.json"))
-        result = comparison(case, 0.4995)
+        result = comparison(case, 0.4995, 16)
         self.assertAlmostEqual(result["depth_below_g_local"], 0.0005)
         self.assertAlmostEqual(result["N16_minus_N14"], 0.0005)
         self.assertAlmostEqual(result["signal_to_N16_N14_change"], 1.0)
 
     def test_output_name(self):
         self.assertEqual(output_name(0.38), "upper-D0p38-n16.json")
+        self.assertEqual(output_name(0.38, 18), "upper-D0p38-n18.json")
+
+    def test_selects_n16_result_for_continuation(self):
+        payload = {
+            "status": "complete",
+            "parameters": {
+                "T": 0.19, "J": -0.2, "Delta": 0.38,
+                "omega": 1.0, "h": 0.12, "N": 16,
+            },
+            "values": {"comparison": {
+                "g_equal": 0.4995,
+                "depth_below_g_local": 0.0005,
+                "N16_minus_N12": 0.0015,
+                "N16_minus_NLCE_Aitken": 0.0004,
+                "N16_minus_transfer_last3": 0.0006,
+            }},
+        }
+        case = select_case(payload, Path("n16.json"))
+        self.assertEqual(case["previous_N"], 16)
+        self.assertAlmostEqual(case["g_local"], 0.5)
+        self.assertAlmostEqual(case["g_N12"], 0.498)
 
 
 if __name__ == "__main__":
