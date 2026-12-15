@@ -1,0 +1,27 @@
+{
+  "status": "running",
+  "stage": "diagonalizing",
+  "pid": 16656,
+  "started_unix": 1797344054.0704284,
+  "plan": {
+    "N": 20,
+    "momentum": 0,
+    "hilbert_dimension": 1048576,
+    "sector_dimension": 52488,
+    "matrix_dtype": "float64",
+    "matrix_bytes": 22039921152,
+    "matrix_gib": 20.526276111602783,
+    "scope": "one_translation_sector_only_not_complete_thermal_spectrum"
+  },
+  "build_seconds": 0.8806181999971159,
+  "after_build": {
+    "physical_memory": {
+      "available": true,
+      "total_bytes": 50661564416,
+      "available_bytes": 39605571584,
+      "total_gib": 47.18225860595703,
+      "available_gib": 36.885562896728516
+    },
+    "peak_process_memory_bytes": 2643505152
+  }
+}

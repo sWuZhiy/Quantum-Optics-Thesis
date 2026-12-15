@@ -1,0 +1,29 @@
+{
+  "status": "stopped_by_memory_guard",
+  "scope": "N20_momentum_zero_sector_only_not_complete_thermal_spectrum",
+  "parameters": {
+    "N": 20,
+    "momentum": 0,
+    "J": -0.2,
+    "Delta": 0.38,
+    "h": 0.12295325147361677,
+    "threads": 8
+  },
+  "sector_dimension": 52488,
+  "logical_matrix_bytes": 22039921152,
+  "logical_matrix_gib": 20.526276111602783,
+  "build_seconds": 0.8806181999971159,
+  "maximum_sample": {
+    "timestamp": "2026-12-15T22:14:28.4120212+08:00",
+    "working_set_bytes": 38645485568,
+    "working_set_gib": 35.99141311645508,
+    "private_bytes": 45262905344,
+    "private_gib": 42.15436553955078,
+    "system_free_bytes": 4095717376,
+    "system_free_gib": 3.814434051513672
+  },
+  "memory_guard_bytes": 4294967296,
+  "eigenvalues_completed": false,
+  "scientific_result": false,
+  "seed": null
+}

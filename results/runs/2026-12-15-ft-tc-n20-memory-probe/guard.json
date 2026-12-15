@@ -1,0 +1,6 @@
+﻿{
+    "threshold_bytes":  4294967296,
+    "status":  "stopped_by_memory_guard",
+    "time":  "2026-12-15T22:14:28.4197184+08:00",
+    "observed_free_bytes":  4095717376
+}
