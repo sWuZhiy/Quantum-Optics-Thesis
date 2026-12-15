@@ -101,3 +101,4 @@
 | 2026-12-15 | 在笔记本安装 Tailscale 客户端。 | 经 UAC 确认把官方 MSI 安装到 `D:\Tailscale`，版本 1.106.6，服务为 `Running/Automatic`；图形客户端已启动，更新 P111 与部署记录。 | 用户登录同一 tailnet 后验证 MagicDNS 与稳定 IPv4 的 SSH。 |
 | 2026-12-15 | 完成 Tailscale 双端与 SSH 验收。 | 笔记本稳定 IPv4 为 `100.107.203.113`；核对校园网、MagicDNS 和远端稳定 IP 的 ED25519 指纹一致后，`wuzhi@qopt-worker` 与 `wuzhi@100.69.103.127` 均登录并返回 `DESKTOP-REV64VG`。更新 P111 与[部署记录](../results/runs/2026-12-15-windows-worker-setup/README.md)。 | 常规使用 MagicDNS；为下一项生产计算制作可脱离 SSH、带状态和日志的 Windows 任务包。 |
 | 2026-12-15 | 收窄计算主机的适用范围。 | 按用户补充登记 P113：只作为当前量子光学毕设项目的优先计算资源，任务逐项判断；不配置其他 AI 代理或项目，也不固化为全局强制规则。 | 下一项实际数值任务出现时，再按规模、验证目的和风险选择本机或 `qopt-worker`。 |
+| 2026-12-15 | 复核计算主机的长任务准备状态。 | OpenSSH/Tailscale 均自动运行，高性能方案且不自动睡眠，D 盘余约 120.91 GiB；登记 P114 并更新[部署记录](../results/runs/2026-12-15-windows-worker-setup/README.md)。确认远端无 Git 工作树，通用后台任务规范尚未按具体计算实现。 | 不再预装通用组件；下一项生产任务确定后，打包准确提交并同时实现任务专用后台启动、进度和回传链路。 |
