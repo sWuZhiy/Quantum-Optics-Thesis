@@ -128,4 +128,8 @@
 
 | P107 · 利用另一台 Windows 11 电脑协同计算 | 用户原话：“现在我要利用另一台电脑帮助我计算，有什么推荐的方案吗”；随后澄清“另一台电脑我装的是 Windows 11 系统，不是 Linux”。这是计算执行与回传方式的需求，不改变物理主张或数值验收标准。 | **已回答／建议沿用**：采用“主电脑调度与验收 + Windows 11 工作机按参数切片执行”的外部运行包方案；用 Git 固定代码提交，以独立 Conda `--prefix` 环境运行，每台电脑只处理不重叠参数并写独立运行目录，回传 JSON、环境与哈希后再合并。现有 `N=14` 三点已完成，不重复消耗算力；下一次应在新的生产扫描或独立方法基准定义好参数和误差门槛后再打包。 | Windows PowerShell 的已验证环境与预检模板见 [`code/README-32gb-run.md`](../code/README-32gb-run.md)。不需要 Linux、WSL、CUDA 或共享内存；端点仍不得继续用同类双精度 ED 堆尺寸。 |
 
+| P108 · 48GB Windows SSH 工作机的环境部署 | 用户说明新主机有 48GB 内存、系统外约 40GB 可用，已在同一校园网通过 SSH 从笔记本连接，询问应否远程安装 Anaconda。 | **已回答／推荐 Miniforge**：不安装完整 Anaconda；在无空格、无中文的独立路径静默安装 Miniforge，SSH 任务始终用完整路径调用 `conda.exe`/环境内 `python.exe`，不依赖 `conda init` 或全局 PATH。当前代码只需 Python 3.12 与 NumPy，本机为 Python 3.12.13、NumPy 2.5.3、OpenBLAS；远端先用纯 `conda-forge` 环境复现该组合，禁止与 `defaults` 混装，随后跑 62 项测试和已知基准。 | 40GB 可用内存足够串行执行既有 `N=14` 级任务；已完成的三点不重跑。长任务另用独立输出目录和可脱离 SSH 的任务启动方式，新的生产任务仍须先固定提交、参数、哈希和验收门槛。 |
+
+| P109 · 远程主机统一使用 D 盘 | 用户原话：“我们的一切安装都按在远程主机的D盘”。这是已确认的部署路径偏好。 | **已确认**：远程布局固定为 `D:\Miniforge3`、`D:\quantum-optics-env`、`D:\quantum-optics-conda-pkgs` 与 `D:\Quantum-Optics-Thesis`；安装器临时文件也放入 `D:\quantum-optics-setup`，不注册系统 Python、不向全局 PATH 写入 Miniforge。 | 后续 Windows 外部任务包和 SSH 命令均沿用该布局；执行前先检查 D 盘剩余空间和目录权限。 |
+
 本机更详细的逐段阅读与用户问题原话保存在 `literature/notes/langheld-2025-wormhole-reading-notes.md`。该笔记及 `assets/` 截图目前未纳入公开 Git 仓库；本页保留无需截图即可理解的观点摘要，公开回查以[文献综述](../literature/reading-list.md)和论文原文为准。
