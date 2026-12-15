@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "started_unix": 1797344998.9871051,
+  "finished_unix": 1797348028.8086262,
+  "pid": 7068,
+  "outputs": [
+    "D:\\Quantum-Optics-Jobs\\1ed4f32\\source\\results\\runs\\2026-12-15-ft-tc-upperbranch-n18\\upper-D0p38-n18.json",
+    "D:\\Quantum-Optics-Jobs\\1ed4f32\\source\\results\\runs\\2026-12-15-ft-tc-upperbranch-n18\\upper-D0p3-n18.json"
+  ]
+}
