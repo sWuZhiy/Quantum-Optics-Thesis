@@ -2135,6 +2135,68 @@ $a_{6,N=12}\simeq0.00886088672>0$。
 同时消失的更高阶多临界点。当前必须保留
 \textbf{局部 Landau 切触端点候选}这一限定。
 
+\subsection{把切触条件展开：两根为什么能合并}
+
+式~\eqref{eq:stage7-touch} 给出了定位方程，下面说明其
+几何含义。令 $F(T,\Delta)=a_4(T,\Delta)$，
+$t=T-T_{\rm end}$、$\delta=\Delta-\Delta_{\rm end}$。
+若 $F$ 在端点附近光滑，二元 Taylor 展开为
+\[
+ F=F_{\rm end}+F_{T,\rm end}t+F_{\Delta,\rm end}\delta
+   +\frac12F_{TT,\rm end}t^2+F_{T\Delta,\rm end}t\delta
+   +\frac12F_{\Delta\Delta,\rm end}\delta^2+\cdots .
+\]
+端点的两个定位条件使前两项同时消失。若进一步满足
+非退化条件
+$\alpha=F_{\Delta,\rm end}>0$、
+$\kappa=F_{TT,\rm end}>0$，保留最低阶得到
+\begin{equation}
+ F(T,\Delta)\simeq\alpha\delta+\frac{\kappa}{2}t^2.
+ \label{eq:stage7-normalform}
+\end{equation}
+这里 $\kappa>0$ 表示四阶系数随温度的曲线在端点为局部
+极小；$\alpha>0$ 表示增大 $\Delta$ 会把该最低值抬高。
+它们是这个局部解释所需的导数条件，不能只由
+$F=F_T=0$ 自动推出。
+
+令式~\eqref{eq:stage7-normalform} 为零，逐步解得
+\[
+t^2\simeq-\frac{2\alpha\delta}{\kappa},\qquad
+T_{\rm upper/lower}\simeq T_{\rm end}
+\mathbin{\pm}\sqrt{\frac{2\alpha}{\kappa}
+                         (\Delta_{\rm end}-\Delta)}.
+\]
+因此在 $\Delta<\Delta_{\rm end}$ 时有两个实根，
+二者之间 $F<0$；到 $\Delta=\Delta_{\rm end}$，
+两个根在 $t=0$ 合并；再增大 $\Delta$，最低阶局部
+表达式处处为正，邻域内不再有根。对应的温度宽度为
+\[
+T_{\rm upper}-T_{\rm lower}
+\simeq 2\sqrt{\frac{2\alpha}{\kappa}
+                         (\Delta_{\rm end}-\Delta)}.
+\]
+高阶混合项可以移动两根的中心。这里推导的是
+\emph{非退化切触的一般局部形式}，未对本项目的
+$\alpha,\kappa$ 作认证数值求值或平方根标度拟合，
+也没有用它排除远温区的其他根。
+
+它还解释了端点附近为什么越来越难做全局数值判别。
+在上述条件下，温度最低点的四阶系数满足
+\[
+a_{4,\min}\simeq-\alpha(\Delta_{\rm end}-\Delta).
+\]
+若 $a_6$ 和 $B=-a_2$ 在邻域内保持有限正值，
+阶段 6 的六阶局部公式给出
+\[
+h_{\rm L}^2\simeq\frac{-a_{4,\min}}{2a_6},\qquad
+d_{\rm L}\simeq
+\frac{g_{\rm local}a_{4,\min}^{\,2}}{8Ba_6}.
+\]
+于是小场位置趋零，阈值深度的主阶随
+$(\Delta_{\rm end}-\Delta)^2$ 消失。
+这是一项带前提的局部预测：它说明所需分辨率会迅速提高，
+但不构成端点全局存在性的证明，也未增加新的计算数据。
+
 \subsection{全局分辨率决定哪些部分可以确认}
 
 外部 $N=14$ 热 ED 在预选小场探针与已有 $N=12$、
@@ -2174,6 +2236,75 @@ $\Delta=0.4002$ 即使有限尺寸变化很小，跨方法差仍与
 整个窄袋的闭合边界与切触端点仍属局部候选。
 绘图时须分别标明已验收探针和局部候选连线，
 不能把稀疏验证点之间的插值全部当作已验证相界。
+
+\subsection{怎样从候选轨迹构成可验收的相界}
+
+为使“局部预测”和“全局核验”的联系明确，固定
+$(T,\Delta)$，把正常态自由能作为零点，定义
+\[
+\mathcal D_g(h)=
+\frac{\omega h^2}{16g^2}
++f_{\rm spin}(T,h;\Delta)-f_{\rm spin}(T,0;\Delta).
+\]
+用 $A_T(h)=f_{\rm spin}(T,0;\Delta)-f_{\rm spin}(T,h;\Delta)$
+及式~\eqref{eq:stage7-boundary}，对 $A_T(h)>0$ 的有限场有
+\begin{equation}
+\mathcal D_g(h)=A_T(h)
+\left[\frac{g_{\rm equal}^2(T,\Delta,h)}{g^2}-1\right].
+\label{eq:stage7-sign}
+\end{equation}
+这一步只是代数重写，却使相界的意义直接可见。
+若 $g<g_c$，所有有限场的等能耦合均大于 $g$，
+故 $\mathcal D_g(h)>0$，正常态最低。
+若 $g>g_c$，按下确界定义至少存在一个有限场满足
+$g_{\rm equal}<g$，故其 $\mathcal D_g<0$；
+此时正常态已经不是平衡最低态，还须对全部 $h$
+求最小值，才能确定实际腔位移。$g=g_c$ 则需区分
+有限场取得最低值与仅在 $h\to0$ 达到下确界的情形。
+
+实际整理一条固定 $\Delta$ 的热相界，应依次完成：
+\begin{enumerate}
+\item 对每个温度用完整自由能搜索
+$g_c(T,\Delta)$，记录最低位置 $h_c$ 及其他可分辨驻点。
+零场候选根用于加密温度采样，不能替代这一步。
+\item 在相界两侧重新极小化 $\mathcal D_g(h)$，
+核对平衡位移是否跳跃。一级跃变量为 $h_c/(4g_c)$。
+连续侧需要展示平衡位移趋于零，
+而非仅报告某一网格点的很小非零值。
+\item 在近等能点分别检查链长、簇阶、虚时间切片、
+搜索网格和数值精度，并与另一求解器比较同一物理量。
+只有误差诊断小于所主张的信号，才能把该点记为
+已分辨的全局数值证据。
+\item 将各温度的 $g_c$ 连成相界时，标明直接核验点、
+插值段和未分辨区。再改变 $\Delta$，才能构建
+相界面及其阶数变化轨迹。
+\end{enumerate}
+
+对当前材料，可用下面的对照表阅读最终结论：
+\begin{center}
+\small
+\begin{tabular}{p{0.23\textwidth}p{0.31\textwidth}p{0.35\textwidth}}
+\toprule
+对象 & 已有支持 & 尚不能据此推出\\
+\midrule
+$\Delta=0.2$ 主候选 &
+无限链零场系数、有限域搜索、多方法交叉 &
+完整自由能的严格全局排除\\
+高温上支 &
+代表截面的一、二级侧数值复核 &
+所有中间 $\Delta$ 均已验收\\
+$\Delta=0.4001$ 窄袋 &
+小场优势、根外探针、有界远场检查 &
+整个窄袋边界已经逐点追踪\\
+切触端点 &
+局部双根合并及有限环六阶正性 &
+真实全局端点或更高阶多临界点\\
+固定 $g$ 升温路径 &
+本节给出判别方法 &
+已经确认正常／超辐射相的重入\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 至此，阶段 0--7 的说明链条已经齐备：建立模型与
 腔自由能泛函，推导局部系数，以零温结果校准，
