@@ -1,0 +1,184 @@
+{
+  "status": "complete",
+  "model": "FT_TC_equilibrium_effective_model",
+  "units": "hbar=kB=1",
+  "parameters": {
+    "T": [
+      0.2370823721,
+      0.2570823721
+    ],
+    "J": -0.2,
+    "Delta": 0.3,
+    "omega": 1.0,
+    "scan": {
+      "N": 10,
+      "h_min": 0.005,
+      "points": 200
+    },
+    "refine": {
+      "N": 12,
+      "tol": 0.0001
+    },
+    "crosscheck": {
+      "orders": [
+        10,
+        11,
+        12
+      ],
+      "Ms": [
+        12,
+        16,
+        18,
+        20
+      ]
+    },
+    "N14_evaluation": "at_N12_refined_lower_temperature_minimum",
+    "seed": null
+  },
+  "values": [
+    {
+      "T": 0.2370823721,
+      "J": -0.2,
+      "Delta": 0.3,
+      "omega": 1.0,
+      "g_local": 0.5200623031989999,
+      "h_max": 2.163718393669188,
+      "scan_h_min": 0.005,
+      "scan_points": 200,
+      "minima": [
+        {
+          "h_star": 0.191955207331509,
+          "g_equal": 0.5200338734950152,
+          "bracket_width": 9.643259380301417e-05,
+          "scan_value": 0.520033734104822,
+          "nlce": {
+            "raw_last": -0.36162777426718984,
+            "raw_sequence": [
+              -0.36162718024090745,
+              -0.36162764841949935,
+              -0.36162777426718984
+            ],
+            "aitken": -0.3616278205313195,
+            "g_equal_raw": 0.5200352982630893,
+            "g_equal_aitken": 0.5200338856237811
+          },
+          "transfer": {
+            "rows": [
+              {
+                "M": 12,
+                "f_h": -0.36172472941688805,
+                "g_equal": 0.5170998784534458
+              },
+              {
+                "M": 16,
+                "f_h": -0.3616823950362393,
+                "g_equal": 0.5183754692806265
+              },
+              {
+                "M": 18,
+                "f_h": -0.36167095464184856,
+                "g_equal": 0.5187218068336181
+              },
+              {
+                "M": 20,
+                "f_h": -0.36166276699648503,
+                "g_equal": 0.5189700998280896
+              }
+            ],
+            "extrap_last3": 0.5200338497761832,
+            "extrap_last4": 0.5200338054959631,
+            "window_spread": 4.428022004621113e-08
+          },
+          "error_diagnostics": {
+            "ed_refine_n": 12,
+            "ed_scan_n": 10,
+            "ed_refine_minus_scan_value": 1.3939019316566714e-07,
+            "nlce_aitken_minus_ed": 1.2128765880525805e-08,
+            "transfer_window_spread": 4.428022004621113e-08,
+            "transfer_last3_minus_ed": -2.371883200957825e-08
+          }
+        }
+      ],
+      "depth_below_g_local": 2.842970398475586e-05,
+      "left_edge_g_equal": 0.5200620998632011,
+      "scan_g_min": 0.520033734104822,
+      "scan_g_min_h": 0.19438237240308767
+    },
+    {
+      "T": 0.2570823721,
+      "J": -0.2,
+      "Delta": 0.3,
+      "omega": 1.0,
+      "g_local": 0.5191398621318876,
+      "h_max": 2.156049571634522,
+      "scan_h_min": 0.005,
+      "scan_points": 200,
+      "minima": [],
+      "depth_below_g_local": null,
+      "left_edge_g_equal": 0.5191396693455955,
+      "scan_g_min": 0.5191396693455955,
+      "scan_g_min_h": 0.005
+    }
+  ],
+  "runtime": {
+    "full_analysis_seconds": 44.16408849999425,
+    "python": "3.12.16 | packaged by conda-forge | (main, Oct 26 2026, 11:29:01) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "8",
+      "OMP_NUM_THREADS": "8",
+      "MKL_NUM_THREADS": "8",
+      "NUMEXPR_NUM_THREADS": "8"
+    },
+    "N14_seconds": 117.16293960000621,
+    "total_seconds": 161.32702810000046,
+    "peak_process_memory_bytes": 4351873024,
+    "peak_process_memory_gib": 4.052997589111328
+  },
+  "sources_sha256": {
+    "input_json": "c911d4f5091a56b52c0a2659b3a864cc7a47278df91fc3bebb0a6bc9c805bdaa",
+    "ft_tc_upperbranch_upgrade.py": "2e16657ce8069692225b67e98fdc3437ff287efac248bf0f372f36260f91c8f0",
+    "ft_tc_32gb_reentrant_ed.py": "e5017db2838e7f7895049e15bfaaec60182be139def818198fb79f4ae166332d",
+    "ft_tc_ed.py": "857656d69e7e87a7fb79301dfa001c1b230183d33ddcfaa926619678cc0921f0",
+    "ft_tc_global_stationary.py": "f280f8442c2295542257e67bb00384ab61802dcfaf25bc15cff00137fd4256ff",
+    "ft_tc_nlce.py": "ba54f7c0cc117b7c5ff2e4945de2cd3d6632843eeb10cf6b790a638e701db9f2",
+    "ft_tc_normal_curvature.py": "2c1baf9e8fb34708585cbd3ec2d2738e5097e7ad8194c70d266c9b72b455f8f4",
+    "ft_tc_thermal_threshold.py": "81aa8f93755be48e4a68b6aefb879cd2e43892c86bedfec080610a1a8d1ab556",
+    "ft_tc_transfer.py": "cfaddcb43bcccd6f19290dfc0c47ce6aa9c5b0f5b0835ea8c772e109427a3d48"
+  },
+  "N14_targeted_check": {
+    "T": 0.2370823721,
+    "h": 0.191955207331509,
+    "N": 14,
+    "f_normal_per_site": -0.35311219570657776,
+    "f_finite_field_per_site": -0.3616278207053213,
+    "comparison": {
+      "g_equal": 0.520033884761328,
+      "g_equal_minus_g_local": -2.8418437671984265e-05,
+      "depth_below_g_local": 2.8418437671984265e-05,
+      "N14_minus_N12": 1.1266312771596176e-08,
+      "N14_minus_NLCE_Aitken": -8.624531089296283e-10,
+      "N14_minus_transfer_last3": 3.4985144781174426e-08,
+      "signal_to_N14_N12_change": 2522.4257703576986,
+      "signal_to_existing_cross_method_scale": 1198.1381570773888
+    },
+    "scope": "fixed_h_evaluation_not_N14_minimum_refinement",
+    "memory_preflight": {
+      "N": 14,
+      "hilbert_dimension": 16384,
+      "dense_matrix_bytes": 2147483648,
+      "dense_matrix_gib": 2.0,
+      "estimated_peak_bytes": 10737418240,
+      "estimated_peak_gib": 10.0,
+      "estimate_kind": "heuristic_5x_dense_float64_matrix_not_a_strict_bound",
+      "required_available_gib": 20.0,
+      "physical_memory_before_case": {
+        "available": true,
+        "total_bytes": 50661564416,
+        "available_bytes": 42784542720,
+        "total_gib": 47.18225860595703,
+        "available_gib": 39.84621047973633
+      }
+    }
+  }
+}

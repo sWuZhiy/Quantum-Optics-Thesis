@@ -21,7 +21,7 @@
 | 深度-标度分析 | `code/src/ft_tc_stationary_analysis.py` | 深度 vs `g_local·a₄²/(8a₆|a₂|)` 对照 | Landau 塌缩检验（[模型 §Landau](model.md)） |
 | 轨迹与端点 | `code/src/ft_tc_trajectory.py` | 全温区多根搜索（401/501 点扫描）+ 切触双根端点方程 `a₄=∂_T a₄=0`；有限环 `N=8,10,12` 独立端点 | 局部 Landau 候选拓扑 |
 | 重入预检 | `code/src/ft_tc_reentrant_validate.py` | 双根内外温度探针 + 六阶预测深度 + 远场驻点扫描 | 重入窄袋全局预检 |
-| 32GB 外部 ED | `code/src/ft_tc_32gb_reentrant_ed.py`、`ft_tc_32gb_return_analyze.py` | 外部 32GB 机器周期热 ED `N=14`（峰值内存 4.05 GiB，每点 200 s）；回传 ZIP 哈希审计 | 有限尺寸升级；`N=14` 为同类双精度 ED 的实用上限 |
+| 外部大内存 ED | `code/src/ft_tc_32gb_reentrant_ed.py`、`ft_tc_32gb_return_analyze.py`、`ft_tc_upperbranch_upgrade.py` | Windows 工作机周期热 ED `N=14`（两批实测峰值均约 4.05 GiB；新主机每个两场定点约 117 s）；固定提交归档与回传哈希审计 | 重入锚点与上支代表片的有限尺寸升级；`N=14` 为当前同类双精度 ED 的实用上限 |
 | 自动测试 | `code/tests/` 14 个测试文件 | 62 项：解析锚点、闭式对照、稠密 ED 交叉、N 收敛、缩放回归等 | 每次运行 `unittest discover` |
 
 ## 2. 误差边界（写作时必须同时给出）

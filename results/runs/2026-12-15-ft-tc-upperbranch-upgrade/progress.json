@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "completed_slices": 2,
+  "total_slices": 2,
+  "outputs": [
+    "D:\\Quantum-Optics-Jobs\\08b0c91\\source\\results\\runs\\2026-12-15-ft-tc-upperbranch-upgrade\\upper-D0p3-full-n14.json",
+    "D:\\Quantum-Optics-Jobs\\08b0c91\\source\\results\\runs\\2026-12-15-ft-tc-upperbranch-upgrade\\upper-D0p38-full-n14.json"
+  ]
+}

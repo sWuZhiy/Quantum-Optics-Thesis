@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\Quantum-Optics-Jobs\08b0c91\source\code\src\ft_tc_upperbranch_upgrade.py", line 282, in <module>
+    main()
+  File "D:\Quantum-Optics-Jobs\08b0c91\source\code\src\ft_tc_upperbranch_upgrade.py", line 250, in main
+    json.loads(source.read_text(encoding="utf-8")), source))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\quantum-optics-env\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+       ...
