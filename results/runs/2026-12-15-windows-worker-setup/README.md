@@ -47,4 +47,6 @@ Windows OpenSSH 已可通过校园网密钥连接。校园网主机名在笔记�
 网页授权，远端状态为 `Running/Online`，稳定 IPv4 为 `100.69.103.127`，完整 MagicDNS 名为
 `qopt-worker.tail75f141.ts.net`。继续使用标准 Windows OpenSSH 和现有 `id_ed25519`，只把
 目标地址改为 Tailscale 稳定 IP/MagicDNS 名，不启用 Windows 不支持的 Tailscale SSH 服务端。
-笔记本端 Tailscale 尚待安装和同账号登录，故稳定地址 SSH 仍需双端验证。
+笔记本端随后也安装 Tailscale `1.106.6` 到 `D:\Tailscale`，MSI 摘要与远端一致，服务为
+`Running/Automatic`。记录更新时图形客户端已启动，但笔记本尚待登录同一 tailnet，故
+`100.69.103.127:22` 暂不可达，稳定地址 SSH 仍需双端验证。
