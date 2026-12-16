@@ -3,7 +3,7 @@
   "Delta": 0.2,
   "omega": 1.0,
   "sizes": [10, 12],
-  "threads": 1,
+  "threads": 8,
   "linear_intervals": 64,
   "log_intervals": 24,
   "h_floor": 0.001,
