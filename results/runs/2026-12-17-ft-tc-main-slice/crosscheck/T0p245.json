@@ -1,0 +1,168 @@
+{
+  "parameters": {
+    "T": 0.245,
+    "J": -0.2,
+    "Delta": 0.2,
+    "omega": 1.0,
+    "h": 0.2418283799198852,
+    "probe_g": 0.48941405219018064,
+    "N": 14
+  },
+  "g_equal_N12": 0.48941405219018064,
+  "g_equal_N14": 0.48941395043968433,
+  "N14_minus_N12": -1.0175049630634092e-07,
+  "nlce": {
+    "raw_last": -0.3222065832396819,
+    "raw_sequence": [
+      -0.3221954142061856,
+      -0.32220338618005284,
+      -0.3222065832396819
+    ],
+    "aitken": -0.322208723841536,
+    "g_equal_raw": 0.48944825968325356,
+    "g_equal_aitken": 0.489413928717395
+  },
+  "transfer": {
+    "rows": [
+      {
+        "M": 12,
+        "f_h": -0.3223287460589052,
+        "g_equal": 0.487500495333677
+      },
+      {
+        "M": 16,
+        "f_h": -0.3222762999779963,
+        "g_equal": 0.4883338428839037
+      },
+      {
+        "M": 18,
+        "f_h": -0.32226213090639827,
+        "g_equal": 0.4885597180873194
+      },
+      {
+        "M": 20,
+        "f_h": -0.3222519914241891,
+        "g_equal": 0.48872154842580096
+      }
+    ],
+    "extrap_last3": 0.48941391878488394,
+    "extrap_last4": 0.4894139037693237,
+    "window_spread": 1.501556023963957e-08
+  },
+  "D_N14_at_probe": -6.345004188723635e-09,
+  "D_NLCE_at_probe": -7.699573201236376e-09,
+  "input_sha256": "d1f719f7f61b2f934ab05b4fd520df1aff59d3fcb90c5b302ccdbbdd2639a002",
+  "input_filename": "T0p245-N12.json",
+  "full_spectrum": {
+    "method": "complete_translation_sector_spectrum",
+    "hilbert_dimension": 16384,
+    "number_of_translation_orbits": 1182,
+    "sector_dimensions": [
+      1182,
+      1161,
+      1179,
+      1161,
+      1179,
+      1161,
+      1179,
+      1162,
+      1179,
+      1161,
+      1179,
+      1161,
+      1179,
+      1161
+    ],
+    "covered_dimension_with_conjugate_multiplicity": 16384,
+    "sectors_diagonalized": [
+      {
+        "momentum": 0,
+        "multiplicity": 1,
+        "dimension": 1182,
+        "matrix_bytes": 11176992,
+        "hermiticity_residual": 1.6653345369377348e-16,
+        "elapsed_seconds": 0.08804249999229796
+      },
+      {
+        "momentum": 1,
+        "multiplicity": 2,
+        "dimension": 1161,
+        "matrix_bytes": 21566736,
+        "hermiticity_residual": 5.551115123125783e-17,
+        "elapsed_seconds": 0.2441220000036992
+      },
+      {
+        "momentum": 2,
+        "multiplicity": 2,
+        "dimension": 1179,
+        "matrix_bytes": 22240656,
+        "hermiticity_residual": 1.0103182026100664e-16,
+        "elapsed_seconds": 0.24367419999907725
+      },
+      {
+        "momentum": 3,
+        "multiplicity": 2,
+        "dimension": 1161,
+        "matrix_bytes": 21566736,
+        "hermiticity_residual": 1.6243534171511178e-16,
+        "elapsed_seconds": 0.24051970000436995
+      },
+      {
+        "momentum": 4,
+        "multiplicity": 2,
+        "dimension": 1179,
+        "matrix_bytes": 22240656,
+        "hermiticity_residual": 2.1000903724951385e-16,
+        "elapsed_seconds": 0.24532029998954386
+      },
+      {
+        "momentum": 5,
+        "multiplicity": 2,
+        "dimension": 1161,
+        "matrix_bytes": 21566736,
+        "hermiticity_residual": 2.892986227858298e-16,
+        "elapsed_seconds": 0.2393685999995796
+      },
+      {
+        "momentum": 6,
+        "multiplicity": 2,
+        "dimension": 1179,
+        "matrix_bytes": 22240656,
+        "hermiticity_residual": 3.1714616716212006e-16,
+        "elapsed_seconds": 0.24735839999630116
+      },
+      {
+        "momentum": 7,
+        "multiplicity": 1,
+        "dimension": 1162,
+        "matrix_bytes": 10801952,
+        "hermiticity_residual": 0.0,
+        "elapsed_seconds": 0.08668989999569021
+      }
+    ],
+    "max_sector_dimension": 1182,
+    "max_sector_matrix_bytes": 22240656
+  },
+  "provenance": {
+    "code_version": "07a54a50109c3c6428cf7fe38b25adf1cc92b50a",
+    "config_sha256": "9301a172965c9d8d5a4f508047c85600417a7b828020ce3ba1a57f4a24d0cf25",
+    "source_sha256": {
+      "ft_tc_main_slice_crosscheck.py": "0d176d121518182ebe382ae217fbff443556ad7f6757f7d553ac9611bb865dd2",
+      "ft_tc_main_slice.py": "30ee87584977b88a32c504bc6a95091f4ed5266e71b3dc1041394c2bb3502563",
+      "ft_tc_global_stationary.py": "f280f8442c2295542257e67bb00384ab61802dcfaf25bc15cff00137fd4256ff",
+      "ft_tc_translation_ed.py": "960229c2735e42841d74b9d6174ef9c990b844fe5aba18f49cb37e82074f51df",
+      "ft_tc_ed.py": "857656d69e7e87a7fb79301dfa001c1b230183d33ddcfaa926619678cc0921f0",
+      "ft_tc_nlce.py": "ba54f7c0cc117b7c5ff2e4945de2cd3d6632843eeb10cf6b790a638e701db9f2",
+      "ft_tc_thermal_threshold.py": "81aa8f93755be48e4a68b6aefb879cd2e43892c86bedfec080610a1a8d1ab556",
+      "ft_tc_transfer.py": "cfaddcb43bcccd6f19290dfc0c47ce6aa9c5b0f5b0835ea8c772e109427a3d48",
+      "ft_tc_normal_curvature.py": "2c1baf9e8fb34708585cbd3ec2d2738e5097e7ad8194c70d266c9b72b455f8f4"
+    },
+    "python": "3.12.16 | packaged by conda-forge | (main, Oct 26 2026, 11:29:01) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "threads": 8,
+    "seed": null
+  },
+  "elapsed_seconds": 5.311825199998566,
+  "scope": "Fixed h from N12 refined minima; independent methods at those points, not N14/infinite-chain global re-optimization. Four distinct Trotter sizes provide two genuinely distinct fit windows."
+}

@@ -58,3 +58,15 @@ ssh -i $HOME\.ssh\id_ed25519 wuzhi@qopt-worker `
 `Ctrl+C` 只停止日志查看，不停止远端任务。正式长任务使用 Windows 任务计划程序或独立
 后台进程，避免 SSH 断开后任务退出。结果完成后用 `scp` 拉回本机，按外部回传流程审计，
 不直接把远端数值当作项目证据。
+
+2026-12-17 的实际后台运行已验证：远端 `Start-Process` 的子进程可能随 SSH 会话关闭而
+终止；长任务采用一次性 Windows 任务计划程序。任务 Principal 使用当前 Windows 身份的
+SID（`[Security.Principal.WindowsIdentity]::GetCurrent().User.Value`），以 S4U 启动；
+任务 action 使用 PowerShell `-EncodedCommand` 执行已审查的启动命令，无须更改系统脚本
+执行策略。启动后必须观察到计算程序的 `status.json/progress.json` 更新，不能仅凭任务
+显示 Running 就认为计算已开始。完成并审计后移除本次任务定义，保留结果和日志。
+
+同次运行发现该机现有环境在 1 BLAS 线程的基态 `eigh` 测试处以 `0xC0000005` 退出，
+8 线程通过完整 80 项测试并完成两批计算。当前任务默认沿用已验证的 8 线程；根因尚未
+定位，不能推广为所有机器或所有单线程求解都会失败。详见
+[主截面运行](../results/runs/2026-12-17-ft-tc-main-slice/README.md)。

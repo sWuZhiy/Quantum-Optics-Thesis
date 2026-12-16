@@ -1,0 +1,69 @@
+{
+  "J": -0.2,
+  "Delta": 0.2,
+  "omega": 1.0,
+  "sizes": [
+    10,
+    12
+  ],
+  "threads": 8,
+  "linear_intervals": 64,
+  "log_intervals": 24,
+  "h_floor": 0.001,
+  "small_h_max": 0.35,
+  "grid_levels": [
+    1,
+    2
+  ],
+  "h_tolerance": 1e-05,
+  "energy_resolution_floor": 1e-11,
+  "grid_phi_tolerance": 2e-05,
+  "pilot_size_phi_tolerance": 0.003,
+  "max_evaluations_per_case": 2000,
+  "max_wall_seconds": 7200,
+  "g_offsets": [
+    -0.0001,
+    -2e-05,
+    0.0,
+    5e-06,
+    2e-05,
+    0.0001
+  ],
+  "pilot_case_count": 2,
+  "cases": [
+    {
+      "label": "T0p25",
+      "T": 0.25,
+      "g_reference": 0.4891562393208443
+    },
+    {
+      "label": "T0p265",
+      "T": 0.265,
+      "g_reference": 0.4885084025592946
+    },
+    {
+      "label": "T0p245",
+      "T": 0.245,
+      "g_reference": 0.4894140521905668
+    },
+    {
+      "label": "T0p255",
+      "T": 0.255,
+      "g_reference": 0.48890986376398565
+    },
+    {
+      "label": "Tstar",
+      "T": 0.257263616274686,
+      "g_reference": 0.48880204310005765
+    },
+    {
+      "label": "T0p26",
+      "T": 0.26,
+      "g_reference": 0.4886822016073543
+    }
+  ],
+  "reference_sources": [
+    "results/runs/2026-11-23-ft-tc-stationary/stationary-sweep.json"
+  ],
+  "reference_note": "Below Tstar: existing N12 refined equality value. At/above Tstar: exact infinite-chain local threshold, not a new global boundary."
+}

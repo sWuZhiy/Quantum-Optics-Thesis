@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "code_version": "07a54a50109c3c6428cf7fe38b25adf1cc92b50a",
+  "source_sha256": {
+    "ft_tc_main_slice_crosscheck.py": "0d176d121518182ebe382ae217fbff443556ad7f6757f7d553ac9611bb865dd2",
+    "ft_tc_main_slice.py": "30ee87584977b88a32c504bc6a95091f4ed5266e71b3dc1041394c2bb3502563",
+    "ft_tc_global_stationary.py": "f280f8442c2295542257e67bb00384ab61802dcfaf25bc15cff00137fd4256ff",
+    "ft_tc_translation_ed.py": "960229c2735e42841d74b9d6174ef9c990b844fe5aba18f49cb37e82074f51df",
+    "ft_tc_ed.py": "857656d69e7e87a7fb79301dfa001c1b230183d33ddcfaa926619678cc0921f0",
+    "ft_tc_nlce.py": "ba54f7c0cc117b7c5ff2e4945de2cd3d6632843eeb10cf6b790a638e701db9f2",
+    "ft_tc_thermal_threshold.py": "81aa8f93755be48e4a68b6aefb879cd2e43892c86bedfec080610a1a8d1ab556",
+    "ft_tc_transfer.py": "cfaddcb43bcccd6f19290dfc0c47ce6aa9c5b0f5b0835ea8c772e109427a3d48",
+    "ft_tc_normal_curvature.py": "2c1baf9e8fb34708585cbd3ec2d2738e5097e7ad8194c70d266c9b72b455f8f4"
+  },
+  "config_sha256": "9301a172965c9d8d5a4f508047c85600417a7b828020ce3ba1a57f4a24d0cf25",
+  "git_byte_representation": {
+    "code/src/ft_tc_main_slice_crosscheck.py": "CRLF",
+    "code/src/ft_tc_main_slice.py": "CRLF",
+    "code/src/ft_tc_global_stationary.py": "CRLF",
+    "code/src/ft_tc_translation_ed.py": "CRLF",
+    "code/src/ft_tc_ed.py": "CRLF",
+    "code/src/ft_tc_nlce.py": "CRLF",
+    "code/src/ft_tc_thermal_threshold.py": "CRLF",
+    "code/src/ft_tc_transfer.py": "CRLF",
+    "code/src/ft_tc_normal_curvature.py": "CRLF",
+    "code/configs/ft-tc-main-slice-crosscheck.json": "CRLF"
+  },
+  "run_files_sha256": {
+    "config.json": "afbbc7d12c7363b2179891ed3aefd3e8bfa5753f71756b45c1886e4e008993c7",
+    "deployment.json": "e4d0f8726a8c58f08ad44588c03f9878a48bc5fc47e7e372a58d1d3b77175adc",
+    "launcher-result.json": "fc7e3cf73381e9aca0ff168aac85c0d3306822eba6f45a9df928cf1affe643e8",
+    "progress.json": "970587076af8c4ebf6e94dc3999b017a4c3792faf7660c408eb91572fd86128b",
+    "status.json": "540e8171c935f6aca05a2bc8a13113379769275b54720d5f96ee2c725a252e98",
+    "T0p245.json": "fc06a5eac8d23fcddd8b2f56d9330ee8fcb29cde66bb5614b80ec2d4bfd0a981",
+    "T0p25.json": "1f4e2ddffe336b7e4ab0d1763ff379689fe98a0fed7a8801648be3849d5bade6",
+    "T0p255.json": "0ded879bf5e1e745f4b13ce00077bf3615e29da7a673fb9ec87c4a4ea9291f44",
+    "T0p265.json": "ad83fecd514fd38fdf7f7a134b74c2121afba97e54803685f5262df3566b6b53",
+    "task-audit.json": "a0c65007e87c6f4862634c8bf0f147f5805bb291a59b3c6d440df172d61402e9"
+  }
+}

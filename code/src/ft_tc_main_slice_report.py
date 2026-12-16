@@ -16,19 +16,34 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def verify_provenance(metadata, root, config_name):
+    version = metadata["code_version"]
+    line_endings = {}
+
+    def verify_git_file(name, observed):
+        blob = subprocess.check_output(["git", "show", f"{version}:{name}"], cwd=root)
+        # Windows git archive may apply core.autocrlf. Accept only byte-exact
+        # Git content or its exact LF->CRLF encoding, never arbitrary changes.
+        candidates = {"git_blob": blob, "CRLF": blob.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")}
+        for representation, content in candidates.items():
+            if hashlib.sha256(content).hexdigest() == observed:
+                line_endings[name] = representation
+                return observed
+        raise RuntimeError(f"source/config hash mismatch: {name}")
+
+    expected = {name: verify_git_file("code/src/"+name, value)
+                for name, value in metadata["source_sha256"].items()}
+    config_hash = verify_git_file("code/configs/"+config_name, metadata["config_sha256"])
+    return {"status": "passed", "code_version": version, "source_sha256": expected,
+            "config_sha256": config_hash, "git_byte_representation": line_endings}
+
+
 def audit(run, root):
     status = read(run / "status.json")
     if status["status"] != "complete":
         raise RuntimeError("cannot report an incomplete production batch")
     metadata = status["provenance"]
-    version = metadata["code_version"]
-    expected = {name: hashlib.sha256(subprocess.check_output(
-        ["git", "show", f"{version}:code/src/{name}"], cwd=root)).hexdigest()
-        for name in metadata["source_sha256"]}
-    config_hash = hashlib.sha256(subprocess.check_output(
-        ["git", "show", f"{version}:code/configs/ft-tc-main-slice.json"], cwd=root)).hexdigest()
-    if expected != metadata["source_sha256"] or config_hash != metadata["config_sha256"]:
-        raise RuntimeError("source/config hash mismatch")
+    checked = verify_provenance(metadata, root, "ft-tc-main-slice.json")
     config = read(run / "config.json")
     cases = []
     for case in config["cases"]:
@@ -41,9 +56,39 @@ def audit(run, root):
             if p["T"] != case["T"] or p["N"] != N:
                 raise RuntimeError("case parameter mismatch")
             cases.append(result)
-    return config, cases, {"status": "passed", "code_version": version,
-                           "source_sha256": expected, "config_sha256": config_hash,
-                           "run_files_sha256": {p.name: sha256(p) for p in sorted(run.glob("*.json"))}}
+    checked["run_files_sha256"] = {p.name: sha256(p) for p in sorted(run.glob("*.json"))}
+    return config, cases, checked
+
+
+def audit_crosschecks(directory, run, root):
+    status = read(directory / "status.json")
+    if status["status"] != "complete":
+        raise RuntimeError("incomplete crosschecks")
+    metadata = status["provenance"]
+    checked = verify_provenance(metadata, root, "ft-tc-main-slice-crosscheck.json")
+    rows = []
+    for case in read(directory / "config.json")["cases"]:
+        data = read(directory / (case["label"]+".json"))
+        if data["provenance"] != metadata or data["input_sha256"] != sha256(run / data["input_filename"]):
+            raise RuntimeError("crosscheck source or input mismatch")
+        p = data["parameters"]
+        gs = [data["g_equal_N12"], data["g_equal_N14"], data["nlce"]["g_equal_aitken"],
+              data["transfer"]["extrap_last3"], data["transfer"]["extrap_last4"]]
+        window = data["transfer"]["window_spread"]
+        resolution = max([abs(g-gs[0]) for g in gs[1:]]+[window])
+        reference = (normal_curvature(p["T"],p["J"],p["Delta"],p["omega"],0)["g_local"]
+                     if case["kind"] == "equality_minimum" else p["probe_g"])
+        signal = reference-max(gs)
+        rows.append({"T": p["T"], "h_fixed": p["h"], "g_probe": p["probe_g"],
+                     "g_equal_N12": gs[0], "g_equal_N14": gs[1], "g_equal_NLCE": gs[2],
+                     "g_equal_transfer3": gs[3], "g_equal_transfer4": gs[4],
+                     "N14_minus_N12": gs[1]-gs[0], "transfer_window_spread": window,
+                     "resolution_diagnostic": resolution, "signal_lower_envelope": signal,
+                     "signal_over_diagnostic": signal/resolution,
+                     "D_N14_at_probe": data["D_N14_at_probe"],
+                     "D_NLCE_at_probe": data["D_NLCE_at_probe"]})
+    checked["run_files_sha256"] = {p.name: sha256(p) for p in sorted(directory.glob("*.json"))}
+    return rows, checked
 
 
 def csv_file(path, rows):
@@ -79,10 +124,13 @@ def main():
         p = row["parameters"]
         coarse, fine = row["levels"][0], row["levels"][-1]
         eq = fine["equal_scan"]["best"]
+        onset_label = ("finite_h_candidate" if eq["h"] > 10*config["h_floor"]
+                       and eq["value"] < row["g_local_infinite"] else "small_h_endpoint_unresolved")
         boundaries.append({"T": p["T"], "N": p["N"],
                            "g_local_infinite": row["g_local_infinite"],
                            "g_equal_grid_minimum": eq["value"], "h_at_minimum": eq["h"],
                            "minimum_kind": eq["kind"],
+                           "interpretation": onset_label,
                            "depth_to_infinite_local": row["g_local_infinite"]-eq["value"],
                            "grid_g_change": abs(coarse["equal_scan"]["best"]["value"]-eq["value"])})
         grid_drifts = []
@@ -108,6 +156,20 @@ def main():
     csv_file(output / "boundary-anchors.csv", boundaries)
     csv_file(output / "equilibrium.csv", equilibrium)
     csv_file(output / "diagnostics.csv", diagnostics)
+    size_comparison = []
+    for small in equilibrium:
+        if small["N"] != 10:
+            continue
+        large = next(r for r in equilibrium if r["N"] == 12 and r["T"] == small["T"] and r["g"] == small["g"])
+        size_comparison.append({"T": small["T"], "offset": small["offset"],
+                                "phi_N10": small["phi_best"], "phi_N12": large["phi_best"],
+                                "phi_N12_minus_N10": large["phi_best"]-small["phi_best"],
+                                "D_N12_minus_N10": large["D_min"]-small["D_min"],
+                                "status_N10": small["status"], "status_N12": large["status"]})
+    csv_file(output / "size-comparison.csv", size_comparison)
+    cross, cross_audit = audit_crosschecks(output / "crosscheck", run, root)
+    csv_file(output / "crosscheck-summary.csv", cross)
+    write_json(output / "crosscheck-audit.json", cross_audit)
 
     import matplotlib
     matplotlib.use("Agg")
@@ -127,7 +189,7 @@ def main():
         axes[0, col].axhline(0, color=".3", lw=.6)
         axes[0, col].set(xlabel=r"$h=4g\varphi$", ylabel=r"$10^6[\Psi_g(h)-\Psi_g(0)]$",
                          title=f"T={T}, N=12: free-energy differences")
-        axes[0, col].set_ylim((-5, 5) if T == .25 else (-4, 12))
+        axes[0, col].set_ylim((-5.7, 5) if T == .25 else (-1.2, 5))
         axes[0, col].legend(title=r"$10^6(g-g_{ref})$", ncol=3, fontsize=8, title_fontsize=9)
         for N, marker, color in ((10, "s", "#b35d21"), (12, "o", "#245e91")):
             rows = [p for p in equilibrium if p["T"] == T and p["N"] == N]
@@ -139,11 +201,25 @@ def main():
                     axes[1, col].scatter([p["offset"]*1e6]*2, [0, p["phi_nonzero"]],
                                          marker=marker, facecolors="none", edgecolors=color, s=55)
         axes[1, col].set(xlabel=r"$10^6(g-g_{ref})$", ylabel=r"$|\varphi_{eq}|$ (finite-ring diagnostic)",
-                         title="Open markers: near-degenerate minima; no unique selection")
+                         title=("Selected minima (open: unresolved tie)" if col == 0 else "Selected minima: size effects near threshold"))
         axes[1, col].legend()
     fig.suptitle("FT-TC main slice: complete finite-ring spectra in the cavity potential", fontsize=13)
     for ext in ("png", "pdf"):
         fig.savefig(output / f"landscapes-draft.{ext}", dpi=180)
+    plt.close(fig)
+    fig, ax = plt.subplots(figsize=(8.2, 5), layout="constrained")
+    first_order = [r for r in cross if r["T"] < .257]
+    x = np.array([r["T"] for r in first_order])
+    for key, label, marker in (
+            ("signal_lower_envelope", "Finite-h advantage below local threshold", "o"),
+            ("resolution_diagnostic", "Max size / method difference (diagnostic)", "s"),
+            ("transfer_window_spread", "Difference of two Trotter fit windows", "^")):
+        ax.semilogy(x, [r[key] for r in first_order], marker+"-", label=label)
+    ax.set(xlabel="Temperature T", ylabel="Coupling scale", title="Signal and numerical resolution at fixed N12 minima")
+    ax.legend(fontsize=9)
+    ax.text(.02, .025, "Fixed-field checks; these differences are not rigorous error bounds.", transform=ax.transAxes, fontsize=8)
+    for ext in ("png", "pdf"):
+        fig.savefig(output / f"resolution-draft.{ext}", dpi=180)
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(8.3, 5.2), layout="constrained")
@@ -170,6 +246,7 @@ def main():
         "script_sha256": sha256(__file__), "matplotlib": matplotlib.__version__,
         "old_inventory_source_sha256": sha256(old_path),
         "input_hashes": audited["run_files_sha256"],
+        "crosscheck_input_hashes": cross_audit["run_files_sha256"],
         "scope": "draft figures, numerical diagnostics only; C04 evidence grade unchanged"})
     print(json.dumps({"audit": "passed", "cases": len(cases), "equilibrium_points": len(equilibrium),
                       "max_grid_phi_drift_resolved": max(r["max_resolved_grid_phi_drift"] for r in diagnostics)}, indent=2))

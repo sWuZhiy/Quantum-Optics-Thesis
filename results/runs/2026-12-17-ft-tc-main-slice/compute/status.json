@@ -1,0 +1,72 @@
+{
+  "status": "complete",
+  "pid": 11584,
+  "started_unix": 1797441482.9856153,
+  "provenance": {
+    "code_version": "f1693452128d67bac4ec721325864b6db9503244",
+    "config_sha256": "642ccb4d916bd0d3de9ffa85891fa7d85e560967ed5cecfedb8c34b2bd2c3ce7",
+    "source_sha256": {
+      "ft_tc_main_slice.py": "30ee87584977b88a32c504bc6a95091f4ed5266e71b3dc1041394c2bb3502563",
+      "ft_tc_translation_ed.py": "960229c2735e42841d74b9d6174ef9c990b844fe5aba18f49cb37e82074f51df",
+      "ft_tc_ed.py": "857656d69e7e87a7fb79301dfa001c1b230183d33ddcfaa926619678cc0921f0",
+      "ft_tc_normal_curvature.py": "2c1baf9e8fb34708585cbd3ec2d2738e5097e7ad8194c70d266c9b72b455f8f4"
+    },
+    "seed": null,
+    "python": "3.12.16 | packaged by conda-forge | (main, Oct 26 2026, 11:29:01) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "threads": 8
+  },
+  "completed_cases": [
+    {
+      "label": "T0p25",
+      "N": 10
+    },
+    {
+      "label": "T0p25",
+      "N": 12
+    },
+    {
+      "label": "T0p265",
+      "N": 10
+    },
+    {
+      "label": "T0p265",
+      "N": 12
+    },
+    {
+      "label": "T0p245",
+      "N": 10
+    },
+    {
+      "label": "T0p245",
+      "N": 12
+    },
+    {
+      "label": "T0p255",
+      "N": 10
+    },
+    {
+      "label": "T0p255",
+      "N": 12
+    },
+    {
+      "label": "Tstar",
+      "N": 10
+    },
+    {
+      "label": "Tstar",
+      "N": 12
+    },
+    {
+      "label": "T0p26",
+      "N": 10
+    },
+    {
+      "label": "T0p26",
+      "N": 12
+    }
+  ],
+  "finished_unix": 1797441856.8457487,
+  "exit_code": 0
+}

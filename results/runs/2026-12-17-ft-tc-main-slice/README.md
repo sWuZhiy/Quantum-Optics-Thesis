@@ -44,7 +44,80 @@
 
 ## 本批结果
 
-计算完成后补入运行版本、审计、诊断表和图。图只放在本运行目录待审阅。
+两批任务均已完成、退出码为 0，并已回传审计。12 组 `(T,N)` 扫描共保存
+72 组细网格固定 g 的自由能／位移结果（粗网格另存），不再只保存等能极小。
+
+### 一级侧的三个锚点
+
+| T | 新 N12 等能极小 g | h | N14−N12（固定 h） | 信号／经验分辨率 |
+| ---: | ---: | ---: | ---: | ---: |
+| .245 | .489414052190 | .24182838 | −1.02e-7 | 828.7 |
+| .250 | .489156239321 | .18756124 | −1.79e-7 | 184.9 |
+| .255 | .488909863763 | .10543611 | −2.66e-7 | 11.89 |
+
+与旧 N12 等能值一致；h 的差在旧细化容差内。表中“经验分辨率”取 N12 与
+N14、NLCE、两个转移外推结果之差的最大值，再与转移窗口差取最大值；
+“信号”取无限链局部阈值减去这些等能值的最大值。它不是统计置信度或严格误差界。
+新四点转移结果确实给出 `1.50e-8,1.33e-8,1.17e-8` 的窗口差；这次有四个 M 的
+原始数据支持，不能倒推为旧三点 JSON 已完成了同样的验证。
+
+### 位移与误差
+
+- `T=.25`：在旧参考 g 附近，正常态与 `|φ|≈.09586` 的极小近等能；向上增加
+  `δg=5e-6,2e-5,1e-4`，N12 平衡位移约为 `.09837,.10416,.12145`。
+  有限位移跳变之后，位移仍会随 g 变化。
+- `T=.265`：同样正侧偏移下，N12 位移约 `.01451,.02985,.06181`，与趋向零的
+  连续侧行为相符。但 `δg=5e-6` 处 N10 为 `.00798`，尺寸漂移明显，不能称该近阈值
+  位移已收敛。所有 N10→12 对照保存在 `size-comparison.csv`。
+- 在 `.265,δg=2e-5` 的 N12 最优场处，N14 和无限链 NLCE 的自由能差分别为
+  `−3.7943e-8`、`−3.8550e-8`，均支持非零分支低于正常态；固定场优势／方法诊断约
+  `14.27`。这不是 N14 或无限链平衡位移重新优化。
+- 网格区间加倍后，非近简并点的最大位移变化为 `6.40e-6`；网格漂移小不表示
+  尺寸漂移也小。简并附近 argmin 可以切换，应比较整个近等能极小集合。
+- `T*` 及连续侧的 `h≈.001` 数值微极小只作为端点未分辨数据保存，不当作新的一级相界。
+
+### 图与可追溯数据
+
+图为研究草稿，留在本运行目录；未放入最终图目录，也未更改补充材料。
+
+- [自由能与位移](landscapes-draft.png)（另有同名 PDF）：N10/N12 完整热谱代入腔变分势；
+  空心点表示近简并极小集合，不强行选一个平衡位移。
+- [主截面相界锚点](main-slice-anchors-draft.png)：区分有限场等能锚点、无限链局部线和
+  热三临界候选；没有把三个一级侧点插值成已验收的连续全局相界。
+- [信号与数值分辨率](resolution-draft.png)：显示趋近候选点时信号减弱。
+- `inventory.csv`、`boundary-anchors.csv`、`equilibrium.csv`、`diagnostics.csv`、
+  `size-comparison.csv`、`crosscheck-summary.csv` 为从 JSON 自动导出的表。
+- `compute/` 保存两套网格、所有检出极小及每次 f(h) 评价；`crosscheck/` 保存完整 N14
+  扇区信息、NLCE 序列与四个 M 原始值；两者都有配置、状态与来源哈希。
+- `audit.json`、`crosscheck-audit.json` 核验提交、源码及输入。Windows 归档使用 CRLF，
+  审计只允许 Git 原始字节或其精确 CRLF 编码，不忽略其他差异。
+  本批结果 JSON 在 `.gitattributes` 中关闭自动换行转换，跨平台检出保留原始字节哈希。
+
+### 版本、资源与复现
+
+主扫描提交 `f1693452128d67bac4ec721325864b6db9503244`，耗时 `373.86 s`；
+独立复核提交 `07a54a50109c3c6428cf7fe38b25adf1cc92b50a`，耗时 `22.64 s`。
+均在用户 9700X／48GB 小主机上完成，Python 3.12.16、NumPy 2.5.3、8 BLAS 线程；
+确定性计算 `seed=null`。本批未采集峰值内存，不能把以往 N18 峰值当本批测量。
+归档哈希见各 `deployment.json`。本机与小主机各 80 项测试通过。
+
+执行前发现小主机 1 线程在已有基态 `eigh` 测试处以 `0xC0000005` 退出；
+改回 8 线程后全部测试通过，崩溃根因尚未定位。实际计算使用已验证配置。
+通过一次性任务计划程序启动，计算与 SSH 会话分离；收尾移除本轮两个任务定义，数据保留。
+实际任务时间、计算 PID 与清理状态见各 `task-audit.json`；主扫描 `deployment.json`
+中的初次 SSH 子进程 PID 属于未成功持续运行的启动尝试，不能替代实际任务 PID。
+
+在仓库根目录、使用对应环境执行（每次指定新的输出目录）：
+
+```powershell
+& 'D:\codex\quantum-optics-env\python.exe' code/src/ft_tc_main_slice.py --config code/configs/ft-tc-main-slice.json --output-dir results/runs/NEW-RUN/compute --code-version (git rev-parse HEAD)
+& 'D:\codex\quantum-optics-env\python.exe' code/src/ft_tc_main_slice_crosscheck.py --config code/configs/ft-tc-main-slice-crosscheck.json --input-dir results/runs/NEW-RUN/compute --output-dir results/runs/NEW-RUN/crosscheck --code-version (git rev-parse HEAD)
+& 'D:\codex\quantum-optics-env\python.exe' code/src/ft_tc_main_slice_report.py --run-dir results/runs/NEW-RUN/compute
+```
+
+绘图依赖见 `code/requirements-plot.txt`；结果导出要求两批均 complete。审计使用版本化
+源码和配置，因此运行前须提交相关改动。有限环 f_N 代入腔变分势是热力学极限的诊断，
+不意味着有限总系统已有真正相变。C04 证据等级不变。
 
 ## 第二批预注册：独立定点复核
 

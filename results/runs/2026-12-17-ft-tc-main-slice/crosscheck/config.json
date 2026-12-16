@@ -1,0 +1,35 @@
+{
+  "N": 14,
+  "nlce_orders": [
+    10,
+    11,
+    12
+  ],
+  "trotter_slices": [
+    12,
+    16,
+    18,
+    20
+  ],
+  "threads": 8,
+  "cases": [
+    {
+      "label": "T0p245",
+      "kind": "equality_minimum"
+    },
+    {
+      "label": "T0p25",
+      "kind": "equality_minimum"
+    },
+    {
+      "label": "T0p255",
+      "kind": "equality_minimum"
+    },
+    {
+      "label": "T0p265",
+      "kind": "positive_flank",
+      "offset": 2e-05
+    }
+  ],
+  "scope": "Fixed h from N12 refined minima; independent methods at those points, not N14/infinite-chain global re-optimization. Four distinct Trotter sizes provide two genuinely distinct fit windows."
+}

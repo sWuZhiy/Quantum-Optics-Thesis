@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "code_version": "f1693452128d67bac4ec721325864b6db9503244",
+  "source_sha256": {
+    "ft_tc_main_slice.py": "30ee87584977b88a32c504bc6a95091f4ed5266e71b3dc1041394c2bb3502563",
+    "ft_tc_translation_ed.py": "960229c2735e42841d74b9d6174ef9c990b844fe5aba18f49cb37e82074f51df",
+    "ft_tc_ed.py": "857656d69e7e87a7fb79301dfa001c1b230183d33ddcfaa926619678cc0921f0",
+    "ft_tc_normal_curvature.py": "2c1baf9e8fb34708585cbd3ec2d2738e5097e7ad8194c70d266c9b72b455f8f4"
+  },
+  "config_sha256": "642ccb4d916bd0d3de9ffa85891fa7d85e560967ed5cecfedb8c34b2bd2c3ce7",
+  "git_byte_representation": {
+    "code/src/ft_tc_main_slice.py": "CRLF",
+    "code/src/ft_tc_translation_ed.py": "CRLF",
+    "code/src/ft_tc_ed.py": "CRLF",
+    "code/src/ft_tc_normal_curvature.py": "CRLF",
+    "code/configs/ft-tc-main-slice.json": "CRLF"
+  },
+  "run_files_sha256": {
+    "config.json": "35080ba2f43af0129c8885ac4acc4acbeb2004a84148f647cfad88edac9f6ff8",
+    "deployment.json": "dc8539f58bc31556096a1c34282f7530939f2c6dbad17ddabc08fe16d8755f8e",
+    "launcher-result.json": "6f664d9d43e83116b9dc97d5eed41bca98fd7ebcc2099a28691022258895f857",
+    "pilot-gate.json": "416a37b1fd28d50813e7b2f1b57bb0bc21caeb760102e7c93e6b71357d65e85b",
+    "progress.json": "970587076af8c4ebf6e94dc3999b017a4c3792faf7660c408eb91572fd86128b",
+    "status.json": "8f1cce198477b44ccf11379009b672ee34562a1d16eb273aaadc2ac328c38416",
+    "T0p245-N10.json": "783220ff906c974b63cb6cc7cfd935cfabc624eca4eafd84b033cde5e8f8e906",
+    "T0p245-N12.json": "d1f719f7f61b2f934ab05b4fd520df1aff59d3fcb90c5b302ccdbbdd2639a002",
+    "T0p25-N10.json": "8f5ccc8434403366862e540b5179bd9e31cd011804acb6798e706652170656d8",
+    "T0p25-N12.json": "68b6c06889cae535880b42468c92f45a72ca7d4616bd56c11c3aada358db0f49",
+    "T0p255-N10.json": "1a17b5f2777fbb59e1e83220f70b359cb61b596f3689b9dab506189830eba7a1",
+    "T0p255-N12.json": "ab2cabd3320a51e7785cdc0cfddacd9db08765acb12cd3c114689ba8b90f7ae7",
+    "T0p26-N10.json": "358fc6277b4e95ee841ce03773417ebd065c8823771b19720259e57a98ef7be7",
+    "T0p26-N12.json": "60cbb418b24582be572169e61dc202723fde19c1b8df2a9a070d93630759bc34",
+    "T0p265-N10.json": "1295fb6fb5303ac3a04a3932269c6d37f8201b9105fe701a3ba42a7ba712e010",
+    "T0p265-N12.json": "1cf36d7818395af6c2b88ac18b0a7e47c12e63b50e4ad785968dc3e511bb3668",
+    "task-audit.json": "f70295505efadee83b01e42a16cb5b3215727d81f38640ce75e1d64423560c40",
+    "Tstar-N10.json": "955c816c6b4c12b90b6b80e9a1f19d0ed37047834011a27a2a2ee279eb27e255",
+    "Tstar-N12.json": "51cf36e7c260f3e827268d4fc4ecdcf0eebbc28d89c211bbb9eddd32a148ca55"
+  }
+}

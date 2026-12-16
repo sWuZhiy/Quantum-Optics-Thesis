@@ -1,0 +1,39 @@
+{
+  "script_sha256": "349a1c923be72b0bf704587f48d848a4c021d0a444d08e1467a431e0a78184fd",
+  "matplotlib": "3.11.2",
+  "old_inventory_source_sha256": "da3fe17fec89b7c0b87a8f872f965b9f09cf7e789fd53b95c3c3454317f4bf4d",
+  "input_hashes": {
+    "config.json": "35080ba2f43af0129c8885ac4acc4acbeb2004a84148f647cfad88edac9f6ff8",
+    "deployment.json": "dc8539f58bc31556096a1c34282f7530939f2c6dbad17ddabc08fe16d8755f8e",
+    "launcher-result.json": "6f664d9d43e83116b9dc97d5eed41bca98fd7ebcc2099a28691022258895f857",
+    "pilot-gate.json": "416a37b1fd28d50813e7b2f1b57bb0bc21caeb760102e7c93e6b71357d65e85b",
+    "progress.json": "970587076af8c4ebf6e94dc3999b017a4c3792faf7660c408eb91572fd86128b",
+    "status.json": "8f1cce198477b44ccf11379009b672ee34562a1d16eb273aaadc2ac328c38416",
+    "T0p245-N10.json": "783220ff906c974b63cb6cc7cfd935cfabc624eca4eafd84b033cde5e8f8e906",
+    "T0p245-N12.json": "d1f719f7f61b2f934ab05b4fd520df1aff59d3fcb90c5b302ccdbbdd2639a002",
+    "T0p25-N10.json": "8f5ccc8434403366862e540b5179bd9e31cd011804acb6798e706652170656d8",
+    "T0p25-N12.json": "68b6c06889cae535880b42468c92f45a72ca7d4616bd56c11c3aada358db0f49",
+    "T0p255-N10.json": "1a17b5f2777fbb59e1e83220f70b359cb61b596f3689b9dab506189830eba7a1",
+    "T0p255-N12.json": "ab2cabd3320a51e7785cdc0cfddacd9db08765acb12cd3c114689ba8b90f7ae7",
+    "T0p26-N10.json": "358fc6277b4e95ee841ce03773417ebd065c8823771b19720259e57a98ef7be7",
+    "T0p26-N12.json": "60cbb418b24582be572169e61dc202723fde19c1b8df2a9a070d93630759bc34",
+    "T0p265-N10.json": "1295fb6fb5303ac3a04a3932269c6d37f8201b9105fe701a3ba42a7ba712e010",
+    "T0p265-N12.json": "1cf36d7818395af6c2b88ac18b0a7e47c12e63b50e4ad785968dc3e511bb3668",
+    "task-audit.json": "f70295505efadee83b01e42a16cb5b3215727d81f38640ce75e1d64423560c40",
+    "Tstar-N10.json": "955c816c6b4c12b90b6b80e9a1f19d0ed37047834011a27a2a2ee279eb27e255",
+    "Tstar-N12.json": "51cf36e7c260f3e827268d4fc4ecdcf0eebbc28d89c211bbb9eddd32a148ca55"
+  },
+  "crosscheck_input_hashes": {
+    "config.json": "afbbc7d12c7363b2179891ed3aefd3e8bfa5753f71756b45c1886e4e008993c7",
+    "deployment.json": "e4d0f8726a8c58f08ad44588c03f9878a48bc5fc47e7e372a58d1d3b77175adc",
+    "launcher-result.json": "fc7e3cf73381e9aca0ff168aac85c0d3306822eba6f45a9df928cf1affe643e8",
+    "progress.json": "970587076af8c4ebf6e94dc3999b017a4c3792faf7660c408eb91572fd86128b",
+    "status.json": "540e8171c935f6aca05a2bc8a13113379769275b54720d5f96ee2c725a252e98",
+    "T0p245.json": "fc06a5eac8d23fcddd8b2f56d9330ee8fcb29cde66bb5614b80ec2d4bfd0a981",
+    "T0p25.json": "1f4e2ddffe336b7e4ab0d1763ff379689fe98a0fed7a8801648be3849d5bade6",
+    "T0p255.json": "0ded879bf5e1e745f4b13ce00077bf3615e29da7a673fb9ec87c4a4ea9291f44",
+    "T0p265.json": "ad83fecd514fd38fdf7f7a134b74c2121afba97e54803685f5262df3566b6b53",
+    "task-audit.json": "a0c65007e87c6f4862634c8bf0f147f5805bb291a59b3c6d440df172d61402e9"
+  },
+  "scope": "draft figures, numerical diagnostics only; C04 evidence grade unchanged"
+}
