@@ -81,3 +81,11 @@ P0 有限温试点可直接重跑：
 启动顺序：先完成 `manuscript/theory/model.md` 和 B1–B3 的解析基准，再实现 `model.py`、`ed.py` 及独立极限检查。通过后增加观测量和扫描入口；具体任务见[执行路线](../docs/roadmap.md)。不要用空模块或未执行的示例命令代表完成。
 
 程序输出写到 `results/runs/<日期>-<任务编号>-<短名称>/`。同一脚本接收配置文件，避免为每组参数复制一份程序。探索 notebook 要能从保存的输入重跑；成为论文依据的计算和绘图流程整理到 `src/`，不依赖 notebook 的隐藏执行状态。
+
+2026-12-17 主截面补算入口为 `src/ft_tc_main_slice.py` 与
+`configs/ft-tc-main-slice.json`；独立定点复核为 `src/ft_tc_main_slice_crosscheck.py`。
+两者都保存源码／配置哈希、状态与细化结果，细节和命令见
+[主截面运行记录](../results/runs/2026-12-17-ft-tc-main-slice/README.md)。
+`src/ft_tc_main_slice_report.py` 审计回传数据并绘图；仅绘图环境需要
+`python -m pip install -r code/requirements-plot.txt`，计算主机无需安装 Matplotlib。
+本机绘图库通过项目解释器安装，原 NumPy 与 BLAS 未替换。
