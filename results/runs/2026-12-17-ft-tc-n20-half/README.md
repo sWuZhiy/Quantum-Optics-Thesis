@@ -10,3 +10,5 @@
 - 远端目录：`D:\quantum-optics-setup\direct-n20-3626474\results\direct-n20-half`。
 - 实际计算状态以 Python 进程和运行输出共同确认；被保护终止时 `launcher-result.json`
   优先于 Python 来不及更新的 `status.json`。未有完整结果前不提升科学证据等级。
+
+监督任务：QuantumOptics-N20-Watch-6min，每 360 秒只读采样，写入远端 watch-latest.json / watch-history.jsonl；计算结束后退出，不重启计算。当前聊天无创建定时推送入口，后台记录与聊天通知须区分。
