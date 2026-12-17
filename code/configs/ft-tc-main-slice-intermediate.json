@@ -1,0 +1,30 @@
+{
+  "J": -0.2,
+  "Delta": 0.2,
+  "omega": 1.0,
+  "sizes": [10, 12],
+  "threads": 8,
+  "linear_intervals": 64,
+  "log_intervals": 24,
+  "h_floor": 0.001,
+  "small_h_max": 0.35,
+  "grid_levels": [1, 2],
+  "h_tolerance": 0.00001,
+  "energy_resolution_floor": 1e-11,
+  "grid_phi_tolerance": 0.00002,
+  "pilot_size_phi_tolerance": 0.003,
+  "max_evaluations_per_case": 2000,
+  "max_wall_seconds": 7200,
+  "g_offsets": [-0.0001, -0.00002, 0.0, 0.000005, 0.00002, 0.0001],
+  "pilot_case_count": 2,
+  "cases": [
+    {"label": "T0p2475", "T": 0.2475, "g_reference": 0.48928371609159754},
+    {"label": "T0p2525", "T": 0.2525, "g_reference": 0.48903162187830695}
+  ],
+  "reference_sources": [
+    "results/runs/2026-12-17-ft-tc-main-slice/compute/T0p245-N12.json",
+    "results/runs/2026-12-17-ft-tc-main-slice/compute/T0p25-N12.json",
+    "results/runs/2026-12-17-ft-tc-main-slice/compute/T0p255-N12.json"
+  ],
+  "reference_note": "g_reference is quadratic interpolation of three previous N12 equality anchors; it is only the center for offset probes, not an accepted boundary. Same finite-ring grid and limits as ft-tc-main-slice.json."
+}
