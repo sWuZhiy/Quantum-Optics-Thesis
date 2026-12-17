@@ -1,0 +1,26 @@
+{
+  "N": 14,
+  "nlce_orders": [
+    10,
+    11,
+    12
+  ],
+  "trotter_slices": [
+    12,
+    16,
+    18,
+    20
+  ],
+  "threads": 8,
+  "cases": [
+    {
+      "label": "T0p2475",
+      "kind": "equality_minimum"
+    },
+    {
+      "label": "T0p2525",
+      "kind": "equality_minimum"
+    }
+  ],
+  "scope": "Two preselected intermediate first-order anchors: fixed h from N12 refined minima; N14, NLCE, and four-M transfer check. Not global re-optimization for N14 or infinite chain."
+}

@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "pid": 34220,
+  "started_unix": 1797522521.207457,
+  "provenance": {
+    "code_version": "de39dc6",
+    "config_sha256": "ef6dbe4a28f3fa03099c440ab757cbf57c474fc7b216687da1bbd7d0058ed61f",
+    "source_sha256": {
+      "ft_tc_main_slice.py": "18f9554f1572088d3416905d8fa637fdde5b04dbfe6a57a174fbbcef9e07cac6",
+      "ft_tc_translation_ed.py": "dc3d0644eecf03442ddd261703019d785320a95781536b5eb2e512117946a5dc",
+      "ft_tc_ed.py": "2945e6bf2b1b12eb99dc7b109061ebb1051bf8dd92cbab2e1e705364869cbc54",
+      "ft_tc_normal_curvature.py": "1bb926f2f347e6230c736a211c832c61cfab37286705308cd303684424e262d7"
+    },
+    "seed": null,
+    "python": "3.12.13 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:26:47) [MSC v.1942 64 bit (AMD64)]",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "threads": 8
+  },
+  "completed_cases": [
+    {
+      "label": "T0p2475",
+      "N": 10
+    },
+    {
+      "label": "T0p2475",
+      "N": 12
+    },
+    {
+      "label": "T0p2525",
+      "N": 10
+    },
+    {
+      "label": "T0p2525",
+      "N": 12
+    }
+  ],
+  "finished_unix": 1797522839.7730644,
+  "exit_code": 0
+}

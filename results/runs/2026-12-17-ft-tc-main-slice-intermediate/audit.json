@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "scope": "fixed-field method diagnostics, not global infinite-chain phase boundary",
+  "compute_provenance": {
+    "status": "passed",
+    "code_version": "de39dc6",
+    "source_sha256": {
+      "ft_tc_main_slice.py": "18f9554f1572088d3416905d8fa637fdde5b04dbfe6a57a174fbbcef9e07cac6",
+      "ft_tc_translation_ed.py": "dc3d0644eecf03442ddd261703019d785320a95781536b5eb2e512117946a5dc",
+      "ft_tc_ed.py": "2945e6bf2b1b12eb99dc7b109061ebb1051bf8dd92cbab2e1e705364869cbc54",
+      "ft_tc_normal_curvature.py": "1bb926f2f347e6230c736a211c832c61cfab37286705308cd303684424e262d7"
+    },
+    "config_sha256": "ef6dbe4a28f3fa03099c440ab757cbf57c474fc7b216687da1bbd7d0058ed61f",
+    "git_byte_representation": {
+      "code/src/ft_tc_main_slice.py": "git_blob",
+      "code/src/ft_tc_translation_ed.py": "git_blob",
+      "code/src/ft_tc_ed.py": "git_blob",
+      "code/src/ft_tc_normal_curvature.py": "git_blob",
+      "code/configs/ft-tc-main-slice-intermediate.json": "git_blob"
+    }
+  },
+  "crosscheck_provenance": {
+    "status": "passed",
+    "code_version": "464a9c0",
+    "source_sha256": {
+      "ft_tc_main_slice_crosscheck.py": "af5a34be00a41c2656615eb1d88d3a8399e40e2e4f4017ca8752d4dec18493cd",
+      "ft_tc_main_slice.py": "18f9554f1572088d3416905d8fa637fdde5b04dbfe6a57a174fbbcef9e07cac6",
+      "ft_tc_global_stationary.py": "08a4a9e4e957629b0e1d508a5bb6e130e967d4f1c9c4cd22236231eef870878c",
+      "ft_tc_translation_ed.py": "dc3d0644eecf03442ddd261703019d785320a95781536b5eb2e512117946a5dc",
+      "ft_tc_ed.py": "2945e6bf2b1b12eb99dc7b109061ebb1051bf8dd92cbab2e1e705364869cbc54",
+      "ft_tc_nlce.py": "b575e60b7758895aa765bd46da3b779e4a0fe62f21b7cc324db8ce6035009efd",
+      "ft_tc_thermal_threshold.py": "9d82b444074d3641cba6606fc21f5d234ae23110e4ec5ded367d67327a5b854b",
+      "ft_tc_transfer.py": "91aa06c955a83e4c14a3bce4a28f2e8b3198269fdcd171553a439db938532a25",
+      "ft_tc_normal_curvature.py": "1bb926f2f347e6230c736a211c832c61cfab37286705308cd303684424e262d7"
+    },
+    "config_sha256": "6195c7ca3ecacfaf525e3c5af97247bdaee898b16b5e8e35ed671baf1c1bf84e",
+    "git_byte_representation": {
+      "code/src/ft_tc_main_slice_crosscheck.py": "git_blob",
+      "code/src/ft_tc_main_slice.py": "git_blob",
+      "code/src/ft_tc_global_stationary.py": "git_blob",
+      "code/src/ft_tc_translation_ed.py": "git_blob",
+      "code/src/ft_tc_ed.py": "git_blob",
+      "code/src/ft_tc_nlce.py": "git_blob",
+      "code/src/ft_tc_thermal_threshold.py": "git_blob",
+      "code/src/ft_tc_transfer.py": "git_blob",
+      "code/src/ft_tc_normal_curvature.py": "git_blob",
+      "code/configs/ft-tc-main-slice-intermediate-crosscheck.json": "git_blob"
+    }
+  },
+  "compute_files_sha256": {
+    "config.json": "f5ed098c8b0488489272c5ed68cb3cd612212d7d8cbb4f3c26dca026c3483b74",
+    "pilot-gate.json": "416a37b1fd28d50813e7b2f1b57bb0bc21caeb760102e7c93e6b71357d65e85b",
+    "progress.json": "970587076af8c4ebf6e94dc3999b017a4c3792faf7660c408eb91572fd86128b",
+    "status.json": "0afa575f451d5cbc56ce9538c48f4a90620b6eda511e2fc4c85a3d13fa7e3487",
+    "T0p2475-N10.json": "9a347be0ec22de7dfe139fa8b7a18531b5a4a68e8579e7ce5c19d4119e82a657",
+    "T0p2475-N12.json": "551ae8996daa552b99ca918531e45cb4b49e8620aac655eab0d078d6884ef732",
+    "T0p2525-N10.json": "1492db18eb0f293b0b1df46134a8e8fa64b2266b898c1f4732f436f37e84c0bb",
+    "T0p2525-N12.json": "04af538a5820d1595f2854d7e4b3694b050edda98fb4d7e89be3e5eee6f737b2"
+  },
+  "crosscheck_files_sha256": {
+    "config.json": "061057d580c37162dd37f1e3ff6ace357931d49b8810c76a75c1271718e09164",
+    "progress.json": "970587076af8c4ebf6e94dc3999b017a4c3792faf7660c408eb91572fd86128b",
+    "status.json": "17813c347ac93bfbac99339dbdc4a4860703ceea78ed7c111bb83cac2c97466b",
+    "T0p2475.json": "8116520c7276fbf3f07f9b44dec577de43161ac2d6f7d26560138a113f3e1cee",
+    "T0p2525.json": "822c26cb820b874963ba99d3c58336a21cd5f80855f2a8063aba63eeaa7a802d"
+  },
+  "rows": [
+    {
+      "T": 0.2475,
+      "g_local_infinite": 0.4893625325470922,
+      "g_equal_N10": 0.48928464933330695,
+      "g_equal_N12": 0.4892837957254851,
+      "g_equal_N14_fixed_h": 0.48928365694764836,
+      "g_equal_NLCE_fixed_h": 0.48928362707256956,
+      "g_equal_transfer_3_fixed_h": 0.48928361864404935,
+      "g_equal_transfer_4_fixed_h": 0.4892836045383481,
+      "h_N12": 0.21662215879372246,
+      "phi_jump_candidate_N12": 0.11068328886333041,
+      "N14_minus_N12": -1.387778367223369e-07,
+      "transfer_window_spread": 1.410570121818111e-08,
+      "diagnostic": 1.9118713695531753e-07,
+      "signal_lower_envelope": 7.873682160713935e-05,
+      "signal_over_diagnostic": 411.8311663694247,
+      "grid_g_change_N12": 3.108624468950438e-14,
+      "N12_evaluations": 401
+    },
+    {
+      "T": 0.2525,
+      "g_local_infinite": 0.4890504498548893,
+      "g_equal_N10": 0.4890328814306988,
+      "g_equal_N12": 0.48903154369874013,
+      "g_equal_N14_fixed_h": 0.4890313226416505,
+      "g_equal_NLCE_fixed_h": 0.48903127188840595,
+      "g_equal_transfer_3_fixed_h": 0.48903126884590215,
+      "g_equal_transfer_4_fixed_h": 0.4890312563706951,
+      "h_N12": 0.15245417353107416,
+      "phi_jump_candidate_N12": 0.07793677907666374,
+      "N14_minus_N12": -2.2105708963326975e-07,
+      "transfer_window_spread": 1.2475207034068347e-08,
+      "diagnostic": 2.87328045023294e-07,
+      "signal_lower_envelope": 1.890615614918989e-05,
+      "signal_over_diagnostic": 65.79989832756196,
+      "grid_g_change_N12": 4.385380947269368e-15,
+      "N12_evaluations": 372
+    }
+  ]
+}
