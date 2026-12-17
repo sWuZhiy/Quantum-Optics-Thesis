@@ -2,3 +2,4 @@
 # Keep this batch's provenance/input hashes valid across Windows/Linux checkouts.
 results/runs/2026-12-17-ft-tc-main-slice/**/*.json -text whitespace=cr-at-eol
 results/runs/2026-12-17-ft-tc-displacement/**/*.json -text whitespace=cr-at-eol
+results/runs/2026-12-17-ft-tc-n20-direct/**/*.json -text whitespace=cr-at-eol
