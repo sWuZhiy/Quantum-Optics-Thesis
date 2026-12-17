@@ -1,0 +1,11 @@
+{
+  "old_input_sha256": "41cb41b819911a6fd50717a4b65bdbe796fd867279448e0d25245b6e1eb3463d",
+  "N14_minus_N12_phi": 0.0008366259847186336,
+  "NLCE_minus_N14_phi": 0.00017202992949975383,
+  "NLCE_N14_relative_phi_difference": 0.011085498181828605,
+  "transfer_D": {
+    "extrap_last3": -2.483120731598512e-09,
+    "extrap_last4": -2.4919048336613775e-09
+  },
+  "scope": "Empirical convergence comparison; not a strict error bound or global reoptimization"
+}

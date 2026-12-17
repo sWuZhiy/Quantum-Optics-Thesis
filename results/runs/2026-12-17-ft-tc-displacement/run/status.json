@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "started_unix": 1797466028.820014,
+  "provenance": {
+    "code_version": "626622de307b9725dfb3e7779eaf70c70c57e4ff",
+    "config_sha256": "41366ec954e037172da25a1c0deb00ba1a1e25da7ccb3d5d51f63afec0dc0349",
+    "source_sha256": {
+      "ft_tc_displacement_refine.py": "baec0135c587f4bb7bbd6a27bda2a1b421aaf9cade1bc1cbccaacfea1593d208",
+      "ft_tc_main_slice.py": "30ee87584977b88a32c504bc6a95091f4ed5266e71b3dc1041394c2bb3502563",
+      "ft_tc_translation_ed.py": "960229c2735e42841d74b9d6174ef9c990b844fe5aba18f49cb37e82074f51df",
+      "ft_tc_ed.py": "857656d69e7e87a7fb79301dfa001c1b230183d33ddcfaa926619678cc0921f0",
+      "ft_tc_global_stationary.py": "f280f8442c2295542257e67bb00384ab61802dcfaf25bc15cff00137fd4256ff",
+      "ft_tc_normal_curvature.py": "2c1baf9e8fb34708585cbd3ec2d2738e5097e7ad8194c70d266c9b72b455f8f4",
+      "ft_tc_thermal_threshold.py": "81aa8f93755be48e4a68b6aefb879cd2e43892c86bedfec080610a1a8d1ab556",
+      "ft_tc_nlce.py": "ba54f7c0cc117b7c5ff2e4945de2cd3d6632843eeb10cf6b790a638e701db9f2",
+      "ft_tc_transfer.py": "cfaddcb43bcccd6f19290dfc0c47ce6aa9c5b0f5b0835ea8c772e109427a3d48"
+    },
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "seed": null
+  },
+  "exit_code": 0,
+  "finished_unix": 1797466197.4771445
+}

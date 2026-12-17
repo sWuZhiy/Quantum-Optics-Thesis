@@ -1,0 +1,36 @@
+{
+  "T": 0.265,
+  "J": -0.2,
+  "Delta": 0.2,
+  "omega": 1.0,
+  "g": 0.4885134025592946,
+  "h_bracket": [
+    0.008,
+    0.06
+  ],
+  "grids": [
+    9,
+    17
+  ],
+  "h_tolerances": [
+    1e-05,
+    2e-06
+  ],
+  "sizes": [
+    12,
+    14
+  ],
+  "nlce_orders": [
+    10,
+    11,
+    12
+  ],
+  "trotter_slices": [
+    12,
+    16,
+    18,
+    20
+  ],
+  "threads": 8,
+  "scope": "Local reoptimization of the previously found nonzero branch; not a new global scan."
+}
