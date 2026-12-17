@@ -95,7 +95,7 @@ def sector_matrix(J: float, Delta: float, h: float, N: int,
     local_index = {int(orbit): index for index, orbit in enumerate(selected)}
     real_sector = momentum == 0 or 2 * momentum == N
     dtype = float if real_sector else complex
-    matrix = np.zeros((selected.size, selected.size), dtype=dtype)
+    matrix = np.zeros((selected.size, selected.size), dtype=dtype, order="F")
     if energies is None:
         energies = _representative_energies(J, Delta, N)
     matrix[np.arange(selected.size), np.arange(selected.size)] = energies[selected]
@@ -117,13 +117,40 @@ def sector_matrix(J: float, Delta: float, h: float, N: int,
     return matrix
 
 
+def _blocked_hermiticity_residual(matrix, block: int = 256) -> float:
+    """max|A - A^H| computed in row blocks (no full-size temporary).
+
+    A direct ``matrix - matrix.conj().T`` needs another n^2 array; for the
+    N=20 complex momentum blocks that is 40.9 GiB on top of the matrix.
+    """
+    n = matrix.shape[0]
+    worst = 0.0
+    for start in range(0, n, block):
+        stop = min(start + block, n)
+        diff = matrix[start:stop] - matrix[:, start:stop].conj().T
+        worst = max(worst, float(np.max(np.abs(diff))))
+    return worst
+
+
+def _inplace_eigvalsh(matrix):
+    """Eigenvalues of a symmetric/Hermitian matrix via in-place LAPACK.
+
+    ``numpy.linalg.eigvalsh`` works on a copy (another 20.5-40.9 GiB for the
+    N=20 sectors).  SciPy passes the array straight to LAPACK when
+    ``overwrite_a=True`` and the array is Fortran-ordered (``sector_matrix``
+    allocates with ``order="F"``), so no n^2 copy is made.
+    """
+    from scipy.linalg import eigvalsh
+    return eigvalsh(matrix, overwrite_a=True, check_finite=False, driver="evd")
+
+
 def sector_eigenvalues(J: float, Delta: float, h: float, N: int,
                        momentum: int) -> np.ndarray:
     matrix = sector_matrix(J, Delta, h, N, momentum)
-    residual = float(np.max(np.abs(matrix - matrix.conj().T)))
+    residual = _blocked_hermiticity_residual(matrix)
     if residual > 1e-10:
         raise RuntimeError(f"non-Hermitian momentum block: residual={residual}")
-    return np.linalg.eigvalsh(matrix)
+    return _inplace_eigvalsh(matrix)
 
 
 def free_energy(T: float, J: float, Delta: float, h: float, N: int,
@@ -148,11 +175,11 @@ def free_energy(T: float, J: float, Delta: float, h: float, N: int,
         multiplicity = 1 if momentum == 0 or 2 * momentum == N else 2
         started = time.perf_counter()
         matrix = sector_matrix(J, Delta, h, N, momentum, energies)
-        residual = float(np.max(np.abs(matrix - matrix.conj().T)))
+        residual = _blocked_hermiticity_residual(matrix)
         if residual > 1e-10:
             raise RuntimeError(
                 f"non-Hermitian momentum block {momentum}: residual={residual}")
-        eigenvalues = np.linalg.eigvalsh(matrix)
+        eigenvalues = _inplace_eigvalsh(matrix)
         sector_log_partition = float(np.logaddexp.reduce(-eigenvalues / T))
         log_partition = float(np.logaddexp(
             log_partition, sector_log_partition + math.log(multiplicity)))

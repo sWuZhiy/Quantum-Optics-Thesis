@@ -52,6 +52,20 @@ class TranslationSectorTests(unittest.TestCase):
                     details["covered_dimension_with_conjugate_multiplicity"],
                     1 << N)
 
+    def test_sector_matrix_fortran_order_and_inplace_eigvalsh(self):
+        """The in-place LAPACK path must reproduce numpy.linalg.eigvalsh."""
+        from ft_tc_translation_ed import _inplace_eigvalsh, sector_matrix
+
+        N, J, Delta, h = 6, -0.2, 0.31, 0.27
+        for momentum in (0, 1):  # 0 is real, 1 is complex
+            with self.subTest(momentum=momentum):
+                matrix = sector_matrix(J, Delta, h, N, momentum)
+                self.assertTrue(matrix.flags.f_contiguous)
+                reference = np.linalg.eigvalsh(matrix.copy())
+                eigenvalues = _inplace_eigvalsh(matrix)
+                np.testing.assert_allclose(
+                    eigenvalues, reference, rtol=0.0, atol=1e-10)
+
 
 if __name__ == "__main__":
     unittest.main()
