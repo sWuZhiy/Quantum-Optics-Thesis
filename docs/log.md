@@ -128,3 +128,4 @@
 | 2026-12-18 | 讨论 NLCE、N18 与有限温相变判据的关系，登记 [P134、P135](viewpoints.md)。 | [核读方法原文](../literature/reading-list.md#nlce-方法来源2026-12-18)，结合[既有位移数据](../results/runs/2026-12-17-ft-tc-displacement-n18/README.md)解释尺寸效应，C04 等级不变。 | 按用户要求暂停，未启动全场扫描。 |
 | 2026-12-18 | 比较同轴零温研究、可积热链和混合场量子链的数值方法，登记 [P136、P137](viewpoints.md)。 | [原文核查](../literature/reading-list.md#有限温相界的方法对照2026-12-18)、[精度换算与选型](../manuscript/theory/numerics.md#有限温求解器的选择)，收窄 [C04](claims.md) 新颖性表述。未启动新扫描。 | 依[路线图](roadmap.md#8-下一批可验收工作)先验证主截面。 |
 | 2026-12-18 | 完成两个温度的空间无限链全场扫描、NLCE 交叉及 45 位十进制复核。 | [运行、图表与审计](../results/runs/2026-12-18-ft-tc-transfer-slice/README.md)，更新 [C04](claims.md)。89 项测试通过。 | 按[主截面计划](roadmap.md#8-下一批可验收工作)从两侧靠近 T*。 |
+| 2026-12-18 | 按六阶预测加密 T* 两侧截面，复核微小负值并比较一级侧跳跃。 | [数据、图表与审计](../results/runs/2026-12-18-ft-tc-transfer-near/README.md)，更新 [C04](claims.md)。90 项测试通过。 | 依[路线图](roadmap.md#8-下一批可验收工作)补齐首批温度锚点。 |
