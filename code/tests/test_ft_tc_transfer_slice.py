@@ -1,4 +1,5 @@
 import json
+from decimal import Decimal, localcontext
 import math
 from pathlib import Path
 import sys
@@ -7,6 +8,7 @@ import unittest
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE / "src"))
 import ft_tc_transfer_slice as ts
+import ft_tc_transfer_precision as prec
 
 
 class TransferSliceTests(unittest.TestCase):
@@ -77,3 +79,22 @@ class TransferSliceTests(unittest.TestCase):
         self.assertTrue(ts.diagnostics(self.cfg,values,0.,.001)["resolved"])
         self.assertFalse(ts.diagnostics(self.cfg,values,.11,.001)["resolved"])
         self.assertFalse(ts.diagnostics(self.cfg,dict(values,previous=.8),0.,.001)["resolved"])
+
+    def test_decimal_extrapolation(self):
+        with localcontext() as ctx:
+            ctx.prec = 45
+            data = {m: 1 + Decimal(2)/m**2 - Decimal(3)/m**4 for m in range(5,13)}
+            self.assertLess(abs(prec.intercept(data)-1), Decimal("1e-39"))
+
+    def test_decimal_transfer(self):
+        with localcontext() as ctx:
+            ctx.prec = 45
+            T,J,d,h = map(Decimal, ["0.265","-0.2","0.2","0.03"])
+            f0, _ = prec.decimal_f(T,J,d,Decimal(0),5)
+            x = (-J/T).exp()
+            a, b = x*(d/(2*T)).exp(), x*(-d/(2*T)).exp()
+            lam = (a+b+((a-b)**2+4/x**2).sqrt())/2
+            self.assertLess(abs(f0 + T*lam.ln()), Decimal("1e-37"))
+            f, _ = prec.decimal_f(T,J,d,h,5)
+            ref = ts.free_energy(.265,-.2,.2,.03,5)
+            self.assertAlmostEqual(float(f),ref["f"],places=14)
