@@ -1,0 +1,105 @@
+{
+  "parameters": {
+    "T": 0.265,
+    "J": -0.2,
+    "Delta": 0.2,
+    "omega": 1.0,
+    "g": 0.4885134025592946,
+    "h_bracket": [
+      0.008,
+      0.06
+    ],
+    "grids": [
+      9,
+      17
+    ],
+    "h_tolerances": [
+      1e-05,
+      2e-06
+    ],
+    "sizes": [
+      18
+    ],
+    "nlce_orders": [
+      10,
+      11,
+      12
+    ],
+    "trotter_slices": [
+      12,
+      16,
+      18,
+      20
+    ],
+    "threads": 8,
+    "scope": "Direct N18 local branch reoptimization requested by user (N20 deferred); no separate resource probe. Launch with runtime memory guard."
+  },
+  "provenance": {
+    "code_version": "9fffea048ee154b5b895789e56b53741fddab7b8",
+    "config_sha256": "10598855798c20952f19a2f8a7384f7a55e263789a8e413b8e2796087baf98f8",
+    "source_sha256": {
+      "ft_tc_displacement_refine.py": "757263b80cf0afdc96ca46d8ded6251d0556d0cbf2d2f6878f2f98b49b645074",
+      "ft_tc_main_slice.py": "18f9554f1572088d3416905d8fa637fdde5b04dbfe6a57a174fbbcef9e07cac6",
+      "ft_tc_translation_ed.py": "dc3d0644eecf03442ddd261703019d785320a95781536b5eb2e512117946a5dc",
+      "ft_tc_ed.py": "2945e6bf2b1b12eb99dc7b109061ebb1051bf8dd92cbab2e1e705364869cbc54",
+      "ft_tc_global_stationary.py": "08a4a9e4e957629b0e1d508a5bb6e130e967d4f1c9c4cd22236231eef870878c",
+      "ft_tc_normal_curvature.py": "1bb926f2f347e6230c736a211c832c61cfab37286705308cd303684424e262d7",
+      "ft_tc_thermal_threshold.py": "9d82b444074d3641cba6606fc21f5d234ae23110e4ec5ded367d67327a5b854b",
+      "ft_tc_nlce.py": "b575e60b7758895aa765bd46da3b779e4a0fe62f21b7cc324db8ce6035009efd",
+      "ft_tc_transfer.py": "91aa06c955a83e4c14a3bce4a28f2e8b3198269fdcd171553a439db938532a25"
+    },
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "seed": null
+  },
+  "rows": [
+    {
+      "method": "N18",
+      "h": 0.030292377483842954,
+      "phi": 0.01550232671465249,
+      "D": -2.473026283755786e-09,
+      "phi_grid_drift": 2.9044763383521965e-06,
+      "normal_offset_from_exact": -1.8156551817583022e-09
+    },
+    {
+      "method": "NLCE",
+      "h": 0.030323915018890993,
+      "phi": 0.015518466259075844,
+      "D": -2.4750765881265124e-09,
+      "phi_grid_drift": 7.426115408293646e-06,
+      "normal_offset_from_exact": -2.1547685857825627e-10
+    }
+  ],
+  "transfer": {
+    "rows": [
+      {
+        "M": 12,
+        "f_h": -0.3107091415374696,
+        "g_equal": 0.48687481050660736
+      },
+      {
+        "M": 16,
+        "f_h": -0.3107084328915238,
+        "g_equal": 0.48758791635138465
+      },
+      {
+        "M": 18,
+        "f_h": -0.31070824149693527,
+        "g_equal": 0.4877810535302434
+      },
+      {
+        "M": 20,
+        "f_h": -0.3107081045484224,
+        "g_equal": 0.48791938986614775
+      }
+    ],
+    "extrap_last3": 0.48851088405107623,
+    "extrap_last4": 0.48851087514185915,
+    "window_spread": 8.909217086294774e-09,
+    "h_fixed_at_NLCE_optimum": 0.030323915018890993,
+    "D_extrapolated": {
+      "extrap_last3": -2.483120731598512e-09,
+      "extrap_last4": -2.4919048336613775e-09
+    }
+  }
+}

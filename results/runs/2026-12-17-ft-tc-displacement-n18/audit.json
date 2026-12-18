@@ -1,0 +1,188 @@
+{
+  "parameters": {
+    "T": 0.265,
+    "J": -0.2,
+    "Delta": 0.2,
+    "omega": 1.0,
+    "g": 0.4885134025592946,
+    "h_bracket": [
+      0.008,
+      0.06
+    ],
+    "grids": [
+      9,
+      17
+    ],
+    "h_tolerances": [
+      1e-05,
+      2e-06
+    ],
+    "sizes": [
+      18
+    ],
+    "nlce_orders": [
+      10,
+      11,
+      12
+    ],
+    "trotter_slices": [
+      12,
+      16,
+      18,
+      20
+    ],
+    "threads": 8,
+    "scope": "Direct N18 local branch reoptimization requested by user (N20 deferred); no separate resource probe. Launch with runtime memory guard."
+  },
+  "source": {
+    "status": "passed",
+    "code_version": "9fffea048ee154b5b895789e56b53741fddab7b8",
+    "source_sha256": {
+      "ft_tc_displacement_refine.py": "757263b80cf0afdc96ca46d8ded6251d0556d0cbf2d2f6878f2f98b49b645074",
+      "ft_tc_main_slice.py": "18f9554f1572088d3416905d8fa637fdde5b04dbfe6a57a174fbbcef9e07cac6",
+      "ft_tc_translation_ed.py": "dc3d0644eecf03442ddd261703019d785320a95781536b5eb2e512117946a5dc",
+      "ft_tc_ed.py": "2945e6bf2b1b12eb99dc7b109061ebb1051bf8dd92cbab2e1e705364869cbc54",
+      "ft_tc_global_stationary.py": "08a4a9e4e957629b0e1d508a5bb6e130e967d4f1c9c4cd22236231eef870878c",
+      "ft_tc_normal_curvature.py": "1bb926f2f347e6230c736a211c832c61cfab37286705308cd303684424e262d7",
+      "ft_tc_thermal_threshold.py": "9d82b444074d3641cba6606fc21f5d234ae23110e4ec5ded367d67327a5b854b",
+      "ft_tc_nlce.py": "b575e60b7758895aa765bd46da3b779e4a0fe62f21b7cc324db8ce6035009efd",
+      "ft_tc_transfer.py": "91aa06c955a83e4c14a3bce4a28f2e8b3198269fdcd171553a439db938532a25"
+    },
+    "config_sha256": "10598855798c20952f19a2f8a7384f7a55e263789a8e413b8e2796087baf98f8",
+    "git_byte_representation": {
+      "code/src/ft_tc_displacement_refine.py": "git_blob",
+      "code/src/ft_tc_main_slice.py": "git_blob",
+      "code/src/ft_tc_translation_ed.py": "git_blob",
+      "code/src/ft_tc_ed.py": "git_blob",
+      "code/src/ft_tc_global_stationary.py": "git_blob",
+      "code/src/ft_tc_normal_curvature.py": "git_blob",
+      "code/src/ft_tc_thermal_threshold.py": "git_blob",
+      "code/src/ft_tc_nlce.py": "git_blob",
+      "code/src/ft_tc_transfer.py": "git_blob",
+      "code/configs/ft-tc-displacement-n18.json": "git_blob"
+    }
+  },
+  "remote_sha256": {
+    "config.json": "4ae79b301ec38d67a38665f4beebda7190a9979c427e225fe87a074584f134db",
+    "status.json": "762a0732d88ff3c8254bb6994f2a84805ffc0eca85acf4cc200e1559c6657206",
+    "summary.json": "a87c6f3b2f32955fbc5151dedaa8e049db2a3dbf56b7afb4fc156561e2c83c5f",
+    "N18.json": "760d5a3858a400b933b7f010573fcb91273e44d02be941371041be5b1c25e4f4",
+    "NLCE.json": "49542e4152285f51c5e981bc1d2e5d81dccd6accf252be3d7f10eb2d31643415",
+    "transfer.json": "b95ba1ea1d1c0e5b13926612912170908ac3a6fd54ced417a28ce74a61b0a9c7",
+    "launcher-result.json": "ac2e06501e6a4fdb26a0063c033063e7a3bf7084d0e6c7a8b560d9c8844c65a7",
+    "stdout.log": "0aad56db7fd3b1bfd26a34b695473fdff30e193fa06bb5ff1ac197e6c11d2cf1",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_seconds": 72696.41656589508,
+  "worker_exit_code": 0,
+  "launcher_exit_code": null,
+  "memory_stop": false,
+  "previous_summary_sha256": "2f9004837cfadd4854a40880b779f80d5fba39aff94c77351c27b755f706523a",
+  "NLCE_and_transfer_identical_to_previous": true,
+  "local_threshold": 0.4885084025592946,
+  "phi_quadratic_coefficient": -2.0470581721276915e-05,
+  "h_upper_bound": 0.9545813779202377,
+  "scope": "Fixed T, g and local h bracket. Mesh and method differences are empirical. Sextic estimates omit h^8 and higher orders.",
+  "raw_checks": {
+    "N18": {
+      "samples": 50,
+      "fine_best": {
+        "method": "N18",
+        "h": 0.030292377483842954,
+        "phi": 0.01550232671465249,
+        "D": -2.473026283755786e-09,
+        "phi_grid_drift": 2.9044763383521965e-06,
+        "normal_offset_from_exact": -1.8156551817583022e-09
+      },
+      "coarse_phi": 0.015505231190990842,
+      "lowest_saved_sample_h": 0.030298052986317763,
+      "lowest_saved_sample_phi": 0.015505231190990842,
+      "reported_D_minus_lowest_saved_D": 8.881784197001252e-16
+    },
+    "NLCE": {
+      "samples": 52,
+      "fine_best": {
+        "method": "NLCE",
+        "h": 0.030323915018890993,
+        "phi": 0.015518466259075844,
+        "D": -2.4750765881265124e-09,
+        "phi_grid_drift": 7.426115408293646e-06,
+        "normal_offset_from_exact": -2.1547685857825627e-10
+      },
+      "coarse_phi": 0.015525892374484138,
+      "lowest_saved_sample_h": 0.03032412986651539,
+      "lowest_saved_sample_phi": 0.015518576208784118,
+      "reported_D_minus_lowest_saved_D": 1.1407541578023483e-13
+    }
+  },
+  "common_h_positive_count": 36,
+  "common_h_D_sign_agreement": true,
+  "max_common_h_abs_D_diff": 8.125999872987677e-12,
+  "relative_to_NLCE": {
+    "N12": {
+      "phi": 0.06499713936797613,
+      "D": 0.23501673671097434
+    },
+    "N14": {
+      "phi": 0.01108549818182858,
+      "D": 0.041992785523032095
+    },
+    "N18": {
+      "phi": 0.0010400218780586279,
+      "D": 0.0008283801723801831
+    }
+  },
+  "transfer_D_window_difference": 8.784102062865724e-12,
+  "landau_check": {
+    "source_revision": "c4c94f75c02a16d2407863fd4d79ac74c4ea8a10",
+    "numpy": "2.5.3",
+    "seed": null,
+    "predictions": {
+      "N10": {
+        "a2": -0.2618963125398693,
+        "a4": 0.002877787263105809,
+        "a6": 0.035816978247940626,
+        "r": -1.4067910485970891e-06,
+        "g_minus_local": 1.3120406279765184e-06,
+        "phi_sextic": 0.007982700339973602,
+        "D_sextic": -1.7140612218635516e-10
+      },
+      "N12": {
+        "a2": -0.2618995916355811,
+        "a4": 0.002870356802374167,
+        "a6": 0.03583050861619744,
+        "r": -4.685886760391611e-06,
+        "g_minus_local": 4.3702411109403094e-06,
+        "phi_sextic": 0.01451213216371526,
+        "D_sextic": -1.8933866795065168e-09
+      },
+      "N14": {
+        "a2": -0.2619001515933475,
+        "a4": 0.002869145563109191,
+        "a6": 0.035833095294979064,
+        "r": -5.245844526824417e-06,
+        "g_minus_local": 4.892471760997719e-06,
+        "phi_sextic": 0.01534451390316514,
+        "D_sextic": -2.371132572448972e-09
+      },
+      "N18": {
+        "a2": -0.26190026352866225,
+        "a4": 0.002868916629782032,
+        "a6": 0.0358336735510825,
+        "r": -5.357779841563826e-06,
+        "g_minus_local": 4.996865240691761e-06,
+        "phi_sextic": 0.015505261523842242,
+        "D_sextic": -2.47301532922555e-09
+      },
+      "infinite": {
+        "a2": -0.2619002668898915,
+        "a4": 0.00286891046745981,
+        "a6": 0.035833694063501155,
+        "r": -5.36114107080321e-06,
+        "g_minus_local": 5.000000000254801e-06,
+        "phi_sextic": 0.015510059550498716,
+        "D_sextic": -2.4761069908196906e-09
+      }
+    }
+  }
+}

@@ -5,3 +5,5 @@ results/runs/2026-12-17-ft-tc-displacement/**/*.json -text whitespace=cr-at-eol
 results/runs/2026-12-17-ft-tc-n20-direct/**/*.json -text whitespace=cr-at-eol
 results/runs/2026-12-17-ft-tc-n20-half/**/*.json -text whitespace=cr-at-eol
 results/runs/2026-12-17-ft-tc-main-slice-intermediate/**/*.json -text whitespace=cr-at-eol
+results/runs/2026-12-17-ft-tc-displacement-n18/**/*.json -text whitespace=cr-at-eol
+results/runs/2026-12-17-ft-tc-displacement-n18/remote/stdout.log -text whitespace=cr-at-eol
