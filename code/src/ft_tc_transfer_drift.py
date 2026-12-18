@@ -17,7 +17,7 @@ from ft_tc_main_slice import sha256, write_json
 from ft_tc_nlce import open_total_free_energy
 from ft_tc_thermal_threshold import aitken_last_three
 
-J, DELTA, OMEGA = -0.2, 0.2, 1.0
+OMEGA_DEFAULT = 1.0
 
 
 def windows(F):
@@ -32,19 +32,22 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run", type=Path, required=True, help="transfer-close run dir")
     p.add_argument("--order", type=int, default=13)
+    p.add_argument("--omega", type=float, default=OMEGA_DEFAULT)
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
-    out = dict(parameters=dict(J=J, Delta=DELTA, omega=OMEGA, order=args.order),
+    OMEGA = args.omega
+    out = dict(parameters=dict(omega=OMEGA, order=args.order),
                source_sha256={n: sha256(Path(__file__).parent / n) for n in
                               ("ft_tc_transfer_drift.py", "ft_tc_nlce.py")},
                numpy=np.__version__, platform=platform.platform(), seed=None,
                sections=[])
     for fn in sorted(args.run.glob("T0.*.json")):
         v = json.loads(fn.read_text(encoding="utf-8"))
-        T, glocal, center = v["T"], v["g_local"], v["center"]
+        T, J, DELTA = v["transfer"]["params"]
+        glocal, center = v["g_local"], v["center"]
         n0 = v["normal_nlce"]
         F0 = list(n0["F"]) + [open_total_free_energy(T, J, DELTA, 0.0, args.order)]
-        sec = {"T": T, "g_local": glocal, "center": center,
+        sec = {"T": T, "J": J, "Delta": DELTA, "g_local": glocal, "center": center,
                "normal": windows(F0),
                "normal_old_windows": {"prev": n0["previous"], "last": n0["last"]},
                "fields": []}
