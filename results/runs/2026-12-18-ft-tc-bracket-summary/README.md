@@ -1,17 +1,17 @@
 # 六个 Δ 的热三临界线 bracket 汇总（2026-12-18）
 
 把**六个 Δ** 的 bracket 汇总为 `(T, Δ)` 热三临界线的数据表与图：
+[Δ=.15](../2026-12-18-ft-tc-transfer-bracket-D015/README.md)、
 [Δ=.2](../2026-12-18-ft-tc-transfer-bracket/README.md)、
 [Δ=.25](../2026-12-18-ft-tc-transfer-bracket-D025/README.md)、
 [Δ=.30](../2026-12-18-ft-tc-transfer-bracket-D030/README.md)、
 [Δ=.35](../2026-12-18-ft-tc-transfer-bracket-D035/README.md)、
-[Δ=.38](../2026-12-18-ft-tc-transfer-bracket-D038/README.md) 五组 bracket 汇总为
-`(T, Δ)` 热三临界线的数据表与图。固定 `J=-0.2, ω=1`。
+[Δ=.38](../2026-12-18-ft-tc-transfer-bracket-D038/README.md)。固定 `J=-0.2, ω=1`。
 
 生成脚本：`code/src/ft_tc_bracket_summary.py`（表）、`code/src/ft_tc_bracket_plot.py`
 （图）。数据：`summary.csv`、`summary.json`、`tricritical_line.png`。
 
-## 表：五个 Δ 的 bracket
+## 表：六个 Δ 的 bracket
 
 | Δ | T_upper（零场 a4 根） | 一级侧 T | 连续侧 T | 深度（一级侧） | 跳跃 φ | 最小 probe 比值 |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -23,13 +23,13 @@
 | .38 | .2025477 | .201548 | .202748 | 3.85e-8（49.9） | .018736 | 12.0 |
 
 - 每个 Δ 的零场 `T_upper`（`a4(T,Δ)=0`）都落在各自 bracket `[T_low, T_high]` 内。
-- 五条 bracket 的宽度 `5.0e-4–1.2e-3`；一级侧深度信号/诊断 `36–81`，最小 probe 比 `10.2–19.4`。
-- 所有五组的 `audit.json` 均为 `passed`、`grid_replay=[]`。
+- 六条 bracket 的宽度 `4.0e-4–1.2e-3`；一级侧深度信号/诊断 `36–81`（.15 为 64.1，L=15），最小 probe 比 `10.2–19.4`。
+- 所有六组的 `audit.json` 均为 `passed`、`grid_replay=[]`。
 - Δ=.15 的 resolved 来自额外阶数重算：连续侧 L=14（比值 15.5/31/73/147），一级侧 L=15（probe 16.9/13.8、depth 64.1）；详见 [Δ=.15 README](../2026-12-18-ft-tc-transfer-bracket-D015/README.md)。其余五 Δ 用 L=13 即 resolved。
 
 ![tricritical line](tricritical_line.png)
 
-图中实线为零场 `a4(T,Δ)=0` 的数值根，竖条为五组 bracket 区间（一级侧 ↔ 连续侧），
+图中实线为零场 `a4(T,Δ)=0` 的数值根，竖条为六组 bracket 区间（一级侧 ↔ 连续侧），
 圆点为零场 `T_upper`。
 
 ## 结论与边界
