@@ -247,7 +247,8 @@ def main():
              "sextic_infinite", "landau_paths", "thermal_threshold", "ed", "transfer"]
     meta = {"code_version": subprocess.check_output(["git", "rev-parse", "HEAD"],
                                                     cwd=root, text=True).strip(),
-            "config_sha256": sha256(args.config), "seed": None, "threads": 1,
+            "config_name": args.config.name, "config_sha256": sha256(args.config),
+            "seed": None, "threads": 1,
             "source_sha256": {p.name: sha256(p) for p in (src/f"ft_tc_{n}.py" for n in names)},
             "python": platform.python_version(), "numpy": np.__version__}
     status = {"provenance": meta, "config": cfg, "sha256": {}, "status": "running"}

@@ -85,17 +85,19 @@ def plot(out, cfg, cases, curves):
     colors = ["#246bad","#64748b","#c04820"]
     styles = ["-", "--","-"]
     titles = (["一级交叉", "连续起始"] if font else ["First-order crossing", "Continuous onset"])
-    for ax, data, curve, title, power, xmax, ymax in zip(
-            axs,cases,curves,titles,[7,9],[.215,.044],[5.,10.]):
+    settings = cfg.get("plot", {})
+    limits = settings.get("limits", [[7,.215,-2.6,5.],[9,.044,-3.6,10.]])
+    step = settings.get("offset", 5e-6)
+    for ax, data, curve, title, (power,xmax,ymin,ymax) in zip(
+            axs,cases,curves,titles,limits,strict=True):
         ax.set_title(f"T = {data['T']:.3f}     {title}",loc="left",fontsize=14,color="#102d48",pad=11)
         ax.grid(axis="y",color="#edf1f4")
         ax.axhline(0,color="#9aa7b3",lw=1)
-        ax.set(xlim=(0,xmax),ylim=(-ymax*.36,ymax))
-        if power == 7:
-            ax.set_ylim(-2.6,ymax)
+        ax.set(xlim=(0,xmax),ylim=(ymin,ymax))
+        ax.locator_params(axis="x", nbins=6)
         ax.set_xlabel(r"$h=4g\varphi$")
         ax.set_ylabel(r"$D_g(h)\ /\ 10^{-"+str(power)+r"}$")
-        for off,color,style in zip([-5e-6,0,5e-6],colors,styles):
+        for off,color,style in zip([-step,0,step],colors,styles):
             track = next(r for r in data["scans"]["fine"]["fixed_g"] if r["offset"]==off)
             g = track["g"]
             points = [(h,(cfg["omega"]*h*h/(16*g*g)+v)*10**power)
@@ -106,7 +108,9 @@ def plot(out, cfg, cases, curves):
                 ax.plot(p["h"],p["value"]*10**power,"o",mec="white",color=color,ms=8)
         ax.plot(0,0,"o",color="#233b51",ms=5,clip_on=False)
     handles = [Line2D([],[],color=c,lw=2.5,ls=s) for c,s in zip(colors,styles)]
-    fig.legend(handles,[r"$g_c-5\times10^{-6}$",r"$g_c$",r"$g_c+5\times10^{-6}$"],
+    mantissa, exponent = f"{step:g}".split("e") if "e" in f"{step:g}" else (str(step),"0")
+    label = rf"{mantissa}\times10^{{{int(exponent)}}}"
+    fig.legend(handles,[f"$g_c-{label}$",r"$g_c$",f"$g_c+{label}$"],
                frameon=False,ncol=3,loc="upper center",bbox_to_anchor=(.5,.98),fontsize=12)
     fig.text(.5,.029,("各温度使用各自的临界耦合估计。只展示小场区，纵轴量级不同。"
                       if font else "Small-field detail only. Each cut uses its own onset and vertical scale."),
@@ -125,7 +129,8 @@ def main():
     require(status["status"] == "complete", "incomplete run")
     for name,digest in status["sha256"].items():
         require(sha256(run/name)==digest,"hash mismatch "+name)
-    config_name = "ft-tc-transfer-slice.json"
+    config_name = status["provenance"].get("config_name","ft-tc-transfer-slice.json")
+    require(config_name == Path(config_name).name, "config must be a basename")
     verify_provenance(status["provenance"],root,config_name)
     cfg = status["config"]
     require(cfg==read(root/"code/configs"/config_name),"config mismatch")

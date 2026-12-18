@@ -1,0 +1,31 @@
+{
+  "J": -0.2, "Delta": 0.2, "omega": 1.0,
+  "cases": [
+    {"T": 0.255, "center": "onset",
+     "offsets": [-0.000002,-0.000001,-0.0000005,0,0.0000005,0.000001,0.000002],
+     "probes": [-0.0000005,0,0.0000005], "decimal_flanks": true},
+    {"T": 0.260, "center": "local",
+     "offsets": [-0.000008,-0.000002,-0.0000005,0,0.0000005,0.000002,0.000005,0.000008],
+     "probes": [0.0000005,0.000002,0.000005,0.000008]}
+  ],
+  "plot": {"offset": 5e-7, "limits": [[9,0.125,-8,15],[10,0.023,-0.95,2.4]]},
+  "windows": {
+    "main": {"M": [5,6,7,8,10,12,14], "degree": 5},
+    "short": {"M": [5,6,7,8,10,12], "degree": 4},
+    "large": {"M": [7,8,10,12,14,16,18], "degree": 5}
+  },
+  "perron_tol": 1e-12,
+  "linear_intervals": 96, "log_intervals": 48, "h_floor": 0.003, "small_h_max": 0.35,
+  "scans": [
+    {"name":"coarse","window":"main","level":1,"h_tol":0.00002},
+    {"name":"fine","window":"main","level":2,"h_tol":0.000005},
+    {"name":"alternative","window":"short","level":2,"h_tol":0.000005}
+  ],
+  "calibration_fields": [0.03,0.1875,0.5,1.4,1.92],
+  "calibration_abs_tol": [1e-11,1e-10,1e-8,1e-5,0.0001],
+  "normal_abs_tol": 1e-12,
+  "nlce_lengths": [8,9,10,11,12],
+  "extra_probe_h": [0.5],
+  "diagnostic_floor_D": 1e-12, "min_ratio": 10,
+  "max_fields_per_T": 1400, "max_wall_seconds": 2400
+}

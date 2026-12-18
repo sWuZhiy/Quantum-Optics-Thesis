@@ -80,6 +80,25 @@ class TransferSliceTests(unittest.TestCase):
         self.assertFalse(ts.diagnostics(self.cfg,values,.11,.001)["resolved"])
         self.assertFalse(ts.diagnostics(self.cfg,dict(values,previous=.8),0.,.001)["resolved"])
 
+    def test_precision_targets(self):
+        cfg = json.loads((BASE/"configs"/"ft-tc-transfer-near.json").read_text())
+        for case in cfg["cases"]:
+            self.assertTrue(set(case["probes"]).issubset(case["offsets"]))
+            for s in [-1, 1]:
+                self.assertIn(cfg["plot"]["offset"]*s, case["offsets"])
+        point = {"offset":0, "candidates":[{"h":0.,"value":0.}]}
+        fine = {"fixed_g":[point], "equal":{"best":{"h":.1}}}
+        data = {"scans":{"fine":fine}, "probes":[{"offset":.01,"h":.03},
+                {"offset":-.01,"h":.02},{"offset":.005,"unresolved":"missing branch"}]}
+        a,b = cfg["cases"]
+        self.assertEqual(prec.precision_fields(data,a,.004),
+                         [("coexistence",.1,0),("flank",.03,.01),("flank",.02,-.01)])
+        self.assertEqual(prec.precision_fields(data,b,.004),[("subfloor",.001,0),("floor",.004,0)])
+        point["candidates"].append({"h":.0001,"value":1e-14})
+        data["probes"].pop()
+        self.assertEqual(prec.precision_fields(data,b,.004),
+                         [("micro",.0001,0),("floor",.004,0),("nearest_positive",.03,.01)])
+
     def test_decimal_extrapolation(self):
         with localcontext() as ctx:
             ctx.prec = 45

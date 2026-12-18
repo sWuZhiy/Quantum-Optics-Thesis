@@ -86,6 +86,26 @@ def check(data, cfg, fields):
             "results": results}
 
 
+def precision_fields(data, case, floor):
+    """Select actual nonzero probe fields even when h=0 wins at g_local."""
+    scan = data["scans"]["fine"]
+    if case["center"] == "local":
+        critical = next(x for x in scan["fixed_g"] if x["offset"] == 0)
+        micro = [p for p in critical["candidates"] if 0 < p["h"] < floor]
+        point = min(micro, key=lambda p:p["value"]) if micro else None
+        fields = [("micro",point["h"],0) if point else ("subfloor",floor/4,0),
+                  ("floor",floor,0)]
+        probe = min((p for p in data["probes"] if p["offset"]>0),key=lambda p:p["offset"])
+        if "unresolved" not in probe:
+            fields.append(("nearest_positive",probe["h"],probe["offset"]))
+    else:
+        fields = [("coexistence",scan["equal"]["best"]["h"],0)]
+        if case.get("decimal_flanks"):
+            fields.extend(("flank",p["h"],p["offset"]) for p in data["probes"]
+                          if p["offset"] != 0 and "unresolved" not in p)
+    return fields
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
@@ -106,14 +126,7 @@ def main():
         ctx.prec = 45
         for case in cfg["cases"]:
             data = json.loads((args.run/f"T{case['T']:.6f}.json").read_text())
-            scan = data["scans"]["fine"]
-            if case["center"] == "local":
-                critical = next(x for x in scan["fixed_g"] if x["offset"] == 0)
-                fields = [("micro",critical["best"]["h"],0), ("floor",cfg["h_floor"],0)]
-                probe = data["probes"][0]
-                fields.append(("nearest_positive",probe["h"],probe["offset"]))
-            else:
-                fields = [("coexistence",scan["equal"]["best"]["h"],0)]
+            fields = precision_fields(data, case, cfg["h_floor"])
             rows.append(check(data,cfg,fields))
     here = Path(__file__).resolve()
     result = {"precision":45, "seed":None, "tol":"1e-20", "python":platform.python_version(),
