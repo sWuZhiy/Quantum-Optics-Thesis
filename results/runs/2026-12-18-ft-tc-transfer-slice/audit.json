@@ -1,0 +1,11 @@
+{
+  "source": "33adf35981ca78d4c495abc402b483db8daab905b5ff46441b3232aeaab7f9f6",
+  "input": "30bcd8302502a0ab71f0ae6d636989b6367d03fee025ae8727a5735522e02d27",
+  "precision": "9bdc77faa665ed5517af9feb6bc7ebea1e40549572227ffb390ab5b62f9363e7",
+  "main_field_counts": [
+    352,
+    381
+  ],
+  "status": "passed",
+  "figure": "3efa8e659ed35769178e50fa3de36f46bf96a86f11d6905888ce50beb8c9ad05"
+}

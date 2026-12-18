@@ -127,3 +127,4 @@
 | 2026-12-18 | 复核 N18 回传结果及局部位移精度，登记 P133。 | 远端文件比对、同场能差与六阶预测见[运行记录](../results/runs/2026-12-17-ft-tc-displacement-n18/README.md)。补入此前被忽略的原始回传文件，收窄 C04 中的位移表述，更新 [roadmap](roadmap.md#8-下一批可验收工作)。 | 在主截面的一级侧和连续侧分别做无限链全场比较。 |
 | 2026-12-18 | 讨论 NLCE、N18 与有限温相变判据的关系，登记 [P134、P135](viewpoints.md)。 | [核读方法原文](../literature/reading-list.md#nlce-方法来源2026-12-18)，结合[既有位移数据](../results/runs/2026-12-17-ft-tc-displacement-n18/README.md)解释尺寸效应，C04 等级不变。 | 按用户要求暂停，未启动全场扫描。 |
 | 2026-12-18 | 比较同轴零温研究、可积热链和混合场量子链的数值方法，登记 [P136、P137](viewpoints.md)。 | [原文核查](../literature/reading-list.md#有限温相界的方法对照2026-12-18)、[精度换算与选型](../manuscript/theory/numerics.md#有限温求解器的选择)，收窄 [C04](claims.md) 新颖性表述。未启动新扫描。 | 依[路线图](roadmap.md#8-下一批可验收工作)先验证主截面。 |
+| 2026-12-18 | 完成两个温度的空间无限链全场扫描、NLCE 交叉及 45 位十进制复核。 | [运行、图表与审计](../results/runs/2026-12-18-ft-tc-transfer-slice/README.md)，更新 [C04](claims.md)。89 项测试通过。 | 按[主截面计划](roadmap.md#8-下一批可验收工作)从两侧靠近 T*。 |

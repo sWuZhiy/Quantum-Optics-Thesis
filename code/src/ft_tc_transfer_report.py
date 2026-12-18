@@ -1,0 +1,163 @@
+"""Audit the recorded FT-TC transfer slice. No new diagonalization or search."""
+import argparse
+import csv
+import json
+import math
+from pathlib import Path
+
+from ft_tc_main_slice import sha256, write_json
+from ft_tc_main_slice_report import verify_provenance
+from ft_tc_transfer_slice import weights, g_equal, accelerate
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def require(flag, label):
+    if not flag:
+        raise ValueError(label)
+
+
+def audit_case(cfg, case, data):
+    raw = {(h,m): f for h,m,f,_,_ in data["transfer"]["rows"]}
+    fit = {name: weights(**window) for name,window in cfg["windows"].items()}
+    omega = cfg["omega"]
+    def df(h, name):
+        return math.fsum(w*(raw[h,m]-raw[0,m]) for m,w in fit[name].items())
+
+    require(data["T"] == case["T"], "temperature")
+    for spec in cfg["scans"]:
+        scan = data["scans"][spec["name"]]
+        e = scan["equal"]
+        require(e["grid"][0] == cfg["h_floor"] and
+                math.isclose(e["grid"][-1],8*data["g_local"]**2/omega), "onset bounds")
+        require(len(scan["fixed_g"]) == len(case["offsets"]), "offset count")
+        for i, rec in enumerate([e] + scan["fixed_g"]):
+            if i:
+                require(rec["offset"] == case["offsets"][i-1] and
+                        rec["g"] == data["center"] + rec["offset"], "coupling")
+                require(rec["grid"][0] == 0 and
+                        math.isclose(rec["grid"][-1],4*rec["g"]**2/omega), "D bounds")
+            require(len(rec["grid"]) == len(rec["values"]), "grid count")
+            pts = list(zip(rec["grid"], rec["values"]))
+            pts += [(p["h"],p["value"]) for p in rec["candidates"]]
+            for h,v in pts:
+                x = df(h, spec["window"])
+                y = (x + omega*h*h/(16*rec["g"]**2)) if i else g_equal(h,x,omega)
+                require(math.isclose(v,y,rel_tol=1e-11,abs_tol=1e-14), "raw objective mismatch")
+            require(rec["best"] in rec["candidates"] and
+                    rec["best"]["value"] <= min(v for _,v in pts)+cfg["diagnostic_floor_D"],
+                    "unreported lower sampled value")
+    normal = accelerate(data["normal_nlce"]["F"])
+    probes = data["probes"] + data["extra"]
+    if data["onset_check"]:
+        probes.append(data["onset_check"])
+    for probe in probes:
+        if "unresolved" in probe:
+            continue
+        nlce = accelerate(probe["nlce"]["F"])
+        for name in ("previous","last"):
+            require(nlce[name]-normal[name] == probe["df"][name], "NLCE subtraction")
+        for name in fit:
+            require(math.isclose(df(probe["h"], name),probe["df"][name],
+                                 rel_tol=1e-11,abs_tol=1e-14), "probe mismatch")
+    fields = sorted(set(h for h,m in raw if all((h,k) in raw for k in fit["main"])))
+    return [(h,df(h,"main")) for h in fields]
+
+
+def plot(out, cfg, cases, curves):
+    import matplotlib
+    matplotlib.use("Agg")
+    from matplotlib import pyplot as plt
+    from matplotlib import font_manager
+    from matplotlib.lines import Line2D
+
+    fonts = {f.name for f in font_manager.fontManager.ttflist}
+    font = next((s for s in ["Microsoft YaHei","Noto Sans CJK SC","SimHei"] if s in fonts),None)
+    if font:
+        plt.rcParams["font.family"] = [font, "DejaVu Sans"]
+    plt.rcParams.update({"axes.spines.top":False, "axes.spines.right":False,
+                         "axes.edgecolor":"#bcc7cf","xtick.color":"#3a4b60",
+                         "ytick.color":"#3a4b60","font.size":11})
+    fig, axs = plt.subplots(1,2,figsize=(11,4.7))
+    fig.subplots_adjust(left=.074, right=.978, top=.74, bottom=.19, wspace=.24)
+    colors = ["#246bad","#64748b","#c04820"]
+    styles = ["-", "--","-"]
+    titles = (["一级交叉", "连续起始"] if font else ["First-order crossing", "Continuous onset"])
+    for ax, data, curve, title, power, xmax, ymax in zip(
+            axs,cases,curves,titles,[7,9],[.215,.044],[5.,10.]):
+        ax.set_title(f"T = {data['T']:.3f}     {title}",loc="left",fontsize=14,color="#102d48",pad=11)
+        ax.grid(axis="y",color="#edf1f4")
+        ax.axhline(0,color="#9aa7b3",lw=1)
+        ax.set(xlim=(0,xmax),ylim=(-ymax*.36,ymax))
+        if power == 7:
+            ax.set_ylim(-2.6,ymax)
+        ax.set_xlabel(r"$h=4g\varphi$")
+        ax.set_ylabel(r"$D_g(h)\ /\ 10^{-"+str(power)+r"}$")
+        for off,color,style in zip([-5e-6,0,5e-6],colors,styles):
+            track = next(r for r in data["scans"]["fine"]["fixed_g"] if r["offset"]==off)
+            g = track["g"]
+            points = [(h,(cfg["omega"]*h*h/(16*g*g)+v)*10**power)
+                      for h,v in curve if h<xmax*1.25]
+            ax.plot(*zip(*points), color=color,ls=style,lw=2)
+            p = track["branch"]
+            if p:
+                ax.plot(p["h"],p["value"]*10**power,"o",mec="white",color=color,ms=8)
+        ax.plot(0,0,"o",color="#233b51",ms=5,clip_on=False)
+    handles = [Line2D([],[],color=c,lw=2.5,ls=s) for c,s in zip(colors,styles)]
+    fig.legend(handles,[r"$g_c-5\times10^{-6}$",r"$g_c$",r"$g_c+5\times10^{-6}$"],
+               frameon=False,ncol=3,loc="upper center",bbox_to_anchor=(.5,.98),fontsize=12)
+    fig.text(.5,.029,("各温度使用各自的临界耦合估计。只展示小场区，纵轴量级不同。"
+                      if font else "Small-field detail only. Each cut uses its own onset and vertical scale."),
+             ha="center",fontsize=10,color="#425266")
+    fig.savefig(out/"landscapes.png",dpi=160)
+    plt.close(fig)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", type=Path, required=True)
+    run = parser.parse_args().run
+    out = run.parent
+    root = Path(__file__).resolve().parents[2]
+    status = read(run/"status.json")
+    require(status["status"] == "complete", "incomplete run")
+    for name,digest in status["sha256"].items():
+        require(sha256(run/name)==digest,"hash mismatch "+name)
+    config_name = "ft-tc-transfer-slice.json"
+    verify_provenance(status["provenance"],root,config_name)
+    cfg = status["config"]
+    require(cfg==read(root/"code/configs"/config_name),"config mismatch")
+    precision = read(out/"precision.json")
+    require(precision["scan_status_sha256"] == sha256(run/"status.json"),"precision input")
+    verify_provenance({"code_version":precision["code_version"],
+                       "source_sha256":{"ft_tc_transfer_precision.py":precision["source_sha256"]},
+                       "config_sha256":status["provenance"]["config_sha256"]},root,config_name)
+    data = [read(run/f"T{case['T']:.6f}.json") for case in cfg["cases"]]
+    curves = [audit_case(cfg,c,d) for c,d in zip(cfg["cases"],data)]
+    audit = {"source":sha256(Path(__file__)), "input":sha256(run/"status.json"),
+             "precision":sha256(out/"precision.json"),"main_field_counts":[len(curve) for curve in curves]}
+    with (out/"branches.csv").open("w", encoding="utf8", newline="") as f:
+        output = csv.writer(f)
+        output.writerow(["T","g_local","g_reference","offset","g","h_max","branch_h",
+                         "branch_phi","branch_D","probe_resolution_D","probe_ratio",
+                         "lower_than_floor_min_D","probe_sign_resolved"])
+        for d in data:
+            probes = {p["offset"]:p["D"] for p in d["probes"] if "D" in p}
+            for rec in d["scans"]["fine"]["fixed_g"]:
+                branch = rec["branch"] or {}
+                diagnostic = probes.get(rec["offset"],{})
+                small = [p["value"] for p in rec["candidates"] if 0<p["h"]<cfg["h_floor"]]
+                output.writerow([d["T"],d["g_local"],d["center"],rec["offset"],rec["g"],rec["upper"],
+                                 branch.get("h"),branch.get("phi"),branch.get("value"),
+                                 diagnostic.get("resolution"),diagnostic.get("ratio"),
+                                 min(small,default=None),diagnostic.get("resolved")])
+    plot(out,cfg,data,curves)
+    audit.update(status="passed",figure=sha256(out/"landscapes.png"))
+    write_json(out/"audit.json",audit)
+    print(audit)
+
+
+if __name__=="__main__":
+    main()
