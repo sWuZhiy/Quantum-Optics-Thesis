@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import math
+from decimal import Decimal, localcontext
 from pathlib import Path
 
 from ft_tc_main_slice import sha256, write_json
@@ -30,7 +31,7 @@ def audit_case(cfg, case, data):
     for spec in cfg["scans"]:
         scan = data["scans"][spec["name"]]
         e = scan["equal"]
-        require(e["grid"][0] == cfg["h_floor"] and
+        require(e["grid"][0] == case.get("equality_floor",cfg["h_floor"]) and
                 math.isclose(e["grid"][-1],8*data["g_local"]**2/omega), "onset bounds")
         require(len(scan["fixed_g"]) == len(case["offsets"]), "offset count")
         for i, rec in enumerate([e] + scan["fixed_g"]):
@@ -85,12 +86,15 @@ def plot(out, cfg, cases, curves):
     colors = ["#246bad","#64748b","#c04820"]
     styles = ["-", "--","-"]
     titles = (["一级交叉", "连续起始"] if font else ["First-order crossing", "Continuous onset"])
+    if "sextic_fields" in cfg["cases"][1]:
+        titles[1] = "三临界候选" if font else "Tricritical candidate"
     settings = cfg.get("plot", {})
     limits = settings.get("limits", [[7,.215,-2.6,5.],[9,.044,-3.6,10.]])
     step = settings.get("offset", 5e-6)
     for ax, data, curve, title, (power,xmax,ymin,ymax) in zip(
             axs,cases,curves,titles,limits,strict=True):
-        ax.set_title(f"T = {data['T']:.3f}     {title}",loc="left",fontsize=14,color="#102d48",pad=11)
+        label_t = f"{data['T']:.7f}" if data["T"] != round(data["T"],3) else f"{data['T']:.3f}"
+        ax.set_title(f"T = {label_t}     {title}",loc="left",fontsize=14,color="#102d48",pad=11)
         ax.grid(axis="y",color="#edf1f4")
         ax.axhline(0,color="#9aa7b3",lw=1)
         ax.set(xlim=(0,xmax),ylim=(ymin,ymax))
@@ -119,6 +123,35 @@ def plot(out, cfg, cases, curves):
     plt.close(fig)
 
 
+def sextic_diagnostic(case, scan, precision):
+    """Test the predicted coefficient without subtracting a fitted polynomial."""
+    rows = [r for r in precision["results"] if r["label"] == "sextic"]
+    require([float(r["h"]) for r in rows] == case["sextic_fields"], "sextic field list")
+    require(float(precision["T"]) == scan["T"] and
+            float(precision["center"]) == scan["g_local"], "sextic center")
+    a6 = scan["coefficients"]["a6"]
+    require(a6 > 0, "nonpositive reference a6")
+    lo, hi = case["check_range"]
+    output = []
+    for row in rows:
+        h = float(row["h"])
+        require(h > 0 and float(row["offset"]) == 0, "invalid fixed-field probe")
+        with localcontext() as ctx:
+            ctx.prec = 45
+            scale = Decimal(row["h"])**6
+            ratio = {k:float(Decimal(v)/scale) for k,v in row["D"].items()}
+        require(set(ratio) == {"5-11","6-12","5-12"}, "missing precision window")
+        error = max(abs(v/a6-1) for v in ratio.values())
+        spread = (max(ratio.values())-min(ratio.values()))/a6
+        ok = (min(ratio.values()) > 0 and error <= case["relative_a6_tolerance"] and
+              spread <= case["relative_window_tolerance"])
+        output.append(dict(h=h, D_over_h6=ratio, max_relative_error=error,
+                           relative_spread=spread, in_range=lo<=h<=hi, passed=ok))
+    tested = [r for r in output if r["in_range"]]
+    require(len(tested)>=2, "missing test interval")
+    return dict(a6=a6, points=output, interval_passed=all(r["passed"] for r in tested))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
@@ -143,6 +176,9 @@ def main():
     curves = [audit_case(cfg,c,d) for c,d in zip(cfg["cases"],data)]
     audit = {"source":sha256(Path(__file__)), "input":sha256(run/"status.json"),
              "precision":sha256(out/"precision.json"),"main_field_counts":[len(curve) for curve in curves]}
+    for spec,scan,check in zip(cfg["cases"],data,precision["cases"],strict=True):
+        if "sextic_fields" in spec:
+            audit["sextic"] = sextic_diagnostic(spec,scan,check)
     with (out/"branches.csv").open("w", encoding="utf8", newline="") as f:
         output = csv.writer(f)
         output.writerow(["T","g_local","g_reference","offset","g","h_max","branch_h",

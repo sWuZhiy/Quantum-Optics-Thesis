@@ -90,6 +90,23 @@ def precision_fields(data, case, floor):
     """Select actual nonzero probe fields even when h=0 wins at g_local."""
     scan = data["scans"]["fine"]
     if case["center"] == "local":
+        if "sextic_fields" in case:
+            fields = [("sextic",h,0) for h in case["sextic_fields"]]
+            # Include the worst negative residual, if any, at each offset
+            # among the three searches. Don't interpret its sign in advance.
+            for off in case["offsets"]:
+                if off > 0:
+                    continue
+                candidates = [p for s in data["scans"].values() for r in s["fixed_g"]
+                              if r["offset"] == off for p in r["candidates"]
+                              if p["h"] > 0 and p["value"] < 0]
+                if candidates:
+                    p = min(candidates,key=lambda row:row["value"])
+                    fields.append(("residual",p["h"],off))
+            probe = min(data["probes"],key=lambda row:row["offset"])
+            if "unresolved" not in probe:
+                fields.append(("nearest_positive",probe["h"],probe["offset"]))
+            return fields
         critical = next(x for x in scan["fixed_g"] if x["offset"] == 0)
         micro = [p for p in critical["candidates"] if 0 < p["h"] < floor]
         point = min(micro, key=lambda p:p["value"]) if micro else None

@@ -118,11 +118,18 @@ def search(cfg, case, chain, glocal):
     for spec in cfg["scans"]:
         window, tol = spec["window"], spec["h_tol"]
         grid = field_grid(cfg, 8 * glocal**2 / omega, spec["level"])
+        # Near a sextic onset D is tiny. Dividing a noisy gain by h^2 can
+        # produce spurious equal-coupling minima. Keep the full grid for D.
+        eq_floor = case.get("equality_floor", floor)
+        extra = [eq_floor, *case.get("sextic_fields", [])]
+        if min(extra) <= 0 or max(extra) >= grid[-1] or eq_floor < floor:
+            raise ValueError("invalid additional field or equality floor")
+        grid = sorted(set(grid).union(extra))
 
         def equality(h):
             return g_equal(h, chain.delta_f(h, window), omega)
 
-        eq = sampled_minima(equality, [h for h in grid if h >= floor], tol)
+        eq = sampled_minima(equality, [h for h in grid if h >= eq_floor], tol)
         scans[spec["name"]] = {"grid": grid, "equal": eq,
                                "onset": min(glocal, eq["best"]["value"]), "fixed_g": []}
 

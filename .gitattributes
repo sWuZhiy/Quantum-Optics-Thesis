@@ -9,3 +9,4 @@ results/runs/2026-12-17-ft-tc-displacement-n18/**/*.json -text whitespace=cr-at-
 results/runs/2026-12-17-ft-tc-displacement-n18/remote/stdout.log -text whitespace=cr-at-eol
 results/runs/2026-12-18-ft-tc-transfer-slice/**/*.json -text whitespace=cr-at-eol
 results/runs/2026-12-18-ft-tc-transfer-near/**/*.json -text whitespace=cr-at-eol
+results/runs/2026-12-18-ft-tc-transfer-star/**/*.json -text whitespace=cr-at-eol
