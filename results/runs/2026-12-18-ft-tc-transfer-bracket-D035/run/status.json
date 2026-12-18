@@ -1,0 +1,195 @@
+{
+  "provenance": {
+    "code_version": "b5f833233e9402d624f0f710cb4d6f662e690639",
+    "config_name": "ft-tc-transfer-bracket-D035.json",
+    "config_sha256": "03a4c569abbb16a5344c5b50541415ff8884a83eaa37a350556e83a69903d35d",
+    "seed": null,
+    "threads": 1,
+    "source_sha256": {
+      "ft_tc_transfer_slice.py": "6626a1b34a29b368d07742e96aae3690be929b51cea7187cffa2abb581bd5c0f",
+      "ft_tc_main_slice.py": "30ee87584977b88a32c504bc6a95091f4ed5266e71b3dc1041394c2bb3502563",
+      "ft_tc_main_slice_report.py": "48cea4495ae064fbc9b36aa7e1cf608fca3912e94eadce6c146b5c7f5dcd5d5c",
+      "ft_tc_nlce.py": "ba54f7c0cc117b7c5ff2e4945de2cd3d6632843eeb10cf6b790a638e701db9f2",
+      "ft_tc_normal_curvature.py": "2c1baf9e8fb34708585cbd3ec2d2738e5097e7ad8194c70d266c9b72b455f8f4",
+      "ft_tc_sextic_infinite.py": "7262d83a533960de7a775c2c53ac79ffd507b755c3454d07b536820339dbd22f",
+      "ft_tc_landau_paths.py": "9c910c981881ffd87147325161b578ee325695da465950c8b0d55fac863d94f1",
+      "ft_tc_thermal_threshold.py": "81aa8f93755be48e4a68b6aefb879cd2e43892c86bedfec080610a1a8d1ab556",
+      "ft_tc_ed.py": "857656d69e7e87a7fb79301dfa001c1b230183d33ddcfaa926619678cc0921f0",
+      "ft_tc_transfer.py": "cfaddcb43bcccd6f19290dfc0c47ce6aa9c5b0f5b0835ea8c772e109427a3d48"
+    },
+    "python": "3.12.16",
+    "numpy": "2.5.3"
+  },
+  "config": {
+    "J": -0.2,
+    "Delta": 0.35,
+    "omega": 1.0,
+    "cases": [
+      {
+        "T": 0.226822,
+        "center": "onset",
+        "offsets": [
+          -1e-07,
+          -3e-08,
+          -1.5e-08,
+          -1e-08,
+          -5e-09,
+          0,
+          5e-09,
+          1e-08,
+          1.5e-08,
+          2e-08,
+          3e-08,
+          5e-08,
+          1e-07
+        ],
+        "probes": [
+          -1e-08,
+          0,
+          1e-08
+        ],
+        "decimal_flanks": true
+      },
+      {
+        "T": 0.227522,
+        "center": "local",
+        "offsets": [
+          -5e-07,
+          -2e-07,
+          -1e-07,
+          -5e-08,
+          0,
+          5e-08,
+          1e-07,
+          2e-07,
+          5e-07,
+          1e-06
+        ],
+        "probes": [
+          1e-07,
+          2e-07,
+          5e-07,
+          1e-06
+        ],
+        "check_residuals": true
+      }
+    ],
+    "plot": {
+      "offset": 1e-07,
+      "limits": [
+        [
+          11,
+          0.09,
+          -25,
+          25
+        ],
+        [
+          11,
+          0.05,
+          -12,
+          12
+        ]
+      ]
+    },
+    "windows": {
+      "main": {
+        "M": [
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          14
+        ],
+        "degree": 5
+      },
+      "short": {
+        "M": [
+          5,
+          6,
+          7,
+          8,
+          10,
+          12
+        ],
+        "degree": 4
+      },
+      "large": {
+        "M": [
+          7,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18
+        ],
+        "degree": 5
+      }
+    },
+    "perron_tol": 1e-12,
+    "linear_intervals": 96,
+    "log_intervals": 48,
+    "h_floor": 0.003,
+    "small_h_max": 0.35,
+    "scans": [
+      {
+        "name": "coarse",
+        "window": "main",
+        "level": 1,
+        "h_tol": 2e-05
+      },
+      {
+        "name": "fine",
+        "window": "main",
+        "level": 2,
+        "h_tol": 5e-06
+      },
+      {
+        "name": "alternative",
+        "window": "short",
+        "level": 2,
+        "h_tol": 5e-06
+      }
+    ],
+    "calibration_fields": [
+      0.03,
+      0.1875,
+      0.5,
+      1.4,
+      1.92
+    ],
+    "calibration_abs_tol": [
+      1e-11,
+      1e-10,
+      1e-08,
+      1e-05,
+      0.0001
+    ],
+    "normal_abs_tol": 1e-12,
+    "nlce_lengths": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "extra_probe_h": [
+      0.5
+    ],
+    "diagnostic_floor_D": 1e-12,
+    "min_ratio": 10,
+    "max_fields_per_T": 2500,
+    "max_wall_seconds": 3600
+  },
+  "sha256": {
+    "calibration.json": "9c3cec5928d4c4ca5a0958eeaded487a9fc60a2d41e390e14fea2857b5489848",
+    "T0.226822.json": "db5d3e9465ed148c2cffeacc5a7f9f720b049e7611d9152be9f7dbb50a4d5e27",
+    "T0.227522.json": "14a66dbd6db6554d548d7fbcea888e5dcbe99b94cd41830d60d2d77f0c762fd9"
+  },
+  "status": "complete",
+  "audit": "passed",
+  "elapsed_seconds": 358.39100000000326
+}
