@@ -69,6 +69,7 @@
 - 计算记录写入 `results/runs/`，包含代码版本、参数、随机种子和运行说明。
 - 探索性 notebook 放在 `code/notebooks/`；可重复使用的计算和绘图逻辑整理到 `code/src/`，
   关键数值实现配 `code/tests/` 测试。
+- 计算放置偏好：较大的计算尽量放到小主机 `qopt-worker`（Windows 11，`D:\quantum-optics-env`，经 Tailscale SSH；启动用任务计划程序 + 只读监督脚本，输出写 `D:\quantum-optics-setup\<run>\results\...` 并通过 `scp` 回传审计）；本机只做轻量分析、代码与文档编辑。
 - 本机项目解释器为 `D:\codex\quantum-optics-env\python.exe`。安装 Conda 依赖时用该环境的
   `--prefix`，并把该命令会话的 `CONDA_PKGS_DIRS` 设为 `D:\codex\quantum-optics-conda-pkgs`；
   不要误用 PATH 中另一套 Python，也不要把新环境建回 C 盘。
