@@ -11,3 +11,5 @@ results/runs/2026-12-18-ft-tc-transfer-slice/**/*.json -text whitespace=cr-at-eo
 results/runs/2026-12-18-ft-tc-transfer-near/**/*.json -text whitespace=cr-at-eol
 results/runs/2026-12-18-ft-tc-transfer-star/**/*.json -text whitespace=cr-at-eol
 results/runs/2026-12-18-ft-tc-transfer-close/**/*.json -text whitespace=cr-at-eol
+results/runs/2026-12-18-ft-tc-transfer-star/anchors.csv -text whitespace=cr-at-eol
+results/runs/2026-12-18-ft-tc-transfer-close/anchors.csv -text whitespace=cr-at-eol
