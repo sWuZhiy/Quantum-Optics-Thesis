@@ -460,6 +460,12 @@ Mendonça 是用户原始选题的重要来源，涉及 Ising/XXZ 和混合变�
 - Mendonça 等正文式 (1) 及 Ising/XXZ 相图；该文 Ising 区域还需和 [Hörmann 等的 Comment](https://arxiv.org/html/2511.08452) 对照。
 - Zhang 等有效模型式 (10)；Román-Roche 等主文式 (1)–(3) 与附录 A。两者平台不同，不能仅用统一的 $D$ 数值比较。
 
+## NLCE 方法来源（2026-12-18）
+
+[Tang、Khatami 与 Rigol，Comput. Phys. Commun. 184, 557–564 (2013)](https://doi.org/10.1016/j.cpc.2012.10.008)，[预印本第 2 页 §1.3 式 (5)–(6)](https://arxiv.org/pdf/1207.3366#page=2)。原文以配分函数的对数为可展开的广延量之一，给出按嵌入数求和、递归扣除子簇贡献的公式，并说明截断的限制。本文献的算例为 Heisenberg 模型。
+
+应用到本项目的一维最近邻自旋链，长为 $L$ 的开链有 $L-\ell+1$ 个长度为 $\ell$ 的子链。令 $F_L$ 为开链总自由能，$W_\ell$ 为连通权重，则 $F_L=\sum_{\ell=1}^L(L-\ell+1)W_\ell$，相邻长度相减得到 $F_L-F_{L-1}=\sum_{\ell=1}^L W_\ell$。这是项目针对一维几何的化简。[实际使用的簇阶与外推](../results/runs/2026-12-17-ft-tc-displacement/README.md)须在目标参数下另检验收敛。
+
 ## 无限链数值方法备查（2026-12-09）
 
 - [Tao Xiang，*Physical Review B* **56**, 5061（1997），DOI 10.1103/PhysRevB.56.5061](https://doi.org/10.1103/PhysRevB.56.5061)：已核对 APS 题名、摘要和方法定位。论文报告将转移矩阵 DMRG 用于一维量子系统的有限温热力学量，并以各向异性自旋 1/2 Heisenberg 链验证；这是本项目未来 TMRG 求无限链自由能的**方法先例**，不是本文模型已被求解的证据。正文公式、误差与实现细节尚待逐页核读。
