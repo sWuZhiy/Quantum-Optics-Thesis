@@ -90,8 +90,9 @@ def precision_fields(data, case, floor):
     """Select actual nonzero probe fields even when h=0 wins at g_local."""
     scan = data["scans"]["fine"]
     if case["center"] == "local":
-        if "sextic_fields" in case:
-            fields = [("sextic",h,0) for h in case["sextic_fields"]]
+        if "sextic_fields" in case or case.get("check_residuals"):
+            fields = ([("sextic",h,0) for h in case["sextic_fields"]]
+                      if "sextic_fields" in case else [("floor", floor, 0)])
             # Include the worst negative residual, if any, at each offset
             # among the three searches. Don't interpret its sign in advance.
             for off in case["offsets"]:

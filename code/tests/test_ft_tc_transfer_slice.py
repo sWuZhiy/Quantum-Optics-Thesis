@@ -9,7 +9,8 @@ BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE / "src"))
 import ft_tc_transfer_slice as ts
 import ft_tc_transfer_precision as prec
-from ft_tc_transfer_report import sextic_diagnostic
+from ft_tc_transfer_report import sextic_diagnostic, replay_minima
+from ft_tc_transfer_anchors import summarize_case
 
 
 class TransferSliceTests(unittest.TestCase):
@@ -123,6 +124,42 @@ class TransferSliceTests(unittest.TestCase):
         self.assertTrue(sextic_diagnostic(case,scan,check)["interval_passed"])
         rows[1]["D"]["5-11"] = "-1e-16"
         self.assertFalse(sextic_diagnostic(case,scan,check)["interval_passed"])
+
+    def test_summary_requires_measured_signs(self):
+        positive = {"offset":1e-6,"tracks":{"fine":{"phi":.01}},
+                    "D":{"values":{"main":-1e-9},"ratio":80.,"resolved":True}}
+        data = {"T":.26,"center":.5,"g_local":.5,
+                "coefficients":{"a4":.001,"a6":.03}, "probes":[positive],
+                "scans":{"fine":{"equal":{"best":{"value":.5001}}, "fixed_g":[
+                    {"offset":0.,"best":{"value":-1e-15}},
+                    {"offset":1e-6,"branch":{"value":-1e-9}}]}}}
+        case = {"center":"local","probes":[1e-6]}
+        row, probes = summarize_case(case,data,{},self.cfg)
+        self.assertEqual(row["type"],"continuous")
+        self.assertIsNone(row["jump_if_resolved"])
+        self.assertEqual(probes,[(1e-6,.01)])
+        data["scans"]["fine"]["fixed_g"][0]["best"]["value"]=-1e-7
+        with self.assertRaises(ValueError):
+            summarize_case(case,data,{},self.cfg)
+        data["scans"]["fine"]["fixed_g"][0]["best"]["value"]=0.
+        positive["D"]["resolved"]=False
+        with self.assertRaises(ValueError):
+            summarize_case(case,data,{},self.cfg)
+
+    def test_grid_replay(self):
+        def archive(value):
+            p = {"h":.012, "value":.488001, "kind":"endpoint"}
+            eq = {"grid":[.012,.01202,.1], "values":[.488001,value,.49],
+                  "best":p, "candidates":[p]}
+            return {"T":.257,"g_local":.488, "scans":{"fine":{
+                "equal":eq, "onset":.488, "fixed_g":[]}}}
+        data = archive(.4880009)
+        changes = replay_minima(data,1e-12)
+        self.assertEqual(changes[0]["after"]["kind"],"sample")
+        self.assertEqual(changes[0]["after"]["h"],.01202)
+        self.assertEqual(replay_minima(data,1e-12),[])
+        with self.assertRaises(ValueError):
+            replay_minima(archive(.48799),1e-12)
 
     def test_decimal_extrapolation(self):
         with localcontext() as ctx:

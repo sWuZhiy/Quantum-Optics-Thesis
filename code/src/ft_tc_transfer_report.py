@@ -8,7 +8,7 @@ from pathlib import Path
 
 from ft_tc_main_slice import sha256, write_json
 from ft_tc_main_slice_report import verify_provenance
-from ft_tc_transfer_slice import weights, g_equal, accelerate
+from ft_tc_transfer_slice import weights, g_equal, accelerate, retain_grid_minimum
 
 
 def read(path):
@@ -20,7 +20,31 @@ def require(flag, label):
         raise ValueError(label)
 
 
-def audit_case(cfg, case, data):
+def replay_minima(data, floor):
+    """Reconcile archived scans in memory only. Reject changes to the onset
+    or a resolved branch. No correction to the underlying samples is made.
+    """
+    changes = []
+    for name, scan in data["scans"].items():
+        for rec in [scan["equal"], *scan["fixed_g"]]:
+            require(rec["best"] in rec["candidates"] and
+                    rec["best"]["value"] == min(p["value"] for p in rec["candidates"]),
+                    "reported candidate mismatch")
+            change = retain_grid_minimum(rec)
+            if change:
+                if "offset" in rec:
+                    require(change["before"]["value"]-change["after"]["value"] <= floor,
+                            "grid changes a resolved D; repeat optimization")
+                changes.append(dict(change, T=data["T"], scan=name, offset=rec.get("offset")))
+        require(min(data["g_local"],scan["equal"]["best"]["value"]) == scan["onset"],
+                "grid changes onset; repeat the fixed-g search")
+    return changes
+
+
+def audit_case(cfg, case, data, corrections=None):
+    changes = replay_minima(data, cfg["diagnostic_floor_D"])
+    if corrections is not None:
+        corrections.extend(changes)
     raw = {(h,m): f for h,m,f,_,_ in data["transfer"]["rows"]}
     fit = {name: weights(**window) for name,window in cfg["windows"].items()}
     omega = cfg["omega"]
@@ -48,7 +72,7 @@ def audit_case(cfg, case, data):
                 y = (x + omega*h*h/(16*rec["g"]**2)) if i else g_equal(h,x,omega)
                 require(math.isclose(v,y,rel_tol=1e-11,abs_tol=1e-14), "raw objective mismatch")
             require(rec["best"] in rec["candidates"] and
-                    rec["best"]["value"] <= min(v for _,v in pts)+cfg["diagnostic_floor_D"],
+                    rec["best"]["value"] == min(v for _,v in pts),
                     "unreported lower sampled value")
     normal = accelerate(data["normal_nlce"]["F"])
     probes = data["probes"] + data["extra"]
@@ -108,7 +132,7 @@ def plot(out, cfg, cases, curves):
                       for h,v in curve if h<xmax*1.25]
             ax.plot(*zip(*points), color=color,ls=style,lw=2)
             p = track["branch"]
-            if p:
+            if p and (data["onset_check"] or abs(p["value"]) > cfg["diagnostic_floor_D"]):
                 ax.plot(p["h"],p["value"]*10**power,"o",mec="white",color=color,ms=8)
         ax.plot(0,0,"o",color="#233b51",ms=5,clip_on=False)
     handles = [Line2D([],[],color=c,lw=2.5,ls=s) for c,s in zip(colors,styles)]
@@ -173,9 +197,11 @@ def main():
                        "source_sha256":{"ft_tc_transfer_precision.py":precision["source_sha256"]},
                        "config_sha256":status["provenance"]["config_sha256"]},root,config_name)
     data = [read(run/f"T{case['T']:.6f}.json") for case in cfg["cases"]]
-    curves = [audit_case(cfg,c,d) for c,d in zip(cfg["cases"],data)]
+    corrections = []
+    curves = [audit_case(cfg,c,d,corrections) for c,d in zip(cfg["cases"],data)]
     audit = {"source":sha256(Path(__file__)), "input":sha256(run/"status.json"),
-             "precision":sha256(out/"precision.json"),"main_field_counts":[len(curve) for curve in curves]}
+             "precision":sha256(out/"precision.json"),"main_field_counts":[len(curve) for curve in curves],
+             "grid_replay":corrections, "replay_source":sha256(Path(__file__).with_name("ft_tc_transfer_slice.py"))}
     for spec,scan,check in zip(cfg["cases"],data,precision["cases"],strict=True):
         if "sextic_fields" in spec:
             audit["sextic"] = sextic_diagnostic(spec,scan,check)

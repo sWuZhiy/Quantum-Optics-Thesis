@@ -111,6 +111,24 @@ def nonzero(scan, floor):
                 and c["h"] >= floor), key=lambda c: c["value"], default=None)
 
 
+def retain_grid_minimum(record):
+    """Never discard a lower sampled value in a noisy refinement.
+
+    A grid observation is not an independently refined stationary point.
+    Keep all original candidates for comparison and branch diagnostics.
+    """
+    value,h = min(zip(record["values"],record["grid"],strict=True))
+    old = record["best"]
+    if value >= old["value"]:
+        return None
+    sample = {"h":h, "value":value, "kind":"sample"}
+    if "g" in record:
+        sample["phi"] = h/(4*record["g"])
+    record["candidates"].append(sample)
+    record["best"] = sample
+    return {"before":old, "after":sample}
+
+
 def search(cfg, case, chain, glocal):
     """Use a common set of g values for the independent field optimizations."""
     omega, floor = cfg["omega"], cfg["h_floor"]
@@ -130,6 +148,7 @@ def search(cfg, case, chain, glocal):
             return g_equal(h, chain.delta_f(h, window), omega)
 
         eq = sampled_minima(equality, [h for h in grid if h >= eq_floor], tol)
+        retain_grid_minimum(eq)
         scans[spec["name"]] = {"grid": grid, "equal": eq,
                                "onset": min(glocal, eq["best"]["value"]), "fixed_g": []}
 
@@ -149,6 +168,7 @@ def search(cfg, case, chain, glocal):
                 pt["phi"] = pt["h"]/(4*g)
             landscape.update(g=g, offset=offset, upper=upper,
                              branch=nonzero(landscape, floor))
+            retain_grid_minimum(landscape)
             scan["fixed_g"].append(landscape)
         print(f"T={case['T']} {spec['name']} fields={len(chain.cache)}", flush=True)
     return center, scans
