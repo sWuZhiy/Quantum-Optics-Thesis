@@ -105,13 +105,20 @@ def plot(out, cfg, cases, curves):
     plt.rcParams.update({"axes.spines.top":False, "axes.spines.right":False,
                          "axes.edgecolor":"#bcc7cf","xtick.color":"#3a4b60",
                          "ytick.color":"#3a4b60","font.size":11})
-    fig, axs = plt.subplots(1,2,figsize=(11,4.7))
+    nc = len(cases)
+    fig, axs = plt.subplots(1, nc, figsize=(5.5*nc, 4.7), squeeze=False)
+    axs = axs[0]
     fig.subplots_adjust(left=.074, right=.978, top=.74, bottom=.19, wspace=.24)
     colors = ["#246bad","#64748b","#c04820"]
     styles = ["-", "--","-"]
-    titles = (["一级交叉", "连续起始"] if font else ["First-order crossing", "Continuous onset"])
-    if "sextic_fields" in cfg["cases"][1]:
-        titles[1] = "三临界候选" if font else "Tricritical candidate"
+    titles = []
+    for spec in cfg["cases"]:
+        if "sextic_fields" in spec:
+            titles.append("三临界候选" if font else "Tricritical candidate")
+        elif spec.get("center") == "onset":
+            titles.append("一级交叉" if font else "First-order crossing")
+        else:
+            titles.append("连续起始" if font else "Continuous onset")
     settings = cfg.get("plot", {})
     limits = settings.get("limits", [[7,.215,-2.6,5.],[9,.044,-3.6,10.]])
     step = settings.get("offset", 5e-6)
