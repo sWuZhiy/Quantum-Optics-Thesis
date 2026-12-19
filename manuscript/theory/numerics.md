@@ -191,3 +191,18 @@ $$
 
 上述误差均为统计/诊断级；M=32 级的 Trotter 偏差（例如 Δ=.2 为 +3.1e-4）必须经
 `1/M²` 外推消除，不能把单一 M 值当作连续时间极限。
+
+### 误差类型与量级汇总（2026-12-19）
+
+| 误差来源 | 诊断量 | 代表量级 | 位置 |
+| --- | --- | --- | --- |
+| ED 有限尺寸 | `g_equal(N18)−g_equal(N16)` | 5.75e-11（Δ=.30）、7.16e-13（Δ=.38） | [N18 上支](../../results/runs/2026-12-15-ft-tc-upperbranch-n18/README.md) |
+| NLCE 簇阶截断 | Aitken 窗口差（L=13） | 1e-12（如 Δ=.2 bracket）–1e-8（Δ=.15，需 L=14/15） | 各 bracket README |
+| 转移 M 窗口 | 三组窗口差 | ~1e-12–1e-9（随 T,h） | `precision.json` / 各 slice |
+| 45 位十进制复核 | 残差与最近正侧 | ~1e-15–1e-16（相对） | `precision.json` |
+| 网格/优化分辨率 | 网格加倍位移漂移 | ≤1e-11 量级 | `branches.csv` |
+| QMC 统计+Trotter | 1/M² 外推误差 | ⟨Σσx⟩ 3e-5（Δ=.2）/4.5e-5（Δ=.3）；Δf 2.5e-7/格点 | [QMC 记录](../../results/runs/2026-12-19-ft-tc-qmc-cluster/README.md) |
+| 纯化 MPS | χ 收敛、1/L 外推 | Δf ~6e-6/格点（1.8%） | [MPS 记录](../../results/runs/2026-12-19-ft-tc-mps-pilot/README.md) |
+| 对照信号 | 深度 `g_local·a4²/(8a6|a2|)` | 1e-8–1e-4（bracket 设计 3–6e-8） | 各 bracket |
+
+除 45 位算术外，全部为**数值诊断级**（经验分辨率），不是严格误差界。

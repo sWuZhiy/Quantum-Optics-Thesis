@@ -72,8 +72,11 @@ def load_main_slice():
     """Coexistence displacement on the first-order side (Delta=.2)."""
     cases = [
         ("2026-12-18-ft-tc-transfer-star", "T0.245000.json"),
+        ("2026-12-19-ft-tc-transfer-extra", "T0.247500.json"),
         ("2026-12-18-ft-tc-transfer-slice", "T0.250000.json"),
+        ("2026-12-19-ft-tc-transfer-extra", "T0.252500.json"),
         ("2026-12-18-ft-tc-transfer-near", "T0.255000.json"),
+        ("2026-12-19-ft-tc-transfer-extra", "T0.256000.json"),
         ("2026-12-18-ft-tc-transfer-close", "T0.256500.json"),
         ("2026-12-19-ft-tc-transfer-bracket-020tight", "T0.257020.json"),
     ]
@@ -144,6 +147,7 @@ def fig_free_energy(plt):
     ax2.legend(frameon=False, fontsize=8.5, loc="upper right")
     save(fig, "ft-tc-free-energy-displacement", plt)
     return dict(inputs=[str(RUNS / "2026-12-18-ft-tc-transfer-slice" / "run" / "T0.250000.json"),
+                        str(RUNS / "2026-12-19-ft-tc-transfer-extra" / "run"),
                         str(RUNS / "2026-12-19-ft-tc-transfer-bracket-020tight" / "run" / "T0.257020.json"),
                         str(RUNS / "2026-12-17-ft-tc-main-slice" / "boundary-anchors.csv"),
                         str(RUNS / "2026-12-17-ft-tc-main-slice-intermediate" / "README.md")])
@@ -188,6 +192,7 @@ def fig_phase_diagram(plt):
     save(fig, "ft-tc-phase-diagram-delta02", plt)
     return dict(inputs=[str(RUNS / "2026-12-17-ft-tc-main-slice" / "boundary-anchors.csv"),
                         str(RUNS / "2026-12-17-ft-tc-main-slice-intermediate" / "README.md"),
+                        str(RUNS / "2026-12-19-ft-tc-transfer-extra" / "run"),
                         str(RUNS / "2026-12-19-ft-tc-transfer-bracket-020tight" / "run" / "T0.257020.json"),
                         str(RUNS / "2026-12-19-ft-tc-transfer-bracket-020tight" / "run" / "T0.257280.json")])
 

@@ -18,8 +18,9 @@
   按六阶预测塌缩到 `T*`。
 - **输入**：`results/runs/2026-12-18-ft-tc-transfer-slice/run/T0.250000.json`
   （左图 `scans.fine.fixed_g` 的 `grid/values/branch`，offset `−5e-6, 0, +5e-6`）；
-  右图 transfer 点为 `transfer-{star,slice,near,close,bracket}` 各 `T0.*.json` 中
-  `probes[offset=0].tracks.fine.phi`（`T=.245,.250,.255,.2565,.2570`）；空心圆为 N=12 ED
+  右图 transfer 点为 `transfer-{star,extra,slice,extra,near,extra,close,bracket-020tight}`
+  的运行 JSON 中 `probes[offset=0].tracks.fine.phi`
+  （`T=.245,.2475,.250,.2525,.255,.256,.2565,.25702`）；空心圆为 N=12 ED
   等能锚点（`2026-12-17-ft-tc-main-slice/boundary-anchors.csv` 与
   `2026-12-17-ft-tc-main-slice-intermediate/README.md`：`T=.245,.2475,.250,.2525,.255`，
   `φ=h/(4g_equal)`）；预测曲线为 `infinite_coefficients(T,−.2,.2)` 的
@@ -38,7 +39,8 @@
 - **输入**：`results/runs/2026-12-17-ft-tc-main-slice/boundary-anchors.csv` 与
   `2026-12-17-ft-tc-main-slice-intermediate/README.md`（N=12 等能锚点五个温度：
   `.245,.2475,.250,.2525,.255`）；`transfer-{star,slice,near,close,bracket}` 运行 JSON
-  （`center/g_local`：一级侧 `.245,.250,.255,.2565,.25702` 与连续侧 `.25728,.2575,.258,.260,.265`）；
+  （`center/g_local`：一级侧 8 个温度 `.245,.2475,.250,.2525,.255,.256,.2565,.25702`
+  与连续侧 `.25728,.2575,.258,.260,.265`）；
   `g_local(T)` 由 `ft_tc_normal_curvature.normal_curvature` 在 80 个温度点上解析计算。
   浅红/浅蓝底色仅按 `g>g_local(T)` 与 `g<g_local(T)` 区分并标为 “ordered branch”
   与 “normal locally stable”；一级交叉实际在标记的 `g_equal` 处（低于 `g_local`），
