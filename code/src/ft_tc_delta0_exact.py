@@ -65,18 +65,27 @@ def t_upper(T_lo=0.10, T_hi=0.25):
     return 0.5 * (lo + hi)
 
 
-def coexistence(T, h_guess):
+def coexistence(T, h_guess=None):
     """Solve D(h;g)=0 and dD/dh=0 at fixed T (Delta=0)."""
     from scipy.optimize import brentq
 
     f0 = f_exact(T, 0.0)
-    # For each h, D=0 gives g(h); stationarity is the root of dD/dh at that g:
+
     def slope(h):
         delta = f_exact(T, h) - f0
         g2 = OMEGA * h * h / (16.0 * (-delta))   # D=0 requires delta<0
         return OMEGA * h / (8.0 * g2) + df_dh(T, h)
 
-    h = brentq(slope, h_guess, 0.6, xtol=1e-12)
+    grid = np.concatenate([np.linspace(0.02, 0.2, 60), np.linspace(0.2, 1.2, 80)])
+    vals = [slope(float(h)) for h in grid]
+    root = None
+    for i in range(len(grid) - 1):
+        if vals[i] == 0.0 or vals[i] * vals[i + 1] < 0:
+            root = brentq(slope, float(grid[i]), float(grid[i + 1]), xtol=1e-12)
+            break
+    if root is None:
+        raise RuntimeError("no coexistence root at T=%g" % T)
+    h = root
     delta = f_exact(T, h) - f0
     g = math.sqrt(OMEGA * h * h / (16.0 * (-delta)))
     return dict(T=T, h=h, g_equal=g, phi=h / (4.0 * g), depth_below_g_local=None,
@@ -96,8 +105,8 @@ def main():
     out["T_upper_a4_root"] = Tu
     out["T_upper_coefficients"] = dict(a2=c[0], a4=c[1], a6=c[2], g_local=gl_tu)
     # exact first-order coexistence below T_upper
-    for T, hg in [(0.150, 0.10), (0.160, 0.08), (0.170, 0.05)]:
-        row = coexistence(T, hg)
+    for T in [0.06, 0.08, 0.10, 0.12, 0.14, 0.15, 0.16, 0.17]:
+        row = coexistence(T)
         cT = coefficients(T)
         gl = math.sqrt(-OMEGA / (16.0 * cT[0]))
         row["g_local"] = gl
