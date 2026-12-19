@@ -1,4 +1,4 @@
-"""Summarize the five-Delta bracket runs into a (T, Delta) tricritical-line table and plot."""
+"""Summarize the bracket runs into a (T, Delta) tricritical-line table and plot."""
 import csv
 import json
 from pathlib import Path
@@ -8,11 +8,21 @@ from ft_tc_sextic_infinite import infinite_coefficients
 
 J = -0.2
 RUNS = {
+    0.15: "results/runs/2026-12-18-ft-tc-transfer-bracket-D015/run",
     0.20: "results/runs/2026-12-18-ft-tc-transfer-bracket/run",
     0.25: "results/runs/2026-12-18-ft-tc-transfer-bracket-D025/run",
     0.30: "results/runs/2026-12-18-ft-tc-transfer-bracket-D030/run",
     0.35: "results/runs/2026-12-18-ft-tc-transfer-bracket-D035/run",
     0.38: "results/runs/2026-12-18-ft-tc-transfer-bracket-D038/run",
+    0.39: "results/runs/2026-12-19-ft-tc-transfer-bracket-D039/run",
+}
+# Delta=.15: the L=13 run is unresolved (NLCE window); recorded values come from
+# the L=14 (continuous side) / L=15 (first-order side) reruns in the D015 README.
+OVERRIDES = {
+    0.15: {"depth_first_order": 5.0933811668318896e-08,
+           "depth_ratio": 64.12556275121617,
+           "min_probe_ratio_low": 13.8,
+           "min_probe_ratio_high": 15.5},
 }
 OUT = Path("results/runs/2026-12-18-ft-tc-bracket-summary")
 
@@ -40,7 +50,13 @@ def main():
         data.sort(key=lambda v: v["T"])
         lo, hi = data
         oc = lo.get("onset_check")
-        rows.append({
+
+        def min_ratio(side):
+            vals = [p["D"]["ratio"] for p in side["probes"]
+                    if p["offset"] != 0 and "D" in p]
+            return min(vals) if vals else None
+
+        row = {
             "Delta": delta,
             "T_upper_zero_field": t_upper(delta),
             "T_low_first_order": lo["T"],
@@ -52,9 +68,11 @@ def main():
             "a4_low": lo["coefficients"]["a4"],
             "a4_high": hi["coefficients"]["a4"],
             "a6_low": lo["coefficients"]["a6"],
-            "min_probe_ratio_low": min(p["D"]["ratio"] for p in lo["probes"] if p["offset"] != 0),
-            "min_probe_ratio_high": min(p["D"]["ratio"] for p in hi["probes"] if p["offset"] != 0),
-        })
+            "min_probe_ratio_low": min_ratio(lo),
+            "min_probe_ratio_high": min_ratio(hi),
+        }
+        row.update(OVERRIDES.get(delta, {}))
+        rows.append(row)
     OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / "summary.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))

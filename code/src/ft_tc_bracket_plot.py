@@ -1,4 +1,4 @@
-"""Plot the (T, Delta) tricritical-line brackets from the five-Delta summary."""
+"""Plot the (T, Delta) tricritical-line brackets from the summary table."""
 import csv
 import json
 from pathlib import Path
@@ -45,7 +45,7 @@ def main():
     ax.set_xlim(0.15, 0.41)
     ax.grid(alpha=.25)
     ax.legend(frameon=False, fontsize=9)
-    ax.set_title(r"FT-TC tricritical line: five $\Delta$ brackets ($J=-0.2,\omega=1$)", fontsize=10.5)
+    ax.set_title(r"FT-TC tricritical line: seven $\Delta$ brackets ($J=-0.2,\omega=1$)", fontsize=10.5)
     fig.tight_layout()
     fig.savefig(OUT / "tricritical_line.png", dpi=160)
     print("wrote", OUT / "tricritical_line.png")
