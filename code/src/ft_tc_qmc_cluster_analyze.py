@@ -42,13 +42,23 @@ def main():
     def add(M, val, sem, source):
         per_M.setdefault(int(M), []).append((float(val), float(sem), source))
 
-    for name in ["anchor_L8_M16.json", "target_L8_M32.json", "anchor_L8_M64.json"]:
-        p = rd / name
-        if p.exists():
+    for p in sorted(rd.glob("*.json")):
+        if p.name in ("validate.json", "m_scan_L8.json", "analysis.json",
+                      "exact_2d_L8_M2.json"):
+            continue
+        if p.name.startswith("df_"):
+            continue
+        try:
             d = json.load(open(p))
-            e = d["estimator"]
-            par = d["parameters"]
-            add(par["M"], e["est_rb_mean"], e["est_rb_sem"], name)
+        except Exception:
+            continue
+        if not (isinstance(d, dict) and "parameters" in d and "estimator" in d):
+            continue
+        par = d["parameters"]
+        e = d["estimator"]
+        if (par.get("L") == 8 and abs(par.get("T", 0) - 0.2570) < 1e-12
+                and abs(par.get("h", 0) - 0.036075769009898784) < 1e-9):
+            add(par["M"], e["est_rb_mean"], e["est_rb_sem"], p.name)
     p = rd / "m_scan_L8.json"
     if p.exists():
         d = json.load(open(p))
@@ -74,13 +84,15 @@ def main():
     out = dict(rows=rows, ed_L8=ED_L8, ed_L10=ED_L10,
                transfer_L8=8 * TRANSFER_PER_SITE,
                comparisons={})
-    # raw target (production M=32)
-    tp = rd / "target_L8_M32.json"
-    if tp.exists():
-        e = json.load(open(tp))["estimator"]
-        out["target_M32"] = dict(est=e["est_mean"], est_sem=e["est_sem"],
-                                 est_rb=e["est_rb_mean"], est_rb_sem=e["est_rb_sem"],
-                                 z_rb_vs_ed=(e["est_rb_mean"] - ED_L8) / e["est_rb_sem"])
+    # raw target (production M=32): prefer the high-precision run
+    for nm in ("target_L8_M32_hi.json", "target_L8_M32.json"):
+        tp = rd / nm
+        if tp.exists():
+            e = json.load(open(tp))["estimator"]
+            out["target_M32"] = dict(run=nm, est=e["est_mean"], est_sem=e["est_sem"],
+                                     est_rb=e["est_rb_mean"], est_rb_sem=e["est_rb_sem"],
+                                     z_rb_vs_ed=(e["est_rb_mean"] - ED_L8) / e["est_rb_sem"])
+            break
     # 1/M^2 weighted linear fit (all combined M rows)
     A = np.vstack([np.ones_like(Ms), 1.0 / Ms ** 2]).T
     W = np.diag(1.0 / ss ** 2)
