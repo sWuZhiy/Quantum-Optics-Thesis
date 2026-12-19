@@ -18,9 +18,12 @@
   按六阶预测塌缩到 `T*`。
 - **输入**：`results/runs/2026-12-18-ft-tc-transfer-slice/run/T0.250000.json`
   （左图 `scans.fine.fixed_g` 的 `grid/values/branch`，offset `−5e-6, 0, +5e-6`）；
-  右图实测点为 `transfer-{star,slice,near,close,bracket}` 各 `T0.*.json` 中 `probes[offset=0].
-  tracks.fine.phi`（`T=.245,.250,.255,.2565,.2570`），预测曲线为 `infinite_coefficients(T,−.2,.2)`
-  的 `φ*=sqrt(−a4/(2a6))/(4 g_local)`。
+  右图 transfer 点为 `transfer-{star,slice,near,close,bracket}` 各 `T0.*.json` 中
+  `probes[offset=0].tracks.fine.phi`（`T=.245,.250,.255,.2565,.2570`）；空心圆为 N=12 ED
+  等能锚点（`2026-12-17-ft-tc-main-slice/boundary-anchors.csv` 与
+  `2026-12-17-ft-tc-main-slice-intermediate/README.md`：`T=.245,.2475,.250,.2525,.255`，
+  `φ=h/(4g_equal)`）；预测曲线为 `infinite_coefficients(T,−.2,.2)` 的
+  `φ*=sqrt(−a4/(2a6))/(4 g_local)`。
 - **模型与参数**：`Δ=.2` 主截面；左图 `T=.250`（一级侧，等能中心 `g=0.489156026`）。
 - **证据**：左图三条曲线对应 `g−g_ref=∓5e−6` 与 0，零点/极小点来自报告选出的 branch；
   右图实测与六阶预测对比（误差为数值诊断级，非严格界）。
@@ -30,9 +33,13 @@
 ## 2. `ft-tc-phase-diagram-delta02`（Δ=.2 主截面 (T,g) 锚点图）
 
 - **回答的问题**：主截面上正常态、有限位移一级交叉与连续起始的相对位置。
-- **输入**：`results/runs/2026-12-17-ft-tc-main-slice/boundary-anchors.csv`（N=12 等能锚点）；
-  `transfer-{star,slice,near,close,bracket}` 的运行 JSON（`center/g_local`）；`g_local(T)` 由
-  `ft_tc_normal_curvature.normal_curvature` 在 80 个温度点上解析计算。
+- **输入**：`results/runs/2026-12-17-ft-tc-main-slice/boundary-anchors.csv` 与
+  `2026-12-17-ft-tc-main-slice-intermediate/README.md`（N=12 等能锚点五个温度：
+  `.245,.2475,.250,.2525,.255`）；`transfer-{star,slice,near,close,bracket}` 运行 JSON
+  （`center/g_local`：一级侧 `.245,.250,.255,.2565,.25702` 与连续侧 `.25728,.2575,.258,.260,.265`）；
+  `g_local(T)` 由 `ft_tc_normal_curvature.normal_curvature` 在 80 个温度点上解析计算。
+  浅红/浅蓝底色仅按 `g>g_local(T)` 与 `g<g_local(T)` 区分（一级交叉实际在标记的
+  `g_equal` 处，低于 `g_local`）。
 - **模型与参数**：`J=−.2, Δ=.2, ω=1`；`T∈[.2445,.267]`。
 - **证据**：一级侧 `g_equal`（transfer）与 `N=12` 等能锚点（ED）相互一致（偏差 ≤~2e−7 量级，
   见各运行 README）；连续侧锚点为 `g_local`；`T*=(.2572636,.4888020)`。**图中只有锚点，

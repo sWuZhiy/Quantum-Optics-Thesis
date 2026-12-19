@@ -87,6 +87,23 @@ def load_main_slice():
     return np.array(T), np.array(g), np.array(phi)
 
 
+def load_ed_anchors():
+    """N=12 finite-ring equal-energy anchors (main-slice + intermediate runs)."""
+    rows = list(csv.DictReader(
+        (RUNS / "2026-12-17-ft-tc-main-slice" / "boundary-anchors.csv").open(encoding="utf-8")))
+    out = []
+    for r in rows:
+        if int(r["N"]) == 12 and float(r["T"]) < 0.257:
+            g = float(r["g_equal_grid_minimum"])
+            h = float(r["h_at_minimum"])
+            out.append((float(r["T"]), g, h / (4 * g)))
+    # results/runs/2026-12-17-ft-tc-main-slice-intermediate/README.md 结果表
+    out += [(0.2475, 0.489283795725485, 0.11068329),
+            (0.2525, 0.489031543698740, 0.07793678)]
+    out.sort()
+    return np.array(out)
+
+
 def fig_free_energy(plt):
     x = read_json(RUNS / "2026-12-18-ft-tc-transfer-slice" / "run" / "T0.250000.json")
     fg = x["scans"]["fine"]["fixed_g"]
@@ -115,25 +132,27 @@ def fig_free_energy(plt):
     pred = [phi_prediction(t) for t in tg]
     ax2.plot(tg, pred, "-", color="#16314b", lw=1.8,
              label=r"sixth-order prediction $\varphi_\ast(T)$")
-    ax2.plot(T, phi, "o", color="#c04820", mec="white", ms=7.5, label="measured coexistence jump")
+    ax2.plot(T, phi, "o", color="#c04820", mec="white", ms=7.5, label="transfer coexistence jump")
+    ed = load_ed_anchors()
+    ax2.plot(ed[:, 0], ed[:, 2], "o", mfc="none", mec="#1d4e78", ms=8.5, mew=1.4,
+             label=r"$N=12$ ED equal-energy anchors")
     ax2.axvline(T_STAR, color="0.45", ls="--", lw=1.0)
-    ax2.text(T_STAR - 0.0001, 0.118, r"$T^\ast$", ha="right", va="top", fontsize=10)
+    ax2.text(T_STAR - 0.00012, 0.075, r"$T^\ast$", ha="right", va="bottom", fontsize=10)
     ax2.set(xlabel=r"$T$", ylabel=r"equilibrium displacement $\varphi_{\rm eq}$",
             ylim=(0, 0.135), xlim=(0.2445, 0.2585))
     ax2.set_title(r"$\Delta=0.2$: coexistence displacement jump", fontsize=11, loc="left")
     ax2.legend(frameon=False, fontsize=8.5, loc="upper right")
     save(fig, "ft-tc-free-energy-displacement", plt)
-    return dict(inputs=[str(RUNS / "2026-12-18-ft-tc-transfer-slice" / "run" / "T0.250000.json")])
+    return dict(inputs=[str(RUNS / "2026-12-18-ft-tc-transfer-slice" / "run" / "T0.250000.json"),
+                        str(RUNS / "2026-12-17-ft-tc-main-slice" / "boundary-anchors.csv"),
+                        str(RUNS / "2026-12-17-ft-tc-main-slice-intermediate" / "README.md")])
 
 
 def fig_phase_diagram(plt):
     Ts = np.linspace(0.244, 0.267, 80)
     gl = np.array([normal_curvature(float(t), J, DELTA, OMEGA, 0)["g_local"] for t in Ts])
     Tf, gf, _ = load_main_slice()
-    # N=12 finite-ring equal-energy anchors from the main-slice run
-    anchors = list(csv.DictReader(
-        (RUNS / "2026-12-17-ft-tc-main-slice" / "boundary-anchors.csv").open(encoding="utf-8")))
-    a12 = [a for a in anchors if int(a["N"]) == 12 and float(a["T"]) < 0.257]
+    ed_anchors = load_ed_anchors()
     cont = []
     for d, f in [("2026-12-18-ft-tc-transfer-bracket", "T0.257500.json"),
                  ("2026-12-18-ft-tc-transfer-close", "T0.258000.json"),
@@ -144,28 +163,30 @@ def fig_phase_diagram(plt):
     cont = np.array(cont)
     fig, ax = plt.subplots(figsize=(7.4, 4.8))
     ax.plot(Ts, gl, "-", color="#16314b", lw=1.8, label=r"infinite-chain local threshold $g_{\rm local}(T)$")
-    ax.fill_between(Ts, gl, 0.4897, where=(Ts < T_STAR), color="#f3d9cf", alpha=.55, lw=0)
+    ax.fill_between(Ts, gl, 0.4897, color="#f3d9cf", alpha=.55, lw=0)
     ax.fill_between(Ts, 0.4883, gl, color="#e3eef6", alpha=.6, lw=0)
     ax.plot(Tf, gf, "o", color="#c04820", mec="white", ms=7.5,
             label=r"finite-displacement crossing $g_{\rm equal}$ (transfer)")
-    ax.plot([float(a["T"]) for a in a12], [float(a["g_equal_grid_minimum"]) for a in a12],
+    ax.plot(ed_anchors[:, 0], ed_anchors[:, 1],
             "x", color="#7a2e16", ms=7, mew=1.5, label=r"$N=12$ equal-energy anchors (ED)")
     ax.plot(cont[:, 0], cont[:, 1], "s", mfc="none", mec="#246bad", ms=8, mew=1.4,
             label=r"continuous-onset anchors (transfer)")
     ax.plot([T_STAR], [G_STAR], "*", color="#8a3d9a", ms=16, mec="white", mew=.8,
             label=r"thermal-tricritical candidate $(T^\ast,g^\ast)$")
-    ax.text(0.2475, 0.48905, "normal phase\n" + r"$\varphi=0$", fontsize=9.5, color="#23445c")
-    ax.text(0.2475, 0.48955, "first-order crossing\n" + r"($\varphi_{\rm eq}\neq0$)", fontsize=9.5, color="#7a2e16")
+    ax.text(0.2475, 0.48905, "normal state\n" + r"$\varphi=0$", fontsize=9.5, color="#23445c")
+    ax.text(0.2475, 0.48955, "ordered branch\n" + r"$\varphi_{\rm eq}\neq0$", fontsize=9.5, color="#7a2e16")
     ax.text(0.2612, 0.48840, "continuous\nonset", fontsize=9.5, color="#1d4e78")
     ax.set(xlabel=r"$T$", ylabel=r"coupling $g$", xlim=(0.2445, 0.267),
            ylim=(0.4883, 0.4897))
     ax.set_title(r"$\Delta=0.2$, $J=-0.2$, $\omega=1$: main-slice boundary anchors",
                  fontsize=11, loc="left")
     ax.legend(frameon=False, fontsize=7.6, loc="upper right")
-    ax.text(0.004, 0.02, "Anchors only; no interpolated boundary is claimed.",
+    ax.text(0.004, 0.02, "Anchors only (first-order crossing at marked $g_{\\rm equal}$); no interpolated boundary is claimed.",
             transform=ax.transAxes, fontsize=8, color="0.3")
     save(fig, "ft-tc-phase-diagram-delta02", plt)
-    return dict(inputs=[str(RUNS / "2026-12-17-ft-tc-main-slice" / "boundary-anchors.csv")])
+    return dict(inputs=[str(RUNS / "2026-12-17-ft-tc-main-slice" / "boundary-anchors.csv"),
+                        str(RUNS / "2026-12-17-ft-tc-main-slice-intermediate" / "README.md"),
+                        str(RUNS / "2026-12-19-ft-tc-transfer-bracket-020tight" / "run" / "T0.257020.json")])
 
 
 def fig_tricritical_line(plt):
