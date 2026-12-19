@@ -14,22 +14,27 @@ from pathlib import Path
 
 import numpy as np
 
-HSTAR = 0.036075769009898784
-DF_TRANSFER_TOTAL = -0.00034042636234187207 * 8.0   # per-site transfer (main window) x L=8
-DF_TRANSFER_PER_SITE = -0.00034042636234187207
+HSTAR_DEFAULT = 0.036075769009898784
+DF_TRANSFER_PER_SITE_DEFAULT = -0.00034042636234187207  # main-window transfer, Delta=.2
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-dir", default="results/runs/2026-12-19-ft-tc-qmc-cluster")
     ap.add_argument("--L", type=int, default=8)
+    ap.add_argument("--hstar", type=float, default=HSTAR_DEFAULT)
+    ap.add_argument("--prefix", default="df")
+    ap.add_argument("--transfer-per-site", type=float, default=DF_TRANSFER_PER_SITE_DEFAULT)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     rd = Path(a.run_dir)
+    HSTAR = a.hstar
+    DF_TRANSFER_PER_SITE = a.transfer_per_site
+    DF_TRANSFER_TOTAL = DF_TRANSFER_PER_SITE * a.L
     rows = []
     for k in range(1, 9):
-        f32 = rd / f"df_M32_k{k}.json"
-        f16 = rd / f"df_M16_k{k}.json"
+        f32 = rd / f"{a.prefix}_M32_k{k}.json"
+        f16 = rd / f"{a.prefix}_M16_k{k}.json"
         if not (f32.exists() and f16.exists()):
             raise FileNotFoundError(f"missing df node files for k={k}")
         e32 = json.load(open(f32))["estimator"]

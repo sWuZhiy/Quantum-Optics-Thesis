@@ -34,9 +34,17 @@ def wcombine(vals, sems):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-dir", default="results/runs/2026-12-19-ft-tc-qmc-cluster")
+    ap.add_argument("--T", type=float, default=0.2570)
+    ap.add_argument("--h", type=float, default=0.036075769009898784)
+    ap.add_argument("--Delta", type=float, default=0.2)
+    ap.add_argument("--L", type=int, default=8)
+    ap.add_argument("--ed-ref", type=float, default=None)
+    ap.add_argument("--transfer-ref-total", type=float, default=None)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     rd = Path(a.run_dir)
+    ED_L8 = a.ed_ref if a.ed_ref is not None else ed_sum_sigma_x(a.L, a.T, a.h, J=-0.2, Delta=a.Delta)
+    TR_L8 = a.transfer_ref_total if a.transfer_ref_total is not None else 8 * TRANSFER_PER_SITE
     per_M = {}
 
     def add(M, val, sem, source):
@@ -56,8 +64,9 @@ def main():
             continue
         par = d["parameters"]
         e = d["estimator"]
-        if (par.get("L") == 8 and abs(par.get("T", 0) - 0.2570) < 1e-12
-                and abs(par.get("h", 0) - 0.036075769009898784) < 1e-9):
+        if (par.get("L") == a.L and abs(par.get("T", 0) - a.T) < 1e-9
+                and abs(par.get("h", 0) - a.h) < 1e-9
+                and abs(par.get("Delta", 0.2) - a.Delta) < 1e-12):
             add(par["M"], e["est_rb_mean"], e["est_rb_sem"], p.name)
     p = rd / "m_scan_L8.json"
     if p.exists():
@@ -82,10 +91,10 @@ def main():
     ys = np.array([r["est_rb"] for r in rows])
     ss = np.array([r["est_rb_sem"] for r in rows])
     out = dict(rows=rows, ed_L8=ED_L8, ed_L10=ED_L10,
-               transfer_L8=8 * TRANSFER_PER_SITE,
-               comparisons={})
+               transfer_L8=TR_L8, comparisons={})
     # raw target (production M=32): prefer the high-precision run
-    for nm in ("target_L8_M32_hi.json", "target_L8_M32.json"):
+    prefixes = ("D03_", "") if abs(a.Delta - 0.2) > 1e-9 else ("",)
+    for nm in [pre + s for pre in prefixes for s in ("target_L8_M32_hi.json", "target_L8_M32.json")]:
         tp = rd / nm
         if tp.exists():
             e = json.load(open(tp))["estimator"]
@@ -106,7 +115,7 @@ def main():
         a_inf=a_inf, a_inf_sem=a_sem, c=c,
         chi2=chi2, dof=max(len(ys) - 2, 1),
         z_vs_ed=(a_inf - ED_L8) / a_sem,
-        z_vs_transfer=(a_inf - 8 * TRANSFER_PER_SITE) / a_sem,
+        z_vs_transfer=(a_inf - TR_L8) / a_sem,
     )
     # fit using only M>=32 rows
     sel = Ms >= 32
