@@ -75,7 +75,7 @@ def load_main_slice():
         ("2026-12-18-ft-tc-transfer-slice", "T0.250000.json"),
         ("2026-12-18-ft-tc-transfer-near", "T0.255000.json"),
         ("2026-12-18-ft-tc-transfer-close", "T0.256500.json"),
-        ("2026-12-18-ft-tc-transfer-bracket", "T0.257000.json"),
+        ("2026-12-19-ft-tc-transfer-bracket-020tight", "T0.257020.json"),
     ]
     T, g, phi = [], [], []
     for d, f in cases:
@@ -125,7 +125,7 @@ def fig_free_energy(plt):
     ax1.set(xlabel=r"$h=4g\varphi$", ylabel=r"$D_g(h)\ /\ 10^{-7}$")
     ax1.set_title(r"$T=0.250$, $\Delta=0.2$: free-energy differences", fontsize=11, loc="left")
     ax1.legend(title=r"$10^{6}(g-g_{\rm ref})$", fontsize=8.5, title_fontsize=8.5, frameon=False)
-    ax1.set_ylim(-3.2, 2.2)
+    ax1.set_ylim(-3.2, 3.35)
     ax1.set_xlim(0, 0.32)
 
     tg = np.linspace(0.245, T_STAR, 50)
@@ -144,6 +144,7 @@ def fig_free_energy(plt):
     ax2.legend(frameon=False, fontsize=8.5, loc="upper right")
     save(fig, "ft-tc-free-energy-displacement", plt)
     return dict(inputs=[str(RUNS / "2026-12-18-ft-tc-transfer-slice" / "run" / "T0.250000.json"),
+                        str(RUNS / "2026-12-19-ft-tc-transfer-bracket-020tight" / "run" / "T0.257020.json"),
                         str(RUNS / "2026-12-17-ft-tc-main-slice" / "boundary-anchors.csv"),
                         str(RUNS / "2026-12-17-ft-tc-main-slice-intermediate" / "README.md")])
 
@@ -154,7 +155,8 @@ def fig_phase_diagram(plt):
     Tf, gf, _ = load_main_slice()
     ed_anchors = load_ed_anchors()
     cont = []
-    for d, f in [("2026-12-18-ft-tc-transfer-bracket", "T0.257500.json"),
+    for d, f in [("2026-12-19-ft-tc-transfer-bracket-020tight", "T0.257280.json"),
+                 ("2026-12-18-ft-tc-transfer-bracket", "T0.257500.json"),
                  ("2026-12-18-ft-tc-transfer-close", "T0.258000.json"),
                  ("2026-12-18-ft-tc-transfer-near", "T0.260000.json"),
                  ("2026-12-18-ft-tc-transfer-slice", "T0.265000.json")]:
@@ -173,20 +175,21 @@ def fig_phase_diagram(plt):
             label=r"continuous-onset anchors (transfer)")
     ax.plot([T_STAR], [G_STAR], "*", color="#8a3d9a", ms=16, mec="white", mew=.8,
             label=r"thermal-tricritical candidate $(T^\ast,g^\ast)$")
-    ax.text(0.2475, 0.48905, "normal state\n" + r"$\varphi=0$", fontsize=9.5, color="#23445c")
-    ax.text(0.2475, 0.48955, "ordered branch\n" + r"$\varphi_{\rm eq}\neq0$", fontsize=9.5, color="#7a2e16")
+    ax.text(0.2475, 0.48905, "normal locally stable\n" + r"$\varphi=0,\ g<g_{\rm local}$", fontsize=9.0, color="#23445c")
+    ax.text(0.2475, 0.48955, "ordered branch\n" + r"$\varphi_{\rm eq}\neq0,\ g>g_{\rm local}$", fontsize=9.0, color="#7a2e16")
     ax.text(0.2612, 0.48840, "continuous\nonset", fontsize=9.5, color="#1d4e78")
     ax.set(xlabel=r"$T$", ylabel=r"coupling $g$", xlim=(0.2445, 0.267),
            ylim=(0.4883, 0.4897))
     ax.set_title(r"$\Delta=0.2$, $J=-0.2$, $\omega=1$: main-slice boundary anchors",
                  fontsize=11, loc="left")
     ax.legend(frameon=False, fontsize=7.6, loc="upper right")
-    ax.text(0.004, 0.02, "Anchors only (first-order crossing at marked $g_{\\rm equal}$); no interpolated boundary is claimed.",
+    ax.text(0.004, 0.02, "Anchors only. For $T<T^\\ast$, ordered is global for $g>g_{\\rm equal}$ (markers); $g_{\\rm local}$ is the normal-state spinodal. No interpolated boundary is claimed.",
             transform=ax.transAxes, fontsize=8, color="0.3")
     save(fig, "ft-tc-phase-diagram-delta02", plt)
     return dict(inputs=[str(RUNS / "2026-12-17-ft-tc-main-slice" / "boundary-anchors.csv"),
                         str(RUNS / "2026-12-17-ft-tc-main-slice-intermediate" / "README.md"),
-                        str(RUNS / "2026-12-19-ft-tc-transfer-bracket-020tight" / "run" / "T0.257020.json")])
+                        str(RUNS / "2026-12-19-ft-tc-transfer-bracket-020tight" / "run" / "T0.257020.json"),
+                        str(RUNS / "2026-12-19-ft-tc-transfer-bracket-020tight" / "run" / "T0.257280.json")])
 
 
 def fig_tricritical_line(plt):
