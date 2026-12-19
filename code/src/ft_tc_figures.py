@@ -176,7 +176,9 @@ def fig_tricritical_line(plt):
         lo, hi = 0.05, 0.35
         flo = infinite_coefficients(lo, J, delta)["a4"]
         fhi = infinite_coefficients(hi, J, delta)["a4"]
-        for _ in range(30):
+        if flo * fhi > 0:
+            return None
+        for _ in range(28):
             mid = 0.5 * (lo + hi)
             fm = infinite_coefficients(mid, J, delta)["a4"]
             if (fm > 0) == (fhi > 0):
@@ -185,9 +187,9 @@ def fig_tricritical_line(plt):
                 lo, flo = mid, fm
         return 0.5 * (lo + hi)
 
-    grid = [0.15 + i * (0.40 - 0.15) / 20 for i in range(21)]
+    grid = [0.0 + i * 0.395 / 22 for i in range(23)]
     curve = [t_upper(d) for d in grid]
-    fig, (ax, iax) = plt.subplots(1, 2, figsize=(9.8, 4.3),
+    fig, (ax, iax) = plt.subplots(1, 2, figsize=(10.2, 4.4),
                                   gridspec_kw=dict(width_ratios=[2.5, 1]), layout="constrained")
     ax.plot(grid, curve, "-", color="#16314b", lw=1.8,
             label=r"zero-field $a_4(T,\Delta)=0$ (upper branch)")
@@ -198,10 +200,10 @@ def fig_tricritical_line(plt):
         ax.plot(d, tu, "o", color="#bc7800", ms=6.5, mec="white", mew=1.1)
     ax.plot([], [], color="#b8452b", lw=4.2, label="bracket [first-order, continuous]")
     ax.plot([], [], "o", color="#bc7800", ms=6.5, label=r"$T_{\rm upper}$ from $a_4$")
-    ax.set(xlabel=r"$\Delta$", ylabel=r"$T$", xlim=(0.145, 0.405), ylim=(0.185, 0.262))
+    ax.set(xlabel=r"$\Delta$", ylabel=r"$T$", xlim=(-0.005, 0.405), ylim=(0.165, 0.265))
     ax.set_title(r"FT-TC tricritical line: seven $\Delta$ brackets ($J=-0.2,\ \omega=1$)",
                  fontsize=10.5)
-    ax.legend(frameon=False, fontsize=8.2, loc="lower left")
+    ax.legend(frameon=False, fontsize=7.8, loc="upper left")
     dl = [float(r["Delta"]) for r in rows]
     wd = [(float(r["bracket_width"])) * 1e4 for r in rows]
     iax.bar(dl, wd, width=0.012, color="#b8452b", alpha=.85)
@@ -224,14 +226,13 @@ def fig_convergence(plt):
                    N16=0.542204195544504, N18=0.542204195545220,
                    NLCE=0.542204195544864, signal=3.1583067e-06),
     }
-    # (b) QMC Trotter extrapolation (target point Delta=.2, T=.2570, h*)
-    ana = read_json(RUNS / "2026-12-19-ft-tc-qmc-cluster" / "analysis.json")
-    ex = read_json(RUNS / "2026-12-19-ft-tc-qmc-cluster" / "exact_trotter_L8.json")
-    rows = ana["rows"]
-    fit = ana["trotter_fit"]
-    # (c) independent Delta-f comparison (per site)
-    df = read_json(RUNS / "2026-12-19-ft-tc-qmc-cluster" / "df_analysis.json")
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(15.4, 4.4), layout="constrained")
+    ana2 = read_json(RUNS / "2026-12-19-ft-tc-qmc-cluster" / "analysis.json")
+    ex2 = read_json(RUNS / "2026-12-19-ft-tc-qmc-cluster" / "exact_trotter_L8.json")
+    df2 = read_json(RUNS / "2026-12-19-ft-tc-qmc-cluster" / "df_analysis.json")
+    ana3 = read_json(RUNS / "2026-12-19-ft-tc-qmc-D03" / "analysis.json")
+    df3 = read_json(RUNS / "2026-12-19-ft-tc-qmc-D03" / "df_analysis.json")
+    c1, c2 = "#1d4e78", "#c04820"
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(15.6, 4.5), layout="constrained")
     for d, color, marker in ((0.30, "#246bad", "o"), (0.38, "#c04820", "s")):
         s = seq[d]
         ns = [12, 14, 16]
@@ -247,58 +248,64 @@ def fig_convergence(plt):
     ax1.set_title("(a) upper-branch size convergence", fontsize=10.5, loc="left")
     ax1.legend(frameon=False, fontsize=7.3, loc="lower left")
 
-    x_ex = [1e3 / r["M"] ** 2 for r in ex["rows"]]
-    y_ex = [r["est"] for r in ex["rows"]]
-    x_q = [1e3 / r["M"] ** 2 for r in rows]
-    y_q = [r["est_rb"] for r in rows]
-    e_q = [r["est_rb_sem"] for r in rows]
-    ax2.errorbar(x_q, y_q, yerr=e_q, fmt="o", color="#1d4e78", ms=6, capsize=2.5,
-                 label="QMC, L=8 (M=16…96 combined)")
-    ax2.plot(x_ex, y_ex, "D", color="#bc7800", ms=6, label="exact finite-Trotter transfer (M=8,10,12)")
-    xx = np.linspace(0, 16.2, 50)
-    ax2.plot(xx, fit["a_inf"] + fit["c"] * xx * 1e-3, "-", color="#1d4e78", lw=1.4,
-             label=rf"$1/M^2$ fit: $a_\infty={fit['a_inf']:.5f}\pm{fit['a_inf_sem']:.5f}$")
-    ax2.axhspan(0.301949481 - 2e-6, 0.301949481 + 2e-6, color="0.4", alpha=.25, lw=0)
-    ax2.axhline(0.301949481, color="0.25", ls="--", lw=1.0, label="ED L=8 (exact quantum)")
-    ax2.axhline(0.301968579, color="#1d4e78", ls=":", lw=1.1, label="transfer matrix (infinite chain)")
-    ax2.set(xlabel=r"$10^{3}/M^{2}$", ylabel=r"$\langle\sum_i\sigma_i^x\rangle_{\rm rot}$",
-            xlim=(-0.3, 16.5))
-    ax2.set_title(r"(b) QMC Trotter extrapolation ($\Delta=.2$, $T=.2570$, $h^\ast$)",
-                  fontsize=10.5, loc="left")
-    ax2.legend(frameon=False, fontsize=7.0, loc="upper left")
-    for mm, r in zip([15.6, 11.0, 7.8], ex["rows"]):
-        ax2.annotate(f"M={r['M']}", (1e3 / r["M"] ** 2, r["est"]),
-                     textcoords="offset points", xytext=(0, 7), ha="center", fontsize=7.5,
-                     color="#8a5a00")
+    # (b) QMC Trotter extrapolation via the bias against the ED reference
+    for ana, col, mk, dlab in ((ana2, c1, "o", r"$\Delta=.2$"),
+                               (ana3, c2, "s", r"$\Delta=.3$")):
+        ed = ana["ed_L8"]
+        fit = ana["trotter_fit"]
+        xq = [1e3 / r["M"] ** 2 for r in ana["rows"]]
+        yq = [(r["est_rb"] - ed) * 1e4 for r in ana["rows"]]
+        eq = [r["est_rb_sem"] * 1e4 for r in ana["rows"]]
+        ax2.errorbar(xq, yq, yerr=eq, fmt=mk, color=col, ms=5.8, capsize=2.5,
+                     label=dlab + " QMC, $L=8$")
+        xx = np.linspace(0, 8.1, 50)
+        ax2.plot(xx, (fit["a_inf"] - ed) * 1e4 + fit["c"] * xx * 1e-3 * 1e4,
+                 "-", color=col, lw=1.4, label=dlab + r" $1/M^2$ fit")
+    x_ex = [1e3 / r["M"] ** 2 for r in ex2["rows"]]
+    y_ex = [(r["est"] - ana2["ed_L8"]) * 1e4 for r in ex2["rows"]]
+    ax2.plot(x_ex, y_ex, "D", color="#bc7800", ms=5.5,
+             label=r"$\Delta=.2$ exact Trotter (M=8,10,12)")
+    ax2.axhline(0, color="0.3", ls="--", lw=1.0)
+    ax2.set(xlabel=r"$10^{3}/M^{2}$", ylabel=r"$\langle\sum_i\sigma_i^x\rangle_{\rm rot}-{\rm ED}_{L=8}$ / $10^{-4}$",
+            xlim=(-0.3, 8.3), ylim=(-2.5, 24.5))
+    ax2.set_title(r"(b) QMC Trotter extrapolation, two $\Delta$", fontsize=10.5, loc="left")
+    ax2.legend(frameon=False, fontsize=7.0, loc="lower right")
+    ax2.text(0.03, 0.97,
+             f"$\\Delta=.2$: $a_\\infty=0.301958\\pm0.000030$\n"
+             f"$\\Delta=.3$: $a_\\infty=0.290304\\pm0.000045$",
+             transform=ax2.transAxes, va="top", ha="left", fontsize=7.4)
 
-    tf = df["transfer"]["per_site"]
-    items = [
-        ("transfer matrix\n(reference)", tf, 0.0, "#444444"),
-        ("QMC n=8\n(M extrap.)", df["df_n8_extrapolated"]["per_site"],
-         df["df_n8_extrapolated"]["sem_per_site"], "#1d4e78"),
-        ("QMC n=4\n(M extrap.)", df["df_n4_extrapolated"]["per_site"],
-         df["df_n4_extrapolated"]["sem_per_site"], "#4b86b4"),
-        ("QMC n=8\n(M=32 raw)", df["df_n8_M32_raw"]["per_site"],
-         df["df_n8_M32_raw"]["sem_per_site"], "#8fb8d8"),
-        ("MPS\n(L<=32, 1/L)", -3.34e-4, 0.06e-4, "#bc7800"),
-    ]
-    xs = np.arange(len(items))
-    ax3.axhline(tf * 1e4, color="#444444", ls="--", lw=1.0)
-    for i, (lab, val, sem, col) in enumerate(items):
-        ax3.errorbar([i], [val * 1e4], yerr=[sem * 1e4], fmt="o", color=col, ms=6.5,
-                     capsize=3)
-    ax3.set_xticks(xs)
-    ax3.set_xticklabels([it[0] for it in items], fontsize=7.4)
-    ax3.set_ylabel(r"$\Delta f$ per site $\ / \ 10^{-4}$")
-    ax3.set_ylim(-3.47, -3.26)
-    ax3.set_title(r"(c) independent $\Delta f(h^\ast)$ ($\Delta=.2$, $T=.2570$)",
-                  fontsize=10.5, loc="left")
+    # (c) deviation of the independent Delta-f from the transfer value
+    def devs(dfd):
+        tf = dfd["transfer"]["per_site"]
+        return {k: ((dfd[f"df_{v}"]["per_site"] - tf) * 1e4,
+                    dfd[f"df_{v}"]["sem_per_site"] * 1e4)
+                for k, v in (("n8", "n8_extrapolated"), ("n4", "n4_extrapolated"),
+                             ("raw", "n8_M32_raw"))}
+    d2, d3 = devs(df2), devs(df3)
+    for i, k in enumerate(("n8", "n4", "raw")):
+        ax3.errorbar(i - 0.13, d2[k][0], yerr=d2[k][1], fmt="o", color=c1, ms=6.5, capsize=3)
+        ax3.errorbar(i + 0.13, d3[k][0], yerr=d3[k][1], fmt="s", color=c2, ms=6.5, capsize=3)
+    ax3.errorbar([3.0], [0.06426], yerr=[0.06], fmt="D", color="#bc7800", ms=6.5, capsize=3)
+    ax3.axhline(0, color="0.35", ls="--", lw=1.0)
+    ax3.set_xticks([0, 1, 2, 3])
+    ax3.set_xticklabels(["QMC n=8\nextrap.", "QMC n=4\nextrap.", "QMC M=32\nraw",
+                         "MPS\n($L\\leq32$)"], fontsize=7.4)
+    ax3.set_ylabel(r"$(\Delta f-\Delta f_{\rm transfer}) / 10^{-4}$")
+    ax3.set_ylim(-0.035, 0.145)
+    ax3.set_title(r"(c) independent $\Delta f$ vs transfer", fontsize=10.5, loc="left")
+    ax3.plot([], [], "o", color=c1, ms=6, label=r"$\Delta=.2$")
+    ax3.plot([], [], "s", color=c2, ms=6, label=r"$\Delta=.3$")
+    ax3.legend(frameon=False, fontsize=7.5, loc="upper left")
     save(fig, "ft-tc-convergence-independent", plt)
-    return dict(inputs=[str(RUNS / "2026-12-15-ft-tc-upperbranch-n18" / "README.md"),
-                        str(RUNS / "2026-12-19-ft-tc-qmc-cluster" / "analysis.json"),
-                        str(RUNS / "2026-12-19-ft-tc-qmc-cluster" / "exact_trotter_L8.json"),
-                        str(RUNS / "2026-12-19-ft-tc-qmc-cluster" / "df_analysis.json"),
-                        str(RUNS / "2026-12-19-ft-tc-mps-pilot" / "README.md")])
+    return dict(inputs=[
+        str(RUNS / "2026-12-15-ft-tc-upperbranch-n18" / "README.md"),
+        str(RUNS / "2026-12-19-ft-tc-qmc-cluster" / "analysis.json"),
+        str(RUNS / "2026-12-19-ft-tc-qmc-cluster" / "exact_trotter_L8.json"),
+        str(RUNS / "2026-12-19-ft-tc-qmc-cluster" / "df_analysis.json"),
+        str(RUNS / "2026-12-19-ft-tc-qmc-D03" / "analysis.json"),
+        str(RUNS / "2026-12-19-ft-tc-qmc-D03" / "df_analysis.json"),
+        str(RUNS / "2026-12-19-ft-tc-mps-pilot" / "README.md")])
 
 
 def main():

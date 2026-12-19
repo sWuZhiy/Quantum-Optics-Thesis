@@ -1,5 +1,5 @@
 {
-  "script_sha256": "01599b239e671b24d53e5122246ab9d67a70a00cd9c18080619a1cd0a64ebe6f",
+  "script_sha256": "07de9e297e831c3a57c90a96acefa206d37b34aad9a9199fec8f1dacc4e73317",
   "figures": {
     "ft-tc-free-energy-displacement": {
       "files": [
@@ -10,7 +10,7 @@
         "D:\\codex\\Quantum Optics Thesis\\results\\runs\\2026-12-18-ft-tc-transfer-slice\\run\\T0.250000.json"
       ],
       "outputs_sha256": {
-        "ft-tc-free-energy-displacement.pdf": "4e11e35aebc4fa9d44b937908a6d3b0572e669889690780ea94374376110c8a4",
+        "ft-tc-free-energy-displacement.pdf": "b20ac55fc2b0d4b0ace7727af340273fac78e025f611566a6f99f72acdb8ec89",
         "ft-tc-free-energy-displacement.png": "c0824f0d3da7a9c8a061ce527dd882ac0287fc352c3516f4aa3e0dd3bb41ce2a"
       }
     },
@@ -23,7 +23,7 @@
         "D:\\codex\\Quantum Optics Thesis\\results\\runs\\2026-12-17-ft-tc-main-slice\\boundary-anchors.csv"
       ],
       "outputs_sha256": {
-        "ft-tc-phase-diagram-delta02.pdf": "e04e0cf4857b3b903895343d25709db47ebad8203fc55d92b0b79fc265c3e674",
+        "ft-tc-phase-diagram-delta02.pdf": "e49117279bdec8aee0eb3966562dbc0db5e99c7daef74a1b7e286e6becc0cca8",
         "ft-tc-phase-diagram-delta02.png": "05fbe4761516247aa513165ccdb0a458f178bbe67626844851983ac9802ef34f"
       }
     },
@@ -36,8 +36,8 @@
         "D:\\codex\\Quantum Optics Thesis\\results\\runs\\2026-12-18-ft-tc-bracket-summary\\summary.csv"
       ],
       "outputs_sha256": {
-        "ft-tc-tricritical-line.pdf": "b78d628c41567e9f42da4f41f857c0424f43446e0a2d01721973273966e0773b",
-        "ft-tc-tricritical-line.png": "9792e555cc823a3ce4df43fa2cd22eb52ca64c3d6da16d3d956e6e4f49cac309"
+        "ft-tc-tricritical-line.pdf": "76887c3870fccc68f73ccfe63f47cc310f63fa0409701b5b0a231bd46734e5b6",
+        "ft-tc-tricritical-line.png": "efa165e7eb24d6e90f17fadae043afbfa1204a7e4578a2749262a01214458cd6"
       }
     },
     "ft-tc-convergence-independent": {
@@ -50,11 +50,13 @@
         "D:\\codex\\Quantum Optics Thesis\\results\\runs\\2026-12-19-ft-tc-qmc-cluster\\analysis.json",
         "D:\\codex\\Quantum Optics Thesis\\results\\runs\\2026-12-19-ft-tc-qmc-cluster\\exact_trotter_L8.json",
         "D:\\codex\\Quantum Optics Thesis\\results\\runs\\2026-12-19-ft-tc-qmc-cluster\\df_analysis.json",
+        "D:\\codex\\Quantum Optics Thesis\\results\\runs\\2026-12-19-ft-tc-qmc-D03\\analysis.json",
+        "D:\\codex\\Quantum Optics Thesis\\results\\runs\\2026-12-19-ft-tc-qmc-D03\\df_analysis.json",
         "D:\\codex\\Quantum Optics Thesis\\results\\runs\\2026-12-19-ft-tc-mps-pilot\\README.md"
       ],
       "outputs_sha256": {
-        "ft-tc-convergence-independent.pdf": "247419b055f99f9a524c22fe9bf10d27bf859a0736ad3ed3d12dd97f588f936c",
-        "ft-tc-convergence-independent.png": "0bb54474a14b03a8f8b493839d9d1947e077806b48bd8a3a0809a4a100f5a364"
+        "ft-tc-convergence-independent.pdf": "5534704a15bf78cb189d68bcef67dd0f98f74f6319df706e8c71a406807b3d0d",
+        "ft-tc-convergence-independent.png": "b4405997eb601be4e139b56b1c00e4ff43079545e8a54eff67a1a0accadc2413"
       }
     }
   }

@@ -115,8 +115,17 @@ def plot(out, cfg, cases, curves):
     settings = cfg.get("plot", {})
     limits = settings.get("limits", [[7,.215,-2.6,5.],[9,.044,-3.6,10.]])
     step = settings.get("offset", 5e-6)
-    for ax, data, curve, title, (power,xmax,ymin,ymax) in zip(
-            axs,cases,curves,titles,limits,strict=True):
+    steps_ax = []
+    for data in cases:
+        offs = [r["offset"] for r in data["scans"]["fine"]["fixed_g"]]
+        if -step in offs and step in offs:
+            steps_ax.append(step)
+        else:
+            pairs = [abs(o) for o in offs if o > 0 and -o in offs]
+            steps_ax.append(max(pairs) if pairs else 0.0)
+    step_show = step if all(s == step for s in steps_ax) else None
+    for ax, data, curve, title, (power,xmax,ymin,ymax), step_ax in zip(
+            axs,cases,curves,titles,limits,steps_ax,strict=True):
         label_t = f"{data['T']:.7f}" if data["T"] != round(data["T"],3) else f"{data['T']:.3f}"
         ax.set_title(f"T = {label_t}     {title}",loc="left",fontsize=14,color="#102d48",pad=11)
         ax.grid(axis="y",color="#edf1f4")
@@ -125,8 +134,10 @@ def plot(out, cfg, cases, curves):
         ax.locator_params(axis="x", nbins=6)
         ax.set_xlabel(r"$h=4g\varphi$")
         ax.set_ylabel(r"$D_g(h)\ /\ 10^{-"+str(power)+r"}$")
-        for off,color,style in zip([-step,0,step],colors,styles):
-            track = next(r for r in data["scans"]["fine"]["fixed_g"] if r["offset"]==off)
+        for off,color,style in zip([-step_ax,0,step_ax],colors,styles):
+            track = next((r for r in data["scans"]["fine"]["fixed_g"] if r["offset"]==off), None)
+            if track is None:
+                continue
             g = track["g"]
             points = [(h,(cfg["omega"]*h*h/(16*g*g)+v)*10**power)
                       for h,v in curve if h<xmax*1.25]
@@ -136,9 +147,13 @@ def plot(out, cfg, cases, curves):
                 ax.plot(p["h"],p["value"]*10**power,"o",mec="white",color=color,ms=8)
         ax.plot(0,0,"o",color="#233b51",ms=5,clip_on=False)
     handles = [Line2D([],[],color=c,lw=2.5,ls=s) for c,s in zip(colors,styles)]
-    mantissa, exponent = f"{step:g}".split("e") if "e" in f"{step:g}" else (str(step),"0")
-    label = rf"{mantissa}\times10^{{{int(exponent)}}}"
-    fig.legend(handles,[f"$g_c-{label}$",r"$g_c$",f"$g_c+{label}$"],
+    if step_show is None:
+        legend_labels = [r"$g_c-\delta$", r"$g_c$", r"$g_c+\delta$"]
+    else:
+        mantissa, exponent = f"{step_show:g}".split("e") if "e" in f"{step_show:g}" else (str(step_show),"0")
+        label = rf"{mantissa}\times10^{{{int(exponent)}}}"
+        legend_labels = [f"$g_c-{label}$", r"$g_c$", f"$g_c+{label}$"]
+    fig.legend(handles, legend_labels,
                frameon=False,ncol=3,loc="upper center",bbox_to_anchor=(.5,.98),fontsize=12)
     fig.text(.5,.029,("各温度使用各自的临界耦合估计。只展示小场区，纵轴量级不同。"
                       if font else "Small-field detail only. Each cut uses its own onset and vertical scale."),

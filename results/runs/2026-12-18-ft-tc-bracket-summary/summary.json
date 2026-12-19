@@ -18,17 +18,17 @@
     {
       "Delta": 0.2,
       "T_upper_zero_field": 0.25726361627467953,
-      "T_low_first_order": 0.257,
-      "T_high_continuous": 0.2575,
-      "bracket_width": 0.0005000000000000004,
-      "depth_first_order": 5.970680927447347e-08,
-      "depth_ratio": 81.15169218706664,
-      "jump_phi": 0.018450646664598832,
-      "a4_low": -9.794700059756567e-05,
-      "a4_high": 8.783390528511903e-05,
-      "a6_low": 0.0375488572584325,
-      "min_probe_ratio_low": 19.388194391969925,
-      "min_probe_ratio_high": 27.017168558775285
+      "T_low_first_order": 0.25702,
+      "T_high_continuous": 0.25728,
+      "bracket_width": 0.00025999999999998247,
+      "depth_first_order": 5.099468453062528e-08,
+      "depth_ratio": 65.80347108736159,
+      "jump_phi": 0.01775900126138601,
+      "a4_low": -9.051622883517281e-05,
+      "a4_high": 6.087616353083547e-06,
+      "a6_low": 0.03754508990898905,
+      "min_probe_ratio_low": 12.190765920610387,
+      "min_probe_ratio_high": 446.3903712543975
     },
     {
       "Delta": 0.25,
@@ -106,5 +106,5 @@
       "min_probe_ratio_high": 59.114898197897006
     }
   ],
-  "source_sha256": "41ee96dab1cb378e420ee978cfb8e8f1accfaa46b5f0acf42ce61e8816a481e3"
+  "source_sha256": "92b9e2bd64efcc87e99cda263d5733ccc2de90ac79a5fb27b8cfce95db0eafb9"
 }

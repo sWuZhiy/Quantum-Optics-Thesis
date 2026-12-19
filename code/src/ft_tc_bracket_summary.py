@@ -9,7 +9,7 @@ from ft_tc_sextic_infinite import infinite_coefficients
 J = -0.2
 RUNS = {
     0.15: "results/runs/2026-12-18-ft-tc-transfer-bracket-D015/run",
-    0.20: "results/runs/2026-12-18-ft-tc-transfer-bracket/run",
+    0.20: "results/runs/2026-12-19-ft-tc-transfer-bracket-020tight/run",
     0.25: "results/runs/2026-12-18-ft-tc-transfer-bracket-D025/run",
     0.30: "results/runs/2026-12-18-ft-tc-transfer-bracket-D030/run",
     0.35: "results/runs/2026-12-18-ft-tc-transfer-bracket-D035/run",
