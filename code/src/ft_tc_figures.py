@@ -222,6 +222,9 @@ def fig_tricritical_line(plt):
         th = float(r["T_high_continuous"]); tu = float(r["T_upper_zero_field"])
         ax.plot([d, d], [tl, th], color="#b8452b", lw=4.2, solid_capstyle="butt")
         ax.plot(d, tu, "o", color="#bc7800", ms=6.5, mec="white", mew=1.1)
+    ex0 = read_json(RUNS / "2026-12-19-ft-tc-delta0-exact" / "exact_delta0.json")
+    ax.plot([0.0], [ex0["T_upper_a4_root"]], "D", mfc="white", mec="#bc7800", ms=7.5,
+            mew=1.5, label=r"$\Delta=0$: exact 1D TFIM")
     ax.plot([], [], color="#b8452b", lw=4.2, label="bracket [first-order, continuous]")
     ax.plot([], [], "o", color="#bc7800", ms=6.5, label=r"$T_{\rm upper}$ from $a_4$")
     ax.set(xlabel=r"$\Delta$", ylabel=r"$T$", xlim=(-0.005, 0.405), ylim=(0.165, 0.265))
@@ -237,7 +240,8 @@ def fig_tricritical_line(plt):
     iax.set_title("bracket widths", fontsize=9.5)
     iax.grid(alpha=.25)
     save(fig, "ft-tc-tricritical-line", plt)
-    return dict(inputs=[str(RUNS / "2026-12-18-ft-tc-bracket-summary" / "summary.csv")])
+    return dict(inputs=[str(RUNS / "2026-12-18-ft-tc-bracket-summary" / "summary.csv"),
+                        str(RUNS / "2026-12-19-ft-tc-delta0-exact" / "exact_delta0.json")])
 
 
 def fig_convergence(plt):

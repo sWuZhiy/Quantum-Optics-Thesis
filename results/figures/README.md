@@ -55,7 +55,8 @@
 - **回答的问题**：热三临界线上支 `T_upper(Δ)` 是否被各 Δ 的 bracket 区间夹住，区间宽度多大。
 - **输入**：`results/runs/2026-12-18-ft-tc-bracket-summary/summary.csv`（七 Δ：`.15/.20/.25/
   .30/.35/.38/.39`，各 `audit passed`；`.20` 为 12-19 加密后的 `[.25702,.25728]`）；
-  曲线为 `infinite_coefficients` 的零场 `a4(T,Δ)=0` 上支根（`Δ∈[0,.395]`，23 点）；
+  `results/runs/2026-12-19-ft-tc-delta0-exact/exact_delta0.json`（Δ=0 精确 1D TFIM 点，
+  图中菱形）；曲线为 `infinite_coefficients` 的零场 `a4(T,Δ)=0` 上支根（`Δ∈[0,.395]`，23 点）；
   右子图为 bracket width（`T_high−T_low`，单位 1e−4）。
 - **曲线特征**：`Δ∈[0,.395]` 上支根处 `a6>0, a2<0` 处处成立（`Δ→0` 端由精确 1D TFIM
   积分验证 `a6≈.219`；`infinite_coefficients` 在精确 `Δ=0` 处 `a6` 数值不稳定，a4 仍准确）；
