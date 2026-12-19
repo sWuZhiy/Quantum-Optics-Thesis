@@ -61,10 +61,10 @@ def main():
     cases = [
         dict(name="L4_T1_h05", L=4, M=16, T=1.0, h=0.5, npp=npp),
         dict(name="L4_target", L=4, M=16, T=a.T, h=a.h, npp=npp),
-        dict(name="L8_target", L=8, M=16, T=a.T, h=a.h, npp=npp),
-        dict(name="L10_target", L=10, M=16, T=a.T, h=a.h, npp=npp),
+        dict(name="L8_target", L=8, M=32, T=a.T, h=a.h, npp=npp),
+        dict(name="L10_target", L=10, M=32, T=a.T, h=a.h, npp=npp),
     ]
-    out = {"settings": vars(a), "ed_checks": [], "m_scan": []}
+    out = {"settings": vars(a), "ed_checks": [], "m_scan": [], "exact_2d": []}
     for k, c in enumerate(cases):
         t0 = time.time()
         r = qc.run_multi_c(L=c["L"], M=c["M"], T=c["T"], h=c["h"],
@@ -83,6 +83,34 @@ def main():
         print(c["name"], "est=%.5f+-%.5f RB=%.5f+-%.5f ED=%.5f (z=%.1f/%.1f)" % (
             e["est_mean"], e["est_sem"], e["est_rb_mean"], e["est_rb_sem"], ed,
             out["ed_checks"][-1]["z_est"], out["ed_checks"][-1]["z_rb"]))
+    # exact enumeration check of the 2D Trotter weight at L=8, M=2 (2^16 configs)
+    from ft_tc_qmc_cluster import model_params
+    L2, M2 = 8, 2
+    p2 = model_params(a.T, a.h, M=M2, L=L2)
+    dim = 1 << (M2 * L2)
+    st = np.arange(dim)
+    bits = ((st[:, None] >> np.arange(M2 * L2)[None, :]) & 1).astype(np.int8)
+    s = 1 - 2 * bits.reshape(dim, M2, L2)
+    ee = (p2["Ks"] * np.sum(s * np.roll(s, -1, axis=2), axis=(1, 2))
+          + p2["Kt"] * np.sum(s * np.roll(s, -1, axis=1), axis=(1, 2))
+          + p2["Hf"] * np.sum(s, axis=(1, 2)))
+    ee = ee - np.max(ee)
+    w = np.exp(ee)
+    w /= w.sum()
+    Nex = np.sum(s != np.roll(s, -1, axis=1), axis=(1, 2)).astype(float)
+    est_ex = L2 * p2["tanh_u"] + Nex * (p2["coth_u"] - p2["tanh_u"]) / M2
+    ex2 = dict(exact_N=float(np.dot(w, Nex)), exact_est=float(np.dot(w, est_ex)))
+    r2 = qc.run_multi_c(L=L2, M=M2, T=a.T, h=a.h, nprocs=a.nprocs,
+                        samples_per_proc=npp, seed_base=a.seed_base + 50,
+                        nblocks=100)
+    e2 = r2["estimator"]
+    ex2.update(est=e2["est_mean"], est_sem=e2["est_sem"],
+               est_rb=e2["est_rb_mean"], est_rb_sem=e2["est_rb_sem"],
+               N_mean=e2["N_mean"],
+               z_rb=(e2["est_rb_mean"] - ex2["exact_est"]) / e2["est_rb_sem"])
+    out["exact_2d"].append(ex2)
+    print("exact_2d L=8,M=2: exact est=%.5f  QMC est_RB=%.5f+-%.5f (z=%.1f)" % (
+        ex2["exact_est"], ex2["est_rb"], ex2["est_rb_sem"], ex2["z_rb"]))
     # M scan at L=4 (exact ED reference)
     ed4 = ed_sum_sigma_x(4, a.T, a.h)
     mlist = [8, 16, 32, 64] if not a.quick else [8, 16]
