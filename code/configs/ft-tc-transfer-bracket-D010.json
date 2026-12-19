@@ -1,0 +1,164 @@
+{
+  "J": -0.2,
+  "Delta": 0.1,
+  "omega": 1.0,
+  "cases": [
+    {
+      "T": 0.240264,
+      "center": "onset",
+      "offsets": [
+        -1e-07,
+        -3e-08,
+        -1.5e-08,
+        -1e-08,
+        -5e-09,
+        0,
+        5e-09,
+        1e-08,
+        1.5e-08,
+        2e-08,
+        3e-08,
+        5e-08,
+        1e-07
+      ],
+      "probes": [
+        -1.5e-08,
+        0,
+        1.5e-08
+      ],
+      "decimal_flanks": true
+    },
+    {
+      "T": 0.240618,
+      "center": "local",
+      "offsets": [
+        -5e-07,
+        -2e-07,
+        -1e-07,
+        -5e-08,
+        0,
+        5e-08,
+        1e-07,
+        2e-07,
+        5e-07,
+        1e-06
+      ],
+      "probes": [
+        1e-07,
+        2e-07,
+        5e-07,
+        1e-06
+      ],
+      "check_residuals": true
+    }
+  ],
+  "plot": {
+    "offset": 1e-07,
+    "limits": [
+      [
+        11,
+        0.09,
+        -25,
+        25
+      ],
+      [
+        11,
+        0.05,
+        -10,
+        10
+      ]
+    ]
+  },
+  "windows": {
+    "main": {
+      "M": [
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        14
+      ],
+      "degree": 5
+    },
+    "short": {
+      "M": [
+        5,
+        6,
+        7,
+        8,
+        10,
+        12
+      ],
+      "degree": 4
+    },
+    "large": {
+      "M": [
+        7,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "degree": 5
+    }
+  },
+  "perron_tol": 1e-12,
+  "linear_intervals": 96,
+  "log_intervals": 48,
+  "h_floor": 0.003,
+  "small_h_max": 0.35,
+  "scans": [
+    {
+      "name": "coarse",
+      "window": "main",
+      "level": 1,
+      "h_tol": 2e-05
+    },
+    {
+      "name": "fine",
+      "window": "main",
+      "level": 2,
+      "h_tol": 5e-06
+    },
+    {
+      "name": "alternative",
+      "window": "short",
+      "level": 2,
+      "h_tol": 5e-06
+    }
+  ],
+  "calibration_fields": [
+    0.03,
+    0.1875,
+    0.5,
+    1.4,
+    1.92
+  ],
+  "calibration_abs_tol": [
+    1e-11,
+    1e-10,
+    1e-08,
+    1e-05,
+    0.0001
+  ],
+  "normal_abs_tol": 1e-12,
+  "nlce_lengths": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "extra_probe_h": [
+    0.5
+  ],
+  "diagnostic_floor_D": 1e-12,
+  "min_ratio": 10,
+  "max_fields_per_T": 2500,
+  "max_wall_seconds": 3600
+}
