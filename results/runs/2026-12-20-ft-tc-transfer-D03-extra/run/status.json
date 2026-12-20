@@ -1,0 +1,214 @@
+{
+  "provenance": {
+    "code_version": "84d8492c3e25b8c9f6049df5f87b2809dc7ed760",
+    "config_name": "ft-tc-transfer-D03-extra.json",
+    "config_sha256": "ff32a35d94516b901857db58138676271992a927d9c2e356e0f61b792b1cdf1e",
+    "seed": null,
+    "threads": 1,
+    "source_sha256": {
+      "ft_tc_transfer_slice.py": "6626a1b34a29b368d07742e96aae3690be929b51cea7187cffa2abb581bd5c0f",
+      "ft_tc_main_slice.py": "30ee87584977b88a32c504bc6a95091f4ed5266e71b3dc1041394c2bb3502563",
+      "ft_tc_main_slice_report.py": "48cea4495ae064fbc9b36aa7e1cf608fca3912e94eadce6c146b5c7f5dcd5d5c",
+      "ft_tc_nlce.py": "ba54f7c0cc117b7c5ff2e4945de2cd3d6632843eeb10cf6b790a638e701db9f2",
+      "ft_tc_normal_curvature.py": "2c1baf9e8fb34708585cbd3ec2d2738e5097e7ad8194c70d266c9b72b455f8f4",
+      "ft_tc_sextic_infinite.py": "7262d83a533960de7a775c2c53ac79ffd507b755c3454d07b536820339dbd22f",
+      "ft_tc_landau_paths.py": "9c910c981881ffd87147325161b578ee325695da465950c8b0d55fac863d94f1",
+      "ft_tc_thermal_threshold.py": "81aa8f93755be48e4a68b6aefb879cd2e43892c86bedfec080610a1a8d1ab556",
+      "ft_tc_ed.py": "857656d69e7e87a7fb79301dfa001c1b230183d33ddcfaa926619678cc0921f0",
+      "ft_tc_transfer.py": "cfaddcb43bcccd6f19290dfc0c47ce6aa9c5b0f5b0835ea8c772e109427a3d48"
+    },
+    "python": "3.12.16",
+    "numpy": "2.5.3"
+  },
+  "config": {
+    "J": -0.2,
+    "Delta": 0.3,
+    "omega": 1.0,
+    "cases": [
+      {
+        "T": 0.2455,
+        "center": "onset",
+        "decimal_flanks": true,
+        "offsets": [
+          -4e-07,
+          -1.5e-07,
+          -5e-08,
+          0,
+          5e-08,
+          1.5e-07,
+          4e-07
+        ],
+        "probes": [
+          -5e-08,
+          0,
+          5e-08
+        ]
+      },
+      {
+        "T": 0.246,
+        "center": "onset",
+        "decimal_flanks": true,
+        "offsets": [
+          -2e-07,
+          -8e-08,
+          -3e-08,
+          0,
+          3e-08,
+          8e-08,
+          2e-07
+        ],
+        "probes": [
+          -3e-08,
+          0,
+          3e-08
+        ]
+      },
+      {
+        "T": 0.2485,
+        "center": "local",
+        "check_residuals": true,
+        "offsets": [
+          -5e-07,
+          -2e-07,
+          -1e-07,
+          -5e-08,
+          0,
+          5e-08,
+          1e-07,
+          2e-07,
+          5e-07,
+          1e-06
+        ],
+        "probes": [
+          5e-08,
+          1e-07,
+          2e-07
+        ]
+      }
+    ],
+    "windows": {
+      "main": {
+        "M": [
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          14
+        ],
+        "degree": 5
+      },
+      "short": {
+        "M": [
+          5,
+          6,
+          7,
+          8,
+          10,
+          12
+        ],
+        "degree": 4
+      },
+      "large": {
+        "M": [
+          7,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18
+        ],
+        "degree": 5
+      }
+    },
+    "perron_tol": 1e-12,
+    "linear_intervals": 96,
+    "log_intervals": 48,
+    "h_floor": 0.003,
+    "small_h_max": 0.35,
+    "scans": [
+      {
+        "name": "coarse",
+        "window": "main",
+        "level": 1,
+        "h_tol": 2e-05
+      },
+      {
+        "name": "fine",
+        "window": "main",
+        "level": 2,
+        "h_tol": 5e-06
+      },
+      {
+        "name": "alternative",
+        "window": "short",
+        "level": 2,
+        "h_tol": 5e-06
+      }
+    ],
+    "calibration_fields": [
+      0.03,
+      0.1875,
+      0.5,
+      1.4,
+      1.92
+    ],
+    "calibration_abs_tol": [
+      1e-11,
+      1e-10,
+      1e-08,
+      1e-05,
+      0.0001
+    ],
+    "normal_abs_tol": 1e-12,
+    "nlce_lengths": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "extra_probe_h": [
+      0.5
+    ],
+    "diagnostic_floor_D": 1e-12,
+    "min_ratio": 10,
+    "max_fields_per_T": 2500,
+    "max_wall_seconds": 3600,
+    "plot": {
+      "offset": 5e-08,
+      "limits": [
+        [
+          11,
+          0.25,
+          -6,
+          6
+        ],
+        [
+          11,
+          0.2,
+          -5,
+          5
+        ],
+        [
+          11,
+          0.08,
+          -6,
+          6
+        ]
+      ]
+    }
+  },
+  "sha256": {
+    "calibration.json": "2c5f8091922a6ec42650083fe59ccd5f183c6c3cd1e883edf7cb76bde153aa10",
+    "T0.245500.json": "979f79e9ba0c1a5abb316787dc19ea05cd2f334852bce46cf7b937e9627b4366",
+    "T0.246000.json": "c1be6cf7387f6b7369d11f1dbfba3c35a11f8d3f61fc407206f585f6339513fe",
+    "T0.248500.json": "01be56ad0eb1bc06459e83e9a4cbeffbf13906b07f793df6d4667bd68196df70"
+  },
+  "status": "complete",
+  "audit": "passed",
+  "elapsed_seconds": 502.26600000000326
+}
