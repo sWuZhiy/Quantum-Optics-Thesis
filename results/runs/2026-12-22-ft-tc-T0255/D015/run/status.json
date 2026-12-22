@@ -1,0 +1,161 @@
+{
+  "provenance": {
+    "code_version": "73657c06ccb2482ef0545cc69d035b16e4949384",
+    "config_name": "ft-tc-transfer-T0255-D015.json",
+    "config_sha256": "c670ede7e9b538326da4b02afd74458c196a70dfb0c762119f6553ecca5d0253",
+    "seed": null,
+    "threads": 1,
+    "source_sha256": {
+      "ft_tc_transfer_slice.py": "6626a1b34a29b368d07742e96aae3690be929b51cea7187cffa2abb581bd5c0f",
+      "ft_tc_main_slice.py": "30ee87584977b88a32c504bc6a95091f4ed5266e71b3dc1041394c2bb3502563",
+      "ft_tc_main_slice_report.py": "48cea4495ae064fbc9b36aa7e1cf608fca3912e94eadce6c146b5c7f5dcd5d5c",
+      "ft_tc_nlce.py": "ba54f7c0cc117b7c5ff2e4945de2cd3d6632843eeb10cf6b790a638e701db9f2",
+      "ft_tc_normal_curvature.py": "2c1baf9e8fb34708585cbd3ec2d2738e5097e7ad8194c70d266c9b72b455f8f4",
+      "ft_tc_sextic_infinite.py": "7262d83a533960de7a775c2c53ac79ffd507b755c3454d07b536820339dbd22f",
+      "ft_tc_landau_paths.py": "9c910c981881ffd87147325161b578ee325695da465950c8b0d55fac863d94f1",
+      "ft_tc_thermal_threshold.py": "81aa8f93755be48e4a68b6aefb879cd2e43892c86bedfec080610a1a8d1ab556",
+      "ft_tc_ed.py": "857656d69e7e87a7fb79301dfa001c1b230183d33ddcfaa926619678cc0921f0",
+      "ft_tc_transfer.py": "cfaddcb43bcccd6f19290dfc0c47ce6aa9c5b0f5b0835ea8c772e109427a3d48"
+    },
+    "python": "3.12.16",
+    "numpy": "2.5.3"
+  },
+  "config": {
+    "J": -0.2,
+    "Delta": 0.15,
+    "omega": 1.0,
+    "cases": [
+      {
+        "T": 0.255,
+        "center": "local",
+        "offsets": [
+          -1.6e-05,
+          -4e-06,
+          -1e-06,
+          -2.5e-07,
+          0,
+          2.5e-07,
+          1e-06,
+          4e-06,
+          1.6e-05
+        ],
+        "probes": [
+          1e-06,
+          4e-06,
+          1.6e-05
+        ],
+        "check_residuals": true
+      }
+    ],
+    "plot": {
+      "offset": 1e-06,
+      "limits": [
+        [
+          10,
+          0.035,
+          -5,
+          12
+        ]
+      ]
+    },
+    "windows": {
+      "main": {
+        "M": [
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          14
+        ],
+        "degree": 5
+      },
+      "short": {
+        "M": [
+          5,
+          6,
+          7,
+          8,
+          10,
+          12
+        ],
+        "degree": 4
+      },
+      "large": {
+        "M": [
+          7,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18
+        ],
+        "degree": 5
+      }
+    },
+    "perron_tol": 1e-12,
+    "linear_intervals": 96,
+    "log_intervals": 48,
+    "h_floor": 0.003,
+    "small_h_max": 0.35,
+    "scans": [
+      {
+        "name": "coarse",
+        "window": "main",
+        "level": 1,
+        "h_tol": 2e-05
+      },
+      {
+        "name": "fine",
+        "window": "main",
+        "level": 2,
+        "h_tol": 5e-06
+      },
+      {
+        "name": "alternative",
+        "window": "short",
+        "level": 2,
+        "h_tol": 5e-06
+      }
+    ],
+    "calibration_fields": [
+      0.03,
+      0.1875,
+      0.5,
+      1.4,
+      1.92
+    ],
+    "calibration_abs_tol": [
+      1e-11,
+      1e-10,
+      1e-08,
+      1e-05,
+      0.0001
+    ],
+    "normal_abs_tol": 1e-12,
+    "nlce_lengths": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "extra_probe_h": [
+      0.5
+    ],
+    "diagnostic_floor_D": 1e-12,
+    "min_ratio": 10,
+    "max_fields_per_T": 2500,
+    "max_wall_seconds": 3600
+  },
+  "sha256": {
+    "calibration.json": "27eb8d48281f29225b59147e409cd7d81f93d57bd771b26d36b568c595b03a7a",
+    "T0.255000.json": "8819752270268f5f08651848ffa69dfbc1b83fab45f2110fa50b099236b19525"
+  },
+  "status": "complete",
+  "audit": "passed",
+  "elapsed_seconds": 285.875
+}
