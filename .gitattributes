@@ -13,3 +13,11 @@ results/runs/2026-12-18-ft-tc-transfer-star/**/*.json -text whitespace=cr-at-eol
 results/runs/2026-12-18-ft-tc-transfer-close/**/*.json -text whitespace=cr-at-eol
 results/runs/2026-12-18-ft-tc-transfer-star/anchors.csv -text whitespace=cr-at-eol
 results/runs/2026-12-18-ft-tc-transfer-close/anchors.csv -text whitespace=cr-at-eol
+# The parent audit hashes the original Windows checkout, including its CRLF.
+results/runs/2026-12-19-ft-tc-transfer-bracket-D039/**/*.json text eol=crlf
+results/runs/2026-12-18-ft-tc-bracket-summary/summary.csv text eol=crlf
+results/runs/2026-12-22-ft-tc-D039-flank/*.json -text whitespace=cr-at-eol
+results/runs/2026-12-22-ft-tc-quartic-mechanism/*.json -text whitespace=cr-at-eol
+code/src/ft_tc_d039_flank.py text eol=lf
+code/src/ft_tc_quartic_mechanism.py text eol=lf
+code/src/ft_tc_quartic_plot.py text eol=lf

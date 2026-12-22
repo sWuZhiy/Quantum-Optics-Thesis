@@ -7,8 +7,9 @@
 | 文件 | 内容 |
 | --- | --- |
 | [model.md](model.md) | 哈密顿量与符号、热力学自洽泛函、等能判据与有限搜索上界、正常态局部阈值、二/四/六阶 Landau 系数（含近邻双翻修正）、热三临界候选 |
+| [finite-t-quartic-mechanism.md](finite-t-quartic-mechanism.md) | 非邻两翻响应的条件方差、上支峰顶和两根间距 |
 | [zero-t-baselines.md](zero-t-baselines.md) | 已发表零温一级/连续/三临界条件与 AFM 共存内点的复现校准 |
 | [numerics.md](numerics.md) | 全部求解器的方法清单、参数与误差边界 |
 
-论文正文从 [notes/main.tex](../notes/main.tex) 起步。文献核读仍在
+论文与工作稿见[阶段索引](../notes/README.md)。文献核读仍在
 [统一文献综述](../../literature/reading-list.md)。
