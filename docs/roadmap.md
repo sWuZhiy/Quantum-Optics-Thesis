@@ -192,7 +192,7 @@ g_s = g[ω/(ω+4q)]^(1/4).
 
 **2026-12-19 七 Δ 热三临界线与 Δ=.2 主截面加密**：Δ=.39 补 resolved bracket 后七 Δ（.15/.20/.25/.30/.35/.38/.39）全部 audit passed；Δ=.2 bracket 由 `[.2570,.2575]` 加密到 `[.25702,.25728]`（宽 2.6e-4）；一级侧等能边界加密到 8 温度（`.245,.2475,.250,.2525,.255,.256,.2565,.25702`，均 resolved，[extra](../results/runs/2026-12-19-ft-tc-transfer-extra/README.md)）；小 Δ（.05/.10/.12）因 NLCE 收敛不足未纳入；Δ=0 端点由精确 1D TFIM 确认（[exact](../results/runs/2026-12-19-ft-tc-delta0-exact/README.md)）。汇总见[七 Δ 汇总](../results/runs/2026-12-18-ft-tc-bracket-summary/README.md)。
 
-**2026-12-19 独立方法、误差预算与候选图**：团簇 QMC（⟨Σσx⟩ 1/M² 外推、Δf 热力学积分）、纯化 MPS、高精度响应积分三项试点完成，误差类型与量级汇总见 [numerics.md](../manuscript/theory/numerics.md)；四张候选图在 [results/figures](../results/figures/README.md)；[03-thermal-numerics.tex](../manuscript/notes/03-thermal-numerics.tex) 已更新至 12-19（待用户审阅后定稿编译）。
+**2026-12-19 独立方法、误差预算与候选图**：团簇 QMC（⟨Σσx⟩ 1/M² 外推、Δf 热力学积分）、纯化 MPS、高精度响应积分三项试点完成，误差类型与量级汇总见 [numerics.md](../manuscript/theory/numerics.md)；四张候选图在 [results/figures](../results/figures/README.md)。
 
 **2026-12-20 Δ=.3 边界切片补充**：[D03-extra](../results/runs/2026-12-20-ft-tc-transfer-D03-extra/README.md)在 Δ=.3 上补了一级侧 T=.2455/.2460（深度 7.66e-7/3.60e-7，深度比 4136/1332，probes 比值 109–274，全部 resolved）与连续侧 T=.2485（2e-7 probe 比值 37.5 resolved；更小偏移未达门槛）的全区自由能切片，Δ=.3 一级侧锚点连到 3 个温度、连续侧 2 个温度。
 
@@ -200,7 +200,7 @@ g_s = g[ω/(ω+4q)]^(1/4).
 
 2026-12-22。优先按 [C04](claims.md) 已支持的范围起草论文。将零场预测、全场数值夹定的区间和未分辨的探针分开标注。图 2 要区分正常态局部失稳与实际共存边界，图 3 要能看到峰顶附近的区间相对位置。
 
-[第三阶段草稿](../manuscript/notes/03-thermal-numerics.tex)已按[七组汇总](../results/runs/2026-12-18-ft-tc-bracket-summary/README.md)和[误差预算](../manuscript/theory/numerics.md#代表性点的误差预算汇总2026-12-19)校正表格及每格点热力学积分，补上[低耦合探针的结果与限制](../results/runs/2026-12-22-ft-tc-D039-flank/README.md)，待用户审阅后定稿编译。
+第三阶段已整理编译，见[阶段索引](../manuscript/notes/README.md#索引)。当前证据等级见 [C04](claims.md)。
 
 已完成[定温四截面检验](../results/runs/2026-12-22-ft-tc-T0255/README.md)。下一步在 `T=.255` 分别从 `Δ=.15–.20` 和 `.25–.30` 两侧向内加密，用独立全场搜索夹定两处变阶。按[零场根的预测](../results/runs/2026-12-22-ft-tc-quartic-mechanism/README.md)选点，沿用同号、分辨比至少 10 及无远场分支提前胜出的判据，未分辨点不能充当区间端点。再对 `T=.257` 重复，检验两变阶位置是否靠拢。只有高温宽度上限小于低温宽度下限才能仅凭区间声称收窄。平方根标度另需多温度全场数据。
 

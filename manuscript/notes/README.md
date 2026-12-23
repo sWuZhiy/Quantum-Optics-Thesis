@@ -30,7 +30,7 @@
 | [01-topic-and-literature.tex](01-topic-and-literature.tex) | 选题与国内外研究现状 | 已定稿 |
 | [02-finite-T-tricritical.tex](02-finite-T-tricritical.tex) | 热三临界候选、相图拓扑与证据分级 | 起草待定稿 |
 | [02-supp-derivation.tex](02-supp-derivation.tex) | 推导补充：从模型到结论的完整过程 | 阶段 0–7 已补齐；供用户逐节审阅，科学证据等级按主张台账 |
-| [03-thermal-numerics.tex](03-thermal-numerics.tex) | 第三阶段：有限温相图的数值复核 | 已有结果的工作稿；待用户过目，未编译；后续结果审计后续写 |
+| [03-thermal-numerics.tex](03-thermal-numerics.tex) · [PDF](03-thermal-numerics.pdf) | 第三阶段：一维量子 Dicke–Ising 链的有限温相变 | 已整理编译（2026-12-23），数据截至 2026-12-22 |
 
 ## 本地编译
 

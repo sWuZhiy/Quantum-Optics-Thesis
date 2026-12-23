@@ -1,285 +1,609 @@
-% 第三阶段工作稿，数值复核截至 2026-12-22。
-% 待用户过目后才定稿和编译；后续计算完成时按证据等级补写。
-\documentclass[UTF8,11pt,a4paper]{ctexart}
-\usepackage[margin=2.6cm]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
-\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\usepackage[backend=biber,style=numeric,sorting=none,doi=true,url=false,eprint=true]{biblatex}
-\renewcommand*{\bibfont}{\small}
-\setlength{\bibitemsep}{0pt}
+% 第三阶段汇总。数值记录截至 2026-12-22，整理于 2026-12-23。
+% 由项目根目录运行 latexmk -cd -xelatex -outdir=build manuscript/notes/03-thermal-numerics.tex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+% Fandol 的字形按 Unicode 选取，不要求额外的 OpenType 脚本标签。
+\defaultCJKfontfeatures{}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,xcolor,caption,fancyhdr}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=6,doi=true,url=false,eprint=true]{biblatex}
 \addbibresource{../../literature/references.bib}
-
-\title{第三阶段工作稿：有限温相图的数值复核\\[0.4em]
-\large 上支尺寸收敛、主截面自由能与近阈值位移}
-\author{Quantum Optics Thesis 工作笔记}
-\date{2026 年 12 月 22 日}
-
+\AtEveryBibitem{\clearfield{note}\iffieldundef{doi}{}{\clearfield{eprint}}}
+\renewcommand*{\bibfont}{\small\raggedright}
+\DeclareFieldFormat{doi}{\mbox{\href{https://doi.org/#1}{\textsc{doi}\space\nolinkurl{#1}}}}
+\DeclareFieldFormat{eprint:arxiv}{\mbox{\href{https://arxiv.org/abs/#1}{arXiv\space\nolinkurl{#1}}}}
+\setlength{\bibitemsep}{3pt}
+\definecolor{ink}{HTML}{15354B}
+\definecolor{sea}{HTML}{076B78}
+\definecolor{stone}{HTML}{445E6C}
+\definecolor{wash}{HTML}{EFF6F7}
+\definecolor{rust}{HTML}{A0441E}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={第三阶段：一维量子 Dicke–Ising 链的有限温相变},pdfsubject={全场自由能、热三临界候选与数值复核},pdfauthor={Quantum Optics Thesis}}
+\title{第三阶段：一维量子 Dicke--Ising 链的有限温相变}
+\author{Quantum Optics Thesis}
+\date{2026 年 12 月 23 日}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{stone}量子光学研究笔记\quad\textcolor{sea}{/}\quad 第三阶段}
+\fancyhead[R]{\small\sffamily\color{stone}一维量子 Dicke--Ising 链\quad FT-TC}
+\fancyfoot[L]{\footnotesize\sffamily\color{stone}有限温相变与数值复核\qquad 2026.12.23}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\ctexset{
+ section={format=\Large\sffamily\bfseries\color{ink},name={,},number=\arabic{section},aftername=\quad,beforeskip=1pt,afterskip=9pt},
+ subsection={format=\large\sffamily\bfseries\color{sea},beforeskip=9pt,afterskip=4pt}}
+\captionsetup{hypcap=false,font={small,color=stone},labelfont={bf,color=ink},labelsep=quad,skip=5pt}
+\setlength{\parskip}{2.2pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\theequation}{\arabic{equation}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\gloc}{g_{\rm local}}
+\newcommand{\geqf}{g_{\rm equal}}
+\newcommand{\phie}{|\varphi_{\rm eq}|}
+\newcommand{\tup}{T_{\rm upper}}
+\newcommand{\sci}[2]{#1\!\times\!10^{#2}}
+\newcommand{\snapshot}{9b0730bd5b2625d5f9cab641ba09a6c277346e98}
+\newcommand{\repo}[2]{\href{https://github.com/sWuZhiy/Quantum-Optics-Thesis/blob/\snapshot/#1}{#2}}
+\newcommand{\run}[2]{\href{https://github.com/sWuZhiy/Quantum-Optics-Thesis/tree/\snapshot/results/runs/2026-12-#1}{#2}}
+\newcommand{\sources}[1]{\par\vfill\noindent{\footnotesize\sffamily\color{stone}计算记录\quad #1}\par}
+\newcommand{\figblock}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+ \includegraphics[width=#1\linewidth]{#2}\captionof{figure}{#3}\end{minipage}\par\smallskip}
+\newcommand{\focus}[1]{\par\medskip\noindent\begingroup
+ \setlength{\fboxsep}{8pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\lead}[1]{\textbf{\textcolor{ink}{#1}}}
+\newcommand{\first}{\textcolor{rust}{一级}}
+\newcommand{\cont}{\textcolor{sea}{连续}}
 \begin{document}
-\maketitle
+\pdfbookmark[1]{第三阶段研究摘要}{summary}
+\noindent{\sffamily\bfseries\color{sea}第三阶段研究摘要\quad / \quad 平衡态超辐射相变}\par
+\vspace{5pt}
+\noindent{\LARGE\sffamily\bfseries\color{ink}一维量子 Dicke--Ising 链的有限温相变}\par
+\vspace{3pt}
+\noindent{\large\sffamily\color{stone}从零场四阶响应到全场自由能检验}\par
+\medskip
 
-\begin{abstract}
-第二阶段得到的有限温三临界结构尚属分级候选。本阶段把其中可分辨的部分推进到可追溯的数值图表：
-在 $\Delta=0.30,0.38$ 上支代表片，周期链完整能谱加密到 $N=18$，并与开链连续簇展开交叉；
-在 $\Delta=0.20$ 主截面的六个温度，保存完整的有限链自由能曲线、极小值和平衡位移；
-另在连续侧一个近阈值参数点，分别重优化有限链和无限链连续簇展开的非零分支。
-上支代表片的尺寸漂移很小，主截面数据与一级侧有限位移、连续侧位移趋零的图像一致。
-随后在七个 $\Delta$ 上把热三临界线的上支用 bracket 定位，并用世界线团簇 QMC 为代表点
-提供独立统计交叉（$\langle\sum_i\sigma_i^x\rangle$ 的 Trotter 外推与热力学积分
-$\Delta f$）。这些结果增强了热三临界候选的数值支持，但尚未构成连续参数区间内的
-无限链全局相图；重入窄袋切触端点仍是局部 Landau 候选。
-\end{abstract}
+在相同温度下，增强纵场会怎样改变超辐射的起始方式？我们固定温度
+$T=0.255$，分别在四个纵场 $\Delta$ 下增大光与物质的耦合 $g$。
+在两端，平衡腔位移从零连续增长。在中间两个截面，正常态与有限位移态先达到等能，
+随后平衡位移发生跳跃。四次独立扫描均支持零场四阶系数给出的变阶顺序。
 
-\section{本阶段要解决的问题}
-
-已有零温 Dicke--Ising 铁磁三临界结构和相关相界提供了校准，而非本阶段的新结果
-\cite{Langheld2025Wormhole,Leibig2026SelfConsistent,Koziol2026Criticality}。
-第二阶段在有限温提出热三临界候选
-$(T^\ast,g^\ast)=(0.2572636163,0.4888020431)$，同时发现多纵场上支及很窄的重入一级候选区。
-局部 Landau 条件可以告诉我们正常态附近是否容易出现一级跃迁，却不能确定远处有没有更低的自由能分支。
-本阶段因此聚焦两个可计算问题：上支代表点的有限尺寸信号是否稳定；在一个主截面上，
-正常态与非零腔位移态怎样随温度和耦合交换全局优势。
-
-\section{模型与比较对象}
-
-本稿始终研究平衡有效哈密顿量，取 $\hbar=k_{\mathrm B}=1$、
-$s_i^\alpha=\sigma_i^\alpha/2$、$\omega=1$、$J=-0.2$。
-固定腔位移对应的自旋链为
-\begin{equation}
- H_{\mathrm{spin}}(h)=J\sum_i\sigma_i^z\sigma_{i+1}^z
-       +\frac{\Delta}{2}\sum_i\sigma_i^z
-       +\frac{h}{2}\sum_i\sigma_i^x,\qquad h=4g\varphi .
-\end{equation}
-空间热力学极限的单位点自旋自由能记为 $f_\infty(T,h)$。腔鞍点比较的对象是
-\begin{equation}
- D_\infty(T,g;h)=\frac{\omega h^2}{16g^2}
-       +f_\infty(T,h)-f_\infty(T,0).
- \label{eq:D}
-\end{equation}
-正常态在 $h=0$，真实平衡位移须由允许区间内的\emph{全部}极小值比较决定，
-并满足 $\varphi_{\rm eq}=h_{\rm eq}/(4g)$。
-周期有限链精确对角化（ED）给 $f_N$；开边界连续簇展开（NLCE）和
-Suzuki--Trotter 转移矩阵分别提供无限空间的数值近似与交叉检查。
-评价式~\eqref{eq:D} 时，同一种近似必须用自己的 $f(T,h)$ 和 $f(T,0)$ 作差，
-否则正常态基准偏差可能伪装成微小的非零场优势。
-
-\section{上支代表片：完整能谱的尺寸加密}
-
-此前 $\Delta=0.30,0.38$ 已经做过全域候选搜索，得到了上支下侧非零场极小位置。
-本阶段保持由 $N=12$ 找到的场 $h^\ast$ 不变，利用平移对称性把周期链哈密顿量分块，
-完整对角化 $N=16,18$ 的全部能谱。分块只改变实现成本，不截断物理态。
-表~\ref{tab:upper} 给出固定 $h^\ast$ 的等能耦合以及两种交叉差值；
-完整配置、扇区信息和哈希审计见项目运行记录
-\texttt{results/runs/2026-12-15-ft-tc-upperbranch-n18/}。
-
-\begin{table}[htbp]
- \centering
- \caption{上支下侧代表点的固定场复核。差值均指等能耦合，不能解读为 $N=18$ 已重新完成全域优化。}
- \label{tab:upper}
- \begin{tabular}{cccc}
-  \toprule
-  $\Delta$ & $g_{\rm equal}(N=18)$ & $N18-N16$ & $N18-\mathrm{NLCE}$\\
-  \midrule
-  $0.30$ & $0.520033885622842$ & $+5.75\times10^{-11}$ & $-9.39\times10^{-13}$\\
-  $0.38$ & $0.542204195545220$ & $+7.16\times10^{-13}$ & $+3.56\times10^{-13}$\\
-  \bottomrule
- \end{tabular}
-\end{table}
-
-两片的 $g_{\rm local}-g_{\rm equal}(N=18)$ 分别约为
-$2.84\times10^{-5}$ 与 $3.16\times10^{-6}$，显著大于表中的相邻尺寸差。
-这说明上支代表点的有限场优势不易归因于所算有限环的尺寸漂移。
-但表格验证的是预先选定的场位置，无法单独排除未搜索的其他极小值；
-上支全域判断仍需和先前的场搜索、NLCE 与转移矩阵记录合读。
-
-\section{$\Delta=0.20$ 主截面：从等能锚点走向自由能曲线}
-
-为了让“一级侧”和“连续侧”对应到可检查的平衡态，本阶段在
-$T=0.245,0.250,0.255,T^\ast,0.260,0.265$ 分别计算 $N=10,12$ 的完整有限环谱，
-把它代入式~\eqref{eq:D}，保留两种场网格、全部检出的局部极小和正常态。
-这批共有 12 组温度与尺寸组合、72 组固定耦合的位移诊断。
-在三个一级侧温度，$N=12$ 的首次等能有限场锚点列于表~\ref{tab:anchors}；
-该表没有把离散锚点插值成已验收的连续相界。
-配置、原始曲线、三张研究草图及交叉审计见
-\texttt{results/runs/2026-12-17-ft-tc-main-slice/}。
-随后把转移矩阵的一级侧等能边界锚点补齐为 8 个温度
-（$T=.245,.2475,.250,.2525,.255,.256,.2565,.25702$）：每个温度都做完整全域自由能最小化、
-固定场 probe 与三窗口/NLCE/45 位复核；onset 深度信号/诊断 $2\times10^{3}$--$1.5\times10^{5}$、
-probe 比值 $\ge291$，均 resolved（\texttt{results/runs/2026-12-19-ft-tc-transfer-extra/}）。
-
-\begin{table}[htbp]
- \centering
- \caption{$\Delta=0.20$ 一级侧的有限链等能锚点。末列为方法差构成的经验诊断，不是严格误差界。}
- \label{tab:anchors}
- \begin{tabular}{cccc}
-  \toprule
-  $T$ & $g_{\rm equal}(N=12)$ & $h^\ast$ & 信号／经验诊断\\
-  \midrule
-  $0.245$ & $0.489414052190$ & $0.24182838$ & $828.7$\\
-  $0.250$ & $0.489156239321$ & $0.18756124$ & $184.9$\\
-  $0.255$ & $0.488909863763$ & $0.10543611$ & $11.89$\\
-  \bottomrule
- \end{tabular}
-\end{table}
-
-举例来说，在 $T=0.250$ 的等能附近，正常态和
-$|\varphi|\simeq0.09586$ 的有限链极小近简并；略增大 $g$ 后，
-$N=12$ 平衡位移继续增大。这符合一级跃迁时位移有\emph{有限跳跃}、
-跃迁后仍随参数变化的图像。相比之下，$T=0.265$ 的正侧，
-三个耦合偏移对应的 $N=12$ 位移约为 $0.01451,0.02985,0.06181$，
-与向阈值靠近时位移变小相符。但最小偏移处 $N=10$ 仅给 $0.00798$，
-尺寸漂移不可忽略，不能把这组三点直接宣称为无限链连续临界标度。
-在 $T^\ast$ 附近，数值搜索产生的极小场微极小保留为未分辨数据，
-不据此新增一级相界。
-
-\section{连续侧近阈值分支的重优化}
-
-固定 $T=0.265$、$\Delta=0.20$、$g=0.4885134025592946$
-（无限链局部阈值上方 $5\times10^{-6}$），沿已找到的非零分支
-分别用 $N=12,14$ 周期链完整谱与 $L=10,11,12$ 的 NLCE
-在 $h\in[0.008,0.06]$ 内重新优化。
-所得位移依次为 $0.01450981,0.01534644,0.01551847$；
-$N=14$ 与 NLCE 之差为 $0.00017203$，约占 NLCE 值的 $1.11\%$。
-在 NLCE 自身的最优场，式~\eqref{eq:D} 为
-$-2.4751\times10^{-9}$；空间无限转移矩阵的两种
-虚时间切片窗口外推分别为 $-2.48312\times10^{-9}$、
-$-2.49190\times10^{-9}$。这支持该非零分支比正常态低，
-但转移矩阵只在固定场上复核能差，未重新寻找自身最优场。
-完整评价点与方法基准偏差见
-\texttt{results/runs/2026-12-17-ft-tc-displacement/}。
-
-NLCE 的零场自由能加速值与精确无限链零场值相差
-$2.15\times10^{-10}$，已达到目标能差的约 $9\%$。
-所以必须先按同方法作差，再单独报告零场偏差；
-即使这样，跨方法一致也只是数值诊断，不自动成为严格误差界。
-本批局部重优化进一步限制了有限尺寸伪影的可能，
-却不替代无限链的全场搜索。
-
-\section{用七个纵场截面夹定热三临界候选的上支}
-
-固定 $J=-0.2,\omega=1$。先求 $a_4(T,\Delta)$ 随升温从负转正的零场根
-$T_{\rm upper}$，再分别取一个较低温度和一个较高温度，独立比较全场自由能。
-若较低温度出现有限位移跳跃，较高温度从零连续起始，且其间只有一次变阶，
-就得到变阶温度的夹定区间（bracket）。表中深度为一级侧 $g_{\rm local}-g_c$，
-跳跃取共存时的非零位移幅值。两者均在较低温度求得，不能赋给零场根本身。
-
-全域搜索用空间无限转移矩阵，主窗与短窗的最大切片数分别为 $14$ 和 $12$。
-代表场另用长窗（最大 $M=18$）、NLCE（通常 $L\le13$，$\Delta=.15$ 另用
-$L=14,15$）交叉，并在选定场做 45 位十进制复核。非零信号与经验诊断之比须至少为 10。
+\figblock{1}{../../results/runs/2026-12-22-ft-tc-T0255/isotherm.png}{%
+沿横轴从左向右读每个截面。深色点表示正常态，彩色实点表示超辐射态。
+橙色空心圆和它正下方的零位移点在同一个 $g_c$ 处共存。第三栏横轴以 $10^{-8}$ 为单位，其余三栏以 $10^{-6}$ 为单位。\label{fig:iso}}
 
 \begin{center}
+\captionof{table}{四个纵场下的相变。末列为非零偏移检验点的最低分辨比，须达到 10。}
+\label{tab:iso}
 \small
-\begin{tabular}{rrrrrr}
-\hline
-$\Delta$ & $T_{\rm upper}$ & 一级侧 $T$ & 连续侧 $T$ & 深度 & 跳跃 $\varphi$ \\
-\hline
-0.15 & 0.2524650 & 0.252265 & 0.252665 & $5.09\times10^{-8}$ & 0.017133 \\
-0.20 & 0.2572636 & 0.25702 & 0.25728 & $5.10\times10^{-8}$ & 0.017759 \\
-0.25 & 0.2557267 & 0.255427 & 0.255927 & $4.91\times10^{-8}$ & 0.018253 \\
-0.30 & 0.2470824 & 0.246682 & 0.247282 & $4.95\times10^{-8}$ & 0.018852 \\
-0.35 & 0.2273219 & 0.226822 & 0.227522 & $3.13\times10^{-8}$ & 0.017468 \\
-0.38 & 0.2025477 & 0.201548 & 0.202748 & $3.85\times10^{-8}$ & 0.018736 \\
-0.39 & 0.1870800 & 0.185371 & 0.187580 & $4.50\times10^{-8}$ & 0.019771 \\
-\hline
-\end{tabular}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+纵场 $\Delta$ & 临界耦合 $g_c$ & 位移跳跃 & 起始类型 & 最小比值\\
+\midrule
+0.15 & 0.4713923 & 趋于零 & \cont & 28.9\\
+0.20 & 0.4889095 & 0.053968 & \first & 122.9\\
+0.25 & 0.5047415 & 0.028403 & \first & 151.8\\
+0.30 & 0.5192227 & 趋于零 & \cont & 169.6\\
+\bottomrule
+\end{tabular*}
 \end{center}
 
-七个零场根均落入各自的温区。原汇总中深度比值为 $35.8$--$67.8$。
-各截面可计算的非零探针比值取最小后，一级侧为 $10.2$--$18.6$，
-连续侧为 $15.5$--$446.4$。结构审计通过只表示记录可复核，仍须逐点检查分辨能力。
-$\Delta=.20$ 的区间缩至 $[.25702,.25728]$，宽 $2.6\times10^{-4}$。
-$\Delta=.39$ 处 $a_4$ 随温度改变较慢，区间宽 $2.209\times10^{-3}$。
+\focus{\lead{结果的范围}\quad 在 $\Delta=0.20$，全场计算将变阶温度夹在
+$0.25702$ 与 $0.25728$ 之间。零场预测 $T^\ast\simeq0.2572636$ 落在其中。
+七组温区支持热三临界候选的上支先升后降。四个定温截面尚不能精确定位峰顶或确定一级区间的宽度。}
 
-$\Delta=.39,\ T=.185371$ 的原低耦合探针 $g-g_c=-1.5\times10^{-8}$
-未能在三个搜索中都跟踪到非零分支，未计入上述最小值。保留该缺测。
-补测 $-1.25\times10^{-8}$ 时非零局部极小高于正常态，比值 $13.01$，
-与原高耦合探针 $+1.5\times10^{-8}$ 处低于正常态的结果相符。
-另一补测 $-1.0\times10^{-8}$ 的比值约 $9.997$，未过门槛。
-见 \texttt{results/runs/2026-12-22-ft-tc-D039-flank/}。
-向小 $\Delta$ 端的尝试（$\Delta=.05/.10/.12$）在 $L=13$ 下被 NLCE 加速窗口差主导
-（比值仅 $0.01$--$7$），未能分辨、不纳入汇总；其结构审计通过且实测深度与六阶预测一致。
-在第二个纵场 $\Delta=.3$ 另补 3 个边界切片锚点：一级侧 $T=.2455,.2460$（深度
-分别为 $7.66\times10^{-7}$ 和 $3.60\times10^{-7}$，深度比为 4136 和 1332，
-非零探针比为 109--274）与连续侧 $T=.2485$（偏移 $2\times10^{-7}$ 的探针比为 37.5）。
-沿上支的离散采样支持 $a_6>0$、$a_2<0$。在 $\Delta=0$ 端采用一维横场 Ising 链的
-精确自由能积分作数值校准，得 $T_{\rm upper}(0)\simeq.174979$、
-$g_{\rm local}\simeq.40852$、$a_6\simeq.2193$。在 $T=.15,.16,.17$ 的共存深度依次约为
-$1.72\times10^{-3}$、$5.93\times10^{-4}$、$6.26\times10^{-5}$，
-随温度上升而减小。此处转移展开的六阶求值不稳，六阶数值取自积分拟合。
-由积分得到的一级共存曲线在 $T=.06$ 时深度约为 $3.5\times10^{-2}$，$g_c$ 在 $.407$--$.409$
-间非单调；邻近 $\Delta=.4$ 时上支根连续到 $.1411$，而 $(.4,0)$ 的零温三临界点伸出下根；
-$T_{\rm upper}(\Delta)$
-在 $\Delta\approx0.213$ 取极大 $\approx0.257474$，$\Delta=0$ 端 $\approx0.17498$
-（$\Delta<0.15$ 只有解析根、尚无 bracket）。
-这仍是数值强支持（离散网格、NLCE 窗口与经验诊断），不是严格误差界。
-数据与图见 \texttt{results/runs/2026-12-18-ft-tc-bracket-summary/} 与
-\texttt{results/figures/ft-tc-tricritical-line.pdf}。
+\noindent\small\textcolor{stone}{阅读索引}\quad
+\hyperref[sec:model]{判据与方法}\quad
+\hyperref[sec:size]{尺寸效应}\quad
+\hyperref[sec:main]{主截面}\quad
+\hyperref[sec:seven]{七组温区}\quad
+\hyperref[sec:mechanism]{微观解释}\quad
+\hyperref[sec:fixed]{定温检验}\quad
+\hyperref[sec:test]{误差}\quad
+\hyperref[sec:check]{独立复核}\quad
+\hyperref[sec:limits]{结论}\par\normalsize
+\sources{\run{22-ft-tc-T0255}{四截面原始数据与审计}\quad
+\repo{code/src/ft_tc_isotherm_plot.py}{图 1 生成程序}\quad 数据截至 2026 年 12 月 22 日}
 
+\clearpage
+\section{如何从自由能读出相变}\label{sec:model}
+\subsection{固定外参后，寻找平衡腔位移}
+考虑热平衡下的有效模型，取 $\hbar=k_{\rm B}=1$，以腔频 $\omega=1$ 为能量单位。
+自旋算符为 $s_i^\alpha=\sigma_i^\alpha/2$。铁磁交换 $J=-0.2$ 和纵场 $\Delta$ 都沿
+$z$ 轴，腔位移 $\varphi$ 产生横场 $h=4g\varphi$。固定试探位移后，自旋链哈密顿量为
+\begin{equation}
+ H_{\rm spin}(h)=J\sum_i\sigma_i^z\sigma_{i+1}^z
+ +\frac{\Delta}{2}\sum_i\sigma_i^z+\frac h2\sum_i\sigma_i^x .
+\end{equation}
+记 $f_N(T,h)=-(T/N)\ln\operatorname{Tr}\exp[-H_{\rm spin}(h)/T]$，
+$f_\infty=\lim_{N\to\infty}f_N$。由第二阶段推导的腔自由能泛函，得到每格点相对正常态的自由能差
+\begin{equation}
+ D_g(h)=\frac{\omega h^2}{16g^2}+f_\infty(T,h)-f_\infty(T,0),\qquad
+ \phie=\frac{h_{\rm eq}}{4g}.
+ \label{eq:D}
+\end{equation}
+$D_g$ 是偶函数，只需寻找 $h\ge0$ 上的全局最低点 $h_{\rm eq}$。
+固定 $g>0$ 时，扫描 $h$ 就是比较不同的试探位移。只要有一处 $D_g<0$，正常态便已失去全局优势。
+最深极小的位置给出实际平衡位移。本文不讨论受驱动开放系统的稳态。
+\focus{\lead{如何区分 $g$ 与 $h$}\quad
+$g$ 是外部设定的耦合，$h$ 随试探位移改变。
+在正常相，即使 $g$ 逐渐增大，平衡位移仍为零，因而 $h_{\rm eq}=0$。
+超辐射相有一对对称的平衡位移 $\pm\phie$，本文只报告其幅值。}
 
+\subsection{两个耦合尺度}
+令 $A_T(h)=f_\infty(T,0)-f_\infty(T,h)$。对 $h>0$ 且 $A_T>0$，解 $D_g=0$ 得
+\begin{equation}
+ \geqf(h)=\sqrt{\frac{\omega h^2}{16A_T(h)}},\qquad
+ g_c=\inf_{h>0}\geqf(h),\qquad
+ \gloc=\lim_{h\to0^+}\geqf(h).
+ \label{eq:couplings}
+\end{equation}
+$g_c$ 是使非零位移能与正常态竞争的最小耦合，允许由 $h\to0$ 的极限给出。
+$\gloc$ 则由零位移附近的二次项变号确定。若有限 $h_\ast$ 先取得最低等能耦合，
+跨界时 $\phie$ 有有限跳跃。若最低值只在零场极限达到，还须检验位移是否随
+$g\downarrow g_c$ 趋零。定义 $d=\gloc-g_c$，量化一级共存比正常态局部失稳提前了多少。
+例如 $g_c<g<\gloc$ 时，稍稍偏离零位移仍要付出自由能代价，但远处已经有更低的极小值。
+此时正常态是亚稳态。只从零位移迭代自洽方程，便可能错过实际相界。
 
-\section{独立方法交叉：世界线团簇 QMC 与热力学积分}
+\subsection{怎样检查有没有遗漏更低的极小值}
+由 $|\partial_h f_\infty|\le1/2$ 得 $A_T(h)\le h/2$。
+因此要找 $\geqf\le\gloc$ 的点，只需搜索 $h\le8\gloc^2/\omega$。
+对固定 $g$，超过 $4g^2/\omega$ 后 $D_g$ 单调上升。两次搜索分别检查上述区间，
+保留端点、网格最低值和细化后的局部极小。所有方法均先在各自的零场基准上作差。
+这里的全场搜索指覆盖有界区间的数值搜索，无法严格排除落在网格之间的任意窄极小。
 
-为给代表性点提供与转移矩阵/NLCE/ED 不同的算法交叉，使用了 Suzuki--Trotter 世界线的
-Swendsen--Wang 团簇 QMC（ghost spin 处理纵场，C 加速），在旋转基
-$\tilde H=J\sum\sigma^z\sigma^z+(\Delta/2)\sum\sigma^z-(h/2)\sum\sigma^x$ 下抽样
-$M$ 切片的二维经典权重，并用 $\langle\sum_i\sigma_i^x\rangle_{\rm rot}
-=L\tanh u+N_{\rm flip}(\coth u-\tanh u)/M$（及其 Rao--Blackwell 化形式）作估计，
-其中 $u=h/(2MT)$，$N_{\rm flip}$ 为所有格点沿虚时间方向自旋变号的总次数。
-选取 $L=8$、$\Delta=0.2$、$T=0.2570$、$h^\ast=0.036075769$：
-\begin{itemize}
- \item 正确性：$L=8,M=2$ 的精确二维枚举（\texttt{est}=0.376741）与 QMC
- 合并 $0.376761\pm0.000065$（$z=+0.3$）；$M=8,10,12$ 的精确有限 Trotter
- 空间转移矩阵值与 QMC 在 $0.6$--$1.8\sigma$ 内一致；$L=4,8,10$ 对 ED 一致。
- \item $M=32$ 高精度：$2\times10^{10}$ 样本给出
- $\langle\sum_i\sigma_i^x\rangle_{\rm rot}=0.3022625\pm0.0000246$
- （比 ED $L=8$ 的 $0.3019495$ 高 $3.1\times10^{-4}$，即 $M=32$ 的 Trotter 偏差）。
- \item 对 $M=16,\dots,96$ 的合并值做 $1/M^2$ 加权外推得
- $a_\infty=0.301958\pm0.000030$，与 ED $L=8$ 差 $+0.28\sigma$、与转移矩阵无限链
- $0.3019686$ 差 $-0.35\sigma$。
- \item 旋转后 $\partial_h\tilde H=-\sum_i\sigma_i^x/2$，故每格点热力学积分为
- \[
- \Delta f(h^\ast)=-\frac{1}{2L}\int_0^{h^\ast}
- \left\langle\sum_i\sigma_i^x\right\rangle_{\rm rot}\,dh .
- \]
- 用 Simpson 法分为 8 段，每个节点用 $M=32,16$ 外推，
- 得 $\Delta f=(-3.40136\pm0.00251)\times10^{-4}$。
- 转移矩阵给出 $-3.40426\times10^{-4}$，两者相差 $+1.16\sigma$，相对偏差约 $0.085\%$。
-\end{itemize}
-在第二个纵场 $\Delta=0.3$（$T=0.246682$、$h^\ast=0.039180884990$）重复同一流程：
-$1/M^2$ 外推 $a_\infty=0.290304\pm0.000045$，与 ED $L=8$（$0.2902628$）差 $+0.92\sigma$；
-热力学积分 $\Delta f=(-3.55745\pm0.00250)\times10^{-4}$，与转移矩阵的
-$-3.55395\times10^{-4}$ 差 $-1.40\sigma$，相对偏差约 $0.098\%$。
-回到 $\Delta=.2,\ T=.2570$，将链长增至 $L=10$，得 $a_\infty=0.377420\pm0.000065$，
-与 ED $L=10$（$0.377454$）差 $-0.52\sigma$。详见 \texttt{results/runs/2026-12-19-ft-tc-qmc-D03/}
-与 \texttt{results/runs/2026-12-19-ft-tc-qmc-L10/}。
-两次积分的 $\pm$ 只表示约 $2.5\times10^{-7}$ 的统计标准误，未计入有限尺寸、
-虚时间离散与积分截断的系统误差。这只支持代表点的自旋自由能差。
-加入腔代价后要区分的 $D_g$ 可小到 $10^{-10}$--$10^{-11}$，本批 QMC 无法判定其符号。
-细节与文件见 \texttt{results/runs/2026-12-19-ft-tc-qmc-cluster/} 与
-\texttt{results/runs/2026-12-19-ft-tc-mps-pilot/}。
+\sources{\repo{manuscript/theory/model.md}{模型与搜索上界}\quad
+\repo{manuscript/theory/numerics.md}{数值方法和误差预算}\quad
+\repo{code/src/ft_tc_transfer_slice.py}{全场搜索程序}}
 
-\section{目前可以写到的结论}
+\clearpage
+\section{有限链能把哪些量算准}\label{sec:size}
+\subsection{固定场下的能量比较}
+在两个纵场各选一个低于变阶温度的点，先由 $N=12$ 周期链的全场搜索选定 $h_\ast$，
+再保持横场不变，用精确对角化（exact diagonalization, ED）计算较大周期链的完整能谱。
+$N=18$ 时利用平移对称性分成 18 个动量扇区，对共轭等谱的扇区合并计数。
+十个独立块覆盖全部 $2^{18}$ 个自旋态，计算配分函数时保留完整谱。
 
-上支 $\Delta=0.30,0.38$ 的固定场有限尺寸检查已推进到 $N=18$，
-并与 NLCE 接近；$\Delta=0.20$ 主截面已保存六个温度的自由能与位移数据，
-一级侧的有限跳跃候选和连续侧的趋零行为有明确数值出处；
-近阈值非零分支在有限链与 NLCE 间达到百分量级的位移一致性（$N=18$ 位移
-$0.01550233$，$D=-2.4730\times10^{-9}$；NLCE 为 $0.01551847$、$-2.4751\times10^{-9}$）。
-七个纵场截面（$.15$--$.39$）的全场数值结果支持上支先升后降。
-代表点的 QMC 外推与 ED、转移矩阵的横向响应及自旋自由能差相容。
-这些提高了\emph{代表点}的可信度，C04 的总等级仍是
-“数值强支持的热三临界候选”。
+作为对照，在开链上做数值连通簇展开（numerical linked-cluster expansion, NLCE）。
+记 $F_L$ 为长度 $L$ 的开链总自由能，利用 $F_L-F_{L-1}$ 估计无限链的每格点自由能，
+再用相邻三项作 Aitken 加速。周期链与开链的边界效应不同，两者接近能帮助判断有限尺寸误差。
 
-当前还缺连续参数区间的无限链全局自由能最小化和逐点误差预算，
-因此不能把代表片连成已确认的完整热相图。
-尤其在 $\Delta=0.4002,0.40024$ 附近，方法差已接近或超过
-重入窄袋预期的能差信号；切触端点
-$(\Delta,T)\simeq(0.4002585,0.1255994)$
-仍只应标作局部 Landau 候选。
-若要升级端点，必须在其两侧用收敛的无限链完整自由能确认
-一级窄袋出现、收缩和消失，并排除更低的远场分支。
-候选图（自由能与位移、主截面锚点、七 $\Delta$ 线、收敛与独立方法）见
-\texttt{results/figures/}（含输入与生成脚本登记）。
+\begin{center}
+\captionof{table}{在同一横场比较等能耦合。记 $g_N=\geqf(h_\ast;N)$，
+$g_{\rm cl}$ 为 NLCE 结果。横场在表中取舍入值，复算使用原始精度。}\label{tab:upper}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$\Delta$ & $T$ & $h_\ast$ & $g_{18}$ & $g_{18}-g_{16}$ & $g_{18}-g_{\rm cl}$\\
+\midrule
+0.30 & 0.2370824 & 0.191955 & 0.520033885623 & $+\sci{5.75}{-11}$ & $-\sci{9.39}{-13}$\\
+0.38 & 0.1925477 & 0.122953 & 0.542204195545 & $+\sci{7.16}{-13}$ & $+\sci{3.56}{-13}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
 
+两处 $\gloc-g_{18}$ 分别约为 $\sci{2.84}{-5}$ 与 $\sci{3.16}{-6}$，
+远大于相邻尺寸差。这支持有限场分支在正常态局部失稳前就能与它等能。
+由于 $h_\ast$ 已由小环选定，表~\ref{tab:upper} 无法单独确定 $N=18$ 的最优场。
+以 $\Delta=0.30$ 为例，链长从 12 依次增至 14、16、18 时，等能耦合相邻两次计算的差值由
+$\sci{1.13}{-8}$ 缩至 $\sci{8.04}{-10}$，再缩至 $\sci{5.75}{-11}$。
+这个序列检验的是场位置相同时的能量比较。
+
+\subsection{允许最优场随链长变化}
+位移比等能耦合更易受尺寸影响。取 $\Delta=0.20$、$T=0.265$、
+$g=0.48851340256$，比无限链 $\gloc$ 只高 $\sci{5}{-6}$。
+在 $0.008\le h\le0.06$ 内，分别对不同尺寸和簇展开重新寻找非零分支极小。完整搜索的上界约为 $0.955$，因此这一局部复核须与全场结果分别解读。
+
+\begin{center}
+\captionof{table}{连续侧近阈值的位移漂移。$N=10$ 取早期全场扫描，
+$N=12,14,18$ 和 NLCE 在同一局部区间重算。}\label{tab:near}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & $N=10$ & $N=12$ & $N=14$ & $N=18$ & NLCE\\
+\midrule
+分支位移 & 0.007983 & 0.014510 & 0.015346 & 0.015502 & 0.015518\\
+$10^9D_g$ & $-0.1714$ & $-1.8934$ & $-2.3711$ & $-2.4730$ & $-2.4751$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+相对 NLCE，位移差从 $N=12$ 的 $6.50\%$ 降至 $N=18$ 的 $0.104\%$。
+原因是小环的局部阈值略有偏移。同一 $g$ 对 $N=10$ 仅高出其阈值
+$\sci{1.31}{-6}$，对 $N=18$ 已高出 $\sci{5.00}{-6}$。
+在 NLCE 最优场处，两组转移矩阵外推得到的 $10^9D_g$ 为 $-2.483$ 和 $-2.492$。
+NLCE 零场基准自身的偏差约占目标能差的 $9\%$，说明必须使用式~\eqref{eq:D} 中配对的零场值。
+
+\sources{\run{15-ft-tc-upperbranch-n18}{固定场完整谱}\quad
+\run{17-ft-tc-displacement}{局部重优化}\quad
+\run{17-ft-tc-displacement-n18}{18 格点与 NLCE 对照}}
+
+\clearpage
+\section{主截面上两个极小值的自由能比较}\label{sec:main}
+固定 $\Delta=0.20$。先在 $0.245,0.250,0.255,T^\ast,0.260,0.265$
+六个温度对 $N=10,12$ 做全场搜索，保存 72 组固定耦合的位移结果。
+再用空间无限链的 Suzuki--Trotter 转移矩阵，把一级侧加密到表~\ref{tab:anchors} 的八个温度。
+以下用 $M$ 表示虚时间切片数，空间无限仍需做 $M\to\infty$ 外推。
+
+\figblock{1}{../../results/figures/ft-tc-free-energy-displacement.pdf}{%
+左图固定 $T=0.250$，以共存耦合为中心改变 $g$，三条曲线表示 $D_g(h)$。
+右图固定纵场，在各温度的共存点测量位移跳跃。实心点来自转移矩阵，空心圆来自有限环，实线为六阶近似。\label{fig:double}}
+
+左图三个最低点的比较说明了一级跃迁的含义。在 $g_c-\sci{5}{-6}$，
+非零局部极小高出正常态约 $\sci{1.82}{-7}$。当 $g=g_c$ 时，两者近简并。
+在 $g_c+\sci{5}{-6}$，非零极小低于正常态约 $\sci{1.93}{-7}$。
+因此跨过边界，平衡位移从零跳到约 $0.096$，随后仍随耦合变化。
+
+\begin{center}
+\captionof{table}{主截面的一级共存。$\Delta\varphi$ 为位移跳跃，$d=\gloc-g_c$。
+最后一列取两侧非零位移分支的较小分辨比。}\label{tab:anchors}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$T$ & $g_c$ & $d$ & $\Delta\varphi$ & 最小比值\\
+\midrule
+0.24500 & 0.489413931 & $\sci{1.2312}{-4}$ & 0.123550 & 1132.0\\
+0.24750 & 0.489283630 & $\sci{7.8903}{-5}$ & 0.110708 & 5819.4\\
+0.25000 & 0.489156026 & $\sci{4.4130}{-5}$ & 0.095890 & 1449.0\\
+0.25250 & 0.489031279 & $\sci{1.9171}{-5}$ & 0.077968 & 3124.7\\
+0.25500 & 0.488909544 & $\sci{4.3703}{-6}$ & 0.053968 & 122.9\\
+0.25600 & 0.488861727 & $\sci{1.3669}{-6}$ & 0.040393 & 291.3\\
+0.25650 & 0.488838012 & $\sci{5.0008}{-7}$ & 0.031408 & 28.8\\
+0.25702 & 0.488813485 & $\sci{5.0995}{-8}$ & 0.017759 & 12.2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+对照 $N=12$ 有限环，$T=0.245$、$0.250$ 和 $0.255$ 的等能耦合分别为
+$0.489414052$、$0.489156239$ 和 $0.488909864$。最后一个值比同温无限链估计高约
+$\sci{3.2}{-7}$。这一偏差已超过末行的 $d$。靠近变阶温度时，仍须逐点复核。
+
+\sources{\run{17-ft-tc-main-slice}{有限环}\quad
+\run{18-ft-tc-transfer-slice}{首批全场扫描}\quad
+\run{19-ft-tc-transfer-extra}{新增三点}\quad
+\run{18-ft-tc-transfer-close}{近阈值点}\quad
+\repo{results/figures/README.md}{图表输入清单}}
+
+\clearpage
+\section{两类边界在什么温度相接}\label{sec:star}
+将自旋自由能按 $h$ 展开，四次项 $a_4$ 和六次项 $a_6$ 均采用幂级数系数约定。
+在普通连续边界，二次项消失后由正四次项稳定零场。在热三临界候选处，四次项也消失。
+\begin{equation}
+ D_g(h)=r h^2+a_4 h^4+a_6 h^6+O(h^8),\qquad
+ r=\frac{\omega}{16g^2}+a_2,\qquad \gloc=\sqrt{-\frac{\omega}{16a_2}} .
+ \label{eq:landau}
+\end{equation}
+在 $\Delta=0.20$，由无限链零场系数求得
+$(T^\ast,g^\ast)\simeq(0.2572636163,0.4888020431)$，
+$a_6\simeq0.03749898>0$。这给出可用有限场数据检验的预测。
+
+\figblock{0.94}{../../results/figures/ft-tc-phase-diagram-delta02.pdf}{%
+主截面的离散边界点。曲线及底色按正常态局部稳定性划分。
+一级侧的圆点位于曲线下方，两者之间正常态仍为局部极小，但全局最低态已有非零位移。
+蓝色方框标出连续起始，星形标出零场候选。\label{fig:phase}}
+
+\subsection{直接检验六次项}
+在上述坐标，若式~\eqref{eq:landau} 的低阶项抵消，则 $D_g(h)/h^6$ 应趋近 $a_6$。
+下表将直接计算的自由能差除以 $h^6$，未扣除拟合的低阶项。
+\begin{center}\small
+\captionof{table}{候选点的六阶检验。采用 45 位算术，列出 $M=5$ 至 12 的外推结果。}
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+$h$ & 0.006 & 0.012 & 0.024 & 0.048\\
+$D_g(h)/h^6$ & 0.03749846 & 0.03749737 & 0.03749257 & 0.03747326\\
+\bottomrule
+\end{tabular*}
+\end{center}
+三组窗口在这四点的最大相对偏差为 $0.0686\%$。
+再令 $g-g^\ast$ 依次取 $0.2,0.8,3.2,12.8$ 乘以 $10^{-6}$，
+平衡位移依次为 $0.018995,0.026888,0.038010,0.053790$。
+由 $r+3a_6h^4\simeq0$ 预计偏移放大四倍时位移放大 $\sqrt2$ 倍，实测为
+$1.416,1.414,1.415$ 倍。四点支持六阶主导的趋势，不能独立确定临界指数。
+
+在 $T^\ast$ 的三组搜索中，$h\ge0.012$ 时的最低等能耦合均高于零场极限，
+差值至少为 $\sci{7.11}{-10}$。直接搜索 $D_g$ 时仍将 $h=0$ 和更小的非零场纳入比较，
+没有检出可分辨的更低分支。
+
+\sources{\run{18-ft-tc-transfer-star}{六阶检验与位移数据}\quad
+\run{19-ft-tc-transfer-bracket-020tight}{主截面加密}\quad
+\repo{manuscript/theory/finite-t-sextic-analytic.md}{无限链六阶推导}}
+
+\clearpage
+\section{七个纵场如何确定上支的形状}\label{sec:seven}
+对每个 $\Delta$，用 $\tup$ 表示随升温从负转正的 $a_4$ 零点。
+在根的两侧分别取温度 $T_-$ 和 $T_+$，独立搜索完整自由能。
+若低温点为一级、高温点为连续，且二者之间沿同一上支只变阶一次，
+则实际变阶温度落在 $(T_-,T_+)$ 内。这一夹定区间反映采样间隔。
+
+\figblock{1}{../../results/figures/ft-tc-tricritical-line.pdf}{%
+左图实线表示局部零场预测，七个标记对应做过全场比较的纵场。右图给出
+$(T_+-T_-)/10^{-4}$。左端菱形由零纵场的可积模型独立校准。\label{fig:arc}}
+
+\begin{center}
+\captionof{table}{上支的零场根与全场夹定温区。末两列均在低温点 $T_-$ 计算，在三临界候选点本身不应赋予这些跳跃。}\label{tab:seven}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$\Delta$ & $\tup$ & $T_-$（一级） & $T_+$（连续） & $10^8d$ & $\Delta\varphi$\\
+\midrule
+0.15 & 0.2524650 & 0.252265 & 0.252665 & 5.09 & 0.017133\\
+0.20 & 0.2572636 & 0.257020 & 0.257280 & 5.10 & 0.017759\\
+0.25 & 0.2557267 & 0.255427 & 0.255927 & 4.91 & 0.018253\\
+0.30 & 0.2470824 & 0.246682 & 0.247282 & 4.95 & 0.018852\\
+0.35 & 0.2273219 & 0.226822 & 0.227522 & 3.13 & 0.017468\\
+0.38 & 0.2025477 & 0.201548 & 0.202748 & 3.85 & 0.018736\\
+0.39 & 0.1870800 & 0.185371 & 0.187580 & 4.50 & 0.019771\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\focus{\lead{无需在七点之间拟合，也能看出转折。}\quad
+$\Delta=0.20$ 的低温端 $0.257020$ 已高于 $\Delta=0.15$ 和 $0.25$ 的高温端
+$0.252665$ 和 $0.255927$。在上述单次变阶假设下，中间截面的变阶温度必高于两旁。}
+
+七个零场根均落入各自的温区。$\Delta=0.20$ 的区间宽 $\sci{2.6}{-4}$。
+到 $\Delta=0.39$，$a_4$ 随温度变化较慢，获得相近的低温侧深度需要离零点更远，
+区间宽增至 $\sci{2.209}{-3}$。这些数据可以判断上支的走向，尚不能直接读出峰顶的精确位置。
+
+另在 $\Delta=0.30$ 检查了相邻温度。$T=0.2455,0.2460$ 的共存深度分别为
+$\sci{7.66}{-7}$ 和 $\sci{3.60}{-7}$，继续升温到 $0.246682$ 时降至
+$\sci{4.95}{-8}$。在 $0.2485$，全场搜索支持连续起始。
+
+\sources{\run{18-ft-tc-bracket-summary}{七组温区汇总}\quad
+\run{19-ft-tc-delta0-exact}{零纵场积分}\quad
+\run{20-ft-tc-transfer-D03-extra}{纵场 0.30 的补充截面}}
+
+\clearpage
+\section{上支为何先升后降}\label{sec:mechanism}
+\subsection{四次翻转中的空间关联}
+以 $z_i=\pm1$ 表示 $\sigma_i^z$ 的本征值，$\beta=1/T$。在零横场构型中，翻转第 $i$ 个自旋的能差和翻回原位的二阶积分为
+\[
+ x_i=-z_i[\Delta+2J(z_{i-1}+z_{i+1})],\qquad
+ B_i=\int_0^\beta(\beta-t)e^{-x_it}\,dt .
+\]
+四阶时，路径可以在同一点翻四次，或在两个格点各翻两次。
+相邻两点同时翻转会恢复公共键的原能量，双翻能差为 $x_i+x_j+4Jz_iz_j$。
+对于间距 $r\ge2$ 的两点，给定构型时路径权重可以写成 $B_0B_r$。
+取热平均并在 $\ln Z$ 中扣除不连通部分后，留下两者的协方差。
+
+用 $C$ 表示同点和最近邻的合计贡献，$R$ 表示其余距离的贡献。
+零横场转移矩阵是两态矩阵。设 $\rho$ 是次大特征值与最大特征值的比，
+$\pi_\pm$ 是两种自旋取向的平衡概率，$m_\pm$ 是给定左邻取向时 $B_i$ 的条件平均。
+两态链只有一个衰减模式，协方差从 $r=2$ 起按 $\rho^{r-2}$ 衰减。求和给出
+\begin{equation}
+ a_4=C+R,\qquad R=-\frac{T}{16}\sum_{r=2}^{\infty}\operatorname{Cov}(B_0,B_r)
+ =-\frac{T}{16}\frac{\pi_+\pi_-(m_+-m_-)^2}{1-\rho}\le0 .
+ \label{eq:tail}
+\end{equation}
+更远格点的关联会降低或保持 $a_4$。即使哈密顿量只包含最近邻交换，远处格点的两翻响应仍能相关。
+
+\figblock{1}{../../results/runs/2026-12-22-ft-tc-quartic-mechanism/mechanism.png}{%
+左图固定 $T=0.255$ 比较 $C$ 与 $|R|$，阴影区内 $a_4<0$。右图在各自的上支零点求偏导，菱形为两项斜率之和。\label{fig:mech}}
+
+\lead{峰顶附近的竞争。}在上支 $a_4=0$ 且 $\partial_T a_4>0$，所以
+$\mathrm d\tup/\mathrm d\Delta=-(\partial_\Delta C+\partial_\Delta R)/\partial_T a_4$。
+增强纵场时，峰顶左侧 $C$ 比 $|R|$ 降得快，必须升温才能恢复 $a_4=0$。
+右侧 $|R|$ 降得更快，上支转而下降。峰顶处两项对斜率的贡献约为 $+0.242$ 和 $-0.242$。
+
+\lead{为何更远的关联会减弱？}
+式~\eqref{eq:tail} 把 $|R|$ 分解为自旋取向的占比、两种邻域的响应差平方和关联衰减因子。
+在峰顶温度固定时，这三项对 $\partial_\Delta\ln|R|$ 的贡献依次约为
+$-7.95,+3.21,-2.24$。响应差虽在增大，少数自旋占比的下降和关联范围的缩短使合计贡献仍为负。
+
+\sources{\repo{manuscript/theory/finite-t-quartic-mechanism.md}{四阶分解与条件平均推导}\quad
+\run{22-ft-tc-quartic-mechanism}{距离截断与上支斜率}}
+
+\clearpage
+\section{从局部系数到定温全场检验}\label{sec:fixed}
+回到图~\ref{fig:iso} 的 $T=0.255$。先用式~\eqref{eq:tail} 作预测，再独立最小化
+式~\eqref{eq:D}。四处扫描均保留远离零场的搜索区间，未用六阶多项式代替有限场自由能。
+
+\begin{center}
+\captionof{table}{四阶系数的空间分解。各数值列均乘以 $10^3$。截到 4 或 5 表示只累加到该格点间距，零场分布保持不变。}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$\Delta$ & $C$ & $R$ & 截到 4 & 截到 5 & 完整 $a_4$\\
+\midrule
+0.15 & 18.5196 & $-17.0274$ & $+3.40950$ & $+2.41804$ & $+1.49219$\\
+0.20 & 11.7537 & $-12.5944$ & $+0.01572$ & $-0.49111$ & $-0.84065$\\
+0.25 & 8.5589 & $-8.7295$ & $+0.17720$ & $-0.05182$ & $-0.17062$\\
+0.30 & 7.0965 & $-5.9277$ & $+1.30484$ & $+1.20746$ & $+1.16881$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+仅计同点和最近邻时，四处 $C$ 都为正。中间两处直到计入相距五个晶格间距的翻转对才首次恢复完整结果的负号。此截断检验只回答哪些距离影响符号，不能由此指定链长或交换范围。
+当 $a_4<0$，在 $g=\gloc$ 时充分小的非零横场已经使 $D_g<0$。
+由连续性，略低于 $\gloc$ 时仍有有限场优于正常态。
+反过来，$a_4>0$ 只约束原点附近，仍须排查远处的极小。
+
+\subsection{中间两处是否真的有跳跃}
+在 $a_4<0,a_6>0$ 时，六阶近似下联立 $D_g(h_\ast)=0$ 和 $\partial_hD_g(h_\ast)=0$，得
+\[
+ h_\ast^2=-\frac{a_4}{2a_6},\qquad
+ g_6=\frac{1}{4}\sqrt{\frac{\omega}{a_4^2/(4a_6)-a_2}},\qquad
+ \Delta\varphi_6=\frac{h_\ast}{4g_6}.
+\]
+\begin{center}
+\captionof{table}{非零极小相对于正常态的自由能差。$D_\pm$ 在 $g_c\pm\delta g$ 计算。末列为全场位移跳跃相对六阶预测的偏差。}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$\Delta$ & $\delta g$ & $D_-$ & $D_+$ & $\Delta\varphi_6$ & 偏差\\
+\midrule
+0.20 & $\sci{5}{-7}$ & $+\sci{5.775}{-9}$ & $-\sci{6.119}{-9}$ & 0.053842 & $+0.234\%$\\
+0.25 & $\sci{5}{-8}$ & $+\sci{1.518}{-10}$ & $-\sci{1.659}{-10}$ & 0.028360 & $+0.154\%$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+两处非零分支都从亚稳变为全局最低，且 $d>0$。六阶近似对两处位移跳跃的定量预测均与全场计算接近。
+
+\subsection{两端能否连续回到零位移}
+当 $a_4>0$，局部驻点条件给出 $h^2\simeq\omega(g-\gloc)/(16\gloc^3a_4)$。
+将正偏移从 $16$ 降至 $4$ 再降至 $1$（单位 $10^{-6}$），
+$\Delta=0.15$ 的位移从 $0.03750$ 降至 $0.02039$、$0.01050$，
+$\Delta=0.30$ 则从 $0.03545$ 降至 $0.01851$、$0.00938$。
+最小偏移处，实算横场与平方根近似之比分别为 $0.990$ 和 $0.996$。
+完整搜索也未检出更早的有限场交叉，两处均支持连续起始。
+因此，固定温度下观察到的两次变阶与零场两个根
+$\Delta\simeq0.1685124,0.2568757$ 的预测相容。
+
+\sources{\run{22-ft-tc-T0255}{四个截面与误差诊断}\quad
+\run{18-ft-tc-transfer-near}{纵场 0.20 原始扫描}\quad
+\repo{code/src/ft_tc_isotherm.py}{统一复核程序}}
+
+\clearpage
+\section{哪些微小信号可以分辨}\label{sec:test}
+\subsection{网格、离散与簇长的交叉检查}
+定温扫描先用独立自旋 $J=0$ 与可积链 $\Delta=0$ 检查程序。每个截面分别用
+96 段线性与 48 段对数网格的并集搜索，再把两类区间数加倍。
+对每个 $M$ 先计算 $f_M(h)-f_M(0)$，再按 $1/M^2$ 外推。
+主窗与短窗分别用最大 $M=14,12$ 重搜，另在选定场用最大 $M=18$ 的长窗复核。
+在 $T=0.255$ 的四处截面，主窗分别有 489、524、632、491 个完整场值。
+
+NLCE 在新增三处截面使用长度 $8$ 至 $13$ 的开链，既有 $\Delta=0.20$ 截面到 $12$。
+比较相邻加速窗口、转移矩阵各窗口及不同网格的优化结果。对同一非零极小相对正常态的自由能差，
+取经验分辨尺度
+\[
+ \epsilon_D=\max\bigl\{10^{-12},\ \text{转移窗口差},\ \text{跨方法差},\
+                    \text{簇长窗口差},\ \text{优化漂移}\bigr\}.
+\]
+各方法同号且 $|D_g|/\epsilon_D\ge10$ 时，才据此判定两态次序。
+在共存点，目标本来就是 $D_g=0$，应检验近等能及两侧的符号交换。
+耦合深度 $d$ 则使用同为耦合单位的诊断。45 位复核用于检查消减误差和外推敏感性，不能保证 45 位物理精度。
+
+表~\ref{tab:seven} 中七个低温点的深度分辨比为 $35.8$ 至 $67.8$。
+在每组可计算的非零偏移点中取最低比值，一级侧为 $10.2$ 至 $18.6$，
+连续侧为 $15.5$ 至 $446.4$。$\Delta=0.15$ 处的簇长收敛较慢，
+连续侧和一级侧分别将开链增至 $L=14$ 和 $15$。
+
+\subsection{两处会影响判断的例外}
+\lead{正常态附近的负残差。}
+在 $\Delta=0.20,T=0.25728$，细网格于 $h\simeq0.0048845$ 产生
+$D_g\simeq-\sci{3.47}{-15}$。同一点用 45 位算术、$M=5$ 至 12 的窗口复算，得到
+$+\sci{3.97}{-15}$。两者都小于诊断下限。将 $g$ 提高 $\sci{5}{-7}$ 后，
+非零分支的 $D_g\simeq-\sci{7.50}{-10}$，分辨比约为 446。二者合读才支持连续起始。
+
+\lead{亚稳分支难以追踪。}
+在 $\Delta=0.39,T=0.185371$，原低耦合偏移 $-\sci{1.5}{-8}$ 只有短窗找到非零极小，
+原点保留为缺测。下表将两处补测与原高耦合点列在一起。
+\begin{center}
+\small
+\captionof{table}{纵场 $0.39$ 的低温点。$h$ 为非零分支位置，$D_g$ 与正常态比较。}
+\begin{tabular*}{0.96\linewidth}{@{\extracolsep{\fill}}rrrrl@{}}
+\toprule
+$g-g_c$ & $h$ & $D_g$ & $|D_g|/\epsilon_D$ & 判别\\
+\midrule
+$-\sci{1.25}{-8}$ & 0.038388 & $+\sci{1.641}{-11}$ & 13.014 & 正常态更低\\
+$-\sci{1.00}{-8}$ & 0.039941 & $+\sci{1.342}{-11}$ & 9.997 & 未分辨\\
+$+\sci{1.50}{-8}$ & 0.045998 & $-\sci{2.307}{-11}$ & 12.940 & 非零态更低\\
+\bottomrule
+\end{tabular*}
+\end{center}
+第一行和第三行从不同偏移支持自由能次序互换。第二行低于门槛，不能四舍五入后计为通过。
+偏移的绝对值太大时亚稳极小可能消失，太小时两态自由能之差又难以分辨。
+因此检验一级交叉要同时考虑能量精度和分支存在的范围。
+$\Delta=0.05,0.10,0.12$ 的原温区也因簇长漂移过大而未纳入表~\ref{tab:seven}。
+
+\sources{\run{19-ft-tc-transfer-bracket-020tight}{主截面残差}\quad
+\run{19-ft-tc-transfer-bracket-D039}{原始搜索}\quad
+\run{22-ft-tc-D039-flank}{低耦合补测}\quad
+\run{18-ft-tc-bracket-summary}{温区判据}}
+
+\clearpage
+\section{独立复核能验证到什么精度}\label{sec:check}
+\subsection{世界线团簇抽样}
+用量子蒙特卡洛（quantum Monte Carlo, QMC）独立检查横向响应与自旋自由能差。
+绕 $z$ 轴旋转使横场项写作 $-h\sum_i\sigma_i^x/2$。对长度 $L$ 的周期链作
+Suzuki--Trotter 离散，用 Swendsen--Wang 团簇算法抽样，辅助自旋处理纵场。
+记 $u=h/(2MT)$，$N_{\rm flip}$ 为全部格点沿虚时间变号的总次数。
+由离散配分函数对横场求导，得到 $h>0$ 时的总横向响应估计和每格点热力学积分
+\begin{align}
+ X_M&=L\tanh u+\frac{\langle N_{\rm flip}\rangle}{M}(\coth u-\tanh u),\\
+ \Delta f(h_\ast)&=-\frac{1}{2L}\int_0^{h_\ast}X(h)\,\mathrm dh,\qquad
+ X=\lim_{M\to\infty}X_M .
+\end{align}
+这里 $X$ 是整条链的响应，积分需除以 $L$。在 $\Delta=0.20$ 的 $L=8$ 代表点，
+$M=32$ 时即使累计 $\sci{2}{10}$ 个样本，$X_M=0.3022625\pm0.0000246$，
+仍比 ED 高约 $\sci{3.1}{-4}$。对 $M=16$ 至 96 的多组结果作 $1/M^2$ 加权外推以后，
+得到 $0.301958\pm0.000030$，与 ED 的 $0.3019495$ 相容。
+同一点增至 $L=10$ 时，外推值 $0.377420\pm0.000065$ 与 ED 相差 $-0.52\sigma$。
+在 $\Delta=0.30$ 的另一代表点，$L=8$ 的外推值为 $0.290304\pm0.000045$，
+与 ED 的 $0.290263$ 相差 $+0.92\sigma$。
+
+\figblock{1}{../../results/figures/ft-tc-convergence-independent.pdf}{%
+从左到右依次为周期链等能耦合的尺寸变化、QMC 横向响应相对 ED 的偏差、热力学积分与转移矩阵的差。右图还列出矩阵乘积态（MPS）试算结果。}
+
+\begin{center}
+\captionof{table}{两处 $L=8$ 的每格点自旋自由能差，数值列乘以 $10^4$。
+$\sigma$ 只计 QMC 均值标准误。}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$\Delta$ & $T$ & $h_\ast$ & QMC 积分 & 无限链转移矩阵 & 差值\\
+\midrule
+0.20 & 0.257000 & 0.03607577 & $-3.40136\pm0.00251$ & $-3.40426$ & $+1.16\sigma$\\
+0.30 & 0.246682 & 0.03918088 & $-3.55745\pm0.00250$ & $-3.55395$ & $-1.40\sigma$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+积分采用八段 Simpson 求积，各节点用 $M=16,32$ 外推。两处相对偏差为
+$0.085\%$ 和 $0.098\%$。统计标准误约 $\sci{2.5}{-7}$，还未包括有限尺寸、
+求积与离散的系统误差。加入腔代价后，$D_g$ 可小至 $10^{-10}$ 至 $10^{-11}$，
+因此本批 QMC 只能独立验证自旋响应及自由能差的量级，无法分辨近等能的两相次序。
+
+\sources{\run{19-ft-tc-qmc-cluster}{主截面 QMC}\quad
+\run{19-ft-tc-qmc-D03}{第二纵场}\quad
+\run{19-ft-tc-qmc-L10}{链长 10 的检验}\quad
+\repo{code/src/ft_tc_mps_pilot.py}{MPS 试算程序}}
+
+\clearpage
+\section{结论与下一步检验}\label{sec:limits}
+\subsection{从零温基准到热三临界候选}
+零温铁磁 Dicke--Ising 链的一级与连续相界已有明确基准。
+Langheld 等的基态相图\cite[图~3]{Langheld2025Wormhole}、
+Leibig 等的自洽链计算\cite[第~13--16~页，图~3--6]{Leibig2026SelfConsistent}
+和 Koziol 的三临界分析\cite[图~1--3，式~(12)--(14)]{Koziol2026Criticality}
+为比较提供了依据。本阶段考察升温后自由能极小的交换及其对纵场的依赖。
+
+在 $\Delta=0$ 可积极限，横场 Ising 链自由能积分给出
+$\tup\simeq0.174979$、$\gloc\simeq0.40852$。
+该点的六阶转移展开数值不稳，故采用积分拟合值 $a_6\simeq0.2193$。
+在 $T=0.15,0.16,0.17$，共存深度依次约为
+$\sci{1.72}{-3}$、$\sci{5.93}{-4}$ 和 $\sci{6.26}{-5}$。
+这提供了独立的低纵场校准。
+
+\focus{\lead{证据等级}\quad 无限链零场系数、有限场自由能扫描和位移检验共同给出
+\textbf{数值强支持的热三临界候选}。定温的四个截面均通过分辨检验。
+连续参数范围内可能遗漏的极窄极小、虚时间外推余项及簇阶误差尚无严格界。}
+
+\subsection{上支峰顶与切触端点要分别验证}
+\lead{上支峰顶。}令 $F=a_4(T,\Delta)$。零场方程 $F=\partial_\Delta F=0$
+给出 $(\Delta_p,T_p)\simeq(0.213004,0.2574741)$。在该点
+$\kappa=(\partial_\Delta^2F)/(2\partial_T F)\simeq1.24826$，故光滑极大值附近有
+\[
+ \tup\simeq T_p-\kappa(\Delta-\Delta_p)^2,\qquad
+ W_\Delta\sim 2\sqrt{(T_p-T)/\kappa}.
+\]
+$W_\Delta$ 是给定温度下两个零场根的间距。零场计算预期它从 $T=0.255$ 的
+$0.08836$ 缩到 $T=0.257$ 的 $0.03892$。若一级区间连通，现有全场数据只将
+两端分别夹在 $(0.15,0.20)$ 和 $(0.25,0.30)$。须在两个温度分别加密，才能独立检验收窄趋势。
+这四次扫描改变了 $g$，不能据此断定固定 $g$ 下发生温度重入。
+
+\lead{重入窄袋的切触端点。}这里考察固定纵场下两个温度根的合并，条件换为
+$F=\partial_T F=0$。在 $\Delta=0.4002,0.40024$ 附近，方法差已接近或超过预期能差。
+$(\Delta,T)\simeq(0.4002585,0.1255994)$ 仍属局部 Landau 候选。要确认端点，需在两侧用完整自由能验证一级窗口的缩小和消失，并排除更低的远场分支。
+
+\begingroup
+\ctexset{section={format=\large\sffamily\bfseries\color{sea},beforeskip=8pt,afterskip=3pt}}
 \printbibliography[title={参考文献}]
+\endgroup
+\sources{\run{19-ft-tc-delta0-exact}{可积链校准}\quad
+\run{22-ft-tc-quartic-mechanism}{峰顶及宽度预测}\quad
+\repo{docs/claims.md}{主张与证据等级}\quad
+\repo{docs/roadmap.md}{下一步验收标准}}
 \end{document}
