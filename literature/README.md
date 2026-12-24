@@ -1,6 +1,6 @@
 # 文献文件索引
 
-更新：2026-11-26。[统一文献综述与阅读顺序](reading-list.md)介绍内容和核读状态；[`FT-TC` 缺口矩阵](ft-tc-gap-matrix.md)专门比较当前投稿候选的直接先例。[BibLaTeX 引用库](references.bib)目前收录 22 篇论文。其中下表的 20 篇有本地 PDF；新增在线文献先按核读深度登记，不自动计入本地 PDF 或正式引文。下表中的“来源”记录现有 PDF 的获取入口；本地作者预印本与最终期刊排版、标题或页码可能不同，正式引用以期刊记录和实际使用版本为准。
+更新于 2026-12-24。[统一文献综述与阅读顺序](reading-list.md)介绍内容和核读状态，[`FT-TC` 缺口矩阵](ft-tc-gap-matrix.md)比较相关模型。[BibLaTeX 引用库](references.bib)也收录在线核读的文献。下表中的“来源”记录本地 PDF 的获取入口。预印本与最终期刊排版、标题或页码可能不同，正式引用以期刊记录和实际使用版本为准。
 
 ## 目录
 
@@ -51,7 +51,7 @@
 
 ## 按问题查文献与数据集（2026-11-26 自总笔记迁入）
 
-本表只给“为什么回看它”和最有用的原文入口；实际读到哪里、模型范围、图表与未核内容在[逐篇综述](reading-list.md)中。原文位置是阅读定位，不表示本项目重算了论文结果。带“摘要”的条目不得引用其尚未核查的具体公式。20 篇已有[本地 PDF 索引](README.md)；Hörmann（2026）与 Lee–Johnson（2004）目前只有在线引文。
+本表列出回看理由和原文入口。核读深度、模型范围、图表与未核内容见[逐篇综述](reading-list.md)。原文位置用于定位，复算情况另行标注。带“摘要”的条目不得引用其尚未核查的具体公式。
 
 | 主题 | 论文与引文键 | 回看入口与核读范围 |
 | --- | --- | --- |
@@ -72,7 +72,8 @@
 | 近邻学位论文 | [Román Roche 2020](https://zaguan.unizar.es/record/97667/files/TAZ-TFM-2020-206.pdf) `RomanRoche2020Thesis` | §3.3 第 19–23 页式 (81)、(83)、(87)、(91)、图 6–7；腔/Ising 同轴、静场横向的有限温均场及 `N=8` 边界，非本项目 `zz/z/x`；详见[差异矩阵](ft-tc-gap-matrix.md) |
 | 自洽与谱学 | [Schellenberger–Schmidt 2024](https://doi.org/10.21468/SciPostPhysCore.7.3.038) `Schellenberger2024Mapping` | 正常相低能映射；摘要、范围已核 |
 | 自洽与谱学 | [Román-Roche 等 2025](https://doi.org/10.1515/nanoph-2024-0568) `RomanRoche2025Bound` | 束缚极化激元；主文式 (1)–(3)、响应和附录相关段落已核 |
-| 热相变 | [Lee–Johnson 2004](https://doi.org/10.1103/PhysRevLett.93.083001) `Lee2004FirstOrder` | 相互作用多量子比特腔一级跃迁先例；目前仅核元数据与摘要 |
+| 热相变 | [Lee–Johnson 2004](https://doi.org/10.1103/PhysRevLett.93.083001) `Lee2004FirstOrder` | 预印本式 (1)–(3) 与第 5 页 |
+| 热相变 | [Bazhenov 等 2021](https://doi.org/10.1103/PhysRevE.103.062309) `Bazhenov2021Network` | [在线核读与空间结构对照](reading-list.md#热相界的模型与扫描条件) |
 | 热相变 | [Gammelmark–Mølmer 2011](https://doi.org/10.1088/1367-2630/13/5/053035) `Gammelmark2011Thermal` | 另一轴向量子链有限温自由能；式 (7)–(9)、图 4 与正文已核 |
 | 热相变 | [Peng 等 2019](https://doi.org/10.1103/PhysRevA.100.063820) `Peng2019Unified` | 零温与有限温一般理论；目前仅核摘要 |
 | 热相变 | [Otake–Bamba 2026](https://doi.org/10.1103/fxml-nv46) `Otake2026FiniteT` | 同轴经典链；式 (13)–(18)、图 3、附录 C–D；可作 `CL-AF` 基准 |
