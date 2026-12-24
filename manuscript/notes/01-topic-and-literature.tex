@@ -1,129 +1,161 @@
-% 阶段研究汇总（第一阶段）；正式论文确定后再迁移至 APS REVTeX 模板。
-\documentclass[UTF8,11pt,a4paper]{ctexart}
-\usepackage[margin=2.6cm]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\usepackage[backend=biber,style=numeric,sorting=none,doi=true,url=false,eprint=true]{biblatex}
-\renewcommand*{\bibfont}{\small}
-\setlength{\bibitemsep}{0pt}
-\addbibresource{../../literature/references.bib}
-
-\title{第一阶段：选题与国内外研究现状\\[0.4em]
-\large 相互作用 Dicke--Ising 模型有限温度临界结构}
-\author{Quantum Optics Thesis 工作笔记}
-\date{2026 年 11 月 17 日}
-
+% 第一阶段选题复核。文献定位按本文标明的刊本或预印本版本。
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage{fttcnotes}
+\noteinfo{第一阶段}{选题与文献对照}{2026.12.24}
+\title{有限温度如何改变超辐射相变的阶数？}
 \begin{document}
 \maketitle
 
-\begin{abstract}
-本文是毕业设计准备阶段的文献与模型笔记，尚非已确定的论文题目或研究结论。
-项目以形成投稿潜力为选题筛选目标；当前首要候选是与近期零温 Dicke--Ising 工作轴向一致的
-一级/二级边界和三临界结构如何延伸到有限温度，但该文献空白仍待系统查重和方法可行性验证。
-静态单模、同一正交分量上的 $A^2$ 与反压缩项可由精确压缩变换吸收，
-故不再把“反压缩与自旋相互作用的简单叠加”作为新机制；它只保留为解析基线、受约束控制路径和原光子观测量问题。
-对外部泵浦产生反压缩的装置，实验室系通常属于受驱动体系，应与真正无泵浦平衡态区分。
-\end{abstract}
+固定温度，逐渐增强腔与自旋的耦合。有些纵场下，腔位移从零连续长出；
+换一个纵场，位移可能突然跳到有限值。我们想知道，\textbf{改变纵场时，
+为什么会从连续起始转为一级跳跃，又回到连续起始？} 这两个变阶位置
+会怎样随温度改变？这就是本项目的有限温三临界结构问题
+（finite-temperature tricriticality，FT-TC）。
 
-\section{问题边界与基本模型}
-
-以单模光场和 $N$ 个自旋为起点，取 $\hbar=1$、$s_i^\alpha=\sigma_i^\alpha/2$，写成
+\section{先确定比较的是哪条自旋链}
+\label{sec:model}
+取 $\hbar=k_B=1$，以腔频率 $\omega$ 为能量单位。周期链上有 $N$ 个自旋
+$s_i^\alpha=\sigma_i^\alpha/2$，其中 $\sigma^\alpha$ 为泡利矩阵。研究静态、单模的平衡有效哈密顿量
 \begin{equation}
- H=\omega a^\dagger a+H_{\mathrm{spin}}(\Delta,J)
- +\frac{2g}{\sqrt N}(a+a^\dagger)S_x
- +[D(g)-\xi](a+a^\dagger)^2,
- \qquad S_x=\sum_{i=1}^{N}s_i^x .
+ H_N=\omega a^\dagger a+J\sum_i\sigma_i^z\sigma_{i+1}^z+
+ \frac{\Delta}{2}\sum_i\sigma_i^z+
+ \frac{g}{\sqrt N}(a+a^\dagger)\sum_i\sigma_i^x .
  \label{eq:model}
 \end{equation}
-其中 $D(g)$ 是由选定微观平台决定的 $A^2$ 系数，$\xi$ 是暂时假设可独立控制的反压缩强度。
-目前优先选最近邻 Ising 链作为 $H_{\mathrm{spin}}$；自旋相互作用的符号与归一化在开始计算前统一固定。
-模型~\eqref{eq:model} 存在正常光场基态至少要求
-\begin{equation}
-  \omega+4[D(g)-\xi]>0 . \label{eq:stability}
-\end{equation}
-满足这一条件时，光子压缩变换给出
-\begin{equation}
- \omega_s=\sqrt{\omega\{\omega+4[D(g)-\xi]\}},\qquad
- g_s=g\left(\frac{\omega}{\omega+4[D(g)-\xi]}\right)^{1/4}.
- \label{eq:squeezed}
-\end{equation}
-因此静态单模的二次反压缩项不会单凭自身生成一种新的哈密顿量类别。
-受约束的 $(g,J,\xi)$ 路径及原光子观测量可在主问题通过查重后作为从属分析，
-不能独立承担投稿新颖性。
+$J<0$ 表示铁磁交换，$\Delta$ 是纵向能级劈裂，$g$ 是腔耦合。
+取 $\omega=1,J=-0.2$。我们用 $zz/z/x$ 依次标记交换、静场和腔耦合三个方向。
 
-\section{国内及国内参与的相关研究}
+\subsection{为什么轴向会改变计算问题}
+给定实腔位移 $\varphi$，自旋链感受到横场 $h=4g\varphi$。零位移时，
+交换和静场均在 $z$ 基底上对角，热权重可由经典链求出。离开零位移，
+横场产生自旋翻转。只要 $\Delta$ 与 $h$ 同时非零，一般就不能把两场合并为
+一个与交换轴垂直的有效横场。
 
-Zhang 等研究超导量子比特阵列与腔模构成的 Dicke--Ising 模型，
-预测正常、超辐射、反铁磁正常及反铁磁超辐射共存等相，说明磁序与光场序可同时存在\cite{Zhang2014CircuitIsing}。
-这为研究自旋相互作用提供早期理论背景，也提醒我们不能把共存相直接宣称为新发现。
+以交换沿 $y$、静场沿 $z$、腔耦合沿 $x$ 的链为例。绕 $y$ 轴旋转
+可把两个场合成大小为 $\sqrt{\Delta^2+h^2}$ 的横场，且交换项不变。
+对式~\eqref{eq:model} 做同样的旋转会转动交换轴。全局旋转保持夹角，
+无法把平行的交换轴与静场轴变成垂直。$\Delta=0$ 时这个区别消失，
+因此这个极限适合做共同校准。
 
-Zhu、Ping、Yang 和 Agarwal 讨论参量放大产生的压缩光对集体超辐射相变与三临界点的控制\cite{Zhu2020SqueezedLight}。
-这里的外部泵浦是判断物理体系是否真正处于热平衡的重要条件。
-Chen 等使用核磁共振量子模拟器制备含 $A^2$ 与反压缩项的有效 Rabi 模型基态，
-报告反向超辐射转变、零点涨落增强及有限频率标度\cite{Chen2021Antisqueezing}。
-这项实验研究的是受控模拟器的有效哈密顿量；在引言和讨论中需与真实、无驱动腔体系的热平衡相变分开表述。
+\subsection{同样出现腔场，物理含义可以不同}
+Zhang 等从超导电路导出含反铁磁交换的有效模型，用变分基态得到磁序与
+超辐射共存的区域\cite{Zhang2014CircuitIsing}（式 (10)、图 2--3）。
+Baumann 等则在横向泵浦的开放腔中观察到原子自组织与光场出现%
+\cite{Baumann2010OpenDicke}（第 1301 页）。后者涉及持续的能量输入与损耗。
+对静态电偶极模型，振子强度求和规则还会约束允许的光场耦合%
+\cite{Nataf2010NoGo}（第 1 页摘要）。因此，比较不同平台时必须同时检查驱动方式、
+物质自由度和取极限的方式。
 
-Zhu 等随后在双传播方向腔模和定向参量泵浦的模型中讨论非互易、不同阶数的超辐射稳态相变\cite{Zhu2024Nonreciprocal}。
-该工作展示开放系统路线的可能性，但其外部泵浦、损耗及模间耦合使它不能直接作为式~\eqref{eq:model} 的平衡态先例。
+\focusbox{讨论范围}{这里计算有效模型的热平衡。受泵浦开放腔的稳态、
+量子模拟器制备的基态和无驱动材料的热平衡各有不同的物理条件。
+本模型的相界不能单独证明某个微观平台能够达到该相界。}
+\notelinks{\hyperref[sec:comparison]{文献比较}\quad
+\hyperref[sec:test]{可检验的问题}\quad
+\record{manuscript/theory/model.md}{模型与归一化}}
+\clearpage
 
-\section{国际研究现状}
+\section{哪些结果已经有了}
+\label{sec:comparison}
+文献对照有两个维度。相同轴向的零温研究决定我们必须复现的基准。
+有限温度的近邻模型则告诉我们，哪些现象已有先例，哪些计算不能直接照搬。
 
-对普通电偶极腔 QED，Nataf 与 Ciuti 依据振子强度求和规则分析时间独立哈密顿量的超辐射禁戒条件，
-同时指出某些电路 QED 实现的约束不同\cite{Nataf2010NoGo}。
-因此任何关于“绕开禁戒”的结论都必须说明具体平台、规范约束与反压缩的物理来源。
-Peng 等系统讨论 Dicke 类模型在零温和有限温度下的超辐射相变，说明热平衡研究并不局限于基态\cite{Peng2019Unified}。
-Gammelmark 与 Mølmer 早在 2011 年便对量子 Ising 链和单模腔的有限温度自由能及一、二阶超辐射相界开展研究；
-其自旋轴的相对方向与式~\eqref{eq:model} 拟用模型不同，需逐式核对\cite{Gammelmark2011Thermal}。
-Otake 与 Bamba 近期对腔耦合一维经典 Ising 链给出了有限温度超辐射相变和临界温度的精确结果；
-该模型并未包含本文拟研究的量子自旋涨落与独立反压缩项，但构成直接的有限温度先例\cite{Otake2026FiniteT}。
-ErFeO$_3$ 中也已有磁振子型热平衡超辐射转变的材料理论与光谱证据；
-该自旋交换平台不适用普通电偶极腔光子的 $A^2$ 问题\cite{Bamba2022Magnonic,Kim2025Magnonic}。
-与闭合平衡问题相对，Baumann 等在外部泵浦的开放腔中实验观察 Dicke 型相变，
-是比较受驱动路线时的重要实验背景\cite{Baumann2010OpenDicke}。
+\subsection{同一轴向的零温基准}
+Langheld 等用量子蒙特卡洛（quantum Monte Carlo，QMC）得到
+铁磁侧的一级与连续边界，以及反铁磁侧很窄的磁序与超辐射共存区%
+\cite{Langheld2025Wormhole}（式 (1)、图 3--4）。
+围绕 Mendonça 等基态相图的评论和答复进一步说明，粗疏的参数网格
+会漏掉变阶与窄共存区\cite{Mendonca2025Matter,Hormann2025Comment,Mendonca2026Reply}
+（评论与答复各见图 1）。因此接近边界时，要对不同极小值的自由能逐一比较。
 
-在相互作用自旋方向，Rohn 等分析一维光诱导量子横场 Ising 链的磁序改变与直接相变\cite{Rohn2020QuantizedIsing}；
-Schellenberger 与 Schmidt 给出关联光--物质系统正常相低能部分的映射方法\cite{Schellenberger2024Mapping}。
-Mendonça、Jachymski 与 Wang 研究 Dicke--Ising/XXZ 的基态，报告自旋相互作用对相界及
-XXZ 中间区域次线性光子占据的影响\cite{Mendonca2025Matter}。
-Langheld、Hörmann 与 Schmidt 则用大尺度量子蒙特卡洛给出 Dicke--Ising 的定量相图，
-包括较窄的反铁磁与超辐射共存区；其补充材料第 IV 节已将 $A^2$ 项通过压缩变换吸收，
-并讨论特定求和规则约束下的可达区域\cite{Langheld2025Wormhole}。
-Hörmann 等针对前一组的 Ising 相图提出公开质疑，指出共存区和部分跃迁阶数的遗漏\cite{Hormann2025Comment}。
-这项争议要求后续计算对照大系统数据与解析极限，而非只引用一篇论文的图。
-Leibig 等在已发表于 \emph{SciPost Physics} 的工作中，进一步用热力学极限的自洽纯自旋模型和 NLCE+DMRG 计算零温相图，
-确认狭窄的反铁磁--超辐射共存区；这也是本课题数值方法的直接基准\cite{Leibig2026SelfConsistent}。
-Hörmann 的 2026 年预印本进一步报告 Dicke--Ising 模型的零温解析相界、三临界条件及反铁磁四相交会附近的结构，
-并将有限温度热相界延伸列为尚未完成的方向\cite{Hormann2026Folds}。
-这些属于文献作者的结果与展望，并非本项目已复现的计算；仅重绘零温相图不能作为独立创新点。
+Leibig 等在正式版第 6--7 页式 (4)--(11) 处理热力学极限下的广延
+\emph{基态}量\cite{Leibig2026SelfConsistent}。他们的纵场项写作
+$\epsilon\sum_i\sigma_i^z$，因而 $\Delta=2\epsilon$。
+第 14 页报告的 $\epsilon_{\rm mult}/\omega=0.200000\pm0.0000013$
+对应本项目的 $\Delta/\omega\simeq0.4$。第 21 页将热相变列为后续问题。
 
-更近的研究显示，直接耦合物质临界模可降低超辐射阈值并增强本征压缩\cite{Sur2026Critical}。
-因此“自旋相互作用与光场压缩协同”不能作为笼统的新颖性主张；在当前项目中，该表述已退出活动核心主张。
+Koziol 在零温把四次系数变号联系到最近邻的虚双翻转过程%
+\cite{Koziol2026Criticality}（第 4 页式 (12)--(14)、附录 C）。
+Hörmann 分别考察局部展开和其他分支抢先成为全局最低点的可能性%
+\cite{Hormann2026Folds}（第 V.3 节、附录 A）。两篇均按所引预印本使用。
+这些结果给出零温约束，有限温度还要对不同自旋构型作热平均。
 
-\section{当前候选问题与停走边界}
+\subsection{已有热相变的模型怎样区别}
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{40mm}>{\raggedright\arraybackslash}p{54mm}>{\raggedright\arraybackslash}p{59mm}@{}}
+\toprule
+模型与出处 & 已有结果 & 与本链的关键差别\\
+\midrule
+Gammelmark 与 Mølmer~\cite{Gammelmark2011Thermal} &
+可解量子链的热自由能与两类相界。见预印本式 (4)--(5)、(8)--(9) 及图 4。 &
+$yy/z/x$ 的两场均垂直于交换轴，旋转后仍为可积横场链。\\[4pt]
+Rao 等 \cite{Rao2025Unilateral} &
+低温仍有三临界点。见式 (1)、(11) 及图 4。 &
+$zz/y/x$ 与上一行的轴间夹角相同，静场没有纵向分量。\\[4pt]
+Otake 与 Bamba \cite{Otake2026FiniteT} &
+经典链的精确热临界条件。见预印本式 (13)--(18) 及图 3。 &
+腔作用与交换同轴，给定腔场后无横向量子翻转。\\[4pt]
+Granet \cite{Granet2023Exact} &
+热相变和逆熔化。见式 (1)、第 4.2 节。 &
+短程与全连接相互作用共存，静场与集体项同轴，属 $zz/x/x$。\\[4pt]
+Chen、Wang 与 Wu \cite{Chen2026HeisenbergEndpoint} &
+热端点随温度非单调移动。见式 (10)--(13)、图 2。 &
+各向同性反铁磁 Heisenberg 链允许合并两场，物质响应不同。\\
+\bottomrule
+\end{tabular*}}
+\notelinks{\record{literature/ft-tc-gap-matrix.md}{逐式差异矩阵}\quad
+\record{literature/reading-list.md}{原文核读记录}}
+\clearpage
 
-候选主问题是在热力学极限下，以配分函数 $Z=\operatorname{Tr}e^{-\beta H}$ 和自由能
-$F=-\beta^{-1}\ln Z$ 研究与近期零温模型相同的 $zz$ 交换、$z$ 纵场和 $x$ 腔耦合体系，
-追踪零温一级/二级边界及三临界点向 $T>0$ 的延伸。一级相界必须由所有候选分支的全局自由能比较确定；
-有限系统热精确对角化只用于极限和程序检查，不能把平滑交叉称为热相变。
+\section{从已有工作提炼可检验的问题}
+\label{sec:test}
+\subsection{从最近邻双翻转到有限温非线性响应}
+零温可以从极化基态出发，讨论一次和两次虚翻转如何改变能量。
+有限温度下，初态来自热分布。相隔两个或更多格点的翻转即使不共享交换键，
+其局部能量代价也可能统计相关。对自由能取对数时，独立部分消掉，
+留下的关联会影响四次系数。这给出一种可以逐距离检查的物理解释。
 
-当前定向核查只说明该问题值得完成文献缺口审计，并未证明首次性。
-Gammelmark--Mølmer 已给出另一自旋轴向的有限温一、二阶超辐射边界，
-Langheld、Leibig、Koziol 与 Hörmann 已显著收窄零温三临界问题。
-若找到相同哈密顿量的完整有限温相图，或现有资源无法控制热力学极限与全局分支，本候选应停止或降级。
+Hen 已将自旋翻转路径和指数差商用于含纵横场的链，
+并用零场转移矩阵完成低阶热平均\cite{Hen2018OffDiagonal}
+（第 II 节及式 (14)、(24)--(26)）。本项目把同类展开用于无限链
+四阶与六阶响应，进一步检验它对腔位移相变的预测。记
+\[
+ f_{\rm spin}(T,h)-f_{\rm spin}(T,0)=a_2h^2+a_4h^4+a_6h^6+O(h^8).
+\]
+先在零场算出 $a_4$ 变号的位置，再用有限场自由能检验位移是否真的跳跃。
+若远处的非零极小提前成为平衡态，就要修正由零场系数预测的相界。
 
-只有主问题通过上述门槛后，才加入 $D(g)$、$\xi$ 受约束路径，并计算原光场占据
-$\langle a^\dagger a\rangle/N$、正交分量方差及均匀/交错磁化。
-单模二次项的压缩变换在任意温度保持能谱和配分函数等价，不能把重参数化包装成新相。
+\subsection{为什么保留光子二次项作为校准}
+在式~\eqref{eq:model} 上加 $\kappa(a+a^\dagger)^2$。这里 $\kappa=D(g)-\xi$，
+$D$ 为抗磁二次项系数，$\xi$ 表示作用于同一正交分量的反压缩强度。
+以 $X=(a+a^\dagger)/\sqrt2$、$P=(a-a^\dagger)/(i\sqrt2)$ 表示光子项，
+\[
+ H_{\rm ph}=\tfrac12\omega P^2+\tfrac12(\omega+4\kappa)X^2-\tfrac{\omega}{2}.
+\]
+当 $\omega+4\kappa>0$ 时，取 $X=qX_s,\ P=P_s/q$，
+$q=[\omega/(\omega+4\kappa)]^{1/4}$，得到
+\[
+ \omega_s=\sqrt{\omega(\omega+4\kappa)},\qquad
+ g_s=qg,\qquad E_{\rm shift}=(\omega_s-\omega)/2 .
+\]
+变换保留能谱，使用标准形式的振子时须带上常数 $E_{\rm shift}$。
+因而同一正交分量上的静态二次项改变参数路径和原光场读数。
+Langheld 等已讨论 $A^2$ 项的这一变换及可达区域%
+\cite{Langheld2025Wormhole}（补充材料第 IV 节、图 S9）。
+Chen 等的反压缩实验研究单自旋有效 Rabi 基态%
+\cite{Chen2021Antisqueezing}（式 (1)--(3)、图 1），取的是频率比极限。
 
-\section{当前待办与核查点}
+\subsection{什么结果会改变判断}
+沿固定温度逐个改变纵场，每次都独立扫描 $g$。若局部理论预言的连续区
+实际存在更低的有限位移极小，局部变号就不能定位真实变阶。
+若同一轴向已有覆盖这些参数的全局热相图，工作重点应转向解释
+热关联的距离依赖，并逐项比较已有结果能否给出同样的定量预言。
 
-\begin{enumerate}
-  \item 完成 Gammelmark--Mølmer、Langheld、Leibig、Koziol 与 Hörmann 的逐式差异矩阵及双向引文检索；不使用“首次”措辞。
-  \item 比较有限温自洽自由能、热精确对角化及至少一种可扩展热力学方法的资源和误差，形成方法可行性备忘。
-  \item 与导师确认题目、时间表和可用计算资源；上述两项未通过前不启动大规模参数扫描。
-  \item 统一 $J$ 的符号、边界条件、光场截断和自旋归一化；复现已知零温铁磁与反铁磁截面。
-  \item 继续追踪 2025--2026 年 Ising 相图、有限温与耗散工作的后续版本，更新主张台账和引用库。
-\end{enumerate}
+\focusbox{本项目的检验标准}{在 $zz/z/x$ 铁磁链上，检验不同距离的热关联能否解释
+变阶轨迹的弯曲，并预测位移跳跃。已有工作足以排除把一般有限温相变、
+非单调性或参数重整化单独用作新颖性依据。现有定向核读仍不足以声称首次发现。}
+\notelinks{\record{manuscript/theory/finite-t-quartic-mechanism.md}{四阶空间分解}\quad
+\thirdnote{第三阶段第 7--9 页的检验}}
+\clearpage
 
 \printbibliography[title={参考文献}]
 \end{document}

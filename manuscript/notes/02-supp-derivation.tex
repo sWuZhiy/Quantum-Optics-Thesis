@@ -1,76 +1,57 @@
-% 第二阶段补充材料：推导链路与数值实现。AI 起草，逐阶段经用户过目后写入。
-% 文件名 ASCII（本机 biber 不认中文文件名）；中文主题见 notes/README.md 索引。
-\documentclass[UTF8,11pt,a4paper]{ctexart}
-\usepackage[margin=2.6cm]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
-\usepackage{longtable}
-\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\usepackage[backend=biber,style=numeric,sorting=none,doi=true,url=false,eprint=true]{biblatex}
-\renewcommand*{\bibfont}{\small}
-\setlength{\bibitemsep}{0pt}
-\addbibresource{../../literature/references.bib}
-
-\title{第二阶段补充材料：推导链路与数值实现\\[0.4em]
-\large 从模型建立到热三临界候选与相图拓扑的完整过程}
-\author{Quantum Optics Thesis 工作笔记}
-\date{2026 年 12 月 11 日修订}
-
+% 第二阶段补充材料。以下各节与原笔记的阶段 0--7 一一对应。
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage{fttcnotes}
+\noteinfo{第二阶段补充材料}{从热迹到相界的推导}{2026.12.24}
+\title{一维量子 Dicke--Ising 链的自由能与相界}
+\newcommand{\guide}[3]{\hyperref[sec:#1]{#1}\enspace & \hyperref[sec:#1]{#2} & #3 & \pageref{sec:#1}\\[3pt]}
 \begin{document}
 \maketitle
+本册回答一个计算问题。怎样从自旋与腔的量子哈密顿量出发，判断平衡腔位移是连续长出还是
+突然跳变？第 1--4 节从热迹推到六阶系数，第 5--8 节把局部预测放回完整自由能检验。
+沿用原推导的阶段 0--7，阶段号比节号小一。
 
-\begin{abstract}
-本材料是[第二阶段研究汇总]的推导补充：正文面向汇报、给出结论与证据分级，本材料
-面向"每个结论是如何一步步得到的"。按阶段展开系统选择、模型建立、热力学自洽、
-相边界判据、零场 Landau 系数、零温校准、数值方法、热三临界候选与相图拓扑，每个阶段
-区分理论推导、数值实现与所得物理内容。符号统一见阶段 0 的约定表。
-\end{abstract}
-
-\section{阶段 0：系统选择与模型建立}
-
+\tblhead{按问题查阅}
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cllr@{}}
+\toprule
+节 & 推导主题 & 要解决的问题 & 页\\
+\midrule
+\guide{1}{模型与符号}{为什么交换轴和静场轴平行很重要？}
+\guide{2}{热力学自洽}{怎样把单模腔化为一个需极小化的位移？}
+\guide{3}{相边界判据}{等能、局部失稳与真实相界有何区别？}
+\guide{4}{零场展开}{怎样用翻转路径求无限链六阶响应？}
+\guide{5}{零温校准}{哪些基态结果可以独立检验符号和尺度？}
+\guide{6}{有限温算法}{链长、簇阶和虚时间切片各控制什么？}
+\guide{7}{热三临界候选}{为什么等能差的首项变成四次方？}
+\guide{8}{上支与窄袋}{两个温度根怎样合并，数值上能分辨到哪里？}
+\bottomrule
+\end{tabular*}}
+\bigskip
+\section{阶段 0：系统选择与模型建立}\label{sec:1}
 \subsection{研究对象与轴向选择}
-
-我们研究的是一维\textbf{量子 Dicke--Ising 链}：$N$ 个自旋 $1/2$ 排成周期链，自旋之间
-最近邻 Ising 交换、外加静态纵场，并集体耦合到单个腔模。用三元组
-$(\text{交换轴}/\text{静场轴}/\text{腔耦合轴})$ 标记轴向，本项目取
-\textbf{$zz/z/x$}：交换与静场都沿 $z$（同轴），腔耦合沿 $x$（横向）。
-
-选这个轴向由三点决定：
-
-\begin{enumerate}
-  \item \textbf{三轴夹角是不变量。} 全局自旋旋转同时转动三个轴，不能改变任意两轴的
-        夹角。$zz/z/x$ 中交换轴与静场轴\textbf{重合}（夹角 $0^\circ$），而三轴两两
-        正交的 $yy/z/x$（Gammelmark--Mølmer 2011）\cite{Gammelmark2011Thermal}与
-        $zz/y/x$（Rao 2025）\cite{Rao2025Unilateral}夹角是 $90^\circ$，二者严格等价，
-        且已被有限温一/二级边界与三临界研究覆盖。我们选的是未被覆盖的另一等价类。
-  \item \textbf{零场极限的物理不同。} $h=0$ 时，本模型的物质链是
-        $J\sigma^z\sigma^z+(\Delta/2)\sigma^z$，两项对易、纯对角，是\textbf{经典}
-        Ising 链；而 $yy/z/x$ 是 $J\sigma^y\sigma^y+(\Delta/2)\sigma^z$，不对易，是
-        \textbf{量子}横场 Ising 链。这决定可积性分界与求解方法。
-  \item \textbf{平台可实现性。} 交换轴由相互作用的各向异性决定、最难调，静场轴由外加
-        DC 场决定；让二者同轴是磁偶极原子、Rydberg 修饰、超导比特、磁振子晶体等平台的
-        默认配置。（详细论证见轴向等价类与平台对应说明，标注为待核推断。）
-\end{enumerate}
+我们研究一维周期链，$N$ 个自旋与一个腔模集体耦合。交换、静场、腔场的轴向为 $zz/z/x$。
+静场与交换同轴。给定腔位移后，若等效横场 $h=0$，全部自旋项在同一基底中对角，
+因此可用经典链的转移矩阵求热平均。若 $\Delta h\ne0$，纵场、横场同时存在，
+一般不能直接套用纯横场链的自由费米子解。三轴正交的情形及其文献对照见第一阶段第 2 节。
 
 \subsection{哈密顿量}
-
-取自然单位 $\hbar=k_B=1$、自旋 $s_i^\alpha=\sigma_i^\alpha/2$（$\sigma^\alpha$ 为泡利
-矩阵）。完整哈密顿量为
+取 $\hbar=k_B=1$，$s_i^\alpha=\sigma_i^\alpha/2$。$\sigma_i^\alpha$ 是泡利矩阵。
+单模平衡有效哈密顿量为
 \begin{equation}
   H_N=\omega a^\dagger a+\Delta\sum_i s_i^z+4J\sum_i s_i^z s_{i+1}^z
   +\frac{2g}{\sqrt N}(a+a^\dagger)\sum_i s_i^x .
   \label{eq:HN}
 \end{equation}
-四项依次是腔模能量（$\omega>0$）、静态纵场（自旋能级劈裂/失谐）、最近邻 Ising 交换
-（$J<0$ 铁磁、$J>0$ 反铁磁）、腔--自旋耦合（沿 $x$，$1/\sqrt N$ 保证热力学极限良好
-定义）。本项目主要取铁磁 $J=-0.2$、$\omega=1$；纵场 $\Delta>0$ 可经全局 $z$ 翻转选为正。
-
+前三项给出振子能、静态纵场能和交换能。最后一项的 $1/\sqrt N$ 使腔位移达到
+$\sqrt N$ 量级时相互作用能仍为 $N$ 量级。取 $\omega=1$，$J=-0.2$ 对应铁磁。
+绕 $x$ 轴整体转 $\pi$ 可反转 $\sigma^z$ 并保持交换与腔项不变，故只须考察 $\Delta\ge0$。
+\clearpage
 \subsection{符号约定}
 
-下表是后续所有推导的统一依据，改符号时须同步更新本表与相关公式。
+表中 $s_i^\alpha$ 为自旋算符。路径枚举时不带上标的 $s_i=\pm1$ 专指 $\sigma_i^z$ 本征值。
 
-{\footnotesize
-\begin{longtable}{@{}p{2.1cm}p{6.0cm}p{6.2cm}@{}}
+{\footnotesize\renewcommand{\arraystretch}{1.06}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{6.8cm}@{}}
 \toprule
 符号 & 含义 & 约定 / 取值 \\
 \midrule
@@ -79,18 +60,17 @@ $(\text{交换轴}/\text{静场轴}/\text{腔耦合轴})$ 标记轴向，本项�
 $N$ & 自旋（位点）数 & 周期链，$N\to\infty$ 为热力学极限 \\
 $\sigma_i^\alpha,\ s_i^\alpha$ & 泡利矩阵 / 自旋算符 & $s_i^\alpha=\sigma_i^\alpha/2$，$\alpha=x,y,z$ \\
 $\omega$ & 腔模频率 & $\omega>0$，取 $\omega=1$ \\
-$a,\ a^\dagger$ & 腔模湮灭 / 产生算符 & 玻色子 \\
-$\Delta$ & 纵场（失谐） & $\Delta>0$ 可经全局 $z$ 翻转选定 \\
+$\Delta$ & 纵场劈裂 & 绕 $x$ 轴整体转 $\pi$ 可选 $\Delta\ge0$ \\
 $J$ & 最近邻 Ising 交换 & $J<0$ 铁磁（取 $-0.2$），$J>0$ 反铁磁 \\
 $g$ & 腔--自旋耦合强度 & 单模集体耦合 \\
 $T,\ \beta$ & 温度 / 逆温 & $\beta=1/T$ \\
 \midrule
 \multicolumn{3}{l}{\textbf{自洽量}} \\
-$\varphi$ & 腔位移序参量 & $\varphi=\mathrm{Re}\langle a\rangle/\sqrt N$，实数 \\
+$\varphi$ & 实腔位移坐标 & 选定破缺分支后对应 $\mathrm{Re}\langle a\rangle/\sqrt N$ \\
 $h$ & 等效横场 & $h=4g\varphi\ge0$ \\
-$f_{\rm spin}(T,h)$ & 冻结腔后的无限链单位点自旋自由能 & $f_{\rm spin}=-\lim_{N\to\infty}(T/N)\log\operatorname{Tr}e^{-H_{\rm spin}(h)/T}$ \\
+$f_{\rm spin}(T,h)$ & 固定腔位移的每格点自旋自由能 & $f_{\rm spin}=\lim_{N\to\infty}f_N(T,h)$ \\
 $\Phi_T(\varphi)$ & 总自由能泛函 & $\Phi_T(\varphi)=\omega\varphi^2+f_{\rm spin}(T,4g\varphi)$ \\
-$A_T(h)$ & 正常态与有限场自由能差 & $A_T(h)=f_{\rm spin}(T,0)-f_{\rm spin}(T,h)$ \\
+$A_T(h)$ & 加横场带来的自旋自由能收益 & $A_T(h)=f_{\rm spin}(T,0)-f_{\rm spin}(T,h)$ \\
 \midrule
 \multicolumn{3}{l}{\textbf{判据}} \\
 $g_{\rm equal}(h)$ & 正常态与有限位移态等能耦合 & $g_{\rm equal}^2=\omega h^2/[16A_T(h)]$ \\
@@ -98,11 +78,11 @@ $g_{\rm onset}(T)$ & 等能耦合下确界 & $g_{\rm onset}=\inf_{h>0}g_{\rm equ
 $g_{\rm local}(T)$ & 正常态局部失稳阈值 & 由零场曲率决定（阶段 2） \\
 $Q$ & 三自旋概率加权因子 & 见阶段 2 \\
 $\chi_x$ & 横向磁化率 & $\chi_x=Q/4$ \\
-$g_c(\Delta)$ & 零温一级线 & 全局等能最小值（阶段 4） \\
+$g_c$ & 正常态的起始相界 & $g_c=g_{\rm onset}$，一级或连续均适用 \\
 \midrule
 \multicolumn{3}{l}{\textbf{Landau 系数}} \\
 $a_2,a_4,a_6$ & $f_{\rm spin}(T,h)$ 在 $h=0$ 的展开系数 & $f=f_0+a_2h^2+a_4h^4+a_6h^6+\cdots$ \\
-$Z(h),\ Z_m$ & 配分函数及其展开 & $Z(h)=Z_0+h^2Z_2+h^4Z_4+h^6Z_6+\cdots$，$z_m=Z_m/Z_0$ \\
+$Z_m,\ z_m$ & 热迹展开系数与归一化系数 & $Z_m=[h^m]Z_N(h),\ z_m=Z_m/Z_0$ \\
 $dE_i$ & 翻转单自旋的能量差 & 见阶段 3 \\
 $dE_{ij}$ & 翻转相邻两自旋的能量差 & $dE_{ij}=dE_i+dE_j+4Js_is_j$ \\
 $B_1,\ I_4,\ F_m$ & 虚时间积分核 / 合流差商 & 见阶段 3 \\
@@ -110,11 +90,10 @@ $B_1,\ I_4,\ F_m$ & 虚时间积分核 / 合流差商 & 见阶段 3 \\
 \multicolumn{3}{l}{\textbf{零温基线}} \\
 $K,\ \Gamma$ & 横场 Ising 的交换 / 横场 & $K=-J>0$，$\Gamma=h/2$ \\
 $A,\ B$ & 零温展开辅助量 & $A=\Delta/2-2J$，$B=\Delta/2-J$ \\
-$e_{\rm spin}(0,h)$ & 零温基态能密度 & 见阶段 4 \\
 \midrule
 \multicolumn{3}{l}{\textbf{证据量}} \\
-$h^\ast$ & 一级前驱极小位置 & $h^{\ast\,2}=-a_4/(2a_6)$ \\
-$\mathrm{depth}$ & 一级前驱极小深度 & $\mathrm{depth}=g_{\rm local}-g_{\rm equal}(h^\ast)$ \\
+$h_{\rm L}$ & 六次近似下一级共存位置 & $h_{\rm L}^2=-a_4/(2a_6)$，$a_4<0$ 且 $a_6>0$ \\
+$d$ & 两个阈值之差 & $d=g_{\rm local}-g_c$ \\
 $T^\ast,\ g^\ast$ & 热三临界候选 & $a_4(T^\ast)=0$，$g^\ast=g_{\rm local}(T^\ast)$ \\
 $T_{\rm upper},\ T_{\rm lower}$ & 上支 / 下支 & $a_4(T)=0$ 的高温根 / 低温根 \\
 $\Delta_{\rm end},T_{\rm end},g_{\rm end}$ & 切触端点 & 上下支汇合点 \\
@@ -122,226 +101,124 @@ $\Delta_{\rm end},T_{\rm end},g_{\rm end}$ & 切触端点 & 上下支汇合点 \
 \end{longtable}
 }
 
-\subsection{零场与加场：经典与量子}
-
-一个容易混淆、需要一开始就澄清的点：本模型\textbf{不是经典模型}，只有零场极限是经典的。
-记 $h=4g\varphi$，则
-
-\begin{center}
-\begin{tabular}{lll}
-\toprule
-& $h=0$（零场，正常态） & $h\neq0$（有腔场） \\
-\midrule
-$zz/z/x$（本项目） & $J\sigma^z\sigma^z+(\Delta/2)\sigma^z$ 对易，\textbf{经典} & 加 $(h/2)\sigma^x$，不对易，\textbf{量子}，纵场破坏可积 \\
-$yy/z/x$（B 类） & 量子横场 Ising（Jordan--Wigner 可积） & 两场合成一个横场，\textbf{可积} \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-"转移矩阵精确解"只对 $h=0$ 的经典（对角）链成立：此时
-$Z=\operatorname{Tr}(T^N)\to\lambda_1^N$，$f=-T\ln\lambda_1$（$\lambda_1$ 是 $2\times2$
-转移矩阵的最大本征值），是精确而非近似的。它只用来给零场锚点（$g_{\rm local}$、零场展开
-系数）。因此"难易"要分段：\textbf{零场我们比 B 类更容易（经典精确解）}，这正是
-$a_2/a_4/a_6$ 能用经典组合路径精确枚举的原因；\textbf{加场后我们比 B 类更难（不可积）}。
-整个项目的求解难点在后者。
-
-\section{阶段 1：热力学自洽与自由能泛函}
-
-\subsection{目标与思路}
-
-完整模型 $H_N$ 把腔算符和自旋耦合在一起，两者都是量子自由度，直接对角化不可行。但注意它的
-结构：$N$ 个自旋集体地耦合到同一个腔模。当 $N\to\infty$ 时，这 $N$ 个自旋会集体地驱动腔进入
-相干态——腔被推到某个确定的位移 $\varphi$。这提示我们先假设腔处于某个位移 $\varphi$，把腔当成
-经典场，剩下的自旋链就退耦成可解问题，最后再让 $\varphi$ 取到使自由能最低的值。这就是热力学
-自洽（鞍点/平均场）的思路：\textbf{腔位移是自旋集体作用的结果，序参量 $\varphi$ 是"腔被点亮
-了多少"的量度}——$\varphi=0$ 是正常态（暗腔），$\varphi\neq0$ 是超辐射态（亮腔）。
-
-单模集体耦合的热力学自洽处理是标准做法：Gammelmark–Mølmer 最早用于量子 Ising 链的有限温
-自由能\cite{Gammelmark2011Thermal}，Hörmann 给出一般自洽泛函\cite{Hormann2026Folds}，
-Leibig 等用自洽纯自旋模型计算零温相图\cite{Leibig2026SelfConsistent}。
-
-还需区分两类自旋算符：腔耦合项 $(2g/\sqrt N)(a+a^\dagger)\sum_i s_i^x$ 是\textbf{集体}算符
-（腔只看到总自旋 $S_x=\sum_i s_i^x$，不区分单个自旋）；而交换项 $4J\sum_i s_i^zs_{i+1}^z$ 和
-纵场项 $\Delta\sum_i s_i^z$ 是\textbf{局域}的。正是"腔耦合集体、交换局域"的混合，使本模型
-既不能像纯 Dicke 模型那样只用总自旋描述，又必须处理自旋链的局域结构——这是"Dick--Ising"
-比"Dicke"难的原因，也是本项目有限温研究的新意所在。
-
-\subsection{从 $H_N$ 推出 $H_{\rm spin}(h)$}
-
-\textbf{步骤 1 —— 统一成 $\sigma$ 记号。} 用 $s_i^\alpha=\sigma_i^\alpha/2$ 把阶段 0 的
-$H_N$ 重写：一是泡利矩阵的代数性质在推导中更干净，二是和 Koziol 等的记号对齐，方便逐式
-对照零温基线\cite{Koziol2026Criticality}。逐项换算
-\[
-\Delta\sum_i s_i^z=\frac{\Delta}{2}\sum_i\sigma_i^z,\qquad
-4J\sum_i s_i^z s_{i+1}^z=J\sum_i\sigma_i^z\sigma_{i+1}^z,\qquad
-\frac{2g}{\sqrt N}(a+a^\dagger)\sum_i s_i^x=\frac{g}{\sqrt N}(a+a^\dagger)\sum_i\sigma_i^x,
-\]
-得
+\clearpage
+\section{阶段 1：热力学自洽与自由能泛函}\label{sec:2}
+\subsection{从单模腔得到一个横场}
+将 $s_i^\alpha=\sigma_i^\alpha/2$ 代入式~\eqref{eq:HN}。交换项有两个自旋算符，
+抵消系数 $4$，腔耦合只有一个，抵消系数 $2$。因此
 \begin{equation}
-H_N=\omega a^\dagger a+J\sum_i\sigma_i^z\sigma_{i+1}^z+\frac{\Delta}{2}\sum_i\sigma_i^z
-+\frac{g}{\sqrt N}(a+a^\dagger)\sum_i\sigma_i^x .
-\label{eq:HN-sigma}
+ H_N=\omega a^\dagger a+J\sum_i\sigma_i^z\sigma_{i+1}^z
+ +\frac{\Delta}{2}\sum_i\sigma_i^z+\frac g{\sqrt N}(a+a^\dagger)\sum_i\sigma_i^x .
+ \label{eq:HN-sigma}
+\end{equation}
+取归一化光子相干态 $|\alpha\rangle$，满足 $a|\alpha\rangle=\alpha|\alpha\rangle$。
+将 $\alpha=\sqrt N(\varphi+i\eta)$ 代入，先只对腔取期望，
+保留全部自旋算符。此时 $\langle a^\dagger a\rangle=|\alpha|^2$，
+$\langle a+a^\dagger\rangle=2\sqrt N\varphi$。于是
+\begin{align}
+ L_\alpha&:=\langle\alpha|H_N|\alpha\rangle
+   =N\omega(\varphi^2+\eta^2)+H_{\rm spin}(4g\varphi),\\
+ H_{\rm spin}(h)&=J\sum_i\sigma_i^z\sigma_{i+1}^z+
+ \frac{\Delta}{2}\sum_i\sigma_i^z+\frac h2\sum_i\sigma_i^x .
+ \label{eq:Hspin}
+\end{align}
+$h/2=2g\varphi$ 给出 $h=4g\varphi$。虚部 $\eta$ 只增加 $\omega\eta^2$ 的每格点代价，
+最低点必在实轴。这里没有假定真实热态是纯相干态。
+
+\subsection{为什么要取迹，有限链上能得到什么}
+设 $T>0$，$\beta=1/T$。在能量本征基中，热平衡要给每个态分配权重
+$e^{-\beta E_n}$。这些权重的总和是归一化因子
+$\mathcal Z_N=\sum_n e^{-\beta E_n}=\operatorname{Tr}_{a,s}e^{-\beta H_N}$。
+迹与选基无关，所以后面也能用便于枚举翻转的 $\sigma^z$ 基底求同一个自旋热迹。
+
+\textbf{第一步，区分算符和指数。} 一般
+$\langle\alpha|e^{-\beta H_N}|\alpha\rangle\ne e^{-\beta L_\alpha}$。
+设 $d\mu=d^2\alpha/\pi$，定义积分
+\[
+ I_N=\int d\mu\,\operatorname{Tr}_s e^{-\beta L_\alpha}.
+\]
+用相干态完备性 $\int|\alpha\rangle\langle\alpha|\,d\mu=1$，可以夹住完整的热迹
+\begin{equation}
+ I_N\le\mathcal Z_N\le e^{\beta\omega}I_N .
+ \label{eq:bounds}
 \end{equation}
 
-\textbf{步骤 2 —— 位移 + 涨落分解。} 把腔算符拆成"经典位移 + 量子涨落"：
+\textbf{第二步，下界。} 取 $L_\alpha$ 的自旋本征基 $|j_\alpha\rangle$，
+本征值为 $\ell_j(\alpha)$。在乘积态 $|\alpha,j_\alpha\rangle$ 中，
+$\ell_j(\alpha)$ 正是 $H_N$ 的期望值。将该态展开到完整能量本征基，
+由标量函数 $e^{-\beta x}$ 的凸性（Jensen 不等式），
 \[
-a=\sqrt N\,\varphi+\delta a,\qquad \varphi\in\mathbb R\ \text{实数序参量},\quad
-\delta a\ \text{围绕位移的量子涨落}.
+ e^{-\beta\ell_j(\alpha)}
+ \le \langle\alpha,j_\alpha|e^{-\beta H_N}|\alpha,j_\alpha\rangle.
 \]
-$\varphi$ 取实数是一种规范选择（腔位移沿实轴）。这一步把腔的"集体相干部分"（$\sqrt N
-\varphi$）和"量子涨落部分"（$\delta a$）分开——相变研究的就是前者何时从 $0$ 变成非零。
+对 $j$ 求和、再对 $\alpha$ 积分，右端恢复完整热迹，得到下界。
 
-\textbf{物理解释：} 腔位移 $\varphi$ 是"腔被点亮多少"的量度，由自旋集体作用产生——当自旋集体
-沿 $x$ 极化，宏观横向磁化 $\langle S_x\rangle$ 像一个驱动力，把腔从真空"推"到相干态。"确定"
-二字来自 $N\to\infty$：单腔模的量子涨落被 $N$ 个自旋稀释，腔的态趋于位移确定的相干态而非
-涨落模糊的量子态。这正是平衡超辐射（自发、无外部泵浦）区别于开放泵浦体系的本质。另外，
-$a=\sqrt N\varphi+\delta a$ 这种"算符 = 经典值 + 涨落算符"的分解，就是\textbf{平均场}
-（Hartree/鞍点）的核心操作：把算符的期望值分离出来当经典量，涨落当小量。
+\clearpage
+\textbf{第三步，上界。} 将 $|\alpha\rangle$ 按光子数态展开，角向积分消去不同光子数项，
+径向积分给出
+\[
+ \int |\alpha|^2|\alpha\rangle\langle\alpha|\,d\mu=aa^\dagger=a^\dagger a+1.
+\]
+同理，权重 $\alpha$ 和 $\alpha^*$ 分别给出 $a$ 和 $a^\dagger$。因此有反向表示
+\[
+ H_N=\int|\alpha\rangle\langle\alpha|\otimes (L_\alpha-\omega\,\mathbf 1_s)\,d\mu .
+\]
+对 $H_N$ 的每个归一化本征态 $|n\rangle$ 取期望。
+权重 $|\langle\alpha,j_\alpha|n\rangle|^2d\mu$ 对 $j$ 求和并积分等于 1，
+故 $E_n$ 为 $\ell_j(\alpha)-\omega$ 的加权平均。再用一次标量凸性，
+\[
+ e^{-\beta E_n}\le
+ \int\sum_j|\langle\alpha,j_\alpha|n\rangle|^2
+ e^{-\beta(\ell_j(\alpha)-\omega)}\,d\mu .
+\]
+对 $n$ 求和即得式~\eqref{eq:bounds} 的上界。令
+$f_N^{\rm all}=-(T/N)\ln\mathcal Z_N$，于是
+\[
+ 0\le -\frac{T}{N}\ln I_N-f_N^{\rm all}\le\frac{\omega}{N}.
+\]
+这个界只控制用积分代替完整热迹引起的自由能密度差，
+不能用来估计有限自旋链或后续数值外推的误差。
 
-\textbf{步骤 3 —— 逐项代入展开。} 腔能量项
+\subsection{从积分到热力学极限的全局极小}
+定义有限链自旋自由能 $f_N(T,h)=-(T/N)\ln\operatorname{Tr}_s e^{-\beta H_{\rm spin}(h)}$。
+因为 $d^2\alpha=N\,d\varphi\,d\eta$，先做 $\eta$ 的高斯积分得到
 \[
-\omega a^\dagger a=\omega(\sqrt N\varphi+\delta a^\dagger)(\sqrt N\varphi+\delta a)
-=\omega N\varphi^2+\omega\sqrt N\varphi(\delta a+\delta a^\dagger)+\omega\delta a^\dagger\delta a,
+ I_N=\sqrt{\frac{N}{\pi\beta\omega}}
+ \int_{\mathbb R}\!d\varphi\,\exp\{-\beta N[\omega\varphi^2+f_N(T,4g\varphi)]\}.
 \]
-耦合项
-\[
-\frac{g}{\sqrt N}(a+a^\dagger)\sum_i\sigma_i^x
-=\frac{g}{\sqrt N}(2\sqrt N\varphi+\delta a+\delta a^\dagger)\sum_i\sigma_i^x
-=2g\varphi\sum_i\sigma_i^x+\frac{g}{\sqrt N}(\delta a+\delta a^\dagger)\sum_i\sigma_i^x .
-\]
-于是 $H_N$ 分成确定项（只含 $\varphi$）和涨落项（含 $\delta a$）：
-\[
-\text{确定项：}\ \omega N\varphi^2+J\sum_i\sigma_i^z\sigma_{i+1}^z+\frac{\Delta}{2}\sum_i\sigma_i^z+2g\varphi\sum_i\sigma_i^x,
-\]
-\[
-\text{涨落项：}\ \omega\delta a^\dagger\delta a+\omega\sqrt N\varphi(\delta a+\delta a^\dagger)+\frac{g}{\sqrt N}(\delta a+\delta a^\dagger)\sum_i\sigma_i^x .
-\]
-
-\textbf{步骤 4 —— 识别等效横场。} 确定项里 $2g\varphi\sum_i\sigma_i^x=(4g\varphi/2)\sum_i\sigma_i^x$，
-定义 $h=4g\varphi$，则自旋的确定部分就是
+固定 $h$ 时，短程链有热力学极限。由于 $|\partial_h f_N|\le1/2$ 对所有 $N$ 成立，
+在有界场区间内收敛是一致的。积分远端由
+$\omega\varphi^2+f_N(T,0)-2g|\varphi|$ 从下方控制，故可先限制到足够大的有界区间。
+在区间内，最小值以上固定高度的区域有指数抑制，而任一极小点的邻域都能给出
+相同的最低指数率。对数除以 $N$ 后，积分前因子的贡献消失。由拉普拉斯原理及式~\eqref{eq:bounds}，
 \begin{equation}
-H_{\rm spin}(h)=J\sum_i\sigma_i^z\sigma_{i+1}^z+\frac{\Delta}{2}\sum_i\sigma_i^z+\frac{h}{2}\sum_i\sigma_i^x,\qquad h=4g\varphi .
-\label{eq:Hspin}
+ \begin{aligned}
+ f(T)&=\lim_{N\to\infty}f_N^{\rm all}=\min_{\varphi\in\mathbb R}\Phi_T(\varphi),\\
+ \Phi_T(\varphi)&=\omega\varphi^2+f_{\rm spin}(T,4g\varphi),\qquad
+ f_{\rm spin}(T,h)=\lim_{N\to\infty} f_N(T,h).
+ \end{aligned}
+ \label{eq:Phi}
 \end{equation}
-\textbf{这是整个方法的枢纽}：原来"腔与自旋的量子耦合"变成了"自旋链感受到等效横场 $h$"，
-$h$ 正比于腔位移——腔越亮，自旋受到的横向翻转越强。于是把"腔--自旋"耦合问题翻译成了
-"一维 Ising 链 + 纵场 + 横场"的标准自旋问题。
+这里允许多个等深极小，也允许极小处二次项为零。温度通过
+$e^{-H_{\rm spin}/T}$ 改变各态的权重，因此即使哈密顿量没有显式的温度项，
+升温也会改变自由能曲线的形状。
 
-\textbf{步骤 5 —— 鞍点近似（涨落项为何可丢）。} 涨落项三项的量级分别是：$\omega\delta
-a^\dagger\delta a$ 是单腔模涨落 $O(1)$；$\omega\sqrt N\varphi(\delta a+\delta a^\dagger)$
-是线性项，在物理平衡点必须消失（否则腔位移会被推离 $\varphi$，与"$\varphi$ 是自由能极小点"
-矛盾），平衡条件即"线性项为零"；$(g/\sqrt N)(\delta a+\delta a^\dagger)\sum_i\sigma_i^x$
-是涨落与自旋的耦合 $O(1/\sqrt N)$。关键在量级对比：确定项 $O(N)$（广延量），涨落项
-$O(1)$（单腔模涨落不随 $N$ 增长）。单位点自由能 $=F/N$，涨落贡献 $O(1)/N\to0$。这是平均场
-的本质：单腔模的量子涨落被 $N$ 个自旋稀释。其适用前提是相干态鞍点占主导，对正常/超辐射
-两支都成立；一级相变时两支势垒附近仍用全局自由能比较（见 1.3 末）。
+\clearpage
+\subsection{位移的对称性与搜索范围}
+\textbf{一、怎样理解平衡位移。}
+腔宇称变换 $a\to-a$ 和全部自旋绕 $z$ 轴旋转 $\pi$ 同时作用，保持 $H_N$ 不变。
+有限 $N$ 的对称 Gibbs 态因此有 $\langle a\rangle=0$。进入热力学极限后，
+若两个对称的非零极小同时出现，可用微小外源选定一支，先取 $N\to\infty$ 再撤去外源。
+$\mathrm{Re}\langle a\rangle/\sqrt N$ 在这一分支上给出平衡位移。
+比较两侧位移时使用幅值 $|\varphi_{\rm eq}|$，避免两支相消。
 
-\textbf{进一步分析。} 三点把鞍点近似的性质与边界说清楚。
+仅旋转自旋可把 $H_{\rm spin}(h)$ 变成 $H_{\rm spin}(-h)$，
+故 $f_{\rm spin}$ 关于 $h$ 为偶函数，只需搜 $\varphi\ge0$。
+给定 $g$ 后，$\varphi$ 是试探位移，$h=4g\varphi$ 是同一位置的另一种坐标。
+每换一个 $g$ 都要重新找最低位置，不能预设 $h$ 和 $g$ 同比例增长。
 
-第一，\textbf{线性项与自洽方程}。线性项 $\omega\sqrt N\varphi(\delta a+\delta a^\dagger)$ 与
-耦合项中含宏观磁化 $\langle\sum_i\sigma_i^x\rangle=N\langle s^x\rangle$ 的部分合起来，构成
-$\delta a$ 的一阶项。要求它为零，等价于 $\partial\Phi_T/\partial\varphi=0$——正是 1.3 里
-"腔位移取到自由能极小"的自洽方程。换句话说，\textbf{鞍点条件（一阶变分为零）就是自洽方程}，
-两者是同一句话的两种表述：变分对 $\delta a$ 做，得到的条件反过来钉住 $\varphi$。
-
-第二，\textbf{涨落贡献的量级}。确定项是 $O(N)$；涨落的\textbf{二阶}项（$\omega\delta
-a^\dagger\delta a$ 以及涨落与自旋涨落的耦合）对自由能\textbf{密度}的贡献是 $O(1)/N\to0$——
-腔模只有一个，其涨落能量 $O(1)$，除以 $N$ 个自旋的广延量后消失。这是"平均场在 $N\to\infty$
-严格"的定量依据：不是涨落不存在，而是涨落被广延量稀释。
-
-第三，\textbf{适用边界}。鞍点近似成立需要两个前提：(i) $N\to\infty$（涨落被稀释）；(ii) 涨落
-谱没有在鞍点处软化到可与 $1/N$ 竞争的强度（否则单模涨落不再是被动小量，例如深超辐射区或临界
-点附近的激发模软化）。在有限 $N$ 或涨落软化区域，鞍点结果有 $1/N$ 修正，需用非鞍点方法（纯化
-有限温 DMRG/SSE）检验——这正是"方法边界"一节 (3) 强调的。
-
-\subsection{配分函数 $\to$ 自由能泛函}
-
-\textbf{步骤 1 —— 相干态完备性。} 相干态 $|\alpha\rangle$ 是湮灭算符的本征态
-$a|\alpha\rangle=\alpha|\alpha\rangle$，由位移算符 $D(\alpha)=e^{\alpha a^\dagger-\alpha^\ast a}$
-作用在真空上得到。它们满足完备性 $1=\int d^2\alpha/\pi\,|\alpha\rangle\langle\alpha|$。
-用它把腔自由度的迹展开成对 $\alpha$ 的积分：
-\[
-Z_N=\operatorname{Tr}_{\text{自旋}}\operatorname{Tr}_{\text{腔}}e^{-\beta H_N}
-=\operatorname{Tr}_{\text{自旋}}\int\frac{d^2\alpha}{\pi}\,\langle\alpha|e^{-\beta H_N}|\alpha\rangle .
-\]
-
-\textbf{步骤 2 —— 相干态下的鞍点（换复数）。} 精确计算 $\langle\alpha|e^{-\beta H_N}|\alpha\rangle$
-需要路径积分；鞍点近似（即 1.2 步骤 5 忽略 $\delta a$ 涨落在相干态表象的等价形式）把指数里的算符
-换成它的相干态期望值：
-\[
-\langle\alpha|e^{-\beta H_N}|\alpha\rangle\approx e^{-\beta\langle\alpha|H_N|\alpha\rangle}.
-\]
-于是只需算期望值。相干态是 $a$ 的本征态，$a|\alpha\rangle=\alpha|\alpha\rangle$、
-$\langle\alpha|a^\dagger=\langle\alpha|\alpha^\ast$，把 $H_N$（式~\eqref{eq:HN-sigma}）里的腔算符换成
-复数：
-\[
-\langle\alpha|H_N|\alpha\rangle
-=\omega|\alpha|^2+J\sum_i\sigma_i^z\sigma_{i+1}^z+\frac{\Delta}{2}\sum_i\sigma_i^z
-+\frac{g}{\sqrt N}(\alpha+\alpha^\ast)\sum_i\sigma_i^x .
-\]
-取 $\alpha=\sqrt N\varphi$（$\varphi$ 实数，位移沿实轴），逐项代入：腔项
-$\omega|\alpha|^2=\omega N\varphi^2$；耦合项系数
-$\frac{g}{\sqrt N}(\alpha+\alpha^\ast)=\frac{g}{\sqrt N}\cdot2\sqrt N\varphi=2g\varphi$。于是自旋部分
-（后三项）为
-\[
-J\sum_i\sigma_i^z\sigma_{i+1}^z+\frac{\Delta}{2}\sum_i\sigma_i^z+2g\varphi\sum_i\sigma_i^x
-=J\sum_i\sigma_i^z\sigma_{i+1}^z+\frac{\Delta}{2}\sum_i\sigma_i^z+\frac{h}{2}\sum_i\sigma_i^x
-=H_{\rm spin}(h),\qquad h=4g\varphi,
-\]
-第二步用了 $2g\varphi=h/2$。因此
-\[
-\langle\alpha|H_N|\alpha\rangle=\omega N\varphi^2+H_{\rm spin}(4g\varphi).
-\]
-
-\textbf{步骤 3 —— 分离自旋迹，Laplace 鞍点。} 上式中自旋算符只出现在 $H_{\rm spin}(4g\varphi)$ 里，
-与腔积分无关，可把自旋迹拿进去。相干态测度 $d^2\alpha=d(\operatorname{Re}\alpha)d(\operatorname{Im}\alpha)$；
-取 $\alpha=\sqrt N\varphi$（实数）后，对虚部的积分是高斯型、只给常数（吸收进测度），剩下对实位移
-$\varphi$ 的一维积分：
-\[
-Z_N=\int d\varphi\,[\text{常数测度}]\,e^{-\beta\omega N\varphi^2}\operatorname{Tr}_{\text{自旋}}
-e^{-\beta H_{\rm spin}(4g\varphi)}
-=\int d\varphi\,[\text{常数测度}]\,\exp\Big[-\beta N\big(\omega\varphi^2+f_{\rm spin}^N(T,4g\varphi)\big)\Big],
-\]
-其中 $f_{\rm spin}^N(T,h)=-(T/N)\ln\operatorname{Tr}e^{-\beta H_{\rm spin}(h)}$ 是有限 $N$ 的
-自旋自由能密度。被积函数形如 $\exp[-\beta N\Phi^N(\varphi)]$，指数带 $N$；$N\to\infty$ 时它在
-$\Phi^N(\varphi)$ 的极小处\textbf{指数级锐化}，积分由鞍点（Laplace 方法）主导：
-\[
-\lim_{N\to\infty}\frac1N\ln Z_N=-\beta\min_\varphi\big[\omega\varphi^2+f_{\rm spin}(T,4g\varphi)\big].
-\]
-
-\textbf{步骤 4 —— 自由能泛函。} 定义
-\begin{equation}
-\Phi_T(\varphi)=\omega\varphi^2+f_{\rm spin}(T,4g\varphi),
-\qquad f_{\rm spin}(T,h)=-\lim_{N\to\infty}\frac TN\ln\operatorname{Tr}e^{-\beta H_{\rm spin}(h)} .
-\label{eq:Phi}
-\end{equation}
-这里 $\beta=1/T$。温度不仅出现在对数前的 $T$，还通过
-$e^{-\beta H_{\rm spin}(h)}=e^{-H_{\rm spin}(h)/T}$ 改变各自旋态在热迹中的权重。
-因此改变 $T$ 可以改变 $f_{\rm spin}(T,h)$ 随 $h$ 的形状及总自由能最低点的位置；
-平衡模型不需要在 $H_{\rm spin}$ 中另加一个显式的“温度项”。
-式~\eqref{eq:Phi} 的自由能泛函结构与 Hörmann\cite{Hormann2026Folds}、Leibig 等
-\cite{Leibig2026SelfConsistent} 的自洽纯自旋模型一致。物理平衡态由 $f(T)=\min_\varphi
-\Phi_T(\varphi)$ 给出，鞍点条件 $\partial\Phi_T/\partial\varphi=0$ 即"腔位移取到使自由能极小
-的值"的自洽方程——这正回应了 1.2 步骤 5 里"线性项消失即自洽条件"的说法。
-
-\textbf{必须强调}：$g$ 是原模型中调节的耦合参数；固定 $g$ 后，$\varphi$ 是试探腔位移，
-$h=4g\varphi$ 只是同一批试探位置的另一种坐标，并非独立于 $g$、$\varphi$ 的外部控制量。
-在每一个给定的 $g$ 下，都要扫描 $\varphi$（或等价地扫描 $h$），找到使 $\Phi_T$ 取
-\textbf{全局极小}的位置，才得到该 $g$ 的物理平衡位移。其余试探位置不能直接称为另一个平衡相。
-$\Phi_T(\varphi)$ 可能同时存在多个极小——一级相变正是"正常态极小"和"超辐射态极小"
-在某个 $g$ 处自由能相等、序参量跳变。因此不能只看零位移附近的二阶导数，
-还必须比较全部极小的自由能（阶段 2 的 $g_{\rm equal}$ 判据落实这一点）。
-
-\subsection{两个基本性质}
-
-\textbf{性质 1 —— 偶函数（超辐射的 $Z_2$ 对称）。} 绕 $z$ 轴转 $180^\circ$（$R_z(\pi)$：
-$\sigma^x\to-\sigma^x$、$\sigma^y\to-\sigma^y$、$\sigma^z\to\sigma^z$）把 $H_{\rm spin}(h)$
-变为 $H_{\rm spin}(-h)$。迹在旋转下不变，故 $f_{\rm spin}(T,h)=f_{\rm spin}(T,-h)$，进而
-$\Phi_T(-\varphi)=\Phi_T(\varphi)$。物理上是超辐射相变的 $Z_2$ 对称（腔相位翻转 $\pi$
-等价），故只需搜 $\varphi\ge0$（$h\ge0$）。
-
-\textbf{性质 2 —— 有限搜索域（横磁化有界）。} 本文约定
-$H_{\rm spin}(h)=H_0+h\sum_i s_i^x$。因此热力学 Hellmann--Feynman 关系是
+\textbf{二、为什么位移不会无限增大。} 对正号横场 $H_{\rm spin}(h)=H_0+h\sum_i s_i^x$，
+自由能的一阶导数满足热力学 Hellmann--Feynman 关系
 \[
 \frac{\partial f_{\rm spin}}{\partial h}=\frac1N\Big\langle\frac{\partial H_{\rm spin}}
 {\partial h}\Big\rangle=\frac1N\Big\langle\frac12\sum_i\sigma_i^x\Big\rangle
@@ -357,80 +234,43 @@ $\Phi_T(\varphi)=\omega\varphi^2+f_{\rm spin}(T,4g\varphi)$ 求导，
 \]
 当 $\varphi\ge g/\omega$：$d\Phi_T/d\varphi\ge0$，$\Phi_T$ 在 $[g/\omega,\infty)$ 单调不减。
 \textbf{物理含义}：横磁化有上限 $1/2$，自旋能给的收益有限，而腔成本 $\omega\varphi^2$ 二次
-增长；$\varphi>g/\omega$ 后成本超过收益，继续增大只会升自由能。故全局极小必在
-$\varphi\in[0,g/\omega]$，这是第一个有限搜索上界（阶段 2 给出更紧的 $h\le8g_{\rm ref}^2/\omega$）。
+增长，$\varphi>g/\omega$ 后导数严格为正。故固定 $g$ 时只需搜索
+$0\le\varphi\le g/\omega$，即 $0\le h\le4g^2/\omega$。
 
-\textbf{两个性质的物理含义（直白版）。} 性质 1 的"偶函数"来自 $h\to-h$ 在物理上等价于
-$R_z(\pi)$（绕 z 轴转 $180^\circ$，把 $\sigma^x\to-\sigma^x$）：这个旋转是系统对称性（交换和
-纵场都不变，只有横场变号），所以自由能对 $h$ 偶、进而对 $\varphi$ 偶——$\varphi\to-\varphi$
-是腔相位翻转 $\pi$，即超辐射 $Z_2$ 对称的两个等价方向。性质 2 的
-$\partial f_{\rm spin}/\partial h=\langle s^x\rangle_h=-m_x(h)$ 是热力学 Hellmann--Feynman 定理。
-物理上横场越强，自旋越沿负 $x$ 方向极化，$m_x$ 越大、自由能越下降；而 $m_x\le1/2$ 的有界性就是"自旋
-收益有限、腔成本无界"的定量来源。
+\textbf{三、位移方程为什么只给驻点。}
+在一个试探实位移处写 $a=\sqrt N\varphi+b$。式~\eqref{eq:HN-sigma} 中
+正比于 $b+b^\dagger$ 的项为
+\[
+ (b+b^\dagger)\sqrt N\left(\omega\varphi+
+ \frac{g}{N}\sum_i\sigma_i^x\right).
+\]
+取固定 $h$ 的自旋平均，利用 $\langle\sum_i\sigma_i^x\rangle=2N\langle s^x\rangle_h$，
+括号平均值等于 $\omega\varphi-2g m_x(4g\varphi)=\Phi_T'(\varphi)/2$。
+因此腔与自旋贡献在驻点相抵。这个方程也可能选中局部极大或较高的极小，
+最终仍须比较全部驻点和边界的函数值。
 
-\subsection{本阶段输出}
+\focusbox{两个极限各自回答什么}{式~\eqref{eq:bounds} 控制用相干态积分替代热迹的误差。
+固定 $h$ 后，自旋间的空间关联仍须保留。第 4 节求零场展开，
+第 6 节讨论非零场的无限链数值极限。}
 
-纯推导，无数值。输出三样：$H_{\rm spin}(h)$（式~\eqref{eq:Hspin}，可数值求解）、
-$\Phi_T(\varphi)$（式~\eqref{eq:Phi}，需极小化的目标函数）、搜索域 $\varphi\in[0,g/\omega]$
-及"必须全局比较极小"的提醒。
+\clearpage
+\section{阶段 2：相边界判据}\label{sec:3}
+固定 $T,\Delta$，先求正常态与试探态等能所需的耦合，再限制横场搜索范围，
+最后从零场响应算出正常态的局部失稳阈值。比较这两个阈值，才能区分
+有限位移提前发生的跃迁和从原点连续长出的分支。
 
-\subsection{方法边界与两类超辐射极限}
+\subsection{等能判据与相界}
+\textbf{问题。} 正常态 $\varphi=0$ 在什么耦合 $g$ 下首次失去全局优势？
+不同轴向的热自由能比较可参见 Gammelmark 与 Mølmer%
+\cite{Gammelmark2011Thermal}（预印本式 (8)--(9)、图 4）。
 
-\textbf{(1) 自洽作用于腔，自旋链的求解精度另作判断。} 本阶段将单模腔写成
-位移 $\varphi$，保留自旋链自由能 $f_{\rm spin}(T,h)$ 的完整定义，没有对自旋作单站平均场。
-这\emph{不等于}已在任意 $T,\Delta,h$ 精确算出该自由能：$\Delta=0$ 的零温链可积，
-有限 $N$ 的 ED 精确求该尺寸的谱，而一般有限场的 NLCE/转移矩阵需截断或数值收敛检查
-（见阶段 5）。Leibig 等的零温自洽纯自旋映射\cite{Leibig2026SelfConsistent}、
-Hörmann 的相关自洽表述\cite{Hormann2026Folds}说明这一框架已有先例；本项目的新颖性
-不能仅放在使用自洽映射上。
-
-\textbf{(2) 与文献 DMRG 的区别在自旋求解器与温区，不在框架。} 文献（Leibig 的 NLCE+DMRG、
-Langheld 的 wormhole QMC 到 $L=1024$）是\textbf{零温}、自旋部分用大系统方法；本项目是
-\textbf{有限温}、自旋部分用 ED（$N\le12/14$）/NLCE/转移矩阵。真正的误差来源是自旋求解器的
-有限尺寸/截断，这正是 claims 里"数值诊断级误差"的含义。
-
-\textbf{(3) 零温文献证明不能替代有限温论证。} Leibig 等证明的范围是热力学极限
-的零温广延基态性质\cite{Leibig2026SelfConsistent}；不能由此直接推出本项目的
-有限温自由能鞍点已获该文严格证明。有限温腔自洽应由阶段 1 的热迹/鞍点步骤
-单独说明其适用假设，并检查可能的多个竞争鞍点。有限 $N$ 的完整腔涨落又属于
-另一类修正。当前证据等级主要受一般非零 $h$ 自旋自由能的尺寸或截断误差、
-全局极小搜索及局部系数的数值评价限制；独立的完整模型 DMRG/SSE
-可作为以后交叉验证，但其缺位本身不是所有数值结论不严格的唯一原因。
-
-\textbf{(4) 两类超辐射极限。} 本项目（及 Gammelmark/Langheld/Leibig）的超辐射是多自旋
-\textbf{$N\to\infty$ 热力学极限}；而 Chen 等（2021）\cite{Chen2021Antisqueezing} 用反压缩项抵消
-$A^2$、研究的是\textbf{单自旋 Rabi 模型的 $\Omega/\omega\to\infty$ 频率比极限}，两者序参量、
-机制、物理对象都不同，不可混写。论文中必须区分：真实平衡相变（$N\to\infty$）、量子模拟器有效
-基态（$\Omega/\omega\to\infty$）、开放系统稳态相变。
-
-\textbf{(5) 有限 $N$ 的两条处理路线。} 文献要么用热力学极限直接方法（NLCE、可积精确解、自洽
-方程）绕开有限 $N$，要么用有限尺寸标度外推。判定超辐射的关键是看光子密度
-$\langle a^\dagger a\rangle/N$ 的标度是否趋于非零常数，而非序参量本身（有限 $N$ 下
-$\langle a\rangle=0$ 恒为零）。Mendonça 争议正是"次线性标度
-$\langle n\rangle/N\propto N^{-\alpha}$ 是真渐近还是假交叉"未判清。
-
-\section{阶段 2：相边界判据}
-
-阶段 1 把不可解的原问题翻译成可操作的优化问题，产出三样：辅助哈密顿量 $H_{\rm spin}(h)$、
-自由能泛函 $\Phi_T(\varphi)=\omega\varphi^2+f_{\rm spin}(T,4g\varphi)$、以及两个性质（偶函数与
-有限搜索域）。本阶段的三个判据就是\textbf{对这三样产出做分析}：$g_{\rm equal}$ 比较
-$\Phi_T(\varphi)$ 与 $\Phi_T(0)$（用产出 2）；有限上界复用
-$m_x=-\partial f_{\rm spin}/\partial h=-\langle s^x\rangle_h$（用产出 3）；
-$g_{\rm local}$ 用 $H_{\rm spin}(0)$ 的经典转移矩阵（用产出 1
-的零场极限）。一句话：阶段 1 造"自由能机器"，阶段 2 用它找相变边界。
-
-\subsection{等能判据 $g_{\rm equal}$}
-
-\textbf{问题}：正常态（$\varphi=0$）在什么耦合 $g$ 下首次失去全局优势？这决定一级跃迁的
-边界，与 Gammelmark--Mølmer 的有限温自由能比较同类\cite{Gammelmark2011Thermal}。
-
-\textbf{步骤 1 —— 每个 $h$ 代表一个候选超辐射态。} 固定 $T,J,\Delta,\omega$ 与实际耦合
-$g$，横场和腔位移一一对应为 $h=4g\varphi$。因此扫描 $h\ge0$ 等价于扫描所有
+\textbf{步骤 1 —— 非零 $h$ 对应试探位移。} 固定 $T,J,\Delta,\omega$ 与实际耦合
+$g>0$，横场和腔位移一一对应为 $h=4g\varphi$。因此扫描 $h\ge0$ 等价于扫描所有
 $\varphi\ge0$ 的候选态。比较 $\Phi_T(\varphi)$ 与正常态 $\Phi_T(0)$，记
 \[
 A_T(h)=f_{\rm spin}(T,0)-f_{\rm spin}(T,h)\ge0
 \]
-为自旋从横场 $h$ 获得的自由能收益。这里的非负性来自：$f_{\rm spin}(T,h)$ 对 $h$ 是偶函数，
+为自旋在横场 $h$ 下的自由能收益。这里的非负性来自：$f_{\rm spin}(T,h)$ 对 $h$ 是偶函数，
 又是线性场的凹函数，所以 $h=0$ 是 $f_{\rm spin}$ 关于 $h$ 的\textbf{最大点}，而不是最小点。
 凹性可由 Gibbs 变分式直接看出：在有限链上，
 \[
@@ -553,13 +393,15 @@ g_{\rm equal}^2(T,h)=g_{\rm local}^2
 所以 $a_4>0$ 时等能曲线从 $h=0$ 向上，零场端点是局部最低点；$a_4<0$ 时曲线先向下，
 零场端点不再给最低阈值，可能在有限 $h$ 形成更低的内点极小。这是 $g_{\rm equal}$ 图形与
 Landau 四次系数之间的直接联系；\textbf{零场附近的走势不能代替全局搜索}。
-若 $u>0$，则 $r>0$ 时 $\varphi_{\rm eq}=0$；$r<0$ 时
+若 $u>0$，且没有其他极小抢先成为平衡态，$r>0$ 时平衡位移为零。
+在 $r<0$ 一侧令 $\partial_\varphi\Phi_T=0$，除去非零因子 $2\varphi$，
+得到 $r+2u\varphi^2+3v\varphi^4+\cdots=0$。故靠近 $r=0$ 时
 \[
-\varphi_{\rm eq}^2=-\frac{r}{2u}\longrightarrow0
+ \varphi_{\rm eq}^2=-\frac{r}{2u}+O(r^2)\longrightarrow0
 \qquad(r\to0^-),
 \]
 所以序参量在 $r=0$ 连续出现。若 $u<0$、$v>0$，有限位移极小可以在 $r$ 仍为正时与正常态
-等能。令 $x=\varphi^2>0$，等能和驻点条件分别为
+等能。在六次截断内令 $x=\varphi^2>0$，等能和驻点条件分别为
 \[
 r+ux+vx^2=0,\qquad r+2ux+3vx^2=0,
 \]
@@ -609,7 +451,7 @@ g_{\rm ref}^{(0)}=g_{\rm local},\qquad
 h_{\max}^{(0)}=\frac{8[g_{\rm ref}^{(0)}]^2}{\omega},
 \]
 因为 3.3 将证明 $\lim_{h\to0}g_{\rm equal}(h)=g_{\rm local}$，故
-$g_{\rm onset}\le g_{\rm local}$。实际搜索按以下闭环进行：
+$g_{\rm onset}\le g_{\rm local}$。如需收紧搜索范围，可按以下步骤进行。
 \begin{enumerate}
   \item 在整个 $[0,h_{\max}^{(k)}]$ 上做粗网格、局部极小定位和端点 $h\to0$ 检查；
   \item 若找到更小值 $g_{\rm best}<g_{\rm ref}^{(k)}$，令
@@ -622,10 +464,11 @@ $g_{\rm onset}\le g_{\rm local}$。实际搜索按以下闭环进行：
 仍须保留 $h\to0$ 端点并搜索新区间内的\textbf{全部}局部极小；不能只围绕上一次找到的
 $h^\ast$ 缩窗，否则可能漏掉另一条更低分支。
 
-\textbf{与阶段 1 的 $\varphi\in[0,g/\omega]$ 区分}：前者是 $\Phi_T$ 全局极小所在域（单调性证明），
-这里是"可能给出更小等能耦合的 $h$ 上界"（针对 $g_{\rm equal}$ 搜索，通常更紧），两者互补。
+固定实际耦合 $g$ 直接极小化 $\Phi_T$ 时可取 $h\le4g^2/\omega$。
+这里要找的是 $\smash{g_{\rm equal}\le g_{\rm ref}}$ 的候选点，使用 $h\le8g_{\rm ref}^2/\omega$。
+两种上界针对不同的问题。
 
-\subsection{局部阈值 $g_{\rm local}$}
+\subsection[正常态的局部失稳阈值]{正常态的局部失稳阈值 $g_{\rm local}$}
 
 \textbf{问题与路线}：固定 $T,J,\Delta,\omega$，从小到大增加 $g$ 时，正常态 $\varphi=0$
 何时不再是\emph{局部}自由能极小？只要比较零附近足够小的位移，不必先求所有有限 $h$ 下的
@@ -872,9 +715,15 @@ g_{\rm local}(T)=\sqrt{\frac{\omega}{2Q}}.
 $g_{\rm onset}<g_{\rm local}$；若最低位移从零连续长出，边界才与
 $g_{\rm local}$ 重合。这个区别正是 3.1 的全局比较与本节局部检查各自的用途。
 
-\textbf{两个校验极限}：$J=0$ 时 $g_{\rm local}^2=\omega\Delta/[4\tanh(\Delta/(2T))]$（标准 Dicke
-结果\cite{Peng2019Unified}）；$T\to0$（铁磁极化）时 $g_{\rm local}^2\to\omega(\Delta-4J)/4$，对应
-Koziol 的零温二次系数消失条件\cite{Koziol2026Criticality}。
+\textbf{两个校验极限。} 当 $J=0$，单自旋能级为
+$\pm\sqrt{\Delta^2+h^2}/2$。将 $-T\ln[2\cosh(\sqrt{\Delta^2+h^2}/(2T))]$
+对 $h$ 展开至二阶可得第一式。铁磁极化极限下翻转代价为 $\Delta-4J$，得到第二式
+\[
+ \left.g_{\rm local}^2\right|_{J=0}=\frac{\omega\Delta}{4\tanh[\Delta/(2T)]},
+ \qquad
+ \lim_{T\to0^+}g_{\rm local}^2=\frac{\omega(\Delta-4J)}4\quad(J<0).
+\]
+后式与 Koziol 的零温二次条件一致\cite{Koziol2026Criticality}（式 (12)--(14)）。
 
 由 $A_T(h)=Qh^2/8+O(h^4)$ 还立即得到
 $\lim_{h\to0}g_{\rm equal}(T,h)=g_{\rm local}(T)$：
@@ -897,7 +746,8 @@ P(a,s,b)\ge0,\qquad \sum P=1,\qquad Q>0,\qquad
 以及上述 $J=0$、$T\to0$ 两个解析极限。这里得到的是可复核的局部阈值；真实一级边界仍必须
 返回 3.1，对整个 $h$ 区间做全局等能搜索。
 
-\section[阶段 3：零场 Landau 系数 a2/a4/a6]{阶段 3：零场 Landau 系数 $a_2/a_4/a_6$}
+\clearpage
+\section[阶段 3：零场 Landau 系数 a2/a4/a6]{阶段 3：零场 Landau 系数 $a_2/a_4/a_6$}\label{sec:4}
 
 \textbf{本阶段的问题}：3.3 已从零场横向响应求出 $a_2=-Q/8$。当正常态的二阶项
 在 $g=g_{\rm local}$ 消失后，仅凭 $a_2$ 无法判断有限位移如何出现；还需计算
@@ -954,6 +804,8 @@ $a_6$ 现在也有直接的无限链有限维解析表示，有限环序列保�
 初始构型按零场玻尔兹曼权重求平均，得到 $z_2,z_4,z_6$。最后对配分函数取
 对数，才得到自由能系数 $a_{2,N},a_{4,N},a_{6,N}$。下文的“节点”是路径上的
 \emph{能量数值}，“核”是该路径的\emph{时间积分权重}，两者都不是新的相互作用。
+非对角展开与低阶转移矩阵平均可对照 Hen\cite{Hen2018OffDiagonal}
+的式 (1)--(10)、(14) 与 (24)--(26)。下面继续处理四阶和六阶路径。
 
 \textbf{步骤 1 —— 从热迹到按时间排序的回返路径。} 有限温配分函数为何
 取迹已在阶段 1 说明；此处选 $H_0$ 对角的 $\sigma^z$ 构型基来计算它：
@@ -1133,8 +985,6 @@ a_{4,N}=-\frac{T}{16N}\left[
 \]
 第一项汇总四次翻转的所有回返路径；第二项来自自由能所用的
 $\log Z_N$，并非再取一次对路径的热平均。两者相减之后才是四阶自由能系数。
-前述 $z_4$ 等价写法中的最近邻差项被旧四阶实现漏掉；补上后，旧的
-$T^\ast\simeq0.3094$ 失效，故本材料不再使用该旧数值。
 
 \textbf{步骤 4 —— 六阶路径怎样变成自由能系数。} 先求配分函数的
 $z_6$，再取 $\log Z_N$；这两步不能合并。六次翻转要回返，每个格点
@@ -1205,21 +1055,8 @@ a_{4,N}&=-\frac{T}{N}\left(z_4-\frac{z_2^2}{2}\right),\\
 a_{6,N}&=-\frac{T}{N}\left(z_6-z_2z_4+\frac{z_2^3}{3}\right).
 \end{aligned}}
 \]
-如果要直接从路径和读出这些系数，定义
-$M_m:=\big\langle\sum_{\pi\in\mathcal R_m}
-F_m(d_0(\pi),\ldots,d_m(\pi))\big\rangle_0$，其中 $\mathcal R_2$、
-$\mathcal R_4$ 是步骤 2、3 已列出的回返序列。由每次插入贡献 $1/2$，
-$z_m=M_m/2^m$，上式等价于
-\[
-\begin{aligned}
-a_{2,N}&=-\frac{T}{4N}M_2,\\
-a_{4,N}&=-\frac{T}{16N}\left(M_4-\frac{M_2^2}{2}\right),\\
-a_{6,N}&=-\frac{T}{64N}\left(M_6-M_2M_4+\frac{M_2^3}{3}\right).
-\end{aligned}
-\]
-这三行给出了从“枚举回返路径并算核”到二、四、六阶自由能系数的完整换算；
-其中 $M_m$ 是\emph{先对路径求和、再对初态热平均}，而 $M_2^2$ 等乘积
-是在求完平均后由 $\log Z_N$ 产生，不能误写成单个路径的平均。
+顺序很重要。$z_m$ 已经包含每次翻转带来的 $1/2$，并且已对初态热平均。
+$z_2^2$ 是平均后的平方，与对同一初态的路径和先平方再平均一般不同。
 这些减项也说明为何不能从某一条四翻或六翻路径的符号，直接判断
 $a_4$ 或 $a_6$ 的符号；必须完成所有路径的热平均及对数组合。
 
@@ -1253,8 +1090,8 @@ r_i:=F_6(0,dE_i,0,dE_i,0,dE_i,0).
 把上文的六条双站四翻路径和记为 $K_{22}(i,j):=K_{ij}$；
 再把指定 $i$ 四翻、$j$ 两翻的 15 条六阶路径和记为
 $K_{42}(i^4,j^2)$，把 $i,j,k$ 各双翻的 90 条六阶路径和记为
-$K_{222}(i,j,k)$。这些核都用步骤 4 的能量节点和同一个 $F_6$ 计算，
-不是新定义的相互作用。
+$K_{222}(i,j,k)$。$K_{22}$ 含四次翻转，使用五个节点的 $F_4$。
+$K_{42}$ 与 $K_{222}$ 含六次翻转，才使用七个节点的 $F_6$。
 
 对连续格点 $j=i+1,\ k=i+2$，先扣去固定构型下可因子化的路径：
 \[
@@ -1301,13 +1138,23 @@ K(s_{i+2},s_{i+3})
 沿周期链相乘时，$K$ 恢复 $e^{-\beta E_0(\boldsymbol s)}$，
 指数恢复上式的 $R_{\boldsymbol s}(h)$；所以到 $t^3$ 为止，
 $\operatorname{Tr}\mathcal M(t)^N$ 与 $Z_N(h)$ 的系数一致
-（取 $N\ge5$）。设 $\lambda(t)$ 是 $\mathcal M(t)$
-在 $t=0$ 附近延拓的最大本征值，则固定 $T>0$ 时零场
-Perron 根是孤立的，可以逐阶求它的解析扰动。由热力学极限的
-每站自由能直接得到
+（取 $N\ge5$）。这里的相等只到 $t^3=h^6$，不能把这个矩阵用于任意横场的完整自由能。
+
+设 $\lambda(t)$ 为从 $t=0$ 的最大本征值延拓出的单根。零场矩阵经过四次
+转移可从任一窗口到达任一窗口，且相关权重严格为正，因此主根孤立。
+在足够小的复邻域内，其余本征值的模与主根之比一致小于某个 $\rho<1$。
+于是
 \[
-\boxed{\quad a_{6,\infty}=-T[t^3]\log\lambda(t).\quad}
+ \frac{1}{N}\log\operatorname{Tr}\mathcal M(t)^N
+ =\log\lambda(t)+\frac{1}{N}\log[1+O(\rho^N)] .
 \]
+在邻域内取固定小圆，用柯西系数公式可知余项的前三阶系数随 $N$ 消失。
+因此，先取有限环系数再取极限给出
+\[
+ \boxed{\quad \lim_{N\to\infty}a_{6,N}=-T[t^3]\log\lambda(t).\quad}
+\]
+将它记为 $a_{6,\infty}$。把这个极限识别为无限链自由能的六次系数时，
+仍采用本节开头说明的零场导数与热力学极限可交换条件。
 为把“求最大本征值”落实为有限步运算，先按 $t$ 展开
 $\mathcal M(t)=M_0+tM_1+t^2M_2+t^3M_3+O(t^4)$。
 在一个允许的窗口转移上，令 $k=K(s_{i+2},s_{i+3})$，直接展开指数得到
@@ -1347,9 +1194,9 @@ a_{6,\infty}
 +\frac{\lambda_1^3}{3\lambda_0^3}\right).
 \]
 完整局部核和矩阵扰动步骤见
-\href{../../theory/finite-t-sextic-analytic.md}{理论笔记}；
+\record{manuscript/theory/finite-t-sextic-analytic.md}{理论笔记}；
 数值和代码版本见
-\href{../../../results/runs/2026-12-08-ft-tc-sextic-infinite/README.md}{运行记录}。
+\record{results/runs/2026-12-08-ft-tc-sextic-infinite/README.md}{运行记录}。
 这是\emph{零场六阶系数}的有限维解析表示，不是任意非零 $h$
 下完整纵横场 Ising 链自由能的解析解。
 
@@ -1378,15 +1225,12 @@ N&a_{6,N}(T^\ast)&|a_{6,N}-a_{6,\infty}|\\ \hline
 $N=12$ 的相对差约为 $0.0060\%$；继续到 $N=32$，
 两者的双精度数值差约 $7.5\times10^{-14}$。
 表中差距只是\emph{交叉校验与收敛诊断}，不是严格误差上界。
-原有有限环路径计算仍有用：它逐条核对组合数、重复节点和
-最近邻双翻修正，因此保留在本节。更新后的结论是：
-$a_{6,\infty}(T^\ast)$ 已有直接的有限维解析表示和稳定的正值数值评价，
-不再只凭有限环外推；但尚未给出严格区间误差界或正值下界。
-再结合 3.1 的小场等能与全局驻点检查，目前允许的表述仍是
-“数值强支持的热三临界候选”，不能把零场 Landau 条件
-单独称为已证明的全局三临界点。
+有限环路径可独立核对组合数、重复节点和最近邻双翻修正。
+无限链的有限维表达式避免了只按链长外推，但正号的数值评价尚无严格区间下界。
+从零场系数到全局三临界候选，还需第 7 节的有限场检验。
 
-\section{阶段 4：零温校准}
+\clearpage
+\section{阶段 4：零温校准}\label{sec:5}
 
 \textbf{本阶段的问题。} 前三阶段给出了有限温自由能、全局等能判据与零场
 Landau 系数。把温度降到零时，这套符号和计算程序能否复现已发表的
@@ -1404,9 +1248,13 @@ f_N(T,h)=-\frac{T}{N}\log\sum_n e^{-E_{n,N}(h)/T}
 =\frac{E_{0,N}(h)}{N}
 -\frac{T}{N}\log\sum_n e^{-[E_{n,N}(h)-E_{0,N}(h)]/T}.
 \]
-有限 $N$ 下取 $T\to0^+$，后项趋于零，故
-$f_N(0,h)=E_{0,N}(h)/N$。随后取 $N\to\infty$ 得
-$e_{\rm spin}(0,h)$；本节的零温腔能密度为
+方括号内的能差非负，基态至少贡献 1，总态数为 $2^N$。于是
+\[
+ 0\le E_{0,N}(h)/N-f_N(T,h)\le T\log 2 .
+\]
+该上界与 $N$ 和 $h$ 无关。只要能量密度的热力学极限存在，
+对自由能密度先取 $T\to0^+$ 或先取 $N\to\infty$ 都得到
+$e_{\rm spin}(0,h)$。这不保证各阶导数也能交换极限。零温腔能密度为
 \begin{equation}
 \Phi_0(\varphi)=\omega\varphi^2+e_{\rm spin}(0,4g\varphi),
 \qquad
@@ -1463,7 +1311,7 @@ g_c=0.40904366821157,\qquad
 h_c\simeq0.58099648120,\qquad
 \varphi_c=\frac{h_c}{4g_c}\simeq0.35509441066.
 \]
-这个 $g_c$ 与 Koziol 的零温基准相符\cite{Koziol2026Criticality}。
+这个 $g_c$ 与 Koziol 的零温基准相符\cite{Koziol2026Criticality}（第 5 页图 3 及正文）。
 由于首次等能的 $h_c$ 为有限正数，平衡位移在跨过该边界时
 从 $0$ 跳到约 $0.3551$；跳跃只发生在边界处，进入超辐射相后
 $\varphi_{\rm eq}(g)$ 一般继续随 $g$ 变化。
@@ -1485,7 +1333,7 @@ $g_{\rm local}=\sqrt{\omega K}=\sqrt{0.2}\simeq0.4472135955$
 
 加入纵场后，一般 $h\ne0$ 的链不再由上面的
 Jordan--Wigner 自由模积分求解。对铁磁极化正常态附近的
-小 $h$，可用 Koziol 的零温展开\cite{Koziol2026Criticality}。
+小 $h$，可用 Koziol 的零温展开\cite{Koziol2026Criticality}（附录 C，式 (C4)--(C5)）。
 其符号与本节的对应是 $J_{\rm K}=-J$、
 $\epsilon_{\rm K}=\Delta/2$、$h_{\rm K}=h/2$。
 记
@@ -1538,11 +1386,11 @@ g_{\rm tc}^2=-\frac{3\omega J}{2},\qquad
 以 $J=-0.2,\omega=1$ 为例，式~\eqref{eq:zero-t-tc}
 给出 $(\Delta_{\rm tc},g_{\rm tc})=(0.4,\sqrt{0.3})$。
 在不可积的 $\Delta>0$ 区间，本项目用周期链
-$N=14,16,18$ 的 Lanczos 基态能 $E_{0,N}(h)$ 近似
+$N=14,16,18$ 的 Lanczos 基态能密度 $E_{0,N}(h)/N$ 近似
 $e_{\rm spin}(0,h)$，将它代入式~\eqref{eq:zero-t-equal}
 并对允许的 $h$ 作粗筛与一维细化。所得校准点如下；
 它们的详细参数、代码和收敛诊断见
-\href{../../../results/runs/2026-11-23-ft-tc-zline/README.md}{零温一级线运行记录}。
+\record{results/runs/2026-11-23-ft-tc-zline/README.md}{零温一级线运行记录}。
 \[
 \begin{array}{c|c|c|c|l}
 \Delta & g_c\ \text{或端点} & h_c & g_{\rm local}
@@ -1572,7 +1420,8 @@ $\Delta=0.60$ 一行取已发表零温连续侧与局部阈值的对照
 给出有限场求解器、全局极小搜索与误差控制；
 阶段 3 的零场系数只负责局部交叉核验。
 
-\section{阶段 5：有限温数值方法与全局自由能检验}
+\clearpage
+\section{阶段 5：有限温数值方法与全局自由能检验}\label{sec:6}
 
 \textbf{本阶段的问题。} 阶段 3 精确或高精度地处理了 $h=0$ 附近的系数，
 但一级跃迁可以发生在有限 $h$，其位置不能从有限阶零场展开直接读出。
@@ -1583,15 +1432,8 @@ $\Delta=0.60$ 一行取已发表零温连续侧与局部阈值的对照
 
 \subsection{共同计算对象与极限顺序}
 
-固定 $T>0,J,\Delta,h$ 后，冻结腔位移得到
-\begin{equation}
- H_{{\rm spin},N}(h)=J\sum_{i=1}^{N}\sigma_i^z\sigma_{i+1}^z
- +\frac{\Delta}{2}\sum_{i=1}^{N}\sigma_i^z
- +\frac h2\sum_{i=1}^{N}\sigma_i^x,
- \qquad \sigma_{N+1}^z=\sigma_1^z .
- \label{eq:stage5-H}
-\end{equation}
-这里 $\hbar=k_B=1$，故 $\beta=1/T$。欲输入腔泛函的量是
+原始周期链采用式~\eqref{eq:Hspin}，$\sigma_{N+1}^z=\sigma_1^z$。
+在 $g>0$ 时，用横场作为试探坐标，欲输入腔泛函的量是
 \begin{equation}
  f_{\rm spin}(T,h)=\lim_{N\to\infty}
  \left[-\frac{T}{N}\log\operatorname{Tr}
@@ -1612,7 +1454,7 @@ $\operatorname{Tr}$ 是对 $2^N$ 个自旋态求热权重之和；
 \subsection{方法一：周期有限链热精确对角化}
 
 \textbf{步骤 1 —— 构造矩阵。} 在 $\sigma^z$ 构型基
-$|s_1,\ldots,s_N\rangle$（$s_i=\pm1$）中，式~\eqref{eq:stage5-H}
+$|s_1,\ldots,s_N\rangle$（$s_i=\pm1$）中，式~\eqref{eq:Hspin}
 的对角元为 $J\sum_i s_is_{i+1}+(\Delta/2)\sum_i s_i$；
 每个 $(h/2)\sigma_i^x$ 把第 $i$ 位翻转一次，给两个构型之间的
 非对角矩阵元 $h/2$。对角化后得到全部本征值 $E_{k,N}(h)$。
@@ -1625,8 +1467,9 @@ $|s_1,\ldots,s_N\rangle$（$s_i=\pm1$）中，式~\eqref{eq:stage5-H}
 \end{equation}
 实际程序对 $-E_{k,N}/T$ 用稳定的 log-sum-exp 求和，
 避免低温指数上溢或下溢；$h=0$ 时矩阵本来对角，直接枚举构型即可。
-本项目的 \texttt{ft\_tc\_ed.py} 以 $N\le12$ 为常用热基准；
-外部机器还对关键截面作过 $N=14$ 检查。
+周期链热精确对角化（exact diagonalization，ED）常用较小的 $N$。
+代表点已算到 $N=18$，其中指定横场的能量复核和重新优化位移的任务
+范围不同，详见\thirdnote{第三阶段表 2、3}。
 ED 对给定 $N$ 的热迹准确，但有限 $N$ 的自由能是光滑函数，
 不能单独用它宣称热力学相变。先看 $N$ 序列，再与下面的
 无限链方法交叉，才能判断有限尺寸误差是否小于被研究的信号。
@@ -1652,16 +1495,16 @@ W_1=F_1,\qquad W_L=F_L-2F_{L-1}+F_{L-2}\quad(L\ge2)
  \label{eq:stage5-nlce}
 \end{equation}
 最后一个等号是逐项相消，\emph{不是}把开放链总自由能简单除以 $L$。
-当前 \texttt{ft\_tc\_nlce.py} 到 $L\le12$，
-保存原始阶数序列，并用最后三个连续阶作 Aitken 加速作为收敛诊断。
+数值关联团簇展开（numerical linked-cluster expansion，NLCE）
+保存原始阶数序列，并用最后三个连续阶作 Aitken 加速。部分近阈值核对已用到 $L=15$。
 加速值依赖误差近似几何衰减的假设，不能视为严格上界或下界；
 低温、长关联长度或极小自由能差处尤其要同时展示未加速的序列。
-Leibig 等在零温自洽物质模型中采用 NLCE 加 DMRG\cite{Leibig2026SelfConsistent}；
-本项目目前的开放簇由热 ED 计算，并没有实现该文的 DMRG 簇求解器。
+Leibig 等在零温自洽物质模型中用密度矩阵重整化群（DMRG）求簇的基态%
+\cite{Leibig2026SelfConsistent}（第 13--16 页）。这里用热 ED 求开放簇的自由能。
 
 \subsection{方法三：虚时间转移矩阵的空间无限链}
 
-把式~\eqref{eq:stage5-H} 分成 $z$ 对角部分 $H_z$
+把式~\eqref{eq:Hspin} 分成 $z$ 对角部分 $H_z$
 （其内部各项对易）和横场部分 $H_x=(h/2)\sum_i\sigma_i^x$。
 两部分一般不对易，因此需要控制虚时间切片误差。
 取 $\delta\tau=\beta/M$，Suzuki--Trotter 分解给出
@@ -1683,10 +1526,16 @@ Leibig 等在零温自洽物质模型中采用 NLCE 加 DMRG\cite{Leibig2026Self
  \sqrt{w_M(\mathbf{s})}\,B_M(\mathbf{s},\mathbf{t})
  \sqrt{w_M(\mathbf{t})}.
 \]
-$w_M$ 可由单站点矩阵元
-$\langle s_m|e^{-\delta\tau(h/2)\sigma^x}|s_{m+1}\rangle$
-和纵场因子构成，$s_{M+1}=s_1$；
-由于自由能对 $h$ 为偶函数，程序用 $|h|$ 对非对角元作等价正权重表示。
+将横场符号转为 $-|h|$，不改变热迹。记 $u=\delta\tau |h|/2$，
+$e^{u\sigma^x}=\cosh u+\sigma^x\sinh u$。于是，令 $s_{M+1}=s_1$，
+\[
+ w_M(\mathbf s)=\prod_{m=1}^M e^{-\delta\tau\Delta s_m/2}
+ \begin{cases}
+  \cosh u,&s_m=s_{m+1},\\
+  \sinh u,&s_m\ne s_{m+1}.
+ \end{cases}
+\]
+每一列包含一个位置在全部虚时间切片的历史。
 记 $K_M$ 的最大本征值为 $\lambda_M$。固定 $M$ 时
 $Z_{N,M}=\operatorname{Tr}K_M^N$，故先取空间极限得到
 \begin{equation}
@@ -1694,16 +1543,13 @@ $Z_{N,M}=\operatorname{Tr}K_M^N$，故先取空间极限得到
  f_{\rm spin}(T,h)=\lim_{M\to\infty}f_M(T,h).
  \label{eq:stage5-transfer}
 \end{equation}
-本项目用矩阵--向量乘法和 Perron 迭代求根，不显式形成
-$2^M\times2^M$ 稠密矩阵。热迹可循环改写为对称的 Trotter 分解，
-因此在所检验参数的收敛区间内以 $1/M^2$ 的二次多项式外推；
-同时比较末三点、末四点窗口。这个窗口差衡量拟合敏感性，
-\emph{不构成}已认证的外推误差界。
-现有 \texttt{ft\_tc\_transfer.py} 通常计算到 $M=20$，
-部分对照到 $M=24$；它在每个固定 $M$ 已是\emph{空间无限链}，
-却不等于 $M\to\infty$ 已准确。特别在极小场的重入端点附近，
-窗口漂移大于待测自由能信号，不能用其裁决端点。
+采用矩阵与向量相乘的迭代可避免显式存储 $2^M\times2^M$ 稠密矩阵。
+循环移动热迹中的因子可改写为对称的 Trotter 分解，因此在渐近区可尝试
+$f_M=f_\infty+b/M^2+c/M^4+\cdots$。用不同切片集合分别拟合，
+记录外推值的漂移。用同一组三点重复拟合不能测量窗口敏感性。
+固定 $M$ 已取空间无限链，仍须检查 $M\to\infty$ 的误差。
 
+\clearpage
 \subsection{从自由能数据到平衡相界}
 
 \textbf{步骤 1 —— 单点基准。} $h=0$ 用阶段 2 的 $2\times2$ 经典
@@ -1713,7 +1559,7 @@ $f_{\rm spin}=-T\log[2\cosh(\sqrt{\Delta^2+h^2}/(2T))]$。
 
 \textbf{步骤 2 —— 比较完整函数。} 固定 $T,\Delta,g,\omega$，
 用式~\eqref{eq:stage5-target} 构造 $\Psi_g(h)$。
-对该固定 $g$，$0\le h\le4g^2/\omega$ 已覆盖全部全局极小值。
+对该固定 $g$，$0\le h\le4g^2/\omega$ 已覆盖所有非负的全局极小位置。
 正常态是 $h=0$，每个 $h>0$ 只是\emph{试探}腔位移；
 只有 $\Psi_g$ 的最低驻点才是平衡态。
 数值上扫描整个区间、检出所有可分辨的局部极小与端点，
@@ -1728,16 +1574,13 @@ $f_{\rm spin}=-T\log[2\cosh(\sqrt{\Delta^2+h^2}/(2T))]$。
 \textbf{步骤 3 —— 首次等能的快捷搜索。} 若只关心正常态首次被
 有限位移态超过，可沿用阶段 2 的
 $g_{\rm equal}^2(T,h)=\omega h^2/[16A_T(h)]$。
-先取一个参考点 $g_{\rm ref}=g_{\rm equal}(h_{\rm ref})$，
-再用 $h\le8g_{\rm ref}^2/\omega$ 缩成可证明的有限搜索域。
-当前 \texttt{ft\_tc\_global\_stationary.py} 用
-$g_{\rm local}$ 作参考阈值，先在 $N=10$ 周期 ED 的
-200 点对数场网格检出内点极小，再用 $N=12$ ED 黄金分割细化，
-并以 NLCE 和转移矩阵核查。对数网格照顾小场，
-但只能保证\emph{有限采样分辨率}；黄金分割还预设括区内只有一个极小。
+可取 $g_{\rm local}$ 或某个已知的等能点为参考阈值，
+再用 $h\le8g_{\rm ref}^2/\omega$ 限制搜索范围。先在覆盖端点与有限场的
+网格找出候选区间，再分别细化。改变网格密度和求解精度后重新搜索，
+可以检查是否漏掉了先前未分辨的极小。单个括区内使用黄金分割时需核对单峰性。
 在 $h\to0$ 时必须用阶段 3 的解析系数核对极限，
 避免相近自由能相减造成有效数字损失。
-该管线用于正常态首次失去全局优势；如果要比较两个
+上述判据定位正常态首次失去全局优势的耦合。若要比较两个
 \emph{非零}位移相，必须回到 $\Psi_g$ 的全部驻点比较。
 
 \subsection{误差预算与当前结论边界}
@@ -1759,29 +1602,17 @@ NLCE 原始簇阶与加速值、Trotter 切片及拟合窗口、
 上的自由能差。所有这些是\emph{系统误差诊断}，没有认证区间时
 不写成严格误差上界。
 
-现有三方法在若干代表性上支和 $\Delta=0.4001$ 的重入截面
-相互支持；这些运行的参数、源码哈希与分辨率分别见
-\href{../../../results/runs/2026-11-23-ft-tc-stationary/README.md}{全域驻点记录}、
-\href{../../../results/runs/2026-11-23-ft-tc-upperbranch/README.md}{上支复核}及
-\href{../../../results/runs/2026-11-23-ft-tc-reentrant/README.md}{重入预检}。
-更靠近切触端点的自由能差已小到现有双精度／Trotter 外推
-不足以可靠判别；$\Delta=0.40024$ 还出现有限尺寸符号翻转。
-因此\textbf{已实现}的是数值强支持的候选截面，\textbf{尚待实现}
-的是能对整张生产相图给出可信误差预算的高精度响应或有限温
-张量网络等独立方法。下节将局部六阶条件与这里的全局
-自由能检验组合，判断热三临界候选能说到什么程度。
+高精度响应积分、量子蒙特卡洛（QMC）与纯化矩阵乘积态（MPS）
+可以从不同角度复核自由能。其中采用相同虚时间分解的计算会共享离散误差。
+独立方法在一般场强下符合基准，不代表能分辨端点附近微小的能差。
+实际窗口、样本误差及分辨条件见\thirdnote{第三阶段第 9--10 页}和
+\record{manuscript/theory/numerics.md}{误差预算}。
 
-\section{阶段 6：热三临界候选的定位与验收}
+\clearpage
+\section{阶段 6：热三临界候选的定位与验收}\label{sec:7}
 
-\textbf{本阶段的问题。} 阶段 3 已算出零横场的
-$a_2,a_4,a_6$，阶段 5 建立了任意给定横场下的无限链自由能
-数值路线。本节将两者结合：用局部系数定位候选，再用完整
-自由能检查有限腔位移是否抢先成为平衡态。始终取
-$J=-0.2,\Delta=0.2,\omega=1$、$k_B=\hbar=1$，
-研究平衡有效哈密顿量的热力学极限。在固定 $g$ 时，
-$h=4g\varphi$ 只是试探腔位移 $\varphi$ 的等价坐标；
-扫描 $h$ 是寻找同一个系统的最低自由能，
-不是把 $h$ 当作独立于 $g$ 的外部控制参数。
+固定 $J=-0.2,\Delta=0.2,\omega=1$。先用第 4 节的零场系数定位局部接合点，
+再推导自由能曲线应满足的渐近关系，最后检查有限场极小是否符合这些预测。
 
 \subsection{第一步：定位零场的局部接合点}
 
@@ -1890,82 +1721,26 @@ $\varphi_{\rm eq}^4\simeq-r/(3v)$，即局部三临界标度
 $\varphi_{\rm eq}\propto(g-g^*)^{1/4}$；
 这不是已经独立测得的全局临界指数。
 
-\subsection{第三步：把等能最低点与真实相界联系起来}
+\subsection{第三步：用完整自由能检验接合}
+在候选点本身，式~\eqref{eq:stage6-landau} 的二次、四次项同时为零。
+将 $\varphi=h/(4g^\ast)$ 代回，得到另一个可以直接计算的比值
+\[
+ \frac{D_{g^\ast}(h)}{h^6}=a_6(T^\ast)+O(h^2).
+\]
+这个比值检验的是小场残差。若把 $g^\ast$ 舍入后再计算，残留的二次项
+除以 $h^6$ 会放大为 $O(h^{-4})$。因此小横场检验要使用未提前舍入的阈值，
+还要比较多个 $h$ 和切片外推窗口。
 
-固定 $T$，以 $g_c(T)$ 表示正常态首次失去\emph{全局}
-最低自由能地位的耦合。阶段 2 的下确界判据为
-\begin{equation}
- g_c(T)=\inf_{h>0}g_{\rm equal}(T,h).
- \label{eq:stage6-onset}
-\end{equation}
-若最低值在有限 $h_c>0$ 取得，还须核查该点是完整
-$\Psi_{g_c}(h)=\omega h^2/(16g_c^2)+f_{\rm spin}(T,h)$
-的全局极小。核查通过后，$h=0$ 与 $h=h_c$ 等能；
-跨界时平衡位移从 $0$ 跳至 $h_c/(4g_c)$，即一级相界。
-若下确界只在 $h\to0$ 取得，且四次项为正、远场
-没有同阈值等能或更低的分支，则 $g_c=g_{\rm local}$
-且平衡位移连续出现。
-这解释了为什么一条任意选取的有限 $h$ 等能曲线
-不是相界，也解释了一级跃迁后的位移无需保持常数：
-每个新的 $g$ 都要求重新求 $\Psi_g$ 的全局最低点。
-
-阶段 2 的磁化界把本截面的搜索限制在
-$0<h\le8g_{\rm local}^2/\omega\simeq1.911$。
-阶段 5 的管线用周期 ED $N=10$ 的 200 点对数场网格
-检测内点极小、$N=12$ 黄金分割细化，并用开链
-NLCE 与空间无限 Trotter 转移矩阵在代表点交叉。
-下表 $h_c^{\rm num}$ 是\emph{该管线分辨到}的内点位置，
-$d^{\rm num}=g_{\rm local}-g_{\rm equal}(h_c^{\rm num})$；
-最后一列与式~\eqref{eq:stage6-scaling} 的局部预测比较。
-\begin{center}
-\begin{tabular}{ccccc}
-\toprule
-$T$ & $a_4(T)$ & $h_c^{\rm num}$ & $d^{\rm num}$
-& $d^{\rm num}/d^{\rm L}$\\
-\midrule
-$0.245$ & $-0.004516$ & $0.24183$ & $1.2300\times10^{-4}$ & $1.01$\\
-$0.250$ & $-0.002690$ & $0.18755$ & $4.3916\times10^{-5}$ & $1.00$\\
-$0.255$ & $-0.000841$ & $0.10544$ & $4.0508\times10^{-6}$ & $0.93$\\
-\bottomrule
-\end{tabular}
-\end{center}
-数值、参数和源码哈希见
-\href{../../../results/runs/2026-11-23-ft-tc-stationary/README.md}{全域驻点运行记录}。
-内点位置与阈值深度随 $T\to T^*$ 同时缩小，
-且与局部预测定量接近。在 $T^*$、$0.260$、$0.265$
-的已扫场域，未分辨到低于 $g_{\rm local}$ 的内点极小。
-候选温度附近，网格左端 $h\simeq0.0053$ 的数值伪极小
-仍\emph{高于} $g_{\rm local}$ 约 $3.7\times10^{-7}$，
-不应算作新的一级分支。
-在 $T^*$ 的 $h=0.025,0.05,0.10$ 小场点，
-空间无限 Trotter 外推的 $g_{\rm equal}-g_{\rm local}$
-也保持正号并近似遵循式~\eqref{eq:stage6-h4} 的 $h^4$ 标度。
-
-\subsection{第四步：判定证据能支持到哪里}
-
-在表中的三个有限场最低点，ED 与 NLCE 加速值、
-ED 与 Trotter 外推值的差约为
-$1.2$--$3.4\times10^{-7}$；Trotter 末三点／末四点
-外推窗口差约为 $1.2$--$1.5\times10^{-8}$。
-最小的阈值深度 $4.05\times10^{-6}$ 约为最大跨方法差的
-$12$ 倍。跨方法一致性支持一级侧信号已被分辨，
-但不是严格误差界；这些方法也不是各自独立完成了
-连续全场扫描。有限网格仍可能漏掉极窄内点极小，
-NLCE 加速和 Trotter 外推还带有各自的收敛假设。
-
-由此，目前可称 $(T^*,g^*)$ 为
-\textbf{数值强支持的热三临界候选}：无限链零场根与正
-六阶系数提供局部定位，有限域自由能搜索与多方法交叉
-支持一级侧的有限场最低点退回零场。
-这尚非严格证明的全局三临界点，也不代表整张热相图
-已经完成。若要升级，应为零场根和六阶正性建立可验证
-区间，对近等能完整自由能给出受控误差并更完整地排除
-远场抢先分支，再以独立的热力学极限方法复核关键边界。
-阶段 7 将据此分别陈述高温上支、重入窄袋与切触端点
-的证据级别，不把局部 Landau 端点直接画成已确认相界。
+在候选温度的两侧，分别检查全部候选极小和零场端点。低温侧需看到两个等深的
+最低点，并在耦合偏移后交换次序。连续侧则检查非零分支从阈值上方趋于零，
+同时排查阈值以下有无更低的有限位移。对本截面，完整自由能在
+$T=0.25702$ 支持一级，在 $T=0.25728$ 支持连续起始。
+若二者之间为同一条边界的一次变阶，温区包含式~\eqref{eq:stage6-candidate}
+的零场预测。由此得到数值强支持的热三临界候选。
+逐点数据与独立精度诊断见\thirdnote{第三阶段表 4--6 和第 9 页}。
 
 \clearpage
-\section{阶段 7：相图拓扑与证据分级}
+\section{阶段 7：相图拓扑与证据分级}\label{sec:8}
 
 \textbf{本阶段的问题。} 阶段 6 在 $\Delta=0.2$ 的截面上
 检验了热三临界候选。现在固定 $J=-0.2,\omega=1$，
@@ -1974,7 +1749,7 @@ NLCE 加速和 Trotter 外推还带有各自的收敛假设。
 这里的“拓扑”指边界分支如何连接、汇合及围出区域，
 不指拓扑序或拓扑相。
 
-\subsection{先分清所画的坐标与物理对象}
+\subsection{相界面与变阶轨迹}
 
 完整问题有三个控制参数 $(\Delta,T,g)$。对每个固定的
 $(\Delta,T)$，须先求
@@ -2012,27 +1787,21 @@ $(\Delta,T)$，须先求
 对固定 $\Delta$，扫描温度并求出全部 $a_4=0$ 根。
 称升温时 $a_4$ 从负变正的根为 $T_{\rm upper}$：
 在六阶稳定且没有远场抢先分支的条件下，根下侧是一级
-边界，根上侧是连续边界。“上支”说的是温度较高的根，
-不是更高自由能的亚稳态。现有无限链四阶结果为
-\begin{center}
-\begin{tabular}{ccc}
-\toprule
-$\Delta$ & $T_{\rm upper}$ & $g_{\rm local}(T_{\rm upper})$\\
-\midrule
-$0.15$ & $0.2524650$ & $0.4714851$\\
-$0.20$ & $0.2572636$ & $0.4888020$\\
-$0.25$ & $0.2557267$ & $0.5047060$\\
-$0.30$ & $0.2470824$ & $0.5195689$\\
-$0.35$ & $0.2273219$ & $0.5336823$\\
-$0.38$ & $0.2025477$ & $0.5419417$\\
-$0.40$ & $0.1411223$ & $0.5476251$\\
-\bottomrule
-\end{tabular}
-\end{center}
-数据见
-\href{../../../results/runs/2026-11-23-ft-tc-trajectory/README.md}{候选轨迹记录}。
-所列采样显示先升后降的拱形，峰位在 $\Delta\simeq0.2$
-附近；此表不能确定连续参数下峰顶的精确位置。
+边界，根上侧是连续边界。“上支”说的是温度较高的根。代表截面的区间比较和完整扫描见
+\thirdnote{第三阶段表 6}。设 $F(T,\Delta)=a_4(T,\Delta)$。
+若 $F_T\ne0$，上支满足
+\[
+ \frac{{\rm d}T_{\rm upper}}{{\rm d}\Delta}=-\frac{F_\Delta}{F_T}.
+\]
+峰顶处 $F_\Delta=0$。再求一次导数，斜率为零使混合项消去，
+得到 $T_{\rm upper}''=-F_{\Delta\Delta}/F_T$。
+若二阶导数为负，峰顶附近固定温度的两个纵场根满足
+\[
+ T_p-T\simeq \frac{F_{\Delta\Delta}}{2F_T}(\Delta-\Delta_p)^2 .
+\]
+在此式中导数取在峰顶。它预言的是两个局部纵场根之间的距离，
+需在不同温度用全场计算独立验证。
+低温端则应查阅\record{results/runs/2026-11-23-ft-tc-trajectory/README.md}{零场轨迹记录}。
 阶段 4 的零温校准给出 $\Delta=-2J=0.4$ 的三临界锚点。
 但 $(\Delta,T)=(0.4,0.1411223)$ 是\emph{上支经过}
 $\Delta=0.4$ 的点，并非整条候选轨迹的终点。
@@ -2043,16 +1812,6 @@ $\Delta=0.4$ 的点，并非整条候选轨迹的终点。
 理解。现有自动温度扫描从 $T=0.08$ 起，
 该下支向 $T=0$ 的连接依据零温符号及连续性解释，
 尚未在这次运行中逐点追踪到零温。
-
-全局核验程度也不均匀：$\Delta=0.15,0.20$ 已有
-ED 场域搜索及 NLCE、Trotter 代表点交叉；
-$\Delta=0.30,0.38$ 为较小尺寸的轻量复核。
-各点均在上根下侧检出有限场优势、上侧未检出对应内点
-极小；$\Delta=0.15$ 升级核验后的深度与局部预测之比
-为 $0.97$，不再采用初次轻量设置的 $0.76$ 作为最终值。
-这些支持上支的代表截面，不等于已经验证整条连续曲线。
-详细设置见
-\href{../../../results/runs/2026-11-23-ft-tc-upperbranch/README.md}{上支复核记录}。
 
 \subsection{双根如何围出重入一级窄袋}
 
@@ -2081,7 +1840,7 @@ $0.400258$ & $0.1247195001$ & $0.1264552300$\\
 \bottomrule
 \end{tabular}
 \end{center}
-这些根来自同一份候选轨迹记录。随着 $\Delta$ 增大，
+这些根来自同一份零场轨迹记录。随着 $\Delta$ 增大，
 上下根夹住的温度区间缩窄，形成所谓的“窄袋”。
 这里的\textbf{重入首先指跃迁阶数的重入}：
 固定 $\Delta$，在不同温度各自扫描 $g$，首次跃迁的局部
@@ -2099,7 +1858,7 @@ $a_4\simeq-7.2053\times10^{-6}$。
 它虽是有限场优势，却比阶段 6 的普通截面小很多；
 所以看到两个可靠的四阶根，并不意味着完整自由能相减
 也能以同样精度可靠判别。原始小场交叉和远场搜索见
-\href{../../../results/runs/2026-11-23-ft-tc-reentrant/README.md}{重入预检记录}。
+\record{results/runs/2026-11-23-ft-tc-reentrant/README.md}{重入预检记录}。
 
 \subsection{切触端点的条件及其解释}
 
@@ -2122,18 +1881,15 @@ $a_4\simeq-7.2053\times10^{-6}$。
  \simeq(0.4002585148,0.1255994291),\qquad
 g_{\rm local,end}\simeq0.5477461329.
 \]
-独立有限环四阶计算支持坐标收敛；
-端点回返路径给
-$a_{6,N=8}\simeq0.00886088613$、
-$a_{6,N=12}\simeq0.00886088672>0$。
-这里明确标注有限环来源：阶段 3 在主候选 $\Delta=0.2$
-直接评价了无限链六阶，不能据此声称端点也已经做过
-同一套无限链六阶数值验收。
+有限环四阶计算支持坐标收敛。端点处，回返路径给出
+\[
+ a_{6,8}\simeq0.00886088613,\qquad a_{6,12}\simeq0.00886088672 .
+\]
+下标 $8,12$ 是周期链长。这里只用有限环检查正号。
+第 4 节的无限链六阶数值对应主截面 $\Delta=0.2$，不能用来判定端点。
 
-端点的“切触”是 $a_4=0$ 根的几何性质，
-不自动意味着已证明热力学临界终点，也不意味着六阶项
-同时消失的更高阶多临界点。当前必须保留
-\textbf{局部 Landau 切触端点候选}这一限定。
+这里的“切触”描述 $a_4=0$ 两根的合并。这一几何性质只支持\textbf{局部切触候选}，
+也没有要求六次系数在此消失。
 
 \subsection{把切触条件展开：两根为什么能合并}
 
@@ -2197,10 +1953,11 @@ $(\Delta_{\rm end}-\Delta)^2$ 消失。
 这是一项带前提的局部预测：它说明所需分辨率会迅速提高，
 但不构成端点全局存在性的证明，也未增加新的计算数据。
 
-\subsection{全局分辨率决定哪些部分可以确认}
+\clearpage
+\subsection{窄袋内的信号能否分辨}
 
-外部 $N=14$ 热 ED 在预选小场探针与已有 $N=12$、
-NLCE 对照。记该探针等能耦合为 $g_{14}$，定义
+在同一个温度和同一个小横场 $h$ 处，将 $N=14$ 的周期链热 ED 与 $N=12$
+及 NLCE 对照。记该点各自的等能耦合为 $g_{14},g_{12},g_{\rm NLCE}$，定义
 \[
 d_{14}=g_{\rm local}-g_{14},\qquad
 \epsilon_{\rm diag}
@@ -2209,7 +1966,7 @@ d_{14}=g_{\rm local}-g_{14},\qquad
 $\epsilon_{\rm diag}$ 是\emph{经验分辨率诊断}，
 没有概率意义，也不是严格误差上界。
 下表来自
-\href{../../../results/runs/2026-11-23-ft-tc-32gb-n14/README.md}{外部回传审计}：
+\record{results/runs/2026-11-23-ft-tc-32gb-n14/README.md}{外部回传审计}：
 \begin{center}
 \begin{tabular}{cccc}
 \toprule
@@ -2226,95 +1983,22 @@ $0.40024$ & $-5.685841\times10^{-11}$ & $-0.156$ & 翻号，未分辨\\
 诊断差的 69 倍，不是“69 个标准差”。
 $\Delta=0.4002$ 即使有限尺寸变化很小，跨方法差仍与
 信号同量级。$\Delta=0.40024$ 从 $N=12$ 到 $14$ 翻号，
-说明目前方法不能裁决，不是该截面已经被证明为连续相变。
-这些极小场的 Trotter 外推窗口漂移约为 $3.9\times10^{-6}$，
-更大于目标信号，不能作为端点的符号裁判。
+说明目前无法分辨，不能由负号推断该截面一定连续。
+这里比较的是耦合差，第三阶段的全场探针则比较自由能差，两种分辨比的分母不同。
+在这组早期极小场检验里，转移矩阵外推对拟合窗口的敏感性
+已大于待测信号。不能据此决定端点处的跃迁阶数。
 
-据此，现有结果应按以下层次呈现：零温部分属于已知结果
-的校准；主热三临界点属于数值强支持候选；高温上支的
-代表截面及 $\Delta=0.4001$ 的窄袋截面获全局数值支持；
-整个窄袋的闭合边界与切触端点仍属局部候选。
-绘图时须分别标明已验收探针和局部候选连线，
-不能把稀疏验证点之间的插值全部当作已验证相界。
+\focusbox{端点还需什么证据}{在候选点两侧分别检查完整自由能。
+内侧要能分辨有限位移的一级交叉，外侧要验证这一窗口消失。
+两侧都要排除更低的远场分支。仅在候选点上寻找一个非零深度不合适，
+因为局部理论恰好预言深度在那里趋于零。}
 
-\subsection{怎样从候选轨迹构成可验收的相界}
-
-为使“局部预测”和“全局核验”的联系明确，固定
-$(T,\Delta)$，把正常态自由能作为零点，定义
-\[
-\mathcal D_g(h)=
-\frac{\omega h^2}{16g^2}
-+f_{\rm spin}(T,h;\Delta)-f_{\rm spin}(T,0;\Delta).
-\]
-用 $A_T(h)=f_{\rm spin}(T,0;\Delta)-f_{\rm spin}(T,h;\Delta)$
-及式~\eqref{eq:stage7-boundary}，对 $A_T(h)>0$ 的有限场有
-\begin{equation}
-\mathcal D_g(h)=A_T(h)
-\left[\frac{g_{\rm equal}^2(T,\Delta,h)}{g^2}-1\right].
-\label{eq:stage7-sign}
-\end{equation}
-这一步只是代数重写，却使相界的意义直接可见。
-若 $g<g_c$，所有有限场的等能耦合均大于 $g$，
-故 $\mathcal D_g(h)>0$，正常态最低。
-若 $g>g_c$，按下确界定义至少存在一个有限场满足
-$g_{\rm equal}<g$，故其 $\mathcal D_g<0$；
-此时正常态已经不是平衡最低态，还须对全部 $h$
-求最小值，才能确定实际腔位移。$g=g_c$ 则需区分
-有限场取得最低值与仅在 $h\to0$ 达到下确界的情形。
-
-实际整理一条固定 $\Delta$ 的热相界，应依次完成：
-\begin{enumerate}
-\item 对每个温度用完整自由能搜索
-$g_c(T,\Delta)$，记录最低位置 $h_c$ 及其他可分辨驻点。
-零场候选根用于加密温度采样，不能替代这一步。
-\item 在相界两侧重新极小化 $\mathcal D_g(h)$，
-核对平衡位移是否跳跃。一级跃变量为 $h_c/(4g_c)$。
-连续侧需要展示平衡位移趋于零，
-而非仅报告某一网格点的很小非零值。
-\item 在近等能点分别检查链长、簇阶、虚时间切片、
-搜索网格和数值精度，并与另一求解器比较同一物理量。
-只有误差诊断小于所主张的信号，才能把该点记为
-已分辨的全局数值证据。
-\item 将各温度的 $g_c$ 连成相界时，标明直接核验点、
-插值段和未分辨区。再改变 $\Delta$，才能构建
-相界面及其阶数变化轨迹。
-\end{enumerate}
-
-对当前材料，可用下面的对照表阅读最终结论：
-\begin{center}
-\small
-\begin{tabular}{p{0.23\textwidth}p{0.31\textwidth}p{0.35\textwidth}}
-\toprule
-对象 & 已有支持 & 尚不能据此推出\\
-\midrule
-$\Delta=0.2$ 主候选 &
-无限链零场系数、有限域搜索、多方法交叉 &
-完整自由能的严格全局排除\\
-高温上支 &
-代表截面的一、二级侧数值复核 &
-所有中间 $\Delta$ 均已验收\\
-$\Delta=0.4001$ 窄袋 &
-小场优势、根外探针、有界远场检查 &
-整个窄袋边界已经逐点追踪\\
-切触端点 &
-局部双根合并及有限环六阶正性 &
-真实全局端点或更高阶多临界点\\
-固定 $g$ 升温路径 &
-本节给出判别方法 &
-已经确认正常／超辐射相的重入\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-至此，阶段 0--7 的说明链条已经齐备：建立模型与
-腔自由能泛函，推导局部系数，以零温结果校准，
-用完整有限场自由能核验代表性热相界，再据证据强度
-整理拓扑。这表示补充材料的八阶段内容补齐，
-不表示科研验收已全部完成。后续若主张完整热相图，
-仍须补连续边界追踪、关键截面的独立热力学极限验证
-和按信号大小控制的误差预算；若主张真实切触端点，
-则须建立能分辨相应极小深度的高精度或独立数值方法。
-
-\clearpage
+\medskip
+\begingroup
+\ctexset{section={format=\large\sffamily\bfseries\color{sea},beforeskip=5pt,afterskip=5pt}}
 \printbibliography[title={参考文献}]
+\endgroup
+\notelinks{\hyperref[sec:1]{返回导读}\quad
+\record{docs/claims.md}{证据等级}\quad
+\thirdnote{第三阶段数值复核}}
 \end{document}

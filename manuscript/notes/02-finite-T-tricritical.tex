@@ -1,195 +1,148 @@
-% 阶段研究汇总（第二阶段）；AI 起草，待用户过目后定稿编译。
-\documentclass[UTF8,11pt,a4paper]{ctexart}
-\usepackage[margin=2.6cm]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
-\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\usepackage[backend=biber,style=numeric,sorting=none,doi=true,url=false,eprint=true]{biblatex}
-\renewcommand*{\bibfont}{\small}
-\setlength{\bibitemsep}{0pt}
-\addbibresource{../../literature/references.bib}
-
-\title{第二阶段：有限温三临界结构与全局证据\\[0.4em]
-\large 热三临界候选、相图拓扑与证据分级}
-\author{Quantum Optics Thesis 工作笔记}
-\date{2026 年 11 月 26 日}
-
+% 第二阶段主稿。机制推导在 02-supp-derivation，数值审计在 03-thermal-numerics。
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage{fttcnotes}
+\noteinfo{第二阶段}{相界与三临界结构}{2026.12.24}
+\title{从腔位移的跳跃到热三临界候选}
+\newcommand{\gloc}{g_{\rm local}}
+\newcommand{\geqf}{g_{\rm equal}}
 \begin{document}
 \maketitle
+\section{怎样读一条相界}
+固定温度 $T$ 和纵场 $\Delta$，从小到大改变腔耦合 $g$。
+每个 $g$ 对应一条自由能曲线。曲线上最低点的横坐标给出平衡位移，
+最低点从零移开的方式决定跃迁阶数。下面只讨论从正常相出发的第一次相变。
 
-\begin{abstract}
-这一阶段做的是：在 $zz$ 交换、$z$ 纵场、$x$ 腔耦合的量子 Dicke--Ising 链里，看零温的
-一级/二级边界和三临界点怎么延伸到有限温。主要结果有三个：$J=-0.2,\Delta=0.2$ 处找到
-热三临界候选 $(T^\ast,g^\ast)=(0.2572636,0.4888020)$，六阶系数恒正、小场按 $h^4$ 标度，
-属于数值强支持；多 $\Delta$ 的高温根排成非单调上支，低温在 $0.4<\Delta<0.4002585$ 出现
-由上下双根夹住的重入一级窄袋，两根在 $(0.4002585,0.1255994)$ 切触；其中 $\Delta=0.4001$
-一段截面拿到全局数值支持（分辨率 68.85），而切触端点仍只是局部候选。全部来自平衡有效
-哈密顿量，不涉及开放系统。
-\end{abstract}
-
-\section{背景与问题}
-
-光与物质集体耦合达到临界强度会发生超辐射相变，但能不能在真实腔里实现受求和规则约束
-\cite{Nataf2010NoGo}；开放腔里已经看到 Dicke 型转变\cite{Baumann2010OpenDicke}。这类模型
-零温和有限温的一般理论早有人系统梳理\cite{Peng2019Unified}。加上 Ising 交换后，磁序和
-光场序可以共存，电路 QED 框架下就预测过正常、超辐射、反铁磁正常、反铁磁超辐射共存这些相
-\cite{Zhang2014CircuitIsing}。
-
-零温这一侧，近几年已经被做得很透：Langheld 等用大尺度 QMC 给出定量相图、认出狭窄的反铁磁--
-超辐射共存区\cite{Langheld2025Wormhole}，Leibig 等用自洽纯自旋模型加 NLCE/DMRG 独立确认
-\cite{Leibig2026SelfConsistent}，Koziol 给出铁磁三临界点的 Landau 展开\cite{Koziol2026Criticality}，
-Hörmann 等进一步报零温解析相界和三临界条件\cite{Hormann2026Folds}。围绕 Mendonça 等的
-Ising/XXZ 基态结论还有一轮 Comment/Reply 争议\cite{Mendonca2025Matter,Hormann2025Comment}。
-所以零温相图本身不剩什么新东西，重画一遍不是创新。
-
-有限温这一侧，已有的先例要么轴向不同、要么模型不同：Gammelmark--Mølmer 最早做量子 Ising 链
-与单模腔的有限温自由能和一、二阶超辐射边界，但轴向不一样\cite{Gammelmark2011Thermal}；
-Otake--Bamba 解的是同轴\emph{经典} Ising 链的有限温\cite{Otake2026FiniteT}；Rao 等做可积
-$zz/y/x$ 链的有限温三临界\cite{Rao2025Unilateral}；Granet 做 $zz/x/x$ 的热转变\cite{Granet2023Exact}；
-Román--Roche 等做同轴协同的有限温响应\cite{RomanRoche2021Photon}；相互作用多比特腔的一级跃迁
-也有早先例\cite{Lee2004FirstOrder}。定向检索下来，非零纵场 $zz/z/x$ 这个同模型的完整热相图
-还没人做过（索引漏收和 Leibig 期刊正文没核到，这点保留）。
-
-所以这一阶段的问题很清楚：零温三临界点 $(\Delta,J)$ 附近，一级/二级边界往有限温延伸的时候，
-是形成一个热三临界线和重入结构，还是只是边界平凡地平移一下？如果是后者，这个候选就该降级。
-
-\section{模型与判据}
-
-取 $\hbar=k_B=1$、$s_i^\alpha=\sigma_i^\alpha/2$、周期链、$J<0$ 铁磁，物质自旋链是
+\subsection{在同一条曲线上比较位移}
+取 $\hbar=k_B=1$，腔频率 $\omega=1$，最近邻铁磁交换 $J=-0.2$，
+$\sigma_i^\alpha$ 为泡利矩阵。令 $\varphi$ 表示实腔位移，$h=4g\varphi$。
+固定 $\varphi$ 后，周期自旋链的哈密顿量与热力学极限下每格点自由能为
+\begin{align}
+ H_{\rm spin}(h)&=J\sum_i\sigma_i^z\sigma_{i+1}^z+
+ \frac{\Delta}{2}\sum_i\sigma_i^z+\frac h2\sum_i\sigma_i^x,\\
+ f(T,h)&=-\lim_{N\to\infty}\frac{T}{N}\ln\operatorname{Tr}e^{-H_{\rm spin}(h)/T}.
+\end{align}
+固定场的短程链在 $T>0$ 时自由能解析\cite{Araki1969Gibbs}（第 120 页摘要）。
+腔的集体耦合多出一步全局极小化。两个极小的高低次序可以交换，因此完整系统仍可发生热相变。
+相对零位移的总自由能差为
 \begin{equation}
-  H_{\rm spin}(h)=J\sum_i\sigma_i^z\sigma_{i+1}^z+\frac{\Delta}{2}\sum_i\sigma_i^z
-  +\frac{h}{2}\sum_i\sigma_i^x,\qquad h=4g\varphi,\ \varphi=\mathrm{Re}\langle a\rangle/\sqrt N,
-  \label{eq:Hspin}
+ D_g(h)=\underbrace{\frac{\omega h^2}{16g^2}}_{\text{腔位移代价}}
+ -\underbrace{\big[f(T,0)-f(T,h)\big]}_{\text{自旋自由能收益}},\qquad g>0.
+ \label{eq:dg}
 \end{equation}
-单模集体耦合做热力学自洽后，得到腔位移泛函
+由于对称性，只需比较 $h\ge0$。若某个 $h$ 使 $D_g(h)<0$，正常态已失去全局优势。
+取遍全部 $h$ 后的最低位置 $h_{\rm eq}$ 才给出 $|\varphi_{\rm eq}|=h_{\rm eq}/(4g)$。
+
+\subsection{从一族等能条件得到相界}
+对每个 $h>0$，令式~\eqref{eq:dg} 为零，得到该位移与正常态等能所需的耦合。
+所有候选中最低的阈值，包括趋近零场时的极限，给出临界耦合
 \begin{equation}
-  \Phi_T(\varphi)=\omega\varphi^2+f_{\rm spin}(T,4g\varphi),\qquad
-  f_{\rm spin}(T,h)=-\lim_{N\to\infty}\frac{T}{N}\log\operatorname{Tr}e^{-H_{\rm spin}(h)/T}.
-  \label{eq:Phi}
+ \geqf(h)=\sqrt{\frac{\omega h^2}{16[f(T,0)-f(T,h)]}},\qquad
+ g_c=\inf_{h>0}\geqf(h),\qquad \gloc=\lim_{h\to0^+}\geqf(h).
 \end{equation}
-注意有限 $N$ 的完整光子--自旋配分函数不能直接拿 $\Phi_T$ 代替；一级边界必须比较
-$\varphi\in[0,g/\omega]$ 里全部极小值的自由能。
+对固定的 $h>0$，腔代价随 $g$ 增大而降低，因此 $g<g_c$ 时零位移最低，
+$g>g_c$ 时总能找到更低的非零位移。$\gloc$ 仅标记零位移处二次项消失。
 
-正常态和某个有限位移态等能所需的耦合，做个变量替换就是
-\begin{equation}
-  g_{\rm equal}^2(h)=\frac{\omega h^2}{16\big[f_{\rm spin}(T,0)-f_{\rm spin}(T,h)\big]},
-  \qquad g_{\rm onset}(T)=\inf_{h>0}g_{\rm equal}(T,h).
-  \label{eq:gequal}
-\end{equation}
-配合 $0\le f_{\rm spin}(T,0)-f_{\rm spin}(T,h)\le h/2$，能证明凡是 $h>8g_{\rm ref}^2/\omega$
-都不可能给出更小的等能耦合——这就给连续搜索一个有限的上界，不用扫到无穷。下确界在有限
-$h$ 取得，就是一级跃迁候选；只在 $h\to0$ 取得，就退化成正常态局部失稳阈值 $g_{\rm local}$，
-后者由 $h=0$ 的经典链转移矩阵加三自旋概率精确算出来。
+\focusbox{跨界时观察什么}{从 $g>g_c$ 一侧退回临界点。若平衡位移趋于有限值，
+则发生一级跳跃。若它趋于零且另一侧位移为零，则为连续起始。
+一级跃迁只要求边界两侧的极限不同，越过边界后位移仍可继续变化。}
+\notelinks{\record{manuscript/theory/model.md}{模型与判据}\quad 第二阶段补充材料第 2、3 节推导上述极限}
+\clearpage
 
-小横场下 $f=f_0+a_2h^2+a_4h^4+a_6h^6+\cdots$，这些 Landau 系数用零场回返路径的合流差商
-精确枚举。这里有个踩过的坑：最近邻双翻的中间能量差是
-\begin{equation}
-  dE_{ij}=dE_i+dE_j+4J s_i s_j,
-  \label{eq:dEij}
-\end{equation}
-这一项从 $O(J^2)$ 起贡献，早期实现漏了它，导致 $T^\ast\approx0.3094$ 的旧结论算错，后来
-撤回了（推导细节见 \texttt{manuscript/theory/model.md}）。
+\section{两类相变在哪里相接}
+\subsection{先从零位移附近找候选}
+把自旋自由能写成 $f(T,h)=f(T,0)+a_2 h^2+a_4 h^4+a_6 h^6+O(h^8)$。
+这里的 $a_{2k}$ 是幂级数系数。选择 $h$ 为变量，式~\eqref{eq:dg} 变为
+\[
+ D_g(h)=r_h h^2+a_4h^4+a_6h^6+O(h^8),\qquad
+ r_h=\frac{\omega}{16g^2}+a_2 .
+\]
+$r_h$ 随 $g$ 增大而减小，在 $g=\gloc$ 时过零。
+若 $a_4>0$，小场极小可从原点连续移出。若 $a_4<0$ 且 $a_6>0$，
+六次近似下非零极小与原点等能时满足
+\[
+ h_{\rm L}^2=-\frac{a_4}{2a_6},\qquad
+ r_h=\frac{a_4^2}{4a_6}>0 .
+\]
+这解释了一级边界为何能出现在正常态仍局部稳定的区域。
+当 $a_4$ 从负侧趋近零，位移跳跃和两阈值之差一起缩小。
+局部三临界条件是 $r_h=a_4=0$ 且 $a_6>0$。还须排除远处的极小提前成为平衡态。
 
-数值上用了四套互相独立的方法交叉：周期热 ED（$N\le12$，外部 32\,GB 机器扩到 $N=14$）、
-开边界 NLCE（$L\le12$ 加 Aitken）、Suzuki--Trotter 无限空间转移矩阵（$M\le20$ 加 $1/M^2$
-双窗口外推）、以及 60 位精度的精确 Dyson 回返路径。一级边界的 $g_{\rm equal}(h)$ 在有限域里
-做粗扫、检出全部内点极小、黄金分割细化，再对每个极小做三方法诊断（细节和误差边界见
-\texttt{manuscript/theory/numerics.md}）。
-
-\section{热三临界候选}
-
-先做零温校准。$\Delta=0$ 是横场 Ising 可积极限，全局一级点 $g_c=0.4090436682$，和 Koziol 的
-数值逐位一致\cite{Koziol2026Criticality}。$\Delta>0$ 时小场展开给 $g_{\rm local}^2=\omega(\Delta-4J)/4$，
-四次系数在 $\Delta=-2J$ 变号，零温三临界点 $g_{tc}^2=-3\omega J/2$，$J=-0.2$ 时就是
-$(0.4,\sqrt{0.3})$——和 Langheld 等的相图对得上\cite{Langheld2025Wormhole}。零温一级线
-$g_c(\Delta)$ 在 $\Delta=0.15$--$0.4$ 单调升到 $\sqrt{0.3}$、深度单调降到零。
-
-然后是核心。对 $J=-0.2,\Delta=0.2,\omega=1$，修正后的无限链四次根给
-\begin{equation}
-  T^\ast=0.2572636163,\qquad g^\ast=g_{\rm local}(T^\ast)=0.4888020431,
-  \label{eq:candidate}
-\end{equation}
-$a_2(T^\ast)=-0.2615856960$，$a_4(T^\ast)=0$（二分残差括区宽 $7.3\times10^{-14}$）。精确
-有限环回返路径给 $a_6(N{=}6,8,10,12)=0.0371731,0.0374355,0.0374869,0.0374967$，末两尺寸差
-$9.8\times10^{-6}$，恒正——这正是热三临界点局部存在的必要条件（二次、四次系数同时为零、
-六次为正）。
-
-候选点附近小场应该按
-\begin{equation}
-  g_{\rm equal}(T^\ast,h)-g_{\rm local}
-  =\frac{g_{\rm local}\,a_6}{2(-a_2)}\,h^4+O(h^6),
-  \label{eq:h4}
-\end{equation}
-走，$N=12$ 预测系数 $0.0350334$。无限空间转移矩阵在 $h=0.025,0.05,0.1$ 给的差
-$1.3\times10^{-8},2.18\times10^{-7},3.49\times10^{-6}$ 正好对上这个 $h^4$；$T=0.25<T^\ast$
-小场差为负、$T=0.265>T^\ast$ 为正，两侧符号切换被周期 ED 和无限空间转移矩阵一起确认。
-有限域 $0<h\le8g_{\rm local}^2/\omega\approx1.911$ 的全域驻点扫描里，$T=0.245,0.25,0.255$
-的内点极小深度按 Landau 预测
-\begin{equation}
-  \mathrm{depth}\approx g_{\rm local}\,\frac{a_4^2}{8a_6\,|a_2|},\qquad h^{\ast\,2}=-\frac{a_4}{2a_6}
-  \label{eq:depth}
-\end{equation}
-塌缩（实测 $1.23\times10^{-4},4.39\times10^{-5},4.05\times10^{-6}$，比值 $1.01/1.00/0.93$），
-而 $T\ge T^\ast$ 没有低于 $g_{\rm local}$ 的采样点。六阶收敛、$h^4$ 标度、邻域符号切换、有限域
-驻点四条合起来，这个点可以叫\emph{数值强支持的热三临界候选}——但离散扫描排除不了任意窄的
-远场极小，所以还不能叫已证明。
-
-\section{相图拓扑}
-
-对多个 $\Delta$ 求 $a_4(T)=0$ 的根，高温上支 $T_{\rm upper}(\Delta)$ 排成一个非单调的拱：
-$\Delta=0.15,0.2,0.25,0.3,0.35,0.38,0.4$ 对应
-$T_{\rm upper}=0.252465,0.257264,0.255727,0.247082,0.227322,0.202548,0.141122$。
-在 $\Delta=0.15,0.2$（完整三方法）和 $0.3,0.38$（轻量）四个切片上，上支下侧（一级侧）
-都有低于 $g_{\rm local}$ 的内点极小、深度按式~\eqref{eq:depth} 塌缩，上侧（连续侧）没有
-内点极小——对上"一级→连续"这个结构。
-
-低温这边更细：全区间多根搜索发现 $0.4<\Delta<0.4002585$ 里 $a_4(T)$ 按正→负→正变化，
-上下两根夹出一个重入一级窄袋，两根随 $\Delta$ 增大越靠越近，最后在
-\begin{equation}
-  (\Delta_{\rm end},T_{\rm end},g_{\rm end})=(0.4002585148,0.1255994291,0.5477461329)
-  \label{eq:endpoint}
-\end{equation}
-切触。端点由无限链和有限环 $N=8,10,12$ 独立收敛，端点
-$a_6=0.00886088613,0.00886088672,0.00886088672>0$。整个拓扑是：零温三临界点 $(\Delta=0.4,T=0)$
-锚住低温下支；$\Delta<0.4$ 的一级区从 $T=0$ 一直延伸到上支；$0.4<\Delta<\Delta_{\rm end}$ 只在
-上下两根之间有一级窄袋（重入）。
-
-\section{证据分级}
-
-重入窄袋的深度随 $\Delta\to\Delta_{\rm end}$ 掉得极快，所以必须按"方法差对信号的分辨率"逐点
-分级，不能把局部候选直接写成全局相界：
+\subsection{用一个纵场把局部与全局接起来}
+已知零温三临界条件 $\Delta=-2J$ 给出 $(\Delta,g)=(0.4,\sqrt{0.3})$%
+\cite{Koziol2026Criticality}（式 (12)--(14)、附录 C）。
+转到 $\Delta=0.20$，无限链零场四次系数给出热候选
+\[
+ (T^\ast,g^\ast)\simeq(0.2572636,0.4888020),\qquad
+ a_{6,\infty}(T^\ast)\simeq0.03749898>0 .
+\]
+六次系数来自扩展转移矩阵的有限维表达式，正号为数值评价结果。
+在该点，四次项消失。由等能耦合的定义展开，得到
+\[
+ \geqf(h)-\gloc=\frac{\gloc a_6}{2|a_2|}h^4+O(h^6).
+\]
+因此，横场减半时，足够小场下的阈值差应约变为原来的 $1/16$。
+也可以直接检查总自由能差，二次与四次项都消失后，
+$D_{g^\ast}(h)/h^6$ 应趋近同一个 $a_{6,\infty}$。
 
 \begin{center}
-\begin{tabular}{lccc}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
-$\Delta$ & 六阶预测深度 & ED/NLCE 实测 & 信号/经验分辨率 \\
+温度 & 直接检查的对象 & 可得的判断\\
 \midrule
-$0.4001$ & $1.92\times10^{-9}$ & $-1.898/-1.864\times10^{-9}$ & $57.3\to68.85$ \\
-$0.4002$ & $2.62\times10^{-10}$ & 同号 & $1.42\to1.32$ \\
-$0.40024$ & $2.62\times10^{-11}$ & $N=12\to14$ 翻号 & $<1$ \\
+$0.25702$ & 两个等深极小，位移跳跃约 $0.01776$ & 一级侧\\
+$0.2572636$ 附近 & $D_{g^\ast}(h)/h^6$ 向正六次系数靠近 & 局部标度相符\\
+$0.25728$ & 非零最低分支向零位移连续靠近 & 连续侧\\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{center}
 
-$\Delta=0.4001$ 的 $N=14$ 周期 ED（外部 32\,GB 机器，源码和输入哈希全对上）给深度
-$1.891849\times10^{-9}$，是六阶预测的 $98.3\%$，而且 $N=8,10$ 从 $h=0.03$ 扫到严格上界
-约 $2.40$ 都没有远场内点极小——这一截面可以叫\emph{全局数值支持}。$\Delta=0.4002$ 还只是
-边缘，$\Delta=0.40024$ 在 $N=12\to14$ 翻号，转移矩阵外推在 $10^{-11}$ 深度下的窗口漂移约
-$3.9\times10^{-6}$，大出 3--5 个量级，没有裁决力。所以切触端点式~\eqref{eq:endpoint} 仍只是
-\emph{局部 Landau 候选}。
+\focusbox{两种精度}{零场方程给出了候选点的小数位。完整自由能把变阶位置夹在
+$0.25702$ 与 $0.25728$ 之间，前提是同一分支在区间内只变阶一次。
+两类计算共同给出数值强支持，不能把求根精度当作全局相界精度。}
+\notelinks{\record{manuscript/theory/finite-t-sextic-analytic.md}{六阶系数}\quad
+\record{results/runs/2026-12-18-ft-tc-bracket-summary/README.md}{温区依据}\quad
+\thirdnote{第三阶段表 4--6}}
+\clearpage
 
-\section{还差什么与下一步}
+\section{改变纵场后，区分两种根的合并}
+令 $F(\Delta,T)=a_4(T,\Delta)$。在 $F=0$ 上，取 $g=\gloc$ 并检查六次项，
+得到局部变阶候选轨迹。它是相界上\emph{阶数发生改变的位置}在 $(\Delta,T)$ 平面的投影。
+在这个平面上选一个点，还需给定 $g$ 才能判断系统处于哪一相。
 
-几个要说清楚的边界。第一，所有近等能误差都是\emph{数值诊断级}（ED 尺寸收敛、NLCE 与 ED 差、
-转移矩阵两窗口差），不是严格误差界。第二，固定 $\varphi$ 的一维短程链在 $T>0$ 没有自身有限温
-相变\cite{Araki1969Gibbs}，所以零温的交错磁长程序不能当 $T>0$ 的独立共存热相；但完整腔系统的
-超辐射热转变不受这个限制。第三，零温的三临界点、窄共存区这些跟 Langheld、Leibig、Koziol、
-Hörmann 一致\cite{Langheld2025Wormhole,Leibig2026SelfConsistent,Koziol2026Criticality,Hormann2026Folds}，
-不是新东西；本工作的候选增量只在有限温这一侧的拓扑，而且"空白"本身还是可反证的假设。
+\subsection{固定温度，沿纵场寻找上支峰顶}
+若 $F_T\ne0$，则 $\mathrm dT/\mathrm d\Delta=-F_\Delta/F_T$。
+下标表示保持另一个变量不变所取的偏导数。上支先升后降的局部峰顶满足 $F=F_\Delta=0$，零场估计为
+$(\Delta_p,T_p)\simeq(0.213004,0.2574741)$。
+在 $T=0.255$，分别取 $\Delta=0.15,0.20,0.25,0.30$ 扫描 $g$，
+全场比较依次得到连续、一级、一级、连续起始。这支持中间存在一级区间。
+若区间连通，两个变阶位置分别落在 $(0.15,0.20)$ 与 $(0.25,0.30)$，
+仍需加密才能测量区间宽度随温度怎样改变。
 
-下一步三件事：补核 Leibig 期刊正文和最新引文；真想把切触端点写成强主张，先立一个能处理
-$10^{-10}$--$10^{-11}$ 深度的高精度响应/有限温 MPS/SSE 基准，而不是继续堆同类双精度 ED 的
-尺寸；如果独立方法不收敛或撞见同模型完整先例，按主张台账 C04 降级或止损。
+\subsection{固定纵场，沿温度寻找低温窄袋}
+在 $\Delta=0.4$，$T=0$ 是低温分支的零温基准，$T\simeq0.1411223$
+是高温上支通过该纵场的位置。这里改为保持 $\Delta$ 不动，寻找不同的温度根。稍增纵场至 $\Delta=0.4001$，
+零场方程出现 $T\simeq0.10255$ 和 $0.13823$ 两个根。它们之间
+$a_4<0$，在所查的两侧 $a_4>0$。随纵场再增大，两根靠拢。
+在切触点 $F=F_T=0$，得到局部估计
+\[
+ (\Delta_{\rm end},T_{\rm end},g_{\rm local,end})
+ \simeq(0.4002585,0.1255994,0.5477461).
+\]
+在 $\Delta=0.4001$，小场能量优势和远场搜索共同支持窄袋的一段。
+靠近切触点时，$\Delta=0.4002$ 的信号已与方法差相近，
+$\Delta=0.40024$ 的有限环结果甚至随尺寸翻号。
+补充材料第 8 节给出诊断定义和逐点数据。切触端点仍为\textbf{局部候选}。
 
+\focusbox{“重入”的含义}{这里随温度改变的是每次重新扫描 $g$ 时的跃迁阶数。
+要证明固定 $g$ 升温出现正常、超辐射、再回到正常的相序，
+必须沿同一个 $g$ 比较平衡位移。上述两种扫描均未完成这项检验。}
+\begingroup
+\ctexset{section={format=\large\sffamily\bfseries\color{sea},beforeskip=6pt,afterskip=3pt}}
 \printbibliography[title={参考文献}]
+\endgroup
+\notelinks{\record{results/runs/2026-12-22-ft-tc-T0255/README.md}{定温截面}\quad
+\record{results/runs/2026-11-23-ft-tc-trajectory/README.md}{双根轨迹}\quad
+\record{results/runs/2026-11-23-ft-tc-32gb-n14/README.md}{窄袋分辨率}\quad
+\record{docs/claims.md}{证据等级}}
 \end{document}

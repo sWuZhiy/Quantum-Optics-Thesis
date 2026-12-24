@@ -1,0 +1,49 @@
+% Shared layout for the FT-TC study notes. Compile with XeLaTeX and Biber.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fttcnotes}[2026/12/24 FT-TC notes]
+\defaultCJKfontfeatures{}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\RequirePackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\RequirePackage{amsmath,amssymb,booktabs,longtable,array,xcolor,fancyhdr}
+\RequirePackage[backend=biber,style=numeric,sorting=none,maxbibnames=6,giveninits=true,doi=true,url=false,eprint=true]{biblatex}
+\addbibresource{../../literature/references.bib}
+\AtEveryBibitem{\clearfield{note}\iffieldundef{doi}{}{\clearfield{eprint}}}
+\renewcommand*{\bibfont}{\small\raggedright}
+\DeclareFieldFormat{doi}{\mbox{\href{https://doi.org/#1}{\textsc{doi}\space\nolinkurl{#1}}}}
+\DeclareFieldFormat{eprint:arxiv}{\mbox{\href{https://arxiv.org/abs/#1}{arXiv\space\nolinkurl{#1}}}}
+\setlength{\bibitemsep}{3.5pt}
+\definecolor{ink}{HTML}{15354B}
+\definecolor{sea}{HTML}{076B78}
+\definecolor{stone}{HTML}{445E6C}
+\definecolor{wash}{HTML}{EFF6F7}
+\RequirePackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered=true]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{stone}量子光学研究笔记\quad\textcolor{sea}{/}\quad \notephase}
+\fancyhead[R]{\small\sffamily\color{stone}一维量子 Dicke--Ising 链\quad FT-TC}
+\fancyfoot[L]{\footnotesize\sffamily\color{stone}\noteshort\qquad \@date}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\ctexset{
+ section={format=\Large\sffamily\bfseries\color{ink},name={,},number=\arabic{section},aftername=\quad,beforeskip=1pt,afterskip=9pt},
+ subsection={format=\large\sffamily\bfseries\color{sea},aftername=\quad,beforeskip=9pt,afterskip=4pt}}
+\setlength{\parskip}{2.2pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\noteinfo}[3]{%
+  \newcommand{\notephase}{#1}\newcommand{\noteshort}{#2}\date{#3}
+  \author{Quantum Optics Thesis}\hypersetup{pdftitle={#1 · #2},pdfauthor={Quantum Optics Thesis}}}
+\renewcommand{\maketitle}{%
+  \noindent{\sffamily\bfseries\color{sea}\notephase\quad / \quad \noteshort}\par
+  \smallskip\noindent{\LARGE\sffamily\bfseries\color{ink}\@title\par}\medskip}
+\newcommand{\focusbox}[2]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}%
+  \colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}%
+  \textbf{#1}\quad #2}}\endgroup\par\medskip}
+\newcommand{\notelinks}[1]{\par\vfill\noindent{\footnotesize\sffamily\color{stone}延伸阅读\quad #1}\par}
+\newcommand{\record}[2]{\href{https://github.com/sWuZhiy/Quantum-Optics-Thesis/blob/cb7c4ef2ec9380ef251ace02a4d0f54c283c7223/#1}{#2}}
+\newcommand{\thirdnote}[1]{\record{manuscript/notes/03-thermal-numerics.pdf}{#1}}
+\newcommand{\tblhead}[1]{\par\medskip\noindent{\sffamily\bfseries\color{sea}#1}\par\smallskip}
+\endinput
