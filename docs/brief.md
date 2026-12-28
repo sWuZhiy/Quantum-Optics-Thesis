@@ -11,7 +11,7 @@
 
 ## 待确认
 
-- 毕设申报建议题名为《一维量子 Dicke–Ising 链中的有限温超辐射相变》，英文为 *Finite-Temperature Superradiant Phase Transitions in a One-Dimensional Quantum Dicke–Ising Chain*。题名待确认。[初步调研文献](../literature/reading-list.md#毕设选题初步调研)按申报材料顺序排列。投稿主张和证据边界见 [C04](claims.md)。
+- 毕设申报建议题名为《量子 Dicke–Ising 链中的有限温超辐射相变》，英文为 *Finite-Temperature Superradiant Phase Transitions in a Quantum Dicke–Ising Chain*。题名待确认，研究对象仍为一维最近邻铁磁链。[初步调研文献](../literature/reading-list.md#毕设选题初步调研)按申报材料顺序排列。投稿主张和证据边界见 [C04](claims.md)。
 - `D(g)` 与 `ξ` 的定位：若 `FT-TC` 通过新颖性门槛，可作为受约束控制路径和原光子可观测量的从属问题；它们本身不构成核心创新。
 - `CL-AF` 的定位：暂降为自由能、一级边界和程序验证的基准/备选，不投入完整投稿相图；已有混合短程—长程 Ising 先例显著限制其独立新颖性。
 - 开放系统或其他非等价模型：耗散、不同正交分量、多模、时变泵浦或非高斯光子项均会改变问题。已有 Wang、Li、Chen（2026，arXiv:2602.09912）等耗散 Dicke–Ising 工作，因此任何转向都需重新查重和定义，不自动成为备选答案。
