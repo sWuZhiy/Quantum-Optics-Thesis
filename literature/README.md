@@ -75,7 +75,7 @@
 | 热相变 | [Lee–Johnson 2004](https://doi.org/10.1103/PhysRevLett.93.083001) `Lee2004FirstOrder` | 预印本式 (1)–(3) 与第 5 页 |
 | 热相变 | [Bazhenov 等 2021](https://doi.org/10.1103/PhysRevE.103.062309) `Bazhenov2021Network` | [在线核读与空间结构对照](reading-list.md#热相界的模型与扫描条件) |
 | 热相变 | [Gammelmark–Mølmer 2011](https://doi.org/10.1088/1367-2630/13/5/053035) `Gammelmark2011Thermal` | 另一轴向量子链有限温自由能；式 (7)–(9)、图 4 与正文已核 |
-| 热相变 | [Peng 等 2019](https://doi.org/10.1103/PhysRevA.100.063820) `Peng2019Unified` | 零温与有限温一般理论；目前仅核摘要 |
+| 热相变 | [Peng 等 2019](https://doi.org/10.1103/PhysRevA.100.063820) `Peng2019Unified` | [初步调研的阅读位置](reading-list.md#毕设选题初步调研) |
 | 热相变 | [Otake–Bamba 2026](https://doi.org/10.1103/fxml-nv46) `Otake2026FiniteT` | 同轴经典链；式 (13)–(18)、图 3、附录 C–D；可作 `CL-AF` 基准 |
 | 材料与响应 | [Bamba 等 2022](https://doi.org/10.1038/s42005-021-00785-z) `Bamba2022Magnonic` | ErFeO₃ 磁振子型平衡理论；模型和主要结果段落已核 |
 | 材料与响应 | [Kim 等 2025](https://doi.org/10.1126/sciadv.adt1691) `Kim2025Magnonic` | 磁振子型光谱证据；主要实验段落已核 |
