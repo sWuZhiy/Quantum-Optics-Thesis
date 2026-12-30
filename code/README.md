@@ -7,7 +7,17 @@
 
 ## 已建立的 Python 环境
 
-2026-09-20 创建独立 Conda 环境，随后迁至 **`D:\codex\quantum-optics-env`**。当前解释器为 Python 3.12.13，`pip` 已验证；与原 C 盘环境的 20 个包版本及构建号一致，原环境已移除。2026-11-20 已用现有 NumPy 2.5.3 实现一个 P0 有限温物质链转移矩阵试点；SciPy 和张量网络包仍未安装。最小环境声明见 [environment.yml](environment.yml)，以后增加经过实际验证的依赖。环境与仓库分开放，避免提交大体积程序文件。
+本机独立 Conda 环境位于 **`D:\codex\quantum-optics-env`**，与仓库分开存放。2026-12-30 在 Python 3.12.13 下核对了源码的直接导入和本机版本。下表按用途列出第三方包，版本为本机实测值。
+
+| 包 | 版本 | 用途与入口 |
+| --- | --- | --- |
+| NumPy | 2.5.3 | 核心数值计算，见[转移矩阵](src/ft_tc_transfer.py)和[精确对角化](src/ft_tc_ed.py) |
+| SciPy | 1.18.1 | [平移动量分块求谱](src/ft_tc_translation_ed.py)、[零纵场求根](src/ft_tc_delta0_exact.py)、[团簇连通分量](src/ft_tc_cluster_mc.py) |
+| Matplotlib | 3.11.2 | [相图](src/ft_tc_figures.py)与[定温位移图](src/ft_tc_isotherm_plot.py)，见[绘图依赖](requirements-plot.txt) |
+| physics-tenpy（导入名 `tenpy`） | 1.1.1 | 仅用于[有限温矩阵乘积态纯化试算](src/ft_tc_mps_pilot.py) |
+| faster-whisper（导入名 `faster_whisper`） | 1.2.1 | 仅用于[录音转写](notebooks/transcribe_recording.py)，物理计算无需安装 |
+
+[environment.yml](environment.yml) 只声明最小环境。运行[平移分块测试](tests/test_ft_tc_translation_ed.py)还需要 SciPy。小主机配置见 [environment-windows-worker.yml](environment-windows-worker.yml)。本机 NumPy 和 SciPy 的线性代数后端使用 OpenBLAS。高精度计算使用 Python 标准库 `decimal`，[量子蒙特卡洛加速版](src/ft_tc_qmc_cluster_c.py)通过标准库 `ctypes` 加载[本项目 C 代码](src/ft_tc_qmc_cluster.c)编译的动态库。
 
 在 **Anaconda Prompt / cmd** 中运行：
 
@@ -33,7 +43,7 @@ P0 有限温试点可直接重跑：
 & 'D:\codex\quantum-optics-env\python.exe' -m unittest discover -s code/tests -p 'test_ft_tc_transfer.py' -v
 ```
 
-命令从仓库根目录运行；输出是固定虚时间片数 `M` 下的无限长混合场 Ising 链自由能，仍须 `M→∞` 外推。参数、验证和失败边界见[本次运行记录](../results/runs/2026-11-20-ft-tc-p0/README.md)。后续稀疏 ED 若需要 SciPy，先按实际需求固定依赖版本；不把本次单点试算当成目标相图完成。
+命令从仓库根目录运行。输出是固定虚时间片数 `M` 下的无限长混合场 Ising 链自由能，仍须 `M→∞` 外推。参数、验证和失败边界见[本次运行记录](../results/runs/2026-11-20-ft-tc-p0/README.md)。
 
 2026-11-22 的 Z2 零温校准使用现有 NumPy，无新依赖：`ft_tc_zero_t.py` 给 `Δ=0` 可积链精确积分和 Koziol 三临界系数对照；`ft_tc_ground_state.py` 用矩阵自由 Lanczos 算 `N≤18` 物质链基态能、残差和可选交错磁序平方；`ft_tc_zero_t_scan.py` 扫横场的全局等能候选与指定 `g` 的腔位移能量。示例：
 
