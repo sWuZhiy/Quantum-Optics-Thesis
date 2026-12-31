@@ -5,6 +5,7 @@ These are sampling brackets, not confidence intervals or certified bounds.
 """
 import argparse
 from decimal import Decimal
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -60,6 +61,12 @@ def refined_onset(eq, gl, corrections):
     return min(gl, min(vals))
 
 
+def source_encodings(path):
+    """Accept exact LF and Windows checkout bytes of this same script only."""
+    lf = path.read_bytes().replace(b"\r\n", b"\n")
+    return {hashlib.sha256(b).hexdigest() for b in (lf, lf.replace(b"\n", b"\r\n"))}
+
+
 def refine_local(row, folder, path):
     """Re-evaluate the ambiguous equality samples at g_local, before classifying.
 
@@ -73,7 +80,7 @@ def refine_local(row, folder, path):
     prec = read(folder/"precision.json")
     report = read(path)
     require(report["input_sha256"] == row["status_sha256"] and
-            report["source_sha256"] == sha256(Path(__file__).with_name("ft_tc_width_decimal.py"))
+            report["source_sha256"] in source_encodings(Path(__file__).with_name("ft_tc_width_decimal.py"))
             and report["solver_sha256"] == prec["source_sha256"], "decimal provenance")
     dec = report["case"]
     require(report["precision"] == 45 and report["tol"] == "1e-20" and

@@ -5,7 +5,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"src"))
 from ft_tc_isotherm import RUNS, assess, read
-from ft_tc_width import compare, interval, refined_onset, select
+from ft_tc_width import compare, interval, refined_onset, select, source_encodings
 
 
 def samples(t, fields, orders="cffc"):
@@ -14,6 +14,13 @@ def samples(t, fields, orders="cffc"):
 
 
 class WidthTests(unittest.TestCase):
+    def test_supplementary_source_encodings(self):
+        from hashlib import sha256
+        script = Path(__file__).resolve().parents[1]/"src"/"ft_tc_width_decimal.py"
+        lf = script.read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(source_encodings(script), {
+            sha256(lf).hexdigest(), sha256(lf.replace(b"\n", b"\r\n")).hexdigest()})
+
     def test_recheck_keeps_lower_values_elsewhere(self):
         eq = dict(grid=[.003, .1], values=[.4999999999, .51],
                   candidates=[dict(h=.004, value=.4999999998)])

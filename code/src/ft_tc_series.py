@@ -6,9 +6,11 @@ confidence interval is inferred from these brackets.
 """
 import argparse
 from itertools import combinations, pairwise
+import hashlib
 import json
 import math
 from pathlib import Path
+import subprocess
 
 from ft_tc_quartic_mechanism import quartic, root
 from ft_tc_width import (LOCAL, NEW, ROOT, RUNS, compare, evaluate as replay_prior,
@@ -55,7 +57,15 @@ def predictions(bands, peak):
 def evaluate():
     prior = NEW/"summary.json"
     earlier = read(prior)
-    require(replay_prior() == earlier, "two-temperature replay drift")
+    for name, digest in earlier["source_sha256"].items():
+        blob = subprocess.check_output(["git", "show", f"9c5c4af35b2a01d3faea41860aa4e1d4e7a76b44:code/src/{name}"],
+                                       cwd=ROOT)
+        require(hashlib.sha256(blob).hexdigest() == digest, "original replay source changed")
+    # The newer reader also recognises a CRLF checkout of the decimal script.
+    # Every numerical result, input hash and initial decision must still match.
+    current = replay_prior()
+    require(current == dict(earlier, source_sha256=current["source_sha256"]),
+            "two-temperature replay drift")
     rows = earlier["rows"]
     for t, fields in [(253, (150, 160, 265, 275)), (256, (175, 185, 241, 250))]:
         for d in fields:

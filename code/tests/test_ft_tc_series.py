@@ -5,6 +5,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"src"))
 from ft_tc_series import compatibility
+from ft_tc_series_jump import displacement, peak_prediction
 
 
 def bands(*widths):
@@ -12,6 +13,16 @@ def bands(*widths):
 
 
 class SeriesTests(unittest.TestCase):
+    def test_jump_normalization_and_peak_approximation(self):
+        peak = dict(T=.5, delta=.25, curvature_half=1.)
+        self.assertIsNone(peak_prediction(peak, 2, .5, .25))
+        self.assertAlmostEqual(peak_prediction(peak, 4, .25, .25), 1.)
+        self.assertIsNone(peak_prediction(peak, 4, .25, .75))
+        best = dict(kind="interior", h=.2, value=.5)
+        self.assertEqual(displacement(dict(equal=dict(best=best), onset=.5)), .1)
+        with self.assertRaises(ValueError):
+            displacement(dict(equal=dict(best=best), onset=.45))
+
     def test_square_root(self):
         c = compatibility(bands((3.9, 4.1), (1.9, 2.1), (.9, 1.1)), 4.)
         self.assertTrue(c["square_root"]["possible"])
