@@ -5,7 +5,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"src"))
 from ft_tc_isotherm import RUNS, assess, read
-from ft_tc_width import compare, interval
+from ft_tc_width import compare, interval, refined_onset, select
 
 
 def samples(t, fields, orders="cffc"):
@@ -14,6 +14,25 @@ def samples(t, fields, orders="cffc"):
 
 
 class WidthTests(unittest.TestCase):
+    def test_recheck_keeps_lower_values_elsewhere(self):
+        eq = dict(grid=[.003, .1], values=[.4999999999, .51],
+                  candidates=[dict(h=.004, value=.4999999998)])
+        corrections = {.003: 5e-15, .004: 1e-14}
+        self.assertEqual(refined_onset(eq, .5, corrections), .5)
+        self.assertLess(refined_onset(eq, .5, {.003: -5e-15, .004: 1e-14}), .5)
+        eq["values"][-1] = .48
+        self.assertEqual(refined_onset(eq, .5, corrections), .48)
+
+    def test_select_grid_and_refined_minima(self):
+        cfg = dict(omega=1., h_floor=.003, diagnostic_floor_D=1e-12)
+        eq = dict(grid=[.003, .01, .2], values=[.5, .500000001, .51],
+                  candidates=[dict(h=.004, value=.4999999999)])
+        data = dict(center=.5, g_local=.5, scans={"fine": dict(equal=eq)})
+        self.assertEqual(select(data, cfg), [.003, .004, .01])
+        eq["values"][-1] = .49
+        with self.assertRaisesRegex(ValueError, "lower candidate"):
+            select(data, cfg)
+
     def test_two_temperatures(self):
         cold = interval(samples(.25, [.1, .12, .20, .3]))
         warm = interval(samples(.26, [.13, .14, .16, .18]))

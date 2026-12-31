@@ -6,9 +6,12 @@ These are sampling brackets, not confidence intervals or certified bounds.
 import argparse
 from decimal import Decimal
 import json
+import math
 from pathlib import Path
 
-from ft_tc_isotherm import BATCH, PRIOR, ROOT, RUNS, read, replay, require, sha256
+from ft_tc_isotherm import (BATCH, PRIOR, ROOT, RUNS, assess, audit_case, precision_replay,
+                            read, replay, require, sha256)
+from ft_tc_width_decimal import select
 
 
 NEW = RUNS/"2027-01-01-ft-tc-width"
@@ -43,6 +46,72 @@ def compare(cold, warm):
                 right_moves_in=warm["right"][1] < cold["right"][0])
 
 
+def refined_onset(eq, gl, corrections):
+    """Rebuild g_equal from D(gl,h) where available and minimize all samples."""
+    points = list(zip(eq["grid"], eq["values"], strict=True))
+    points += [(p["h"], p["value"]) for p in eq["candidates"]]
+    vals = []
+    for h, old in points:
+        if h in corrections:
+            # omega=1, 1/g_equal^2 = 1/gl^2 - 16 D(gl,h)/h^2
+            vals.append(gl/math.sqrt(1 - 16*gl**2*corrections[h]/h**2))
+        else:
+            vals.append(old)
+    return min(gl, min(vals))
+
+
+def refine_local(row, folder, path):
+    """Re-evaluate the ambiguous equality samples at g_local, before classifying.
+
+    D(g_local,h)>0 iff g_equal(h)>g_local for h>0. The original grid, onset
+    and audit remain on disk. Only the minima in the replay copy are updated.
+    """
+    cfg = read(folder/"run/status.json")["config"]
+    case, = cfg["cases"]
+    data = read(folder/f"run/T{case['T']:.6f}.json")
+    audit_case(cfg, case, data, [])
+    prec = read(folder/"precision.json")
+    report = read(path)
+    require(report["input_sha256"] == row["status_sha256"] and
+            report["source_sha256"] == sha256(Path(__file__).with_name("ft_tc_width_decimal.py"))
+            and report["solver_sha256"] == prec["source_sha256"], "decimal provenance")
+    dec = report["case"]
+    require(report["precision"] == 45 and report["tol"] == "1e-20" and
+            float(dec["T"]) == row["T"] and float(dec["center"]) == row["g_local"] and
+            dec["f0"] == prec["cases"][0]["f0"], "decimal reference")
+    fields = select(data, cfg)
+    require(fields == [float(r["h"]) for r in dec["results"]], "missing equality field")
+    positive, spreads, residuals = [], [], []
+    corrections = [{}, {}, {}]
+    for h, item in zip(fields, dec["results"], strict=True):
+        require(Decimal(item["offset"]) == 0, "recheck at wrong coupling")
+        values = precision_replay(item, row["g_local"], dec["f0"])
+        spread = max(values) - min(values)
+        require(min(values) > 10*spread, "decimal sign or window disagreement")
+        for window, value in zip(corrections, values, strict=True):
+            window[h] = value
+        positive.append(min(values))
+        spreads.append(spread/min(values))
+        # Compare with sixth order as a diagnostic only, never as the decision.
+        prediction = h**4*(row["a4"] + h*h*row["a6"])
+        residuals.append(abs(prediction/values[-1] - 1))
+
+    # For each original search repeat the comparison for all decimal windows.
+    onsets = {}
+    for name, scan in data["scans"].items():
+        onsets[name] = [refined_onset(scan["equal"], data["g_local"], c) for c in corrections]
+        require(len(set(onsets[name])) == 1, "inconsistent refined onset")
+        scan["onset"] = onsets[name][-1]
+    result = assess(data, cfg, case, prec["cases"][0])
+    row["initial"] = {key: row[key] for key in ("onset", "order", "issues")}
+    row.update(result)
+    row["recheck"] = dict(file=path.relative_to(ROOT).as_posix(), sha256=sha256(path),
+                          fields=len(fields), h=[min(fields), max(fields)], min_D=min(positive),
+                          window_onsets=onsets,
+                          max_window_spread_over_D=max(spreads),
+                          max_sextic_relative_difference=max(residuals))
+
+
 def evaluate():
     rows = [replay(PRIOR if d == 20 else BATCH/f"D{d:03}", d/100) for d in (15, 20, 25, 30)]
     rows.append(replay(RUNS/"2026-12-18-ft-tc-transfer-bracket", .2, .257))
@@ -55,6 +124,8 @@ def evaluate():
                     progress["name"] == name, f"incomplete job {name}")
             row = replay(folder, d/1000, t/1000)
             require(row["version"] == VERSION, f"unexpected scan version for {name}")
+            if d in (165, 260, 190, 237):
+                refine_local(row, folder, NEW/"decimal-v1"/f"{name}.json")
             rows.append(row)
     rows.sort(key=lambda r: (r["T"], r["delta"]))
     bands = [interval([r for r in rows if r["T"] == t]) for t in (.255, .257)]
