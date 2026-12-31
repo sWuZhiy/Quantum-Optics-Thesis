@@ -171,3 +171,4 @@
 | 2026-12-28 | 拟定并精简中英文毕设题名，核对六篇期刊论文并整理申报材料，说明研究范围。 | [P153–P155](viewpoints.md)、[建议题名](brief.md)、[初步调研](../literature/reading-list.md#毕设选题初步调研)。 | 题名待确认，研究按[投稿前复核](roadmap.md#投稿前复核)继续。 |
 | 2026-12-30 | 核对源码直接导入、本机版本与环境声明，修正旧安装说明。 | [P156](viewpoints.md)、[代码环境及依赖](../code/README.md#已建立的-python-环境)。 | 按[投稿前复核](roadmap.md#投稿前复核)继续定温检验。 |
 | 2027-01-01 | 盘点进度，核对双变阶先例，新增 15 个定温截面，复核近等能点、宽度与跳幅。 | [P157–P158](viewpoints.md)、[文献](../literature/reading-list.md#双变阶与平方根关系的对照)、[两温度](../results/runs/2027-01-01-ft-tc-width/README.md)、[四温度](../results/runs/2027-01-01-ft-tc-series/README.md)、[C04](claims.md)。 | 按[投稿前复核](roadmap.md#投稿前复核)优先检验区间连通性。 |
+| 2027-01-01 | 完成无限链符号覆盖与两轮余项改进，回放旧版六阶、复核 Araki 原文，回传十组全场扫描并合并比较。 | [P159–P160](viewpoints.md)、[文献](../literature/reading-list.md)、[证据与审计](../results/runs/2027-01-01-ft-tc-enclosure/README.md)、[全场比较](../results/runs/2027-01-01-ft-tc-bend/README.md)、[C04](claims.md#c04-一级起始的充分条件与剩余边界)。 | 按[投稿前复核](roadmap.md#投稿前复核)优先约束剩余有限场。 |

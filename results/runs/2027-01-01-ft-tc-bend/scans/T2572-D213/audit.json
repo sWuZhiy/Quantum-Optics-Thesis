@@ -1,0 +1,12 @@
+{
+  "source": "bad55df9da33c990505d4f5af6aca036a97c46623e11f223d22ef29170cebd52",
+  "input": "d6758dc842e766a20bde0a2cb357f4036fb89b5ef70ef84b55f2b778c8935387",
+  "precision": "bd44fa8681c687b2a38c6fe9bff50d05a2cd5ccc4ceb3716c714b3c713a8109c",
+  "main_field_counts": [
+    555
+  ],
+  "grid_replay": [],
+  "replay_source": "6626a1b34a29b368d07742e96aae3690be929b51cea7187cffa2abb581bd5c0f",
+  "status": "passed",
+  "figure": "30c542d8f7a84fba587b88e6f858b5dae26bdea03716a74e8929c97f10d8e6b1"
+}

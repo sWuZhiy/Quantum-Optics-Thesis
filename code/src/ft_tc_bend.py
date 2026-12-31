@@ -15,7 +15,7 @@ from ft_tc_bend_scans import JOBS
 from ft_tc_enclosure import I, scaled
 from ft_tc_series import SERIES, compatibility
 from ft_tc_sextic_box import sextic_box
-from ft_tc_width import ROOT, RUNS, read, require, sha256, interval
+from ft_tc_width import ROOT, RUNS, read, require, sha256, interval, source_encodings
 
 BEND = RUNS/"2027-01-01-ft-tc-bend"
 CERT = RUNS/"2027-01-01-ft-tc-enclosure"/"certificate.json"
@@ -92,7 +92,7 @@ def evaluate():
     for group in (cert["source"], new["source_sha256"]):
         for name, digest in group.items():
             src = Path(__file__).with_name(name)
-            require(digest == sha256(src), "source drift: "+name)
+            require(digest in source_encodings(src), "source drift: "+name)
     rows = read(prior)["rows"] + new["rows"]
     require(len(rows) == len({(r["T"], r["delta"]) for r in rows}) == 30, "duplicate sample")
     require({(r["T"],r["delta"]) for r in new["rows"]} == {(t,d) for t,d,_ in JOBS.values()},

@@ -9,6 +9,9 @@
 
 ### 定温超辐射起始阶数
 
+- [无限链整段符号、一级跳幅下界、连续候选的小场排除与旧算法审计](runs/2027-01-01-ft-tc-enclosure/README.md)
+- [五温度的宽度规律和共同纵场的跃迁](runs/2027-01-01-ft-tc-bend/README.md)
+
 - [零场预测和按距离分解的四阶系数](runs/2026-12-22-ft-tc-quartic-mechanism/README.md)
 - [固定温度的四个纵场截面](runs/2026-12-22-ft-tc-T0255/README.md)
 - [两温度下一级区间的全场复核](runs/2027-01-01-ft-tc-width/README.md)

@@ -49,6 +49,20 @@ def signed_test(diag, expected, decimal_values):
                for x in decimal_values)
 
 
+def sample_only_deficit(data, case):
+    """A raw grid minimum is not an optimized coexistence candidate.
+
+    In a local-centred scan all windows can undershoot by roundoff at
+    different sampled h. Preserve this as unresolved for independent replay.
+    Never suppress validation of an interior minimum or onset-centred run.
+    """
+    gl = data["g_local"]
+    return (case.get("center") == "local" and data["center"] == gl and
+            data["onset_check"] is None and all(
+                s["onset"] < gl and s["equal"]["best"]["kind"] == "sample"
+                for s in data["scans"].values()))
+
+
 def assess(data, cfg, case, precision):
     scans = data["scans"]
     center, gl = data["center"], data["g_local"]
@@ -68,13 +82,15 @@ def assess(data, cfg, case, precision):
     # Distinguish the point where a finite-h minimum first wins from its
     # mathematical continuation as a metastable local minimum.
     onset = {k:x["onset"] for k,x in scans.items()}
-    first = all(x < gl for x in onset.values())
+    grid_only = sample_only_deficit(data, case)
+    first = all(x < gl for x in onset.values()) and not grid_only
     unresolved = []
     def test(ok, reason):
         if not ok:
             unresolved.append(reason)
 
-    test(first or all(x == gl for x in onset.values()), "onset windows disagree")
+    test(not grid_only, "sampled deficit without interior coexistence minimum")
+    test(grid_only or first or all(x == gl for x in onset.values()), "onset windows disagree")
     test(center == onset["fine"], "chosen center differs from global onset")
     curve = []
     for idx, off in enumerate(case["offsets"]):
