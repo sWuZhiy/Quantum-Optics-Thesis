@@ -1,5 +1,6 @@
 """Independent finite-chain and soluble-limit checks for infinite a6."""
 
+from decimal import Decimal
 import math
 import sys
 import unittest
@@ -10,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from ft_tc_landau_paths import (confluent_simplex, landau_coefficients,
                                 returning_sequences)  # noqa: E402
 from ft_tc_quartic import infinite_chain  # noqa: E402
-from ft_tc_sextic_infinite import (_local_potentials,
+from ft_tc_sextic_infinite import (_kernel, _local_potentials, _window_gaps,
                                   finite_coefficients_from_transfer,
                                   infinite_coefficients)  # noqa: E402
 
@@ -42,6 +43,31 @@ def _fixed_background_log_coefficients(T, J, Delta, spins):
 
 
 class InfiniteSexticTests(unittest.TestCase):
+    def test_exact_degeneracy_and_distinct_close_nodes(self):
+        # In a uniform chain with Delta=0, flipping a connected interval
+        # costs the same two broken bonds for all three lengths.
+        a, b, c, ab, ac, bc, abc = _window_gaps(-.2, 0., (1,)*5)
+        self.assertEqual((a, b, c, ab, bc, abc), (Decimal(".8"),)*6)
+        self.assertEqual(ac, Decimal("1.6"))
+        # The splitting below is physical. Never round nearby energies
+        # into one cluster, even when the final float barely changes.
+        split = _window_gaps(-.2, 1e-20, (1,)*5)
+        self.assertEqual(split[0]-split[-1], Decimal("2e-20"))
+        nodes = (Decimal(0), Decimal(0), *split[:4], split[-1])
+        ref = confluent_simplex(4., nodes, precision=220)
+        self.assertGreater(ref, 0.)
+        self.assertAlmostEqual(_kernel(4., nodes), ref, delta=1e-14)
+        # Reproduce the old binary near-tie even if passed directly.
+        old_nodes = (-.8000000000000003, -.8, -.8, -.8, -.8, 0., 0.)
+        self.assertAlmostEqual(_kernel(4., old_nodes),
+                               confluent_simplex(4., old_nodes, precision=220), delta=1e-13)
+
+    def test_trace_at_zero_longitudinal_field(self):
+        paths = landau_coefficients(.25, -.2, 0., 6, 6)
+        transfer = finite_coefficients_from_transfer(.25, -.2, 0., 6)
+        for key in ("a2", "a4", "a6"):
+            self.assertAlmostEqual(transfer[key], paths[key], delta=1e-11)
+
     def test_fixed_background_connected_decomposition(self):
         T, J, Delta = 0.257263616274686, -0.2, 0.2
         spins = (1, 1, -1, 1, -1, -1)

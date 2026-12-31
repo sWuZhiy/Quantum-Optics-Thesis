@@ -12,6 +12,7 @@ global phase-boundary preemption.
 from __future__ import annotations
 
 import argparse
+from decimal import Decimal, localcontext
 from functools import lru_cache
 import hashlib
 from itertools import permutations, product
@@ -24,22 +25,31 @@ from ft_tc_landau_paths import confluent_simplex
 
 
 SPINS = (-1, 1)
+ZERO = Decimal(0)
 PATTERNS_22 = tuple(sorted(set(permutations((0, 0, 1, 1)))))
 PATTERNS_42 = tuple(sorted(set(permutations((0, 0, 0, 0, 1, 1)))))
 PATTERNS_222 = tuple(sorted(set(permutations((0, 0, 1, 1, 2, 2)))))
 
 
 @lru_cache(maxsize=None)
-def _kernel(beta: float, nodes: tuple[float, ...]) -> float:
-    # Hermite divided differences are symmetric in their energy nodes.
-    return confluent_simplex(beta, tuple(sorted(nodes)))
+def _kernel(beta: float, nodes: tuple[Decimal | float, ...]) -> float:
+    # Repeated energies use exact confluent derivatives. Genuine near-ties
+    # can lose roughly -log10(beta * spacing) digits at each subtraction.
+    # Retain guard digits without merging physically distinct energies.
+    xs = tuple(sorted(x if isinstance(x, Decimal) else Decimal(str(x)) for x in nodes))
+    spacing = min((y-x for x, y in zip(xs, xs[1:]) if x != y), default=None)
+    precision = 60
+    if spacing is not None:
+        lost = max(0, -Decimal(str(beta)).adjusted()-spacing.adjusted())
+        precision = max(precision, 35+(len(xs)-1)*(lost+1))
+    return confluent_simplex(beta, xs, precision=precision)
 
 
-def _path_sum(beta: float, gaps: tuple[float, ...], patterns) -> float:
+def _path_sum(beta: float, gaps: tuple[Decimal, ...], patterns) -> float:
     total = 0.0
     for pattern in patterns:
         mask = 0
-        nodes = [0.0]
+        nodes = [ZERO]
         for site in pattern:
             mask ^= 1 << site
             nodes.append(gaps[mask])
@@ -49,35 +59,52 @@ def _path_sum(beta: float, gaps: tuple[float, ...], patterns) -> float:
     return total
 
 
-def _single(beta: float, gap: float):
-    b = _kernel(beta, (0.0, 0.0, gap))
-    c = _kernel(beta, (0.0, 0.0, 0.0, gap, gap))
-    d = _kernel(beta, (0.0, 0.0, 0.0, 0.0, gap, gap, gap))
+def _single(beta: float, gap: Decimal):
+    b = _kernel(beta, (ZERO, ZERO, gap))
+    c = _kernel(beta, (ZERO, ZERO, ZERO, gap, gap))
+    d = _kernel(beta, (ZERO, ZERO, ZERO, ZERO, gap, gap, gap))
     return b, c, d
 
 
-def _pair(beta: float, a: float, b: float, c: float):
-    gaps = (0.0, a, b, c)
+def _pair(beta: float, a: Decimal, b: Decimal, c: Decimal):
+    gaps = (ZERO, a, b, c)
     return (_path_sum(beta, gaps, PATTERNS_22),
             _path_sum(beta, gaps, PATTERNS_42))
 
 
-def _triple(beta: float, a: float, b: float, c: float,
-            ab: float, ac: float, bc: float, abc: float):
-    gaps = (0.0, a, b, ab, c, ac, bc, abc)
+def _triple(beta: float, a: Decimal, b: Decimal, c: Decimal,
+            ab: Decimal, ac: Decimal, bc: Decimal, abc: Decimal):
+    gaps = (ZERO, a, b, ab, c, ac, bc, abc)
     return _path_sum(beta, gaps, PATTERNS_222)
+
+
+def _window_gaps(J, Delta, window):
+    """Form exact linear combinations of the supplied decimal couplings.
+
+    Forming gaps in binary before conversion used to split identical
+    energies (e.g. 0.8 and 0.8000000000000003 at J=-0.2, Delta=0).
+    A sixth-order divided difference can then lose all 60 working digits.
+    """
+    l, s, t, r, u = window
+    j, d = Decimal(str(J)), Decimal(str(Delta))
+    with localcontext() as ctx:
+        # Cover all places from the leading to the last decimal digit
+        # of either input, plus carries for the integer coefficients.
+        ctx.prec = max(j.adjusted(), d.adjusted()) - min(
+            j.as_tuple().exponent, d.as_tuple().exponent) + 4
+        a = -s * (d + 2*j*(l+t))
+        b = -t * (d + 2*j*(s+r))
+        c = -r * (d + 2*j*(t+u))
+        ab = a + b + 4*j*s*t
+        bc = b + c + 4*j*t*r
+        ac = a + c  # first and third active sites share no Ising bond
+        abc = a + b + c + 4*j*(s*t+t*r)
+    return a, b, c, ab, ac, bc, abc
 
 
 def _local_potentials(beta: float, J: float, Delta: float,
                       window: tuple[int, int, int, int, int]):
-    l, s, t, r, u = window
-    a = -s * (Delta + 2.0 * J * (l + t))
-    b = -t * (Delta + 2.0 * J * (s + r))
-    c = -r * (Delta + 2.0 * J * (t + u))
-    ab = a + b + 4.0 * J * s * t
-    bc = b + c + 4.0 * J * t * r
-    ac = a + c  # first and third active sites share no Ising bond
-    abc = a + b + c + 4.0 * J * (s * t + t * r)
+    a, b, c, ab, ac, bc, abc = _window_gaps(J, Delta, window)
 
     ba, ca, da = _single(beta, a)
     bb, cb, _ = _single(beta, b)
