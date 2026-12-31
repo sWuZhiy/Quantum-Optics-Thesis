@@ -1,4 +1,4 @@
-"""Replay the four T=.255 scans. A diagnostic test of the proposed order sequence.
+"""Replay isothermal scans. The command line reproduces the four T=.255 cases.
 
 No minimization or assumption about the sign of a4 enters the field-grid replay.
 Pauli Hs=J sum zz + Delta/2 sum z + h/2 sum x, h=4g phi, kB=hbar=omega=1.
@@ -56,7 +56,10 @@ def assess(data, cfg, case, precision):
     floor, h0 = cfg["diagnostic_floor_D"], cfg["h_floor"]
     require(cfg["min_ratio"] == 10 and floor == 1e-12 and h0 == .003, "gate changed")
     require(len(scans) == 3 and abs(a["a2"]+1/(16*gl**2)) < 1e-12, "threshold")
-    require(precision["center"] == str(center) and float(precision["T"]) == T, "precision center")
+    require(precision["center"] == str(center) and
+            float(precision["T"]) == data["T"] == a["T"] == case["T"], "precision center or T")
+    require(tuple(data["transfer"]["params"]) == (a["T"], a["J"], a["Delta"]) ==
+            (case["T"], cfg["J"], cfg["Delta"]), "transfer model mismatch")
     prec = {}
     for row in precision["results"]:
         key = (float(row["offset"]),float(row["h"]))
@@ -157,20 +160,22 @@ def assess(data, cfg, case, precision):
         g6 = 1/(4*math.sqrt(r-a["a2"]))
         phi6 = math.sqrt(-a["a4"]/(2*a["a6"]))/(4*g6)
         sextic = dict(g=g6, depth=gl-g6, jump=phi6)
-    return dict(delta=cfg["Delta"],T=T,center=center,g_local=gl,a4=a["a4"],a6=a["a6"],sextic=sextic,
+    return dict(delta=cfg["Delta"],T=case["T"],center=center,g_local=gl,a4=a["a4"],a6=a["a6"],sextic=sextic,
                 order="unresolved" if unresolved else ("first" if first else "continuous"),
                 issues=unresolved, jump=jump, depth=depth, probes=probes, continuity_ratio=amps,
                 equilibrium=curve, onset=onset,
                 precision_min_at_nonpositive=min(min(v) for (off,_),v in prec.items() if off<=0))
 
 
-def replay(folder, delta):
+def replay(folder, delta, temperature=T):
     run = folder/"run"
     status, audit = read(run/"status.json"), read(folder/"audit.json")
     meta = status["provenance"]
     require(status["status"] == "complete" and audit["status"] == "passed", "incomplete run")
     require(sha256(run/"status.json") == audit["input"], "status digest")
     require(sha256(folder/"precision.json") == audit["precision"], "precision digest")
+    require({"calibration.json", f"T{temperature:.6f}.json"} <= status["sha256"].keys(),
+            "missing input digest")
     for name,digest in status["sha256"].items():
         require(sha256(run/name) == digest, "mismatched input "+name)
     cfg = status["config"]
@@ -184,11 +189,11 @@ def replay(folder, delta):
     verify_provenance(dict(code_version=precision["code_version"],config_sha256=meta["config_sha256"],
                            source_sha256={"ft_tc_transfer_precision.py":precision["source_sha256"]}),
                       ROOT, name)
-    idx, = [i for i,c in enumerate(cfg["cases"]) if c["T"] == T]
+    idx, = [i for i,c in enumerate(cfg["cases"]) if c["T"] == temperature]
     case = cfg["cases"][idx]
     cal = [r for r in read(run/"calibration.json")[idx] if "error" in r]
     require(len(cal)==10 and all(abs(r["error"]) <= r["tol"] for r in cal), "calibration")
-    data = read(run/f"T{T:.6f}.json")
+    data = read(run/f"T{temperature:.6f}.json")
     corrections = []
     grid = audit_case(cfg,case,data,corrections)
     require(len(grid)==audit["main_field_counts"][idx], "field count")
