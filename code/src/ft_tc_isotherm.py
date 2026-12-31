@@ -124,7 +124,9 @@ def assess(data, cfg, case, precision):
         branches = {k:s["fixed_g"][idx]["branch"] for k,s in scans.items()}
         require(branches == p["tracks"] and branches["fine"]["h"] == p["h"], "track mismatch")
         g, h = center+off, p["h"]
-        vals = {k:v+h*h/(16*g*g) for k,v in p["df"].items()}
+        # Match run_case's power and rounding exactly, including near cancellation.
+        cost = cfg["omega"]*h*h/(16*g**2)
+        vals = {k:v+cost for k,v in p["df"].items()}
         drift = max(abs(b["value"]-branches["fine"]["value"]) for b in branches.values())
         d = diagnostics(cfg, vals, drift, floor)
         require(d == p["D"], "diagnostic drift")

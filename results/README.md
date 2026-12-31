@@ -12,6 +12,7 @@
 - [零场预测和按距离分解的四阶系数](runs/2026-12-22-ft-tc-quartic-mechanism/README.md)
 - [固定温度的四个纵场截面](runs/2026-12-22-ft-tc-T0255/README.md)
 - [两温度下一级区间的全场复核](runs/2027-01-01-ft-tc-width/README.md)
+- [四温度的区间收窄、幂次检验和位移跳幅](runs/2027-01-01-ft-tc-series/README.md)
 
 ### 早期基准和系数计算
 

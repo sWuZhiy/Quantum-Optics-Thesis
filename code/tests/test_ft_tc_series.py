@@ -4,7 +4,8 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"src"))
-from ft_tc_series import compatibility
+from ft_tc_isotherm import assess, read
+from ft_tc_series import SERIES, compatibility
 from ft_tc_series_jump import displacement, peak_prediction
 
 
@@ -13,6 +14,19 @@ def bands(*widths):
 
 
 class SeriesTests(unittest.TestCase):
+    def test_probe_cost_reproduces_generator_rounding(self):
+        # The first offset of this case differs by one rounding unit if
+        # the generator's g**2 is replaced by a product in the replay.
+        folder = SERIES/"scans/T253-D150"
+        cfg = read(folder/"run/status.json")["config"]
+        data = read(folder/"run/T0.253000.json")
+        prec = read(folder/"precision.json")["cases"][0]
+        row = assess(data, cfg, cfg["cases"][0], prec)
+        self.assertEqual(row["probes"][0]["D"], data["probes"][0]["D"]["values"]["main"])
+        data["probes"][0]["D"]["values"]["main"] = 0.
+        with self.assertRaisesRegex(ValueError, "diagnostic drift"):
+            assess(data, cfg, cfg["cases"][0], prec)
+
     def test_jump_normalization_and_peak_approximation(self):
         peak = dict(T=.5, delta=.25, curvature_half=1.)
         self.assertIsNone(peak_prediction(peak, 2, .5, .25))
