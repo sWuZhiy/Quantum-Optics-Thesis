@@ -482,6 +482,16 @@ Mendonça 是用户原始选题的重要来源，涉及 Ising/XXZ 和混合变�
 
 ## 热相界的模型与扫描条件
 
+### 双变阶与平方根关系的对照
+
+2027-01-01。按“two tricritical points”“Dicke-Ising longitudinal field finite temperature”“quantum spin chain tricritical coalescence”等检索公开索引并核对预印本。下列工作提供几何、可观测量和方法对照，不能排除尚未被索引的同模型研究。
+
+- **相似的两次变阶，物理变量不同。** Campa 与 Trombettoni（2026），`Campa2026Ensemble`，[arXiv:2604.25837v1](https://arxiv.org/abs/2604.25837)。[第 5 页式 (1)、第 8 页图 1](https://arxiv.org/pdf/2604.25837#page=5) 的量子 Nagle–Kardar 链含同轴的全连接与最近邻 $zz$ 相互作用，以及横场 $h$。作者保留全连接项，按长度 $p$ 分块近似最近邻交换。[第 17–19 页图 4、5 与表 I](https://arxiv.org/pdf/2604.25837#page=18) 在 $p=8$、横场 .46、.48、.49 时沿 $(K,T)$ 磁相界得到连续、一级、连续三段，两个三临界点在横场约 .495 汇合。[第 22 页第 IV 节末](https://arxiv.org/pdf/2604.25837#page=22) 明确保留了该结构在 $p\to\infty$ 时是否存在的问题。本项目固定温度和最近邻交换，改变纵场，在每处扫描腔耦合。有效集体相互作用沿 $x$，最近邻交换沿 $z$。作者文中的横场 $h$ 与本项目自洽变量 $4g\varphi$ 物理角色不同。
+- **同一幂次对应的量不同。** [Chen、Wang 与 Wu（2026），第 3 页式 (14)、第 4 页图 2](https://arxiv.org/pdf/2611.35856#page=3) 的平方根关系针对固定温度靠近单个热端点时的位移跳幅，控制量是静场到该端点的距离。本项目考查两个变阶纵场的间距随温差变化。[本项目的局部展开](../manuscript/theory/finite-t-quartic-mechanism.md)说明平方根来自非退化极大值的二次展开。
+- **方法边界。** [Hörmann（2026），第 77 页第 VI 节](https://arxiv.org/pdf/2606.26081#page=77) 已讨论任意温度适用的泛函，文末将用该框架追踪热相界和三临界线列为拓展方向。下面的 Rao 等已有逐静场扫耦合的先例。
+
+### 逐轴与扫参对照
+
 2026-12-24 定向复查。以 Dicke–Ising、cavity Ising、longitudinal field、thermal tricriticality、nonlinear transverse susceptibility 等组合检索，重点核对下列原文。未复算文献数据，检索范围不保证覆盖全部后续引文或不同命名的工作。
 
 - **相同轴向的网络模型**。[Bazhenov、Tsarev 与 Alodjants（2021），Phys. Rev. E 103, 062309](https://doi.org/10.1103/PhysRevE.103.062309)，引用键 `Bazhenov2021Network`。[预印本 v3 第 3 页式 (1)–(2)](https://arxiv.org/pdf/2012.03088#page=3) 取 `zz/z/x`，允许均匀静场。作者在退火网络（annealed network）近似中以连边概率替代固定邻接关系，令 $J_{ij}=Jk_i k_j/(N\langle k\rangle)$。[第 5 页 §III](https://arxiv.org/pdf/2012.03088#page=5) 的规则网络中任意一对自旋权重相同。因此即使取度数 2，仍未保留周期链上每个格点的两个固定邻居。期刊题录已核，公式按预印本定位。
