@@ -1,0 +1,31 @@
+{
+  "base": "d6bada40314991b62e0dc9ec17f395e0974ac9aa",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_strong_plot.py": "02e06fe54947d1ba35623afd908038f3212304cacec91345b973ea3018732d90",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "results/runs/2027-01-01-ft-tc-strong/curves.json": "4bd425c0d8fef819ef0a95662cdf7a4ad2fb4c39f7ecac5b1b0a4af76d749004",
+    "results/runs/2027-01-01-ft-tc-strong/cold.json": "67b9b5ed3b77110eceb942ad97df86a91d37410792d10d99b72d619d2e9852ab",
+    "results/runs/2027-01-01-ft-tc-strong/window.json": "0afbe5fb2b186453e978f89f84cd407d43d4460118dea778d813130c3e878c25",
+    "results/runs/2027-01-01-ft-tc-strong/peaks9.json": "14c89640a172533e4d836665935a0a23f513662e1daeaf7faf8a2dfeb859b082",
+    "results/runs/2027-01-01-ft-tc-strong/join9.json": "a76afb49fd0ac657b38c8df8f8a9a414b8ffed1a7cdaaa335ec2905a1f904878",
+    "results/runs/2027-01-01-ft-tc-strong/trade9.json": "0ba79e1ac8d595bb6aa40650ef86f07fb82b0fa49fcf0f807fdcd6c49c80ba82",
+    "results/runs/2027-01-01-ft-tc-strong/cold_variance.json": "285013b6fba2e7f5fdf7925dbb0a466bdaaee0bc575116163e16f68839e32d20",
+    "results/runs/2027-01-01-ft-tc-strong/size_mean.json": "9def83d698d96261ea7cdae2b9bb6f3bd4a7728e6b97ab63205bce02934cb241",
+    "results/runs/2027-01-01-ft-tc-strong/discrimination.json": "a215e320fd69672eafef5820d5e8799bb8843c650b316ccf3e645f44ad86a22f",
+    "results/runs/2027-01-01-ft-tc-strong/peaks10.json": "38243cf1a3082efb02a0edf8217471b0dbdf8bf968bf4d5e752623def4429da3",
+    "results/runs/2027-01-01-ft-tc-strong/join10.json": "7e95abec52ef71c83be313870286c0388821daece95632adb2d205f6c6f8512a",
+    "results/runs/2027-01-01-ft-tc-strong/trade10.json": "a30ad478fde7eefff1d3e153c0c2eca343ca2bdbdff3167afd10d99c3cb74907"
+  },
+  "image": "plot.png",
+  "sha256": "da7c81118871736eff19c4902fb3287a40236b02f04ed5df2f2e289de275b946",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "samples_order": 9,
+  "passed": true
+}

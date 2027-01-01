@@ -81,3 +81,7 @@ code/src/ft_tc_deep_*.py text eol=lf
 results/runs/2027-01-01-ft-tc-deep/**/*.json -text whitespace=cr-at-eol
 results/runs/2027-01-01-ft-tc-deep/worker/*.ps1 text eol=lf
 results/runs/2027-01-01-ft-tc-deep/worker/**/*.log -text whitespace=cr-at-eol
+code/src/ft_tc_strong_*.py text eol=lf
+results/runs/2027-01-01-ft-tc-strong/**/*.json -text whitespace=cr-at-eol
+results/runs/2027-01-01-ft-tc-strong/worker/*.ps1 text eol=lf
+results/runs/2027-01-01-ft-tc-strong/worker/**/*.log -text whitespace=cr-at-eol

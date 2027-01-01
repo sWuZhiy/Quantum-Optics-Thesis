@@ -6,6 +6,17 @@
 
 | 文件 | 内容 |
 | --- | --- |
+| [finite-t-strong-cold.md](finite-t-strong-cold.md) | 零温至 0.06 的全局一级边界与冷段排除 |
+| [finite-t-strong-peaks.md](finite-t-strong-peaks.md) | 低纵场谱隔离、两峰和联合信号温区 |
+| [finite-t-strong-window.md](finite-t-strong-window.md) | 两个截面的远场排除和高温连续边界 |
+| [finite-t-strong-window-fold.md](finite-t-strong-window-fold.md) | 高温双连续重入的温宽、亮度与峰位 |
+| [finite-t-strong-size.md](finite-t-strong-size.md) | 质心下界、读出尾概率与自定位 |
+| [finite-t-strong-size-bins.md](finite-t-strong-size-bins.md) | 预设峰谷计数窗 |
+| [finite-t-strong-size-mean.md](finite-t-strong-size-mean.md) | 双温精确热均值的充分条件 |
+| [finite-t-strong-size-slope.md](finite-t-strong-size-slope.md) | 用斜率间接估计潜热和三处排序 |
+| [finite-t-strong-thermometry.md](finite-t-strong-thermometry.md) | 未知温度标签的两温判别 |
+| [finite-t-strong-discrimination.md](finite-t-strong-discrimination.md) | 有限光谱反例、积分响应和完整振子的光子矩 |
+| [finite-t-strong-cold-variance.md](finite-t-strong-cold-variance.md) | 同一双温窗的联合均值必要条件 |
 | [0.40005 升温窗口](finite-t-deep-window.md) · [共存峰](finite-t-deep-peaks.md) | 低温域扩充、二十阶谱矩与双峰排序 |
 | [下根趋零](finite-t-deep-edge.md) · [固定温度强信号](finite-t-deep-slice.md) | 零温三临界纵场两侧的局部渐近与全场对照 |
 | [小环热迹](finite-t-deep-light.md) · [静态盲反演](finite-t-deep-static.md) | 平滑背景伪信号、投影噪声与静态近似的偏差 |

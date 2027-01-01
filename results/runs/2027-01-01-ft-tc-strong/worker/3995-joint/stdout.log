@@ -1,0 +1,150 @@
+6 3.042967096918687e-11 1.1363665564090297e-10
+8 4.257202769913934e-10 2.1549162454448378e-10
+10 2.9770889373522924e-09 5.207501097004297e-11
+build 24 1 / 9 parity 0 dim 2688
+eigh evr 24 1 0 2688
+reduce 24 1 0 eigh seconds 2.4090831999928923
+done 24 1 0 rows 2688 seconds 2.4990699000045424
+build 24 1 / 9 parity 1 dim 2688
+eigh evr 24 1 1 2688
+reduce 24 1 1 eigh seconds 3.6697760000097333
+done 24 1 1 rows 5376 seconds 3.812582600003225
+build 24 2 / 9 parity 0 dim 1536
+eigh evr 24 2 0 1536
+reduce 24 2 0 eigh seconds 0.6364657000085572
+done 24 2 0 rows 6912 seconds 0.6864423000079114
+build 24 2 / 9 parity 1 dim 1536
+eigh evr 24 2 1 1536
+reduce 24 2 1 eigh seconds 0.7334995999990497
+done 24 2 1 rows 8448 seconds 0.7721743000001879
+build 24 3 / 9 parity 0 dim 4020
+eigh evr 24 3 0 4020
+reduce 24 3 0 eigh seconds 12.285866099991836
+done 24 3 0 rows 12468 seconds 12.513073099995381
+build 24 3 / 9 parity 1 dim 4020
+eigh evr 24 3 1 4020
+reduce 24 3 1 eigh seconds 11.211693000004743
+done 24 3 1 rows 16488 seconds 11.587266000002273
+build 24 4 / 9 parity 0 dim 4128
+eigh evr 24 4 0 4128
+reduce 24 4 0 eigh seconds 13.613089599995874
+done 24 4 0 rows 20616 seconds 13.952640599993174
+build 24 4 / 9 parity 1 dim 4128
+eigh evr 24 4 1 4128
+reduce 24 4 1 eigh seconds 13.526014999995823
+done 24 4 1 rows 24744 seconds 13.772771499992814
+build 24 5 / 9 parity 0 dim 4056
+eigh evr 24 5 0 4056
+reduce 24 5 0 eigh seconds 13.103313400002662
+done 24 5 0 rows 28800 seconds 13.36513730000297
+build 24 5 / 9 parity 1 dim 4056
+eigh evr 24 5 1 4056
+reduce 24 5 1 eigh seconds 12.899766700007604
+done 24 5 1 rows 32856 seconds 13.153589199995622
+build 24 6 / 9 parity 0 dim 4152
+eigh evr 24 6 0 4152
+reduce 24 6 0 eigh seconds 14.33184970000002
+done 24 6 0 rows 37008 seconds 14.642167999991216
+build 24 6 / 9 parity 1 dim 4152
+eigh evr 24 6 1 4152
+reduce 24 6 1 eigh seconds 13.801666700004716
+done 24 6 1 rows 41160 seconds 13.994773999991594
+build 24 7 / 9 parity 0 dim 4020
+eigh evr 24 7 0 4020
+reduce 24 7 0 eigh seconds 11.853392899996834
+done 24 7 0 rows 45180 seconds 12.06409729999723
+build 24 7 / 9 parity 1 dim 4020
+eigh evr 24 7 1 4020
+reduce 24 7 1 eigh seconds 10.16526629999862
+done 24 7 1 rows 49200 seconds 10.387912699996377
+build 24 8 / 9 parity 0 dim 1896
+eigh evr 24 8 0 1896
+reduce 24 8 0 eigh seconds 0.8896950999915134
+done 24 8 0 rows 51096 seconds 0.948948899997049
+build 24 8 / 9 parity 1 dim 1896
+eigh evr 24 8 1 1896
+reduce 24 8 1 eigh seconds 1.0480293999862624
+done 24 8 1 rows 52992 seconds 1.112325999987661
+build 24 9 / 9 parity 0 dim 2280
+eigh evr 24 9 0 2280
+reduce 24 9 0 eigh seconds 2.1716270000033546
+done 24 9 0 rows 55272 seconds 2.243581600007019
+build 24 9 / 9 parity 1 dim 2280
+eigh evr 24 9 1 2280
+reduce 24 9 1 eigh seconds 1.4881224999990081
+done 24 9 1 rows 57552 seconds 1.5343093000119552
+virial residual 2.864375403532904e-14
+build 30 1 / 9 parity 0 dim 3360
+eigh evr 30 1 0 3360
+reduce 30 1 0 eigh seconds 6.0998082000005525
+done 30 1 0 rows 3360 seconds 6.230651999998372
+build 30 1 / 9 parity 1 dim 3360
+eigh evr 30 1 1 3360
+reduce 30 1 1 eigh seconds 6.6242493000027025
+done 30 1 1 rows 6720 seconds 6.876146900001913
+build 30 2 / 9 parity 0 dim 1920
+eigh evr 30 2 0 1920
+reduce 30 2 0 eigh seconds 1.4442663999943761
+done 30 2 0 rows 8640 seconds 1.50701869999466
+build 30 2 / 9 parity 1 dim 1920
+eigh evr 30 2 1 1920
+reduce 30 2 1 eigh seconds 1.49683869999717
+done 30 2 1 rows 10560 seconds 1.5633374000026379
+build 30 3 / 9 parity 0 dim 5025
+eigh evr 30 3 0 5025
+reduce 30 3 0 eigh seconds 24.693282400010503
+done 30 3 0 rows 15585 seconds 25.12105890001112
+build 30 3 / 9 parity 1 dim 5025
+eigh evr 30 3 1 5025
+reduce 30 3 1 eigh seconds 24.96618750000198
+done 30 3 1 rows 20610 seconds 25.28083480001078
+build 30 4 / 9 parity 0 dim 5160
+eigh evr 30 4 0 5160
+reduce 30 4 0 eigh seconds 26.77367830000003
+done 30 4 0 rows 25770 seconds 27.453162200006773
+build 30 4 / 9 parity 1 dim 5160
+eigh evr 30 4 1 5160
+reduce 30 4 1 eigh seconds 27.051920900004916
+done 30 4 1 rows 30930 seconds 27.331063599995105
+build 30 5 / 9 parity 0 dim 5070
+eigh evr 30 5 0 5070
+reduce 30 5 0 eigh seconds 26.871009399998
+done 30 5 0 rows 36000 seconds 27.325041200005217
+build 30 5 / 9 parity 1 dim 5070
+eigh evr 30 5 1 5070
+reduce 30 5 1 eigh seconds 27.01951489999192
+done 30 5 1 rows 41070 seconds 27.326442699995823
+build 30 6 / 9 parity 0 dim 5190
+eigh evr 30 6 0 5190
+reduce 30 6 0 eigh seconds 28.096385400000145
+done 30 6 0 rows 46260 seconds 28.526634000008926
+build 30 6 / 9 parity 1 dim 5190
+eigh evr 30 6 1 5190
+reduce 30 6 1 eigh seconds 29.350454500003252
+done 30 6 1 rows 51450 seconds 29.643607200006954
+build 30 7 / 9 parity 0 dim 5025
+eigh evr 30 7 0 5025
+reduce 30 7 0 eigh seconds 24.60442509999848
+done 30 7 0 rows 56475 seconds 25.028681199997663
+build 30 7 / 9 parity 1 dim 5025
+eigh evr 30 7 1 5025
+reduce 30 7 1 eigh seconds 22.583093299996108
+done 30 7 1 rows 61500 seconds 22.902862999995705
+build 30 8 / 9 parity 0 dim 2370
+eigh evr 30 8 0 2370
+reduce 30 8 0 eigh seconds 1.7745404000015697
+done 30 8 0 rows 63870 seconds 1.8316492000012659
+build 30 8 / 9 parity 1 dim 2370
+eigh evr 30 8 1 2370
+reduce 30 8 1 eigh seconds 1.688646399998106
+done 30 8 1 rows 66240 seconds 1.7497538000025088
+build 30 9 / 9 parity 0 dim 2850
+eigh evr 30 9 0 2850
+reduce 30 9 0 eigh seconds 2.478550500003621
+done 30 9 0 rows 69090 seconds 2.5468244000076083
+build 30 9 / 9 parity 1 dim 2850
+eigh evr 30 9 1 2850
+reduce 30 9 1 eigh seconds 2.4714099999982864
+done 30 9 1 rows 71940 seconds 2.554208599991398
+virial residual 4.440892098500626e-14
+12 1.3586366699695058e-08 2.598692372401956e-10
