@@ -50,3 +50,12 @@ results/runs/2027-01-01-ft-tc-series/**/*.csv -text whitespace=cr-at-eol
 results/runs/2027-01-01-ft-tc-width/**/*.json -text whitespace=cr-at-eol
 results/runs/2027-01-01-ft-tc-width/**/*.log -text whitespace=cr-at-eol
 results/runs/2027-01-01-ft-tc-width/**/*.csv -text whitespace=cr-at-eol
+code/src/ft_tc_global*.py text eol=lf
+code/src/ft_tc_direct_audit.py text eol=lf
+code/src/ft_tc_fold_correction.py text eol=lf
+code/src/ft_tc_open_trace.py text eol=lf
+code/src/ft_tc_rectangle*.py text eol=lf
+code/src/ft_tc_pocket_numeric.py text eol=lf
+results/runs/2027-01-01-ft-tc-global/**/*.json -text whitespace=cr-at-eol
+results/runs/2027-01-01-ft-tc-global/**/*.gz -text
+results/runs/2027-01-01-ft-tc-global/**/*.log -text whitespace=cr-at-eol

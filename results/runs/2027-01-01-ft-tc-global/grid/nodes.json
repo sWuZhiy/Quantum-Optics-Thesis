@@ -1,0 +1,20 @@
+{
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "NB": 64,
+  "ND": 8,
+  "degree": 40,
+  "workers": 10,
+  "base": "610a37b2fdaeff93fa181bd5dc73b9e5fed21b38",
+  "source": {
+    "ft_tc_rectangle_nodes.py": "f6e164941f47bcfac0aa0fb296fde9207bc3a6c7791defc7afe1aed01fd0fff9",
+    "ft_tc_global.py": "4414ecedcd6b388527731bc00ce08a6e8af7faf7f1e258d5f60af03c2904929e",
+    "ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "ft_tc_enclosure.py": "2cb9fcb2f30950afa9f240b4d207da462f6e261592fa3a9e0da17d21d7208c11",
+    "ft_tc_sextic_box.py": "9f8ad54a7f2361d1a877a32939c5651d6e669021c223f338dbbfa4f3cbfa1937"
+  },
+  "python": "3.12.16",
+  "seconds": 56.48414397239685,
+  "sha256": "3e5fc11d96e840a062f91790906dbe4ac31783c6a824bac9c5587cedbacc9494"
+}
