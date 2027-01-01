@@ -53,6 +53,26 @@
 | [finite-t-scaleup-field-turn.md](finite-t-scaleup-field-turn.md) | 三临界线与热折返的相交 |
 | [finite-t-scaleup-limit.md](finite-t-scaleup-limit.md) | 普通截面和折返截面的尺寸标度 |
 | [finite-t-scaleup-dyn-tangent.md](finite-t-scaleup-dyn-tangent.md) | 潜热进一步相消的路径及最优温窗 |
+| [finite-t-crossing-scaling.md](finite-t-crossing-scaling.md) | 低纵场交点的局部分类与热量标度 |
+| [finite-t-crossing-band.md](finite-t-crossing-band.md) | 从局部温区延伸到全部正温 |
+| [finite-t-crossing-locus.md](finite-t-crossing-locus.md) | 零场阈值的温度极小与四次项的变号 |
+| [finite-t-crossing-comparison.md](finite-t-crossing-comparison.md) | 经典自旋一、四能级腔与量子链的曲率比较 |
+| [finite-t-crossing-roots.md](finite-t-crossing-roots.md) | 两侧重入窗的全温根数、宽度及热量符号 |
+| [finite-t-crossing-fredholm.md](finite-t-crossing-fredholm.md) | 短环热迹独立检验无限链与温扫剖面 |
+| [finite-t-crossing-roots-resources.md](finite-t-crossing-roots-resources.md) | 温窗闭合时，三温判断及直接读热需要的环长 |
+| [finite-t-crossing-well.md](finite-t-crossing-well.md) | 交点冷侧的非零位移亚稳谷与可见性 |
+| [finite-t-crossing-binder.md](finite-t-crossing-binder.md) | 光场、热信号与 Binder 比的标度温扫 |
+| [finite-t-crossing-family.md](finite-t-crossing-family.md) | 六次势中四阶比变号的参数域与根数 |
+| [finite-t-crossing-readout.md](finite-t-crossing-readout.md) | 标度极限的量子桥修正与固定窗内的最深点 |
+| [finite-t-crossing-monotone.md](finite-t-crossing-monotone.md) | 正常相全场单谷的充分条件 |
+| [finite-t-crossing-scaling-measure.md](finite-t-crossing-scaling-measure.md) | 有限量子环的光场矩与读出分析索引 |
+| [finite-t-crossing-window.md](finite-t-crossing-window.md) | 正常相内光场四阶比的温度变号与有限尺寸偏移 |
+| [finite-t-crossing-paths.md](finite-t-crossing-paths.md) | 独立的短环热谱与非线性虚时抽样 |
+| [finite-t-crossing-calibration.md](finite-t-crossing-calibration.md) | 有限环两温光场的参数容差 |
+| [finite-t-crossing-loss.md](finite-t-crossing-loss.md) | 有损探测、单通道不可辨识性与分路 |
+| [finite-t-crossing-strip.md](finite-t-crossing-strip.md) | 共存线两峰的连续纵场证明与分段推导 |
+| [finite-t-crossing-strip-activation.md](finite-t-crossing-strip-activation.md) | 零温端点的激活规律与极限比值 |
+| [finite-t-crossing-strip-priority.md](finite-t-crossing-strip-priority.md) | 两峰的保留比例与实际信号强度 |
 | [numerics.md](numerics.md) | 全部求解器的方法清单、参数与误差边界 |
 
 论文与工作稿见[阶段索引](../notes/README.md)。文献核读仍在

@@ -1,0 +1,44 @@
+{
+  "base": "a45f41dfe9b1105a43522dcf8dd4f56da04bcb69",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_enclosure.py": "2cb9fcb2f30950afa9f240b4d207da462f6e261592fa3a9e0da17d21d7208c11",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_crossing_atlas.py": "b10a548947e127b77bea7b5a2e3d86b578afb3b794dc4f719738b34d2cd5ff94"
+  },
+  "passed": true,
+  "cold_margins": [
+    [
+      "0.032765454545454545454545454545454545454545454545454545454544",
+      "0.032765454545454545454545454545454545454545454545454545454546"
+    ],
+    [
+      "0.760626443900316941363472220694406740584227801458128426411027",
+      "0.760626443900316941363472220694406740584227801458128426411033"
+    ],
+    [
+      "2.69292",
+      "2.69292"
+    ]
+  ],
+  "cover": {
+    "negative": 1310,
+    "positive": 613,
+    "concave": 647,
+    "depth": 19
+  },
+  "range": [
+    "0",
+    "0.44"
+  ],
+  "stationary": [
+    "2.5",
+    "5"
+  ],
+  "scope": "Unique maximum of alpha at fixed longitudinal field; T positive."
+}

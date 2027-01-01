@@ -1,0 +1,48 @@
+{
+  "base": "a45f41dfe9b1105a43522dcf8dd4f56da04bcb69",
+  "python": "3.12.16",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "start": "2027-01-01T17:45:04.725854+00:00",
+  "hashes": {
+    "code/src/ft_tc_crossing_spectrum.py": "f7114a316cc522c81164b8dddce5f3b842435c9af03b1195e4fa1c016c1cc2e2",
+    "code/src/ft_tc_deep_light12.py": "8b9e1a505d9e7edfdea49384096aab1320cc7bc5c013a3002b1c7bb72b3138f0",
+    "code/src/ft_tc_deep_light.py": "5175feaffa01c1398b2451150fc7bc2154cd09373c4c4b4a4794337e58d4b359",
+    "code/src/ft_tc_low_photon.py": "e95e6b651b1695770cb33fcbbb443a0d0203d06bddc7789b1af3610cae1038ce",
+    "code/src/ft_tc_crossing_pilot.py": "174eadac6284214bc018e551388f6b09af42b63b6d9c862c5b47a514e0a2e741",
+    "code/src/ft_tc_crossing_paths.py": "f0a9e231bafe449798dfc6ce8077a494abb4e869865b23b3b522dd087937d45f"
+  },
+  "seed": 628222,
+  "delta": 0.0448192072001923,
+  "g": 0.4275488578557675,
+  "Tstar": 0.21389876500069874,
+  "cold_scale": 0.18356067610438284,
+  "J": "-0.2",
+  "omega": "1",
+  "n": 1000,
+  "T": 0.1588305621693839,
+  "rings": [
+    5,
+    6,
+    7
+  ],
+  "slices": 16,
+  "reps": 6,
+  "power": 6,
+  "k": 80,
+  "spectrum": {
+    "spin3": "742e042093a4d848d84c25118c1fd1e9256e335ae57cddbc5e56dd45ba9fffe9",
+    "spin4": "bf83cd49286f251cfd616c76f8f79a0630eb69b3c821a83c152445aeb3dbe7ae",
+    "spin5": "92021a290c0c4b420d4e7e61cbc4329e6349a46451f5f09cee152c5118f9677e",
+    "spin6": "9953baa6f038f6e4e03958460ebd781488fbde3867ed08893fedf277f3661a79",
+    "spin7": "a9bc2da9bd6d5baee66de3ea38e10a088da40024009b50b055193aff234a2ccc",
+    "spin8": "80b18472e76b42f8624905f517cdac3ae56b6e689820fd8e4a2bf22381b53d88",
+    "spin9": "6f5bcf0408735d63da07fdb649bbb9462f715c3ea95d7c3d12ccb41754ee3af1",
+    "spin10": "e2838538118df059fc4efcf4e3d7839c6e7d13eb4c9df0064142d1c344326b4a",
+    "spin11": "1cc5166abc8bb9dace69a37536987eb29f6a144c508d30df37ccf1e51b37c568",
+    "spin12": "4077f52775ac5cae599eb22c832aac0ec474b9013e641840da1b4f704af5f2a9"
+  },
+  "end": "2027-01-01T17:45:07.876089+00:00",
+  "passed": true,
+  "payload": "b607a8392a4e131a88daadb17d40b4961ce984029e7f9bbdff780414e9c045e9"
+}

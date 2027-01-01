@@ -1,0 +1,19 @@
+{
+  "base": "a45f41dfe9b1105a43522dcf8dd4f56da04bcb69",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_crossing_roots_detect_plot.py": "320a6181f6b26147b3456e41a2d7aee5d0d908071192911ff7a6e6156900579a",
+    "code/src/ft_tc_crossing_roots_detect_static.py": "7d02df7639908f1b50af4edaf4d3d1d1c38607747f9b5ec4f619170534f3ea26",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "results/runs/2027-01-02-ft-tc-crossing/roots/detect/reverse.json": "876c94c999dc1309870294d144fab9dac39333ddc91784ca5b2485d662f26ca8",
+    "results/runs/2027-01-02-ft-tc-crossing/roots/detect/refine.json": "3d28e79537e1b635a60061e426d516675df43bde50ec42d145aed565c8ea7a7f"
+  },
+  "matplotlib": "3.11.2",
+  "figure": "thresholds.png",
+  "sha256": "f5002a56ed027cb483fb030bd6da12f6631a411a33d73380e25450ade1eb7f74"
+}

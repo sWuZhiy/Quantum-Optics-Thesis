@@ -1,0 +1,98 @@
+"""Moderately cold inverse-temperature interpolation, 16.5 <= beta <= 34.5."""
+import argparse
+from math import factorial
+from pathlib import Path
+
+from ft_tc_deep_trace import graph, advance
+from ft_tc_enclosure import I, S, ZERO, ONE
+from ft_tc_global_report import write
+from ft_tc_open_trace import demand
+from ft_tc_scale_coeff import _known
+from ft_tc_scale_field import point, dot, weights, roots, provenance, power
+from ft_tc_strong_moments import CODE
+
+LABELS = ("0.4","0.40015","0.4003")
+K,DEPTH,N = 5,500,64
+CENTER,WIDTH = point("25.5"),point("9")
+DEN = 40000
+MODULES = (*CODE,"crossing_strip_frost_nodes")
+
+
+def table(n,label):
+    """Closed-path powers for n=6,7. Use h=1/32 and beta<=34.5."""
+    z, rem = divmod(point(label).lo*DEN,2*S)
+    demand(not rem and 6<=n<=7 and label in LABELS and DEN==40000, "node")
+    rows,diagonal = graph(n,K,z)
+    demand(35*(max(abs(row[0]) for row in rows)+625*n)<=DEN*110,"row norm")
+    v = [0]*(len(rows)+1)
+    for i,_ in diagonal:
+        v[i] = 1
+    scale, result = 1,[]
+    for j in range(DEPTH+1):
+        if j:
+            v = advance(v,rows)
+            scale *= DEN
+        row = []
+        for i in range(K+1):
+            u = S*sum(v[a+i]*w for a,w in diagonal)
+            row.append(I(u//scale,-(-u//scale)))
+        result.append(row)
+    demand(result[0][0].lo==S*2**n and result[2][1].lo==S*n*2**(n-2),"power sum")
+    return result
+
+
+
+def spectrum(beta,d,tables,order):
+    demand(16*S<=beta.lo<=beta.hi<=35*S,"beta")
+    a,b = [(beta*(point(".2")+q*d/2)).exp() for q in (1,-1)]
+    gap = ((a-b)*(a-b)+4*(-2*beta/5).exp()).sqrt()
+    lam = (a+b+gap)/2
+    rho = (a+b-gap)/(2*lam)
+    demand(0<rho.lo<=rho.hi<S,"isolated root")
+    y = []
+    for n in (order+1,order+2):
+        table = tables[n]
+        line = table[-1]
+        for k in range(DEPTH,0,-1):
+            line = [v+beta*w/k for v,w in zip(table[k-1],line,strict=True)]
+        norm = power(lam,n)
+        values = [(u+I(-1,1))/norm for u in line]
+        demand(not (values[0]-1-power(rho,n)).sign(),"classical partition")
+        y.append(values)
+    p,q,log = [ONE],[rho],[ZERO]
+    for k in range(1,order+1):
+        l,u = [(v[k]-_known(p,n)-_known(q,n))/n
+               for n,v in zip((order+1,order+2),y,strict=True)]
+        p.append((u-rho*l)/(1-rho))
+        q.append((l-u)/(power(rho,order)*(1-rho)))
+        log.append(p[k]-sum((i*log[i]*p[k-i] for i in range(1,k)),ZERO)/k)
+    return [-v/beta for v in log[1:]]
+
+
+
+def run():
+    data = provenance(MODULES)
+    demand(K==5 and DEPTH==500 and N==64 and 2**58*110**501*S<factorial(501),"tail")
+    z = roots(N)
+    basis = list(zip(*(weights(v)[:N] for v in z)))
+    rows = []
+    for label in LABELS:
+        tables = {n:table(n,label) for n in (K+1,K+2)}
+        samples = [spectrum(CENTER+WIDTH*t,point(label),tables,K) for t in z]
+        curves = [[(dot(a,b)*(1 if i==0 else 2)/N).pair()
+                   for i,a in enumerate(basis)] for b in zip(*samples)]
+        rows.append(dict(delta=label,curves=curves))
+        print(label,flush=True)
+    demand(provenance(MODULES)["hashes"]==data["hashes"],"source drift")
+    return dict(**data,N=N,order=K,degree=DEPTH,center=CENTER.pair(),width=WIDTH.pair(),
+                passed=True,rows=rows)
+
+
+if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output",type=Path,required=True)
+    args = parser.parse_args()
+    if args.output.exists():
+        raise FileExistsError(args.output)
+    args.output.parent.mkdir(exist_ok=True,parents=True)
+    write(args.output,run())

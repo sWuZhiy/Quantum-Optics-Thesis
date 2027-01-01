@@ -600,3 +600,51 @@ Mendonça 是用户原始选题的重要来源，涉及 Ising/XXZ 和混合变�
 Gammelmark 与 Mølmer（2011，[DOI 10.1088/1367-2630/13/5/053035](https://doi.org/10.1088/1367-2630/13/5/053035)）。重核[预印本第 9 页式 (8)](https://arxiv.org/pdf/1102.1905#page=9)与[第 11 页图 4](https://arxiv.org/pdf/1102.1905#page=11)。原文以垂直于两个场的 Ising 交换轴得到可积自旋压力，比较有限温的相界及转变阶数。本文项目的静态场沿 Ising 轴，两者不能用一个统一的自旋旋转互换。
 
 本轮以原式为起点，另算[不同轴的共存观测量](../manuscript/theory/finite-t-scaleup-mixture.md#5另一种交换轴的对照)。所取截面、激发隙交叉、光子跳幅峰和带符号潜热都是本项目复算，不能归给原作者。此先例要求在比较双峰时同时说明轴向、能隙及热量正负。仅以同类模型已经有一阶和二阶相界，无法判断这套峰序条件或特殊相交机制的优先权。
+
+## 三临界点与热相界转向的先例
+
+2027-01-02。按同模型、不同轴量子链、经典自旋逆熔化和一般相图几何分层核对。以下页码采用公开预印本，作者结果与本项目推论分开。
+
+### 经典自旋模型已经报告过三临界点越过竖直切线
+
+Schupper 与 Shnerb（2005），[Phys. Rev. E 72, 046107](https://doi.org/10.1103/PhysRevE.72.046107)，引文键 `Schupper2005Inverse`。[第 8 页式 (3)、(4) 和图 3](https://arxiv.org/pdf/cond-mat/0502033#page=8) 给出带简并比的无限程自旋一 Blume–Capel 模型。非零自旋相对零自旋的简并比为 $r$。作者在[第 9 页图 4 附近的正文](https://arxiv.org/pdf/cond-mat/0502033#page=9)明确指出三临界点在 $r$ 约为 1.1204 时经过无穷斜率处。图 3 以温度作纵坐标，换为横坐标以后，竖直切线对应控制量对温度的一阶导数为零。图 4 本身取 $r=6$，不能把该图当作临界简并比的直接数值图。
+
+本项目据式 (3) 另算曲率和分支数，详见[两侧曲率比较](../manuscript/theory/finite-t-crossing-comparison.md)。不能把一般的几何相遇、逆熔化、升温出现有序相或同一相界含不同阶数作为首创。原文不研究量子腔、固定最近邻空间链或光子读出。
+
+### 共存线折返与相变成对出现
+
+- Bouchet 与 Barré（2005，分类见下列页码），[论文](https://doi.org/10.1007/s10955-004-2059-0)，`Bouchet2005Classification`。[第 12–13 页及图 3](https://arxiv.org/pdf/cond-mat/0303307#page=13)按熵分支的几何关系讨论 azeotropy。[第 18 页和第 29 页图 6 附近](https://arxiv.org/pdf/cond-mat/0303307#page=18)给出二阶相界与固定控制量路径相切的局部标准形，并另列微正则三临界情形。这里的能量和自由参数坐标与本项目 $T,g$ 不同。用这篇文献定位成对出现的先例，不把系综等价性结论移植到量子链。
+- Dauxois、de Buyl、Lori 与 Ruffo（2010），[论文](https://doi.org/10.1088/1742-5468/2010/06/P06015)，`Dauxois2010Reentrant`。[第 13–14 页图 3、4 和正文](https://arxiv.org/pdf/1004.1458#page=14)的经典转子链兼有近邻和平均场耦合。作者在 $B=-0.5$ 给出改变 $K$ 后由零次到两次一级相变的例子，并将两次二级相变及三临界点跑到弯折点另一边的可能性列为待查。不能把两种相图的设想或近邻与长程竞争本身写成新发现。图 4 没有定位本项目所需的三临界点与折返精确相遇条件。
+- Staniscia、Chavanis 与 De Ninno（2011），[论文](https://doi.org/10.1103/PhysRevE.83.051111)，`Staniscia2011Closer`。[第 12–13 页小结 (ii)–(vi)](https://arxiv.org/pdf/1012.1566#page=13)给出转向处同时出现两次二级相变，三临界点位于两条曲线的转向点之间。作者研究 Hamiltonian mean-field 模型的非平衡准稳态，控制量含初始分布和能量。这里用来提醒相邻的点可能分开，不能由图上重合推得相等。
+- Crisanti 与 Leuzzi（2005），[论文](https://doi.org/10.1103/PhysRevLett.95.087201)，`Crisanti2005Inverse`。[第 1 页引言](https://arxiv.org/pdf/cond-mat/0504677#page=1)以克劳修斯–克拉佩龙关系解释逆冻结附近两相熵序的改变。潜热换号本身已有热力学先例。应比较本项目约定下的吸热方向、光子跳幅在折返处是否非零、以及二者的比值。
+
+### 有限尺寸的相变误判与路径标度
+
+- Ellis、Machta 与 Otto（2008），[论文](https://doi.org/10.1007/s10955-008-9606-z)，`Ellis2008Landau`。[第 8 页情形 3–5、定理 5.1–5.3](https://arxiv.org/pdf/0803.0178#page=8)区分平均场 Blume–Capel 模型趋向三临界点的不同路径，按极限多项式分类自发磁化强度。续作（2010），[论文](https://doi.org/10.1214/10-AAP679)，`Ellis2010Speed`，[第 15–17 页定理 4.1–4.3](https://arxiv.org/pdf/0908.1103#page=15)区分趋近速度和尺寸的竞争。六次势、趋近方向改变幂次或参数随尺寸共同缩放都各有先例。
+- Jin、Sen、Guo 与 Sandvik（2013），[论文](https://doi.org/10.1103/PhysRevB.87.144406)，`Jin2013Frustrated`。[第 10 页图 11 后的讨论](https://arxiv.org/pdf/1212.5339#page=10)说明 Ashkin–Teller 模型的连续相变附近也会出现负 Binder 谷。[早期讨论](#有限尺寸伪信号与跳幅估计)已将伪一级信号排除出独立创新点。本项目要求更严格的反例条件，即整条固定耦合温扫的平衡位移为零、真实光场仍有负谷，并给出随尺寸变化的温标。
+- Shapiro 等（2020），`Shapiro2020Squeezing`，[第 3 页和第 5–6 页式 (22)–(24)](https://arxiv.org/pdf/1909.10252#page=6)，已在广义 Dicke 模型中区分零频凝聚坐标和非零 Matsubara 频率的高斯涨落。此分解作为对照。[本轮积分](../results/runs/2027-01-02-ft-tc-crossing/README.md)额外比较非高斯有序自旋热迹、光场瞬时矩以及无需高斯近似的界。
+
+### 同轴量子链的复查范围
+
+本轮以 `tricritical`、`reentrance`、`bending point`、`azeotropy`、`negative Binder`、`finite temperature` 和 `Dicke–Ising` 组合查找，复核预印本正文及期刊入口。Koziol（2026，`Koziol2026Criticality`）[第 3 页式 (9) 及第 9 页附录](https://arxiv.org/pdf/2605.27484#page=3)针对零温起始。Leibig 等（2026，`Leibig2026SelfConsistent`）[第 6 页和第 20 页结尾](https://arxiv.org/pdf/2601.10210#page=20)把热相变列入延伸方向。Hörmann（2026，`Hormann2026Folds`）[第 77 页](https://arxiv.org/pdf/2606.26081#page=77)明确没有展开热相界和三临界线。它们构成最近的模型和方法先例。仅据这些检索未发现相同哈密顿量下本轮的定量组合，不能推出全球优先权。
+
+2027-01-02 又核对了 [He 的期刊入口](https://doi.org/10.1088/1361-6455/aed068)，本次搜索可见摘要，正文直链仍未取得。四能级对照沿用[此前核对的来源与边界](#改变相互作用轴后的热峰对照)。文献结论的范围以原有核读记录为准，变动双态组的相对能量后得到的转向点和多次穿越归入[本项目计算](../manuscript/theory/finite-t-crossing-comparison.md)。
+
+### 四阶光场信号、衰减与分路读数
+
+2027-01-02。下面引用预印本页码，期刊用于确认题名和版本。不同的光路对本振、真空输入和探测噪声的处理不同。
+
+- Shchukin 和 Vogel（2005），[论文](https://doi.org/10.1103/PhysRevA.72.043808)，`Shchukin2005Moments`。[第 6–8 页尤其图 4](https://arxiv.org/pdf/quant-ph/0506029#page=8)用多探测器零差关联获取正规序正交量与光子数矩。这已经建立了分路测量高阶矩的物理思路。Kühn 和 Vogel（2016），[论文](https://doi.org/10.1103/PhysRevLett.116.163603)，`Kuhn2016Homodyne`，[第 2–3 页式 (5)–(7)](https://arxiv.org/pdf/1511.01723#page=3)用多路电流测位移后正规序数矩，式 (7) 后明确讨论效率前因子。
+- Menzel 等（2010），[论文](https://doi.org/10.1103/PhysRevLett.105.100401)，`Menzel2010Dual`。[第 2–3 页、图 1](https://arxiv.org/pdf/1001.3669#page=2)以双路微波链和辅助态分离独立放大噪声，输出变量包含共同增益。Virally 等（2016），[论文](https://doi.org/10.1103/PhysRevA.93.043813)，`Virally2016Discrete`，[第 2 页式 (3)–(4) 间](https://arxiv.org/pdf/1510.03904#page=2)利用累积量的独立可加性扣除背景。本项目用固定相位，直接报告正交量的符号，不把相位平均的光子统计换算式用于对称破缺态。
+- Semenov 等（2012），[论文](https://doi.org/10.1103/PhysRevA.85.013826)，`Semenov2012Homodyne`。[第 2 页式 (6)–(7)](https://arxiv.org/pdf/1111.0734#page=2)写出真空端口、随机透射及信号与本振相关的例子。本文仅借用随机衰减信道。共用本振可能导致各路增益相关，不能由该文推断本项目的独立性已经在实验中满足。
+- Catoni（2012），[论文](https://doi.org/10.1214/11-AIHP454)，`Catoni2012Deviation`。[预印本第 5 页式 (2.1)–(2.4)](https://arxiv.org/pdf/1009.2048#page=5)给出有界方差下控制均值的影响函数和估计方程。[本项目的推导](../manuscript/theory/finite-t-crossing-loss.md)具体核算了误差分配与联合样本量。
+
+本项目额外检验单路读数完全相同而源信号符号相反的例子，分路消除独立效率波动的条件，以及这些条件在单谷反例中的数值代价。检索还包括 `homodyne correlation measurement`、`fourth cumulant`、`fading`、`dual path` 和 `gain fluctuations`。不以四探测器、相关法、零差法或噪声扣除本身主张首创。输出模式与腔内平衡态的映射需要另证。
+
+### 标度分布的四阶比与负号位置
+
+Czaban 等（2016），[论文](https://doi.org/10.1103/PhysRevD.93.054507)，`Czaban2016Roberge`。[第 4 页表 I](https://arxiv.org/pdf/1512.07180#page=4)把三临界四阶矩比 $B_4=2$ 列为已知基准。换用本文的 $U=1-B_4/3$ 得 $1/3$。这里不借用量子色动力学模型的相图或有限体积修正。结合[已有的路径极限和伪一级例子](#有限尺寸的相变误判与路径标度)，$U(0)=1/3$、六次势以及负谷本身均不能单独支撑新颖性。用 `sextic`、`kurtosis`、`Binder`、`tricritical crossover`、`zero mode` 与三临界平均场分布交叉检索，尚未核到直接给出[同一族势的零点严格单调和两端常数](../manuscript/theory/finite-t-crossing-family.md)的原文。此项可作为论文中独立检验的数学问题，优先权仍待引文追踪。
+
+### 温窗闭合时的尺寸代价与相权重
+
+Borgs 与 Kotecký（1995），`Borgs1995Surface`，[第 2 页式 (1.1)–(1.2)](https://arxiv.org/pdf/cond-mat/9501074#page=2)回顾周期边界下的经典两相配分函数近似。两项的权重比含体积乘无量纲自由能密度差。论文主体另研究自由表面。由此可预期，若沿特殊温度路径自由能分裂是温宽的二次量，小窗口相权重会由体积乘温宽平方控制。这一句是这里的推断。量子腔中非零频率给出的相权重前因子、三个温度的同一光场判决和连续相界合并时的四次分布需要[另外推导](../manuscript/theory/finite-t-crossing-roots-resources.md)。不以指数相权重或普通一级相变的体积标度本身作为贡献。

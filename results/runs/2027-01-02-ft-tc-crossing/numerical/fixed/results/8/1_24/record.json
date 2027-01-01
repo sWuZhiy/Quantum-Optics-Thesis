@@ -1,0 +1,33 @@
+{
+  "base": "a45f41dfe9b1105a43522dcf8dd4f56da04bcb69",
+  "python": "3.12.16",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "start": "2027-01-01T18:55:17.695609+00:00",
+  "hashes": {
+    "code/src/ft_tc_crossing_spectrum.py": "f7114a316cc522c81164b8dddce5f3b842435c9af03b1195e4fa1c016c1cc2e2",
+    "code/src/ft_tc_deep_light12.py": "8b9e1a505d9e7edfdea49384096aab1320cc7bc5c013a3002b1c7bb72b3138f0",
+    "code/src/ft_tc_deep_light.py": "5175feaffa01c1398b2451150fc7bc2154cd09373c4c4b4a4794337e58d4b359",
+    "code/src/ft_tc_low_photon.py": "e95e6b651b1695770cb33fcbbb443a0d0203d06bddc7789b1af3610cae1038ce",
+    "code/src/ft_tc_crossing_pilot.py": "174eadac6284214bc018e551388f6b09af42b63b6d9c862c5b47a514e0a2e741",
+    "code/src/ft_tc_crossing_paths.py": "f0a9e231bafe449798dfc6ce8077a494abb4e869865b23b3b522dd087937d45f",
+    "code/src/ft_tc_crossing_fixed.py": "2f3755e67eb1646affc62a799e38e1487366261b37e5c82d69ceb43cbd6a56b8"
+  },
+  "seed": 943434,
+  "delta": 0.04482,
+  "g": 0.427,
+  "Tstar": 0.21389876500069874,
+  "cold_scale": 0.18356067610438284,
+  "J": "-0.2",
+  "omega": "1",
+  "k": 68,
+  "L": 7,
+  "n": 750,
+  "T": 0.16,
+  "reps": 12,
+  "power": 8,
+  "slices": 24,
+  "end": "2027-01-01T18:55:53.017549+00:00",
+  "passed": true,
+  "payload": "c6309a553a9a2c1f2714c629eb5d636ed6cb59d07a5afaa7407c6390b8627b07"
+}

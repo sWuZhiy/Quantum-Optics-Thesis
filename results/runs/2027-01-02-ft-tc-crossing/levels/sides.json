@@ -1,0 +1,136 @@
+{
+  "base": "a45f41dfe9b1105a43522dcf8dd4f56da04bcb69",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_crossing_fredholm.py": "fee62ae4d11cfa08f97eb30e9af1c3158c83d75530d9a2180caa4a603b6ac37b",
+    "code/src/ft_tc_crossing_moments.py": "6ee4b1c2c762bfe2470f962f278968c779dc5a619b5c636d630391043a2098ca",
+    "code/src/ft_tc_deep_trace.py": "c6eddbf128ac16a6942a4f358ff088eb681f97f521d8629b3d027d6d3323adaf",
+    "code/src/ft_tc_enclosure.py": "2cb9fcb2f30950afa9f240b4d207da462f6e261592fa3a9e0da17d21d7208c11",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_crossing_levels.py": "1f4b7bcf33c6a69ded940b4e394d5514e61ccd1d67a7c500360822c45bb443a3",
+    "code/src/ft_tc_crossing_sides.py": "00e21ac71739ca5d281877e079530c20a07d677683115bd5ec0f1ed2016602f9",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-1/record.json": "9fad4ed591c52c54dec66b3f2dd567a685ed03f683c6f8fe2d268b48be9317d5",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-1/powers.z": "2b36bededbc61e53d72d72ceb330576abf288d7fd55ace5e37b5225273a58853",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-2/record.json": "15d9429236736e2c72de41d6ba942c4eb993eedbfeae66d66aefa4cb85c66f2b",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-2/powers.z": "8ad8acb888f48e80b894c939cb8f91b1aaa3f6b7bd2981378a8220279752869b",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-3/record.json": "32a4d553b85b5aaaabb23ae296e76ff0a4917e8818c0c04931f98525fbcd656c",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-3/powers.z": "3bb9e04378324544c31c36b1848a5eaaf3cf4da7fd0b76a260c09417630f467d",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-4/record.json": "8b8e27f913ebf1c5e4a0a498ac626b52046ce4e0ecec41d179aea4d72a28991b",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-4/powers.z": "98ec37f60f323fd10c3d4a95a23a575fee72a0dba7c53e59104c46617441408a",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-5/record.json": "c63a30075ff13815167692b0998dd548cd13427e1a64385ec07d5b1755e51323",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-5/powers.z": "059a2877cc176da906ccb919863ca488c6dcbdfa505322914cbdb4e65f86baa8",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-6/record.json": "9712e7edf01a524b63b8f6621da8703cf248678a821c482adfe619b5f4d5a2c9",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-6/powers.z": "7966d9cb7389e65b9da04f0f225318594cccad892d30eaf5e24f9ed0aa8ee3a5",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-7/record.json": "977a77d26dc964fbcb6373deb6d7e2a128e5a0ead9ae6437b5c8dc1667071416",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-7/powers.z": "498386f8e2c203a140884c5211f6227db21471a5315a5e6941930f3d5e0821c3",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-8/record.json": "cea0abf37790a264ae0317981ea419da838f2714596a990309d87417e330c645",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-8/powers.z": "c40ac28ea4f804114a408efce6fe416f699a36f35c6e61e4ecf956dbe85d86c4"
+  },
+  "passed": true,
+  "cases": [
+    {
+      "delta": ".04",
+      "g": ".425193",
+      "tests": [
+        {
+          "T": ".206932150",
+          "x": null,
+          "normal": true,
+          "leaves": 30
+        },
+        {
+          "T": ".206932153",
+          "x": ".017542848",
+          "normal": false,
+          "det_per_x": [
+            "-0.000000000010408295432914875337562731602078601036587457857348",
+            "-0.000000000008252377566832201769688523144457958035524412961409"
+          ]
+        },
+        {
+          "T": ".208",
+          "x": ".012",
+          "normal": false,
+          "det_per_x": [
+            "-0.000004079178959614846784911384165627707028423048175545326697",
+            "-0.000004079178767784046273404867292620079719698087917647029571"
+          ]
+        },
+        {
+          "T": ".20954827485",
+          "x": ".004600593",
+          "normal": false,
+          "det_per_x": [
+            "-0.000000000000082639653545426351684977430261464462515262850119",
+            "-0.000000000000082140126499122376757188415902816548250058863846"
+          ]
+        },
+        {
+          "T": ".20954827488",
+          "x": null,
+          "normal": true,
+          "leaves": 34
+        }
+      ],
+      "width": [
+        "0.00261612185",
+        "0.00261612488"
+      ]
+    },
+    {
+      "delta": ".05",
+      "g": ".4300436",
+      "tests": [
+        {
+          "T": ".2174724767",
+          "x": null,
+          "normal": true,
+          "leaves": 1
+        },
+        {
+          "T": ".2174724769",
+          "x": "0",
+          "normal": false,
+          "det_per_x": [
+            "-0.000000000000983657127028214564530347577237969887429115113571",
+            "-0.000000000000983657127028214564463882674206060722962783682523"
+          ]
+        },
+        {
+          "T": ".21786",
+          "x": "0",
+          "normal": false,
+          "det_per_x": [
+            "-0.000001298002432013242696075290883250712652056930130014812903",
+            "-0.000001298002432013242696075290819724903788220917342382691224"
+          ]
+        },
+        {
+          "T": ".2182526859",
+          "x": "0",
+          "normal": false,
+          "det_per_x": [
+            "-0.000000000000495941174369015426838853076172808322986194240238",
+            "-0.000000000000495941174369015426778168296936846872687148713026"
+          ]
+        },
+        {
+          "T": ".2182526862",
+          "x": null,
+          "normal": true,
+          "leaves": 1
+        }
+      ],
+      "width": [
+        "0.000780209",
+        "0.0007802095"
+      ]
+    }
+  ],
+  "scope": "Sign tests and separation of brackets only. Root counts checked separately."
+}

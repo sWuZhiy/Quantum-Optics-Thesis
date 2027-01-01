@@ -1,0 +1,22 @@
+{
+  "base": "a45f41dfe9b1105a43522dcf8dd4f56da04bcb69",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_crossing_plot.py": "b06e2b0940ea52cc1221d4bf8fb7c79da74f579b12ae1b940c00347bdfe04275",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "results/runs/2027-01-02-ft-tc-crossing/readout/limit.json": "70e27e497f7cc3a1aba50446ea31cd28a1b1d99bbcc400b155ee47d24212bd9c",
+    "results/runs/2027-01-02-ft-tc-crossing/readout/family.json": "8e35204ec8102c1c0010b77238ce42d842fa722e5d417be247000c0acd2d0486",
+    "results/runs/2027-01-02-ft-tc-crossing/figures/family.png": "51fbce83fd6676befccd9775a62631b506fe61aee0472dd6e9647442149d1c0c",
+    "results/runs/2027-01-02-ft-tc-crossing/figures/family.svg": "378ae7e5303a14506802368c3cff2bdb6ed27d5bd0ff75fae7def631c8dc9177"
+  },
+  "passed": true,
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "figure": "family.png",
+  "sha256": "51fbce83fd6676befccd9775a62631b506fe61aee0472dd6e9647442149d1c0c",
+  "scope": "Panel provenance. See the underlying certificates for claims."
+}

@@ -1,0 +1,1 @@
+$dir='D:\quantum-optics-setup\ftcrossing-fold-0102\results'; Get-ChildItem -Directory -LiteralPath $dir | ForEach-Object { $status=Get-Content -Raw -LiteralPath ($_.FullName+'\status.txt') -ErrorAction SilentlyContinue; $last=(Get-ScheduledTaskInfo -TaskName ('QuantumOptics-ftcrossing-fold-0102-'+$_.Name)).LastTaskResult; Write-Output ($_.Name+' '+$status+' '+$last) }

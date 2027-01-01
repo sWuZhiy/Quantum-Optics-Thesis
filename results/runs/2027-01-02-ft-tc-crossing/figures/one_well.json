@@ -1,0 +1,24 @@
+{
+  "base": "a45f41dfe9b1105a43522dcf8dd4f56da04bcb69",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_crossing_plot.py": "b06e2b0940ea52cc1221d4bf8fb7c79da74f579b12ae1b940c00347bdfe04275",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "results/runs/2027-01-02-ft-tc-crossing/numerical/summary.json": "d32b1ce03317501c7e6778a47e301d927967f3ac7fd18070c9be3a1790eec68b",
+    "results/runs/2027-01-02-ft-tc-crossing/numerical/extended.json": "d352a9ced08fe3e306da567b6d647f9e163cd701034c8e2d08da54a09fe0fb66",
+    "results/runs/2027-01-02-ft-tc-crossing/quadrature/turnback.json": "66751ecc3e5ed220e15667153cea1db86d4b18698f3fd3ea03755dae6accb781",
+    "results/runs/2027-01-02-ft-tc-crossing/quadrature/rounded.json": "4e406da66ffed159e4806a2c9e4277b8b19b22ebe4f1cd8d729893096f6143d3",
+    "results/runs/2027-01-02-ft-tc-crossing/figures/one_well.png": "7e3834fbff29a8a461ff038aa1298bbcbc97ba00329ef62a238ebdbea7185944",
+    "results/runs/2027-01-02-ft-tc-crossing/figures/one_well.svg": "78a23393a29ed0d466b3f77c75a09667676b98ad3dce63fc5c75a555a1d285a7"
+  },
+  "passed": true,
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "figure": "one_well.png",
+  "sha256": "7e3834fbff29a8a461ff038aa1298bbcbc97ba00329ef62a238ebdbea7185944",
+  "scope": "Panel provenance. See the underlying certificates for claims."
+}

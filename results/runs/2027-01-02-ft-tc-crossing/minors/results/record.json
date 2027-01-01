@@ -1,0 +1,20 @@
+{
+  "base": "a45f41dfe9b1105a43522dcf8dd4f56da04bcb69",
+  "seed": null,
+  "passed": true,
+  "start": "2027-01-01T17:02:27.838553+00:00",
+  "end": "2027-01-01T17:02:33.980547+00:00",
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.16",
+  "A": 48,
+  "K": 13,
+  "nodes": 5,
+  "raw": "d6b283b16edce50383589fd8bc5060a5d8f53e2c01bee92f4447eb796d169a82",
+  "compressed": "db5d7830902c3aed6d8d549d258d6dca19351bc74cc0b6e77b96327fed9c509e",
+  "hashes": {
+    "code/src/ft_tc_crossing_minors.py": "0dbefb0acd4bb368433f8882235c81a69ce033be08ad8d0a4570a0a0cfdd3b33",
+    "code/src/ft_tc_crossing_moments.py": "6ee4b1c2c762bfe2470f962f278968c779dc5a619b5c636d630391043a2098ca",
+    "code/src/ft_tc_deep_trace.py": "c6eddbf128ac16a6942a4f358ff088eb681f97f521d8629b3d027d6d3323adaf"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "base": "a45f41dfe9b1105a43522dcf8dd4f56da04bcb69",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_crossing_plot.py": "b06e2b0940ea52cc1221d4bf8fb7c79da74f579b12ae1b940c00347bdfe04275",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_crossing_strip_low_direct.py": "b960ea32cf1cf7f9ba0639fb1236f63129fc09bb34638c78ba85af6eb320372b",
+    "results/runs/2027-01-02-ft-tc-crossing/strip/low-direct.json": "d544f75541c97780d908f76ed69f012bd7be0ac66464d2598057144d2fe6f3b3",
+    "results/runs/2027-01-02-ft-tc-crossing/strip/trade.json": "fd23aa3d111803247c0122ed55b060a3406bdf36eedea938ae5eeec58041bb4e",
+    "results/runs/2027-01-02-ft-tc-crossing/strip/design.json": "8ece516e08526c3d02ca9a703a0c858f2b7432b2db4addd70a4df9a1a0acd89a",
+    "results/runs/2027-01-02-ft-tc-crossing/figures/trade.png": "dcae74dac38d1995ac99a377d3e7fa0344e746820244014bfb5fff1e0679b93b",
+    "results/runs/2027-01-02-ft-tc-crossing/figures/trade.svg": "592437322c9c8cb39b690c19620bc5315ed795e096ef0c77001d5f13dc03716b"
+  },
+  "passed": true,
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "figure": "trade.png",
+  "sha256": "dcae74dac38d1995ac99a377d3e7fa0344e746820244014bfb5fff1e0679b93b",
+  "scope": "Panel provenance. See the underlying certificates for claims."
+}

@@ -1,6 +1,6 @@
 # 研究主张台账
 
-更新至 2027-01-02。以下历史条目按日期保留，C04 的现行口径见[读出规模与峰位分离的适用范围](#c04-读出规模与峰位分离的适用范围)。
+更新至 2027-01-02。以下历史条目按日期保留，C04 的现行口径见[低纵场交点与连续纵场的峰序](#c04-低纵场交点与连续纵场的峰序)。
 
 本文件只管理“现在允许对外说什么、还需验证什么、何时停止”。详细文献证据见 [`literature/reading-list.md`](../literature/reading-list.md)，方向变更理由见 [`decisions.md`](decisions.md)。状态含义：
 
@@ -206,3 +206,22 @@ DMRG / SSE）在已核文献中仍空缺。**C04 状态与证据等级不变**�
 2. **实际过线位置是数值估计。** [短环热谱和质心积分](../manuscript/theory/finite-t-scaleup-mixture.md)支持原窗口过线位置靠近必要界，另支持更低纵场能大幅降低恢复跳幅的代价。较平的低温光子峰使识别峰位额外需要更高精度。两处峰温需分别调耦合。若长环、动态修正或标定偏移改变结论，降级数值建议。没有对实验热化时间和噪声给出保证。
 3. **峰序有条件。** [零纵场解析反例](../manuscript/theory/finite-t-scaleup-field-zero.md)排除全纵场都有两个正温内峰的说法。[峰值比与斜率](../manuscript/theory/finite-t-scaleup-field.md)给出峰分离和排序的充分判据。多截面支持先光子、后正潜热的区域。尚未证明整个连续区间。有限环[低温能隙斜率](../manuscript/theory/finite-t-scaleup-field-gap.md)换号只诊断初始趋势，不能单独确定全温峰值。保留[不同耦合轴对照](../literature/reading-list.md#改变相互作用轴后的热峰对照)。
 4. **新增物理候选。** [热折返与变阶相交](../manuscript/theory/finite-t-scaleup-field-turn.md)由公共根局部唯一性、全场比较和两组有限温窗支持。相交处的潜热失去线性主项，重入两侧的转变阶数随纵场改变。它与高纵场四次系数切触是不同机制。若出现更低极小或控制导数符号失败，须重判局部拓扑。[尺寸标度](../manuscript/theory/finite-t-scaleup-limit.md)及[进一步相消](../manuscript/theory/finite-t-scaleup-dyn-tangent.md)只在所列渐近路径成立。优先核查相交机制及其可观测后果的新颖性，尚不主张首创。
+
+## C04 低纵场交点与连续纵场的峰序
+
+2027-01-02。承接[上轮界限](#c04-读出规模与峰位分离的适用范围)。计算入口见[本轮报告](../results/runs/2027-01-02-ft-tc-crossing/README.md)。
+
+1. **新颖性约束。** [经典逆熔化先例](../literature/reading-list.md#三临界点与热相界转向的先例)已报告三临界点经过热相界的竖直切线。撤回把这一几何相遇单独列为潜在首创的定位。逐式比较两侧曲率、穿越次序与带符号潜热，另核同一量子链的全场实现。
+2. **交点在指定范围内唯一。** 对 $0\le\Delta\le0.44$ 和全部 $T>0$，[局部阈值的转向曲线](../manuscript/theory/finite-t-crossing-locus.md)在每个纵场下只有一点。沿曲线四次系数仅过零一次。较低纵场处零位移失稳之前已经发生一级起始，较高纵场处该转向确为全场连续起始。交点同时满足全场比较和六阶稳定。这项唯一性只针对 $F=\alpha_T=0$，不覆盖所有一级线的转向、所有正位移驻点或所有变阶点。若去除低温相消、正系数界、参数覆盖或全场行列式符号失败，撤回对应结论。
+3. **两类重入与对照。** [两侧的固定耦合截面](../results/runs/2027-01-02-ft-tc-crossing/roots/README.md)各有两次正常相边界穿越，一组两次都跳变，另一组两次都连续。[独立热迹](../manuscript/theory/finite-t-crossing-fredholm.md)复核温窗内外。按超辐射减正常定义的熵差带方向，退出时需反号才能换为吸热量。[曲率判据和两个对照](../manuscript/theory/finite-t-crossing-comparison.md)给出零切线斜率相同、邻近穿越数不同的例子。若全场遗漏或相界阶数、符号反证成立，按截面降级。
+4. **交点温扫与有限尺寸。** [全场排除](../manuscript/theory/finite-t-crossing-band.md)与[局部分类](../results/runs/2027-01-02-ft-tc-crossing/scaling/README.md)合并后，固定精确 $\Delta_*,g_*$ 升温只遇到一次正常态软化，温度两边平衡位移都为零。[六次标度分布](../manuscript/theory/finite-t-crossing-binder.md)有负的四阶累积量谷。[全量子光场](../manuscript/theory/finite-t-crossing-readout.md)在随尺寸靠近交点的一列温度保留负号。该列与固定温度外推须区分。撤回条件包括局部之外出现另一极小、量子桥上界失效或四阶矩符号未被区间分离。
+5. **单谷中的负光场信号。** $\Delta=0.04482,\ g=0.427$ 在任意正温为正常相，且在 $T\ge0.16$ [总自由能随位移平方严格递增](../manuscript/theory/finite-t-crossing-monotone.md)。[有限量子环](../results/runs/2027-01-02-ft-tc-crossing/quadrature/rounded.json)的瞬时正交量 Binder 比在两个给定尺寸出现负值，[有界的参数偏离](../manuscript/theory/finite-t-crossing-calibration.md)保留符号。这个例子排除了“负值必有热力学亚稳谷”这一推断。极限自由能、光场边缘密度与有限样本的直方图是三个不同对象。若全温排除、正权路径、矩界或参数割线任一失败，则撤回相应范围。
+6. **连续区间内两峰有序。** [连续覆盖与端点](../results/runs/2027-01-02-ft-tc-crossing/strip/README.md)将此前离散的峰序推广到 $0.398\le\Delta<\Delta_e$。沿起始相界，位移平方跳幅峰早于潜热峰，二者在纵场端点处合并并消失。该结论针对充分平衡的热力学极限，未保证有限环的温度扫描具有两个可分辨峰。若低温余项、峰邻域唯一性、区间拼接或共存全局性失效，按对应子区间撤回。
+7. **不同门限可见相反趋势。** [低纵场小窗口的两态读数](../results/runs/2027-01-02-ft-tc-crossing/roots/README.md)给出同一对温度下，两个固定光场门限的超阈概率随温度一升一降的有限尺寸实例。重复测量辨认预先给定的几个温度，弱于无标定地识别相。若两种门限的概率包围不能同时把变化量与零隔开，撤回此判别。
+8. **六次标度族的变号判据。** 对[单实标量六次密度](../manuscript/theory/finite-t-crossing-family.md)，$0<\Lambda<1$、固定非负二次偏离时，往冷端精确变号一次，零点随四次项的偏移由一条严格递减曲线决定。两端缩放常数是 $15/4$ 和 $\ln2$。这是含[整数求积复核](../results/runs/2027-01-02-ft-tc-crossing/readout/integer/)的计算机辅助论证，需复查实尾、复圆主界和整条参数轴的覆盖。若实际密度有额外软模或高阶项不可忽略，不能移用根数。该结论没有把有限量子环上的变号次数也固定为一。
+9. **光学符号的可辨识性。** [衰减反例与分路](../manuscript/theory/finite-t-crossing-loss.md)给出单通道效率分布未知时，平均效率相同、观测分布相同而源的四阶信号异号的两种相干态混合。分路前的模式无未知随机损耗、分路后的通道独立且零点已校准时，四路关联恢复源的符号。共同增益漂移能破坏这一结论。[相关测量](../literature/reading-list.md#四阶光场信号衰减与分路读数)有先例。没有声称已经建立实验腔的输出映射。
+10. **一个温度共同读两峰的限制。** [连续纵场设计](../results/runs/2027-01-02-ft-tc-crossing/strip/design.json)与[绝对幅度边界](../results/runs/2027-01-02-ft-tc-crossing/strip/trade.json)给出原先两项绝对阈值和各保留 90% 峰高的冲突。[偏向热量的分配](../results/runs/2027-01-02-ft-tc-crossing/strip/window.json)可行，且可在更小纵场同时取得更大的绝对光、热信号。结论限于同一纵场与同一共存点，不能用来排除分别测量两峰。反证为存在同时达到 90% 与两项绝对门槛的参数，或给定的偏置窗口未通过全区间检验。
+11. **尺寸增大反而加深假信号的反例。** 在第 5 项冷端，有限量子环的[五个离散尺寸](../results/runs/2027-01-02-ft-tc-crossing/quadrature/turnback.json)中，$350\to1000$ 的负谷加深，扣除已知高斯方差后用二、四阶矩反推的表观跳幅同时变小，到 $1500$ 负谷已回升。[大尺寸首项](../manuscript/theory/finite-t-crossing-scaling-asymptotic.md)给出趋零方向。[有限读数检验](../manuscript/theory/finite-t-crossing-scaling-clip.md)可以拒绝特定的三点混合。若矩界重叠、量子高频对首项的修正遗漏，或扣除的高斯方差未知，撤回相应结论。未断言尺寸曲线只有一个谷，也未用拒绝理想混合的检验排除所有一级跃迁。
+
+12. **重入窗口的识别代价。** 在[三次单样本读数](../manuscript/theory/finite-t-crossing-roots-resources.md)的固定协议下，令温宽为 $W$。两条一级边界闭合时，达到联合 95% 的最小环长随 $W^{-2}$ 增长。两条连续边界闭合时随 $W^{-4}$ 增长。判决器知道模型设置，不接收样本温标。这项区别受路径与观测限制，属于带显式常数的渐近推导，需独立复核量子极限、判决优化及反向下界。若实际测量增加每温制备数、改变温点或测量方式，须重算。不能用该极限替代[固定窗口](../results/runs/2027-01-02-ft-tc-crossing/roots/detect/README.md)的尺寸要求。
+13. **有限环的变号温度可以显著偏离极限。** 固定第 5 项参数，在 $0.16\le T\le0.214$ 上，[等时四阶比的渐近首项](../manuscript/theory/finite-t-crossing-window.md)只过零一次。[同一环长的精细复核](../results/runs/2027-01-02-ft-tc-crossing/quadrature/refine.json)给出显著更低的有限环变号温度。若四阶非零频率界、有限环两端符号或全温区导数覆盖失效，撤回对应部分。没有排除有限环的其他零点，也未将其等同于光场或自旋相变。

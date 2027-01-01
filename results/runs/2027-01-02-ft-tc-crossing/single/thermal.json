@@ -1,0 +1,428 @@
+{
+  "base": "a45f41dfe9b1105a43522dcf8dd4f56da04bcb69",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_crossing_fredholm.py": "fee62ae4d11cfa08f97eb30e9af1c3158c83d75530d9a2180caa4a603b6ac37b",
+    "code/src/ft_tc_crossing_moments.py": "6ee4b1c2c762bfe2470f962f278968c779dc5a619b5c636d630391043a2098ca",
+    "code/src/ft_tc_deep_trace.py": "c6eddbf128ac16a6942a4f358ff088eb681f97f521d8629b3d027d6d3323adaf",
+    "code/src/ft_tc_enclosure.py": "2cb9fcb2f30950afa9f240b4d207da462f6e261592fa3a9e0da17d21d7208c11",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_crossing_scaling_rings.py": "196e32f32f11666c30ab465c96b4e0ac54f2ed5e4f8754f6c166b4abc0212e03",
+    "code/src/ft_tc_independent_rings.py": "1ed7c383c6789058f64407b9b99ddeb7cd0cc77e16fb6e3345165c8ca99142d6",
+    "code/src/ft_tc_crossing_scaling_chart.py": "ca777b5369f86180ac5017c78d32611f0ef9fe75d1ce077eee2ae7744399b46b",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "code/src/ft_tc_crossing_scaling.py": "9a804ee21ad0190d623642df2eca61fbcf8799c09066174216bdc35b9f09a1f5",
+    "code/src/ft_tc_crossing_scaling_region.py": "2d801420b89fdb3a80817aef724e76b2859194db4bc50c08e0f33049113a8d02",
+    "code/src/ft_tc_sextic_box.py": "9f8ad54a7f2361d1a877a32939c5651d6e669021c223f338dbbfa4f3cbfa1937",
+    "code/src/ft_tc_global.py": "4414ecedcd6b388527731bc00ce08a6e8af7faf7f1e258d5f60af03c2904929e",
+    "code/src/ft_tc_crossing_binder.py": "9678b2e450506ffc5e6f6319a4479711aa0aa53c2e60bc0b79ff7fd642a87fec",
+    "code/src/ft_tc_crossing_scaling_quantum.py": "21970c223a2436dec663eb68bbfd26c3d2f08024ee41903a79cf168a80065ced",
+    "code/src/ft_tc_crossing_scaling_necessary.py": "3ecfe7e20738be4c8cfbf1e4e1ca3f390722612006e76f3f0356c5622a122d8a",
+    "code/src/ft_tc_crossing_readout.py": "0d8df835bf121460787e282e6b710ae366d015949f640120e6ac9f042fad19c1",
+    "code/src/ft_tc_crossing_monotone.py": "ea69739820699387a874bf077e9105033d0cab64d8779dfc247a8cf11d38af23",
+    "code/src/ft_tc_crossing_single.py": "252c53392f303dca62ca3cde11ef9a2b9efa2cd14f6fc1526e40fb6ee149e1a2",
+    "code/src/ft_tc_rectangle_nodes.py": "f6e164941f47bcfac0aa0fb296fde9207bc3a6c7791defc7afe1aed01fd0fff9",
+    "code/src/ft_tc_crossing_single_nodes.py": "1096b2fa3d353095e66df87b112e12ece0d2115d00706a6109da5b03ec80c4c4",
+    "code/src/ft_tc_crossing_single_band.py": "492c51ab8c061e2981d8a4d7709d9d83ef7285b2a13f6d04ab8c2edec6efb318",
+    "code/src/ft_tc_rectangle.py": "4e2dc8eaa4646342227328857549902f7352eca0d0cb297b317e8dc10de608bc",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-1/record.json": "9fad4ed591c52c54dec66b3f2dd567a685ed03f683c6f8fe2d268b48be9317d5",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-1/powers.z": "2b36bededbc61e53d72d72ceb330576abf288d7fd55ace5e37b5225273a58853",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-2/record.json": "15d9429236736e2c72de41d6ba942c4eb993eedbfeae66d66aefa4cb85c66f2b",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-2/powers.z": "8ad8acb888f48e80b894c939cb8f91b1aaa3f6b7bd2981378a8220279752869b",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-3/record.json": "32a4d553b85b5aaaabb23ae296e76ff0a4917e8818c0c04931f98525fbcd656c",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-3/powers.z": "3bb9e04378324544c31c36b1848a5eaaf3cf4da7fd0b76a260c09417630f467d",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-4/record.json": "8b8e27f913ebf1c5e4a0a498ac626b52046ce4e0ecec41d179aea4d72a28991b",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-4/powers.z": "98ec37f60f323fd10c3d4a95a23a575fee72a0dba7c53e59104c46617441408a",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-5/record.json": "c63a30075ff13815167692b0998dd548cd13427e1a64385ec07d5b1755e51323",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-5/powers.z": "059a2877cc176da906ccb919863ca488c6dcbdfa505322914cbdb4e65f86baa8",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-6/record.json": "9712e7edf01a524b63b8f6621da8703cf248678a821c482adfe619b5f4d5a2c9",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-6/powers.z": "7966d9cb7389e65b9da04f0f225318594cccad892d30eaf5e24f9ed0aa8ee3a5",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-7/record.json": "977a77d26dc964fbcb6373deb6d7e2a128e5a0ead9ae6437b5c8dc1667071416",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-7/powers.z": "498386f8e2c203a140884c5211f6227db21471a5315a5e6941930f3d5e0821c3",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-8/record.json": "cea0abf37790a264ae0317981ea419da838f2714596a990309d87417e330c645",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/weak-8/powers.z": "c40ac28ea4f804114a408efce6fe416f699a36f35c6e61e4ecf956dbe85d86c4",
+    "results/runs/2027-01-02-ft-tc-crossing/readout/single.json": "b4d24557f364e4249f00611435a654ee0190b68518548717d6d1524c796ac68d",
+    "results/runs/2027-01-02-ft-tc-crossing/single/nodes/results/0/0.json.gz": "18102ed6288b0136c6b9c4a22803090acc906c77ccb9c48fe1d5772fbaecc381",
+    "results/runs/2027-01-02-ft-tc-crossing/single/nodes/results/1/1.json.gz": "9194e6914e66e6787360c0b0a6fd4f8adc8d7cba7adb579ff38eedf1d5dc16fb",
+    "results/runs/2027-01-02-ft-tc-crossing/single/nodes/results/2/2.json.gz": "3d1e6c5f72e85d2ad48b22bc46eb01660900482a8b722e7f9c3fa92d1479c6af",
+    "results/runs/2027-01-02-ft-tc-crossing/single/nodes/results/3/3.json.gz": "568740a4ecba23ea41c5f8f2610d82f99e9dfe08b06e9b8a8750ba4228d333c4",
+    "results/runs/2027-01-02-ft-tc-crossing/single/nodes/results/0/4.json.gz": "a4d0c8aaa076ff78588d4ae33423f42c51f0db365b027b980d0cadfd6113df9f",
+    "results/runs/2027-01-02-ft-tc-crossing/single/nodes/results/1/5.json.gz": "60ae1ed5c1afcca65b435f4f2cee3d8e7578ba4ae9c511e9da67959e10804fcb",
+    "results/runs/2027-01-02-ft-tc-crossing/single/nodes/results/2/6.json.gz": "bd0ee579ac50c32cc4b4a212c62881b788dafbe89f279cbfacd57ac54eabd3ce",
+    "results/runs/2027-01-02-ft-tc-crossing/single/nodes/results/3/7.json.gz": "c52840d4c0d9838a570c2dbdc5e7c814e42ce2b35e11c8c06c7fbac87a355e1e"
+  },
+  "passed": true,
+  "delta": [
+    "0.04482",
+    "0.04482"
+  ],
+  "cost": [
+    "0.34278694009181205403419094055251770151758634117447032562017",
+    "0.342786940091812054034190940552517701517586341174470325620171"
+  ],
+  "upper_beta": "6.25",
+  "X": [
+    "0.532",
+    "0.532"
+  ],
+  "U": [
+    "7.279646534470529433956065346760633492432911250414561355930324",
+    "7.279646534470529433956065346760633492432911250414561355932127"
+  ],
+  "N": 32,
+  "majorant": 29127111108198400,
+  "interpolation_error": "0.0000000001",
+  "panels": [
+    {
+      "index": 7,
+      "beta": [
+        "5.75",
+        "6.25"
+      ],
+      "segments": [
+        {
+          "level": 3,
+          "i": 0,
+          "lower": "0.000032011866727411681085509488636329325720788559626189724868",
+          "tiles": 1456,
+          "rule": [
+            [
+              "0.532",
+              "0.012",
+              "0.13"
+            ]
+          ]
+        },
+        {
+          "level": 3,
+          "i": 1,
+          "lower": "0.000029543826475314256151203958519109178174322312437809054057",
+          "tiles": 1557,
+          "rule": [
+            [
+              "0.532",
+              "0.014",
+              "0.13"
+            ]
+          ]
+        },
+        {
+          "level": 3,
+          "i": 2,
+          "lower": "0.00000402718714941029962553682085786600238066023248180939615",
+          "tiles": 1528,
+          "rule": [
+            [
+              "0.532",
+              "0.018",
+              "0.13"
+            ]
+          ]
+        },
+        {
+          "level": 3,
+          "i": 3,
+          "lower": "0.000006570187622714295059599616105397830361296919137889779449",
+          "tiles": 1594,
+          "rule": [
+            [
+              "0.532",
+              "0.02",
+              "0.13"
+            ]
+          ]
+        },
+        {
+          "level": 3,
+          "i": 4,
+          "lower": "0.000014539110584152637478967147576354971774180964450192506286",
+          "tiles": 2119,
+          "rule": [
+            [
+              "0.164",
+              "0.024",
+              "0.13"
+            ],
+            [
+              "0.19",
+              "0.025",
+              "0.13"
+            ],
+            [
+              "0.23",
+              "0.02",
+              "0.13"
+            ],
+            [
+              "0.532",
+              "0",
+              "0.13"
+            ]
+          ]
+        },
+        {
+          "level": 3,
+          "i": 5,
+          "lower": "0.000002318420131926197797583341561329879380113556653245940249",
+          "tiles": 2079,
+          "rule": [
+            [
+              "0.164",
+              "0.0275",
+              "0.13"
+            ],
+            [
+              "0.19",
+              "0.025",
+              "0.13"
+            ],
+            [
+              "0.23",
+              "0.02",
+              "0.13"
+            ],
+            [
+              "0.532",
+              "0",
+              "0.13"
+            ]
+          ]
+        },
+        {
+          "level": 3,
+          "i": 6,
+          "lower": "0.000010499084798139142361717521324284413402197271276444036019",
+          "tiles": 2038,
+          "rule": [
+            [
+              "0.164",
+              "0.032",
+              "0.13"
+            ],
+            [
+              "0.19",
+              "0.029",
+              "0.13"
+            ],
+            [
+              "0.23",
+              "0.02",
+              "0.13"
+            ],
+            [
+              "0.532",
+              "0",
+              "0.13"
+            ]
+          ]
+        },
+        {
+          "level": 3,
+          "i": 7,
+          "lower": "0.000003320415030519042868436383496544579111290626367848597744",
+          "tiles": 2406,
+          "rule": [
+            [
+              "0.164",
+              "0.0356",
+              "0.13"
+            ],
+            [
+              "0.176",
+              "0.032",
+              "0.13"
+            ],
+            [
+              "0.19",
+              "0.029",
+              "0.13"
+            ],
+            [
+              "0.23",
+              "0.02",
+              "0.13"
+            ],
+            [
+              "0.532",
+              "0",
+              "0.13"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "beta": [
+        "5.25",
+        "5.75"
+      ],
+      "segments": [
+        {
+          "level": 1,
+          "i": 0,
+          "lower": "0.000026662556868735254544481722787533329760044004477758718417",
+          "tiles": 1022,
+          "rule": [
+            [
+              "0.532",
+              "0",
+              "0.149"
+            ]
+          ]
+        },
+        {
+          "level": 1,
+          "i": 1,
+          "lower": "0.000017121819902725131173413760647988604032909824557140584663",
+          "tiles": 1213,
+          "rule": [
+            [
+              "0.532",
+              "0.007",
+              "0.149"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "beta": [
+        "4.75",
+        "5.25"
+      ],
+      "segments": [
+        {
+          "level": 0,
+          "i": 0,
+          "lower": "0.000014673620154481380204549021700660286511224791353909003204",
+          "tiles": 796,
+          "rule": [
+            [
+              "0.532",
+              "0",
+              "0.16"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "beta": [
+        "4.25",
+        "4.75"
+      ],
+      "segments": [
+        {
+          "level": 0,
+          "i": 0,
+          "lower": "0.000903757443640232725191789803421236825318553374858808145859",
+          "tiles": 384,
+          "rule": [
+            [
+              "0.532",
+              "0",
+              "0.295"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "beta": [
+        "3.75",
+        "4.25"
+      ],
+      "segments": [
+        {
+          "level": 0,
+          "i": 0,
+          "lower": "0.004851181902752031214641877391659748934125823190901156463962",
+          "tiles": 384,
+          "rule": [
+            [
+              "0.532",
+              "0",
+              "0.295"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "beta": [
+        "3.25",
+        "3.75"
+      ],
+      "segments": [
+        {
+          "level": 0,
+          "i": 0,
+          "lower": "0.019377221146104735799071575283997248431148078820057257471758",
+          "tiles": 384,
+          "rule": [
+            [
+              "0.532",
+              "0",
+              "0.295"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "beta": [
+        "2.75",
+        "3.25"
+      ],
+      "segments": [
+        {
+          "level": 0,
+          "i": 0,
+          "lower": "0.045962678042943168835505909815003852237152322144164011692059",
+          "tiles": 384,
+          "rule": [
+            [
+              "0.532",
+              "0",
+              "0.295"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "index": 0,
+      "beta": [
+        "2.25",
+        "2.75"
+      ],
+      "segments": [
+        {
+          "level": 0,
+          "i": 0,
+          "lower": "0.045428537062073886259945931861675103178147760628047530271795",
+          "tiles": 384,
+          "rule": [
+            [
+              "0.532",
+              "0",
+              "0.295"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Strict D_x>0, 0<=x<infinity and T>=.16 at Delta=.04482 and g=.427."
+}

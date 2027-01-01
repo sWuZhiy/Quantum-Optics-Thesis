@@ -1,0 +1,2769 @@
+{
+ "base": "a45f41dfe9b1105a43522dcf8dd4f56da04bcb69",
+ "python": "3.12.13",
+ "numpy": "2.5.3",
+ "scipy": "1.18.1",
+ "hashes": {
+  "code/src/ft_tc_crossing_spectrum.py": "f7114a316cc522c81164b8dddce5f3b842435c9af03b1195e4fa1c016c1cc2e2",
+  "code/src/ft_tc_deep_light12.py": "8b9e1a505d9e7edfdea49384096aab1320cc7bc5c013a3002b1c7bb72b3138f0",
+  "code/src/ft_tc_deep_light.py": "5175feaffa01c1398b2451150fc7bc2154cd09373c4c4b4a4794337e58d4b359",
+  "code/src/ft_tc_low_photon.py": "e95e6b651b1695770cb33fcbbb443a0d0203d06bddc7789b1af3610cae1038ce",
+  "code/src/ft_tc_crossing_pilot.py": "174eadac6284214bc018e551388f6b09af42b63b6d9c862c5b47a514e0a2e741",
+  "code/src/ft_tc_crossing_paths.py": "f0a9e231bafe449798dfc6ce8077a494abb4e869865b23b3b522dd087937d45f",
+  "code/src/ft_tc_crossing_refine.py": "2502873bf63d344e973af363566a6af7bc5a208ebf209fe1c2184052c18aa8dc",
+  "code/src/ft_tc_crossing_fixed.py": "2f3755e67eb1646affc62a799e38e1487366261b37e5c82d69ceb43cbd6a56b8",
+  "code/src/ft_tc_crossing_survey.py": "78003fcbe3879d58175d26917538479d174d9443d2297d1dc3f242aa48549d69",
+  "code/src/ft_tc_crossing_extend.py": "4aa8f9a4fafcff86daa030f96092fa0304e6cec30ea4c0fae7a5b9a5f5ac3a45",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/summary.json": "d32b1ce03317501c7e6778a47e301d927967f3ac7fd18070c9be3a1790eec68b",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/0/0_24/record.json": "55cacb74e0c76592639b1b49bd5aeac58dd6f1d83de368180bc6dde2b6afa699",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/0/0_24/table.npz": "946c61efe65b8a78958b9ad87e0176c4898a9e1cd48e8ca0c270962e9f3c9b26",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/0/0_48/record.json": "649abf66d6cd50151cc5058b41b3b91a256830b011a6124ea5b0a0acb1c206aa",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/0/0_48/table.npz": "f01831ab1ad5e348f1bbf96a68e6cf91105682633b7a53a974cb25d99fd1b1ba",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/0/0_96/record.json": "ab0bed44caff912e3da3c7e92bb1971926d29dc19017fb744096476977641139",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/0/0_96/table.npz": "f66104822db528eddc7d0d7a862b15f5e71e9f1df25681caff954515563deb81",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/0/1_24/record.json": "716be0ec66276b55a0650f69a12b6686d359767c8d100e9cb7dce8e61ca134ee",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/0/1_24/table.npz": "0ae33b5a0536a6880e6fda429b4325df3037ed256c6b4770392a2df045674661",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/0/1_48/record.json": "a5421a350a552cf8156b1270874a120dbe2f506177972f67ba18072c988526e4",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/0/1_48/table.npz": "376daddc457ae407a9db821dea66dc6e180bb738aec1eb20200f15eb01fb0440",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/0/1_96/record.json": "46fa841187fda9e078de4a1dafb6f14cba92bc0fa80ec468a3723f56a75cc64c",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/0/1_96/table.npz": "a876e5b61df158412ff940ef7048f533b582d39039bb85781943888142d6864b",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/0_24/record.json": "2aadc1ba4ece4ca326925f1e5f5ab01638f283ece8dd987e7bc549e70bb9465d",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/0_24/table.npz": "a839e91ec1ef36f666e1897e6afee60ea24a6f577691fdf76b5ad4761e5bf1ba",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/0_48/record.json": "fdba9b0fda7a6f64597e5f8f463a23d328f223a34ebb6f369bab4a45b6209d59",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/0_48/table.npz": "5e817c1f8f1a8fed0640dd46afbe8fe19734169cfdabdb697acc327514655044",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/0_96/record.json": "5f621ced2ad86e0906c804f351ba24f475961266f2e1fa1db0b7316c4df2cf89",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/0_96/table.npz": "07c20a827dc0b34aad9fa391ec3cf16ccaa6e494b881b0f2dec21c50c0123135",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/1_24/record.json": "77c15117889d6d6dc14d616684afa50cede090e229fe357eb11b348376a25473",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/1_24/table.npz": "4a1aeca372a4a77e74b695215a06aef94dc580be592c6f54bc7ed604d430af98",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/1_48/record.json": "6e218e36a3b65d15aa22bb7e5863706525703da8a3205878ff4604538a382fe0",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/1_48/table.npz": "a540604ad8807c0732b2c5dd782a5675cc9ba31938cd1d1940ab0368af500df8",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/1_96/record.json": "80e672121a8f50892a099415e3037b74fd4d5830fca11eb32e6bb7db3f14dd15",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/1_96/table.npz": "7181acb9a0cf92e50388eebc5b4db30d82feedaa05b70331d700f14e1e9560fc",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/2_24/record.json": "8b57ed4e8b9d0644844c4c0bff41b5c1203de3088cebb8c1d95741a5f939d10d",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/2_24/table.npz": "328f814173e24c5197fc4935f045529b2609023fd755946668735bb05ee82ace",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/2_48/record.json": "93bd1468e030a33201546475ba90c7f1ae1d7129b80b1030c9cc1b85732d93b7",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/2_48/table.npz": "f0d147afdde3a3b00a02be7c3f4517c737dd1c158891c2d5bc5cf6d2547d02eb",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/2_96/record.json": "47b3f671d0d945a538932cdabc1ace83020981116718c4f18f644de980bfbd5a",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/1/2_96/table.npz": "0a6a847b28468769706b9a7fd3f5de9c6995cb54e80ec36082a0bbb99b9ef05b",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/0_24/record.json": "b70726a257f6fe0b3ff31b4cb8bd847bb15b2a03576e3c739840a2a5f9e7736e",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/0_24/table.npz": "4ede1ecc919409c1f9ad97c8655eb91ecfbf6334bc29f8dfacd25d4c797fce7b",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/0_48/record.json": "a049da66e72f59600643ae3ac7f03c98cbfa38dc4426d2516ed90489d0acafd8",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/0_48/table.npz": "9af275aab5843a2e25fae2391f59ffd2e59ed845d1cd3a31d47e634b999bec65",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/0_96/record.json": "9645c82178e821f2d3199eb1315634d6b57a8b7d5ecabe75839dba6cd166e487",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/0_96/table.npz": "2ae1a1569dc1df2dcb64eed46b9f135575245b25f10d8888cdfc07db6a2739e2",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/1_24/record.json": "901a71887e47132899213fc8ae96022586b8da33231dc18b8a4f7d959d48c096",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/1_24/table.npz": "cbebd96a90814732e775b6b68c70b2f3bb2d4a3e858940cec9cb2ad0f26ed527",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/1_48/record.json": "ab2f326594050c5e12d1556641a1d09432a80b5e16a322f627957de196b294e3",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/1_48/table.npz": "624966749b87a0fe32d95ee75e2b3a5e498e2c2a6b9ce9d32fa587ce36f10ced",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/1_96/record.json": "9b2746a78617ee27722db413657eb1e3fdb03709137c83ca7b75a927ec5660ec",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/1_96/table.npz": "41ce16da7f4eb87b5bd9540a4dcca13545d1f3edd8a9c6fd57f43e85479040ce",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/2_24/record.json": "21e869143ecb2a9ed1024b10b0639a1b76ac128db294f48668c6e18218a98dda",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/2_24/table.npz": "13979f3efd6162c8f69cf68dd89323e4fe8d3e9675bd861c4961895876fb6c68",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/2_48/record.json": "f9bc29bd61c468f510575ccbdaea8e152205052bddd978e72c7f40f7297f783a",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/2_48/table.npz": "bfe63627eff4812abe7b2c61af8d74bc3cb831122df000fb32e8a2445e636ad4",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/2_96/record.json": "2756c4060228d7dd52c1ea23462982cae3acdf22321900d1bf9f90db1d2cf371",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/2/2_96/table.npz": "5d2d762dd67b5398104d6ff952d1677f642ca72fa7d152fafe91803c90a3db23",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/0_24/record.json": "f47b38ea21784b30f16311d2ce09dabe945c98346cee5d3a846b6ca983d74791",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/0_24/table.npz": "d5964d7799e51d999c4330d59dfbdfca6716e293a34e07806dd688fc2bbea27d",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/0_48/record.json": "bacc3e5338046df2e2944fe45f946a3481559684942298d792bbf87d9aff4097",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/0_48/table.npz": "76129cab5ab2fb80666a6f47762dc02bcf5e2a6cbdf146e2ca2ee60c52014db1",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/0_96/record.json": "48580e009b78691b2d2edf0b25ddf23ecc67f08881c09298e7ed3d40144f96c8",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/0_96/table.npz": "3afeff409143cb21587d42324e72d7593f5553c401e78416b976ebb5aab6f215",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/1_24/record.json": "ed2b1f65cccf3970127e9a78e1019aea9feeecf71f0bbc2514ec14597850932e",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/1_24/table.npz": "422dd4ce942e829c9ec1b9d5dddc5c91e4ecda2c84a61820b049bab324b62c17",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/1_48/record.json": "53996ee88f79c1343451dd96b382a321fad27b8b842f0e7dec6a594f2f568b02",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/1_48/table.npz": "6a6f0cd5a033c25ea11381b53501af4031256451efe3f27071bf044592175263",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/1_96/record.json": "5b5584150e5ee1b0223d181c52c3c3c201fa632a0acad427cf67290187c52f87",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/1_96/table.npz": "c7da98c3e294cbd7ae995f7928cdcca58189e8bf69ad0f1f167f12bb740ae412",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/2_24/record.json": "6ae3b0671f26e1cfac725dee7bc00f533f5c8c40a04aef1d39cc62e27e0da0a8",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/2_24/table.npz": "802b188f1d21b9138f725805b4a49bbbfe8bb0d2fbcc01ea5fe0e5d58b65705e",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/2_48/record.json": "6a0bb659472ac65351d5c83f7cd113d6c531f8bc0455611c71506a19ea6bbb63",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/2_48/table.npz": "7770855712d3a5136470a42aac3d171511fdc2282dcb9462d4b03c998600373e",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/2_96/record.json": "0a108e63e5be543bb244b323981e0f3a2dce528632630ca7acd2b20779b96980",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/3/2_96/table.npz": "63e8ce321c881be2e40579954470da95412fafab5f5ea350db0de792d66b1a88",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/0_24/record.json": "736636b4a338f380aaa556e9003901bd6d7f39ba6bcb21543904dbc91ae52176",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/0_24/table.npz": "46ac430b6f27056efe7735cdcc0381173b8e2f4f8496271204dd2b11cb4c49f0",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/0_48/record.json": "85be07117661a69c3c0ae498f0d15f2424a2de245dd1b23ea8c8041495084888",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/0_48/table.npz": "02037aa165601f4e41dce214395e41f26bc1980c78e8412123b8a4697391880d",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/0_96/record.json": "6c664a3e36823e8f5dc9baa5cc28827bb50e64fa420381a0ae1c734db3490fb2",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/0_96/table.npz": "3ed33807b173c0ad0bb4f49fb57af4ddc4b7ed2b14d9372db195e5f613126e1a",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/1_24/record.json": "8cd4b0108cec1651c2aff84d25a525f9dd6475976d8c3be23b82851818d89ddd",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/1_24/table.npz": "bd2169facd5cb3ec110f2d0e96278d9a703dda33b22b8109c28db2ee5369430b",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/1_48/record.json": "b8f6d810f18530851166d38fd85bd487c5a80c022b107d79e6f46a6bbe72c8b2",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/1_48/table.npz": "e66d84db96f0a86fd27fd8bd00d7377eb5c630537d4e998d229fb5c8e1228a27",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/1_96/record.json": "054fc64ddd1d814926c1d002195ffee87a656432be6aa41ac25df0bc3a03e85a",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/1_96/table.npz": "b0f0893a390c22acabc99ce22f4f42e222ddde1cb3c3ff0c83118e20ebc1113b",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/2_24/record.json": "cc729c79a512e71dc01dae66bcb1eb27f8837fa0c0046c3810a9279fadb63021",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/2_24/table.npz": "28a285675a3072cfe5537b532de6751ecfc4d0f01801c9758fe4ddc42d17373f",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/2_48/record.json": "c22517249f0c81697861d1eeae68660f0e9508b6cb657132a81435098dd06112",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/2_48/table.npz": "9e37ccd51781bfc1078049a5114a55ab750bed525ef7c5cfb2612299cab6af46",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/2_96/record.json": "fba9d1e369f787ba5412cd0dcb6fa4dc7864cfd2d00ab906f12f275a28fa97d0",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/4/2_96/table.npz": "d636dc5fcea4133ef0f4e7582eee4e81fdbb1393905b391129d0f54706d0cb4f",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/0_24/record.json": "115e10cf29aeb109e2c92688abc5e82db76412fa4eb3528bb7b53bd78520874c",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/0_24/table.npz": "9d7955267e38b9cef6497b8c856b171c764dce6bc82e11881eb362746adf0896",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/0_48/record.json": "92e3884a0aa06b1cafbbeaea9a1343f89cb79dbd2b9ca85cdc661baf576c2566",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/0_48/table.npz": "265b4ac2da8ed1aced9542f8fc1afed6debf4dc2d5fd7e4adf67e42e1c740faf",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/0_96/record.json": "a4596d048c218be9c3c430a12e5c8d40d3292c1914a0242945df1634c5914888",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/0_96/table.npz": "daac16bd29d98fb7630e156cc57583d48c40f915f22253925cc2970fd718ac9b",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/1_24/record.json": "cde537549d1f74c0967ced2c6a831b957cb628b0d7bc0d90913bb826c4f85fd8",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/1_24/table.npz": "c62207f00991251dec57e1691adf33bb382ff5f0536a1a0221ee7dba6cc150f8",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/1_48/record.json": "79cabbe8c5dfafa0dddd31db1434ee132e58b168620b3f0c14d8ebde45fb90e8",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/1_48/table.npz": "d96bdab806a33f5903c9363e9e570c04dc9a5e788ae9c2977225fcd97e24c614",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/1_96/record.json": "fd05044e8894bb5edf876ca6724bfaa38a5c8d4e01ace0b2e8fd7450332cd129",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/1_96/table.npz": "d0c1098f54d48ba4d486ba361000d11dae6d679c4f6563de0fa0068a879bd153",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/2_24/record.json": "a54c3b9908d7bf1e717d44c4fcd7c37a15f87379a32b9e389e1439d2afa16998",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/2_24/table.npz": "049eba513b08f932086726d9a4e33496b2fdd5038df379557d4d0e97a7c71e72",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/2_48/record.json": "676c582963964572670c28e2a667e7c26a4e4bc07f9a02d1ccd0b69c3097e999",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/2_48/table.npz": "846beb5a6ad2d673526bfbdc5bd067de04e7d836c607277492a54c17f92ccd52",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/2_96/record.json": "80a9814eb8dce4bbbe2bb9fcdd9e63520057492981f3001308a7c31f74338064",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/5/2_96/table.npz": "53e61f4de7ca125838173358c1e62c59235aa22413d761b2ced28985b4fe38b9",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/0_24/record.json": "8c21dd1009a3d8e3c873601b339d570346dad9e45165ff926f68996d26164dc4",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/0_24/table.npz": "3b211a07376a5431c5f08b3a6219e4988f75da8177627f729571ff1fae524c17",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/0_48/record.json": "4b0a13f34ac393568e22907aa507ec2ac8ffbbb73289faaf680d3b5679eb8532",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/0_48/table.npz": "1fb025f754ac77f47cb334dc77af628e5e2e8a009ed9a9341bd63fa0c3cfa17e",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/0_96/record.json": "9971b614e95c56135db7280091da6a8b30a3781885c62663d71ae8209dd8cbf9",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/0_96/table.npz": "eff60d28eae89030648cebab7d5cc968d6469059c29d491446f1e14c7ac7e99e",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/1_24/record.json": "8ca5fddba5131e5ddcb8b932e07207c7556d5d559d79a42c484bc31b968ee849",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/1_24/table.npz": "ac87a2b088092abbfc8ab4a31288eba43976902ca5c95240e7136ea0280bcb26",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/1_48/record.json": "8f77de324caf09f667e61d4ce8760a2051f7d2d14a19246f8e8e8efe5aab55aa",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/1_48/table.npz": "9ce405d5d5cfe62e1314602086508518ecbd8302efab3b291654792bb874a8bb",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/1_96/record.json": "96aa7456c4bed21495036636165df344bc80110f8374142dc5d9cb961f962b12",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/1_96/table.npz": "533300bbb1cd8a03b60a43e1f974eb6a844e8637116d98bcc80e6db96dce94c4",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/2_24/record.json": "317935b00d678c8d4e3b63b6a6e5044b31984975a01be3470846db6e4fb63092",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/2_24/table.npz": "3a497fe5ceaf265188aea064889401b0bc16b3560e1ece456d4dc8757b63fd62",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/2_48/record.json": "d80c24164565830bb8bf610570dc7b8dacea129c23364e11fae785df13fb233f",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/2_48/table.npz": "27677d181dae67acafa37511bd92ea965ad68f0126270a3456e0076e139e1ef1",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/2_96/record.json": "0e34b4fa6c511110242ce61f0c999d2b249d9873c6412a6d2e915b40482321cf",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/6/2_96/table.npz": "409347901a8d6cbcfdad8040fa11afccebc250c722aa70215116d4602a1bb4dc",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/7/0_24/record.json": "67675141d412bd47050b832cc102f2404288c636e2776de196b94d0992bea73c",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/7/0_24/table.npz": "f56b18c09988360f0d3066ba1bb90592d78ef5b2083254b052e0106d15097b6c",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/7/0_48/record.json": "f30e60055ff369ebad8406e82c082b071f487590ccb3184ebe64f01f773518b4",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/7/0_48/table.npz": "0dd36ccd181654c03fc6a25e1fe3bab8324a6824c75c9bd71ee8c36cd97b7da1",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/7/0_96/record.json": "8c8598dd93c708c25e68e8c1c2a0e4353a3827863006e073d106186786bf7259",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/7/0_96/table.npz": "f1dc6ba6f053a32c20451b65540cc290154cb8e56e1428c0a52c005483ee04e6",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/7/1_24/record.json": "1d636d4b2a858e1afc1352783e86a167a127bbc489f6eff5a9f23175d09a52ce",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/7/1_24/table.npz": "a3aef54d41d96e440d5ef9b22f36c50e671cea881baa0cb0e30919081b0f3211",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/7/1_48/record.json": "5d8076ab8e60acd8002c45de29b6f812301df670b7eeaf249ac957abaddd1e5b",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/7/1_48/table.npz": "269cbe9ea9e218b8b4ca1a45c750366430501844bd6ca574a6f819d804e2e544",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/7/1_96/record.json": "b0aef3cf5eb79216a0eebbc83a0c2f5a15fba4fc6beb6c21f95667fc6700705d",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/7/1_96/table.npz": "001fe2166121637e7a7b510faf962784a67db66d0cfcec4403dbd0fa623b050a",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/0_24/record.json": "0b4587ff101ffaea5db0ab45f19f544a1bf39f3940e1a05e5d19c94a917f05aa",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/0_24/table.npz": "6e09885a44c353416a9d52df13b0c6d0594782c6664ee9a3a4f3b919b73f848a",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/0_48/record.json": "4dc039bc20122df2d1153ec39287b9bbb1b86f03bc28e623dfcbb24c1ceaf16d",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/0_48/table.npz": "7aeff9e51eb2219f77ccad23135e32c9681ae3eac2cc1b9067f89087c40a4139",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/0_96/record.json": "6c0873c13e03979da8db61e4ce641525ec574157bb080eb2d4d53adcd3257271",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/0_96/table.npz": "3628aeb681b092ce98ee5c62b7b59e679cc26467e83851ee422d5870bc76ebc1",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/1_24/record.json": "fa8ed295f9487c67f6a492405868eb2bd89b1566de562b641dc894b1a36f4f64",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/1_24/table.npz": "c6309a553a9a2c1f2714c629eb5d636ed6cb59d07a5afaa7407c6390b8627b07",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/1_48/record.json": "b3db8b5e0be85c542740f32604f74b2f1fe72f77219b8fc05a875f394db3d8c0",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/1_48/table.npz": "42e86163e6d057fba1d3e613f59722263a2c337a91f57b79a83d99d39996a834",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/1_96/record.json": "74140ad10545396a0818ac271c04283b8420b4aed0c526a39003e6dd7f1f6ecc",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/1_96/table.npz": "5c8494804cb5320eb29a9d234bc7a65f22b59ba5839a50ba00c85f411d9a7ee6",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/2_24/record.json": "57b11b0753687cc746e9678cf6c7baa3c72b786dfccde27d9d3d792c6abb2e04",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/2_24/table.npz": "6493df6ff743df236237cb8c37f4dc3cfe48986b3d10c52843907285ab6c9416",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/2_48/record.json": "2892e6cacf613ae20146d63e7eabac03a1a574f60031387c89f2bc73d68e282d",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/2_48/table.npz": "ba031168e8daeaaf1ed5b69ee3877b65ad28361f644c164d61cd99416201dfcc",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/2_96/record.json": "57d586c13093ba49f6911dbe9146da9e3fcdc3cfd2736a14fdfa74521672af68",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/8/2_96/table.npz": "44983defff9da7995b663e704055c3facf11de28fcecee253165264429f10dcb",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/0_24/record.json": "6dfcfc070f1cdf5bdf24a1ce193246b735a25cd44586f7be021e90e548ca4cf5",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/0_24/table.npz": "568fe5afb2ffa32acabcf6e65b28c804bc8d85246cadc5a4d5556674d6e95e42",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/0_48/record.json": "e4db9ab9457faddcd19377d68487cc061d9881b39b25ae52a9d7830f31010af1",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/0_48/table.npz": "bb803467953d382426f465654c158910bef7ad1c6176c7b317381223b8fb8119",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/0_96/record.json": "23d416ee650fe49f976d25b15028906d999fdb59fcc23e363b14dc91aff5f132",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/0_96/table.npz": "e52a1cb2cd8f64a00ad08b3135f01408a4438b2c0bd9c187a1756afa147aad4c",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/1_24/record.json": "932aa2c41d46602f99ca475117dc51d3fd97a7cfbe697cf3281d1bf3e6bfad33",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/1_24/table.npz": "fcb864d760f5b5c0f9491f23443c64fa000cf730ba5c8b9a8521f0f678b71d10",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/1_48/record.json": "14b4d7c365c60f7c2f1d8dcda5da5097cdea1529b020019e38651b995a29cdfd",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/1_48/table.npz": "82c83909f29f6475cc731baf969ca79f7f1a4232bf1a4d15e5ccb61442793cef",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/1_96/record.json": "9a960354ffd47bfea9bc140a8af18222385dd7d0803b40a2c090482e43b52373",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/1_96/table.npz": "728129783707d8b05ba7f5ae7452011c6146eb62f9fdf2c4c33fcf4e910dce19",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/2_24/record.json": "ed8f2b0a0d2d244c62ac7bf02261877ed42fa30579f644844eea393fdac10a8f",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/2_24/table.npz": "c3d0227489d105add2e86381817951b16a2998682bf0d407e7ec9ecff0df69ea",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/2_48/record.json": "ddba99529560ae519c936bc0b62d091ffd3d6dcd2447b59cbd0f803bb14543c5",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/2_48/table.npz": "5e998790dab44df1b540c9da6d7491a357d0a993bfac98710640e262fa785a1e",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/2_96/record.json": "3844850386ea5c805583aa7599811245d6ac696d06d5e9dff44c4727d4910837",
+  "results/runs/2027-01-02-ft-tc-crossing/numerical/fixed/results/9/2_96/table.npz": "d45129cf3304fe9d7884c764142c78b93af25c46d05667a17731fceacd9fed07"
+ },
+ "seed": null,
+ "delta": 0.04482,
+ "g": 0.427,
+ "Tstar": 0.21389876500069874,
+ "cold_scale": 0.18356067610438284,
+ "J": "-0.2",
+ "omega": "1",
+ "passed": true,
+ "cutoff": 36,
+ "stochastic_seeds": "fixed records, same scramble over retained and new nodes",
+ "rows": [
+  {
+   "task": 0,
+   "index": 0,
+   "n": 237,
+   "T": 0.16,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    0.0010089335369078967,
+    0.0012781664355991929,
+    0.001346056003097007
+   ],
+   "spatial": null,
+   "moments": [
+    17.772168395109322,
+    946.253002259415,
+    0.0013686858589296118
+   ],
+   "sampling": [
+    5.9258138119147646e-06,
+    0.0004939728866569025,
+    3.479866263091711e-07
+   ],
+   "half_difference": [
+    8.361257641809061e-07,
+    0.0004936057157465257,
+    -4.270633645979665e-07
+   ],
+   "quadratic": [
+    17.771912951971544,
+    946.2380000665972,
+    0.0013558112195771372
+   ],
+   "finest_change": [
+    -0.0013122939080894014,
+    -0.11828944119315565,
+    -2.2629855832604793e-05
+   ],
+   "step_change": [
+    -5.697184937147881e-05,
+    -0.0054487783570493775,
+    -7.751237666535609e-07
+   ],
+   "previous_U": 0.0013686858589294637,
+   "continuous_gaussian": 0.001356962870989964,
+   "centroid": [
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 1.1163581964351585e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.011957795984209763,
+      1.3985795259786757
+     ]
+    },
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 1.1163581964351585e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.01410415875040194,
+      1.56141524087344
+     ]
+    },
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 1.1163581964351585e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.010459520305970749,
+      1.4946059434263976
+     ]
+    }
+   ]
+  },
+  {
+   "task": 0,
+   "index": 1,
+   "n": 238,
+   "T": 0.16,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.0009624070825851039,
+    -0.0006918108729097039,
+    -0.0006235776043226338
+   ],
+   "spatial": null,
+   "moments": [
+    17.780582652492544,
+    949.0172090820033,
+    -0.0006008331814602771
+   ],
+   "sampling": [
+    5.9122143189087244e-06,
+    0.0004921243104806009,
+    3.473866211705957e-07
+   ],
+   "half_difference": [
+    8.452266158087696e-07,
+    0.0004915161040344174,
+    -4.232022068340058e-07
+   ],
+   "quadratic": [
+    17.780327637253166,
+    949.0021977480105,
+    -0.000613708008347628
+   ],
+   "finest_change": [
+    -0.001312517417506598,
+    -0.11852625509573045,
+    -2.2744422862356673e-05
+   ],
+   "step_change": [
+    -5.7002926848070956e-05,
+    -0.005462245427565904,
+    -7.789548909601382e-07
+   ],
+   "previous_U": -0.0006008331814602771,
+   "continuous_gaussian": -0.0006125646764465476,
+   "centroid": [
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 9.299297479707544e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.011927262714426345,
+      1.3985795259786757
+     ]
+    },
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 9.299297479707544e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.01406617237729113,
+      1.56141524087344
+     ]
+    },
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 9.299297479707544e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.010434679254348989,
+      1.4946059434263976
+     ]
+    }
+   ]
+  },
+  {
+   "task": 1,
+   "index": 0,
+   "n": 239,
+   "T": 0.16,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.002938410119392776,
+    -0.0026672798695404065,
+    -0.002598439766820615
+   ],
+   "spatial": null,
+   "moments": [
+    17.788719874424388,
+    951.7606123189398,
+    -0.0025754930659140176
+   ],
+   "sampling": [
+    8.936906134233274e-06,
+    0.000804073253605282,
+    4.5520708983569005e-07
+   ],
+   "half_difference": [
+    -3.11918786266574e-06,
+    -4.5533576667367015e-05,
+    -3.0372492987318367e-07
+   ],
+   "quadratic": [
+    17.788460133511656,
+    951.7452227793943,
+    -0.0025885601627163948
+   ],
+   "finest_change": [
+    -0.001314089273364516,
+    -0.11882348142944466,
+    -2.2946700906597336e-05
+   ],
+   "step_change": [
+    -6.370905433072949e-05,
+    -0.0055950234755073325,
+    -1.4100536755989879e-06
+   ],
+   "previous_U": -0.002575493065913944,
+   "continuous_gaussian": -0.002587425299653834,
+   "centroid": [
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 7.746281257123862e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.014908512483636227,
+      1.346393707567529
+     ]
+    },
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 7.746281257123862e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.01413547966024542,
+      1.3176016171194025
+     ]
+    },
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 7.746281257123862e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.012960360461804488,
+      1.3527740542144993
+     ]
+    }
+   ]
+  },
+  {
+   "task": 1,
+   "index": 1,
+   "n": 240,
+   "T": 0.16,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.004920394448479692,
+    -0.004647904745084697,
+    -0.0045787252379621
+   ],
+   "spatial": null,
+   "moments": [
+    17.79657152414812,
+    954.4824492932531,
+    -0.004555665402254568
+   ],
+   "sampling": [
+    8.917382579376817e-06,
+    0.0008011743714464474,
+    4.5506229103473597e-07
+   ],
+   "half_difference": [
+    -3.1151605419665884e-06,
+    -4.5543707983597415e-05,
+    -3.038410376632328e-07
+   ],
+   "quadratic": [
+    17.79631224532029,
+    954.4670500561388,
+    -0.004568729310516402
+   ],
+   "finest_change": [
+    -0.0013142702518287308,
+    -0.11905611414420036,
+    -2.3059835707532443e-05
+   ],
+   "step_change": [
+    -6.370348778617085e-05,
+    -0.005609940948943404,
+    -1.409441698463354e-06
+   ],
+   "previous_U": -0.004555665402254568,
+   "continuous_gaussian": -0.0045676030667374246,
+   "centroid": [
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 6.4525731446521294e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.014873195575404452,
+      1.346393707567529
+     ]
+    },
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 6.4525731446521294e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.014099269561562267,
+      1.3176016171194025
+     ]
+    },
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 6.4525731446521294e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.012924837457666705,
+      1.3527740542144993
+     ]
+    }
+   ]
+  },
+  {
+   "task": 1,
+   "index": 2,
+   "n": 236,
+   "T": 0.16,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    0.0029755900393035883,
+    0.0032426324538330498,
+    0.0033104522128909464
+   ],
+   "spatial": null,
+   "moments": [
+    17.763475387782623,
+    943.4680148824835,
+    0.0033330587992435787
+   ],
+   "sampling": [
+    8.99674709216387e-06,
+    0.0008128832972704374,
+    4.5587772317619225e-07
+   ],
+   "half_difference": [
+    -3.1314764683543217e-06,
+    -4.55160882211203e-05,
+    -3.034102667998084e-07
+   ],
+   "quadratic": [
+    17.763214268305674,
+    943.4526562118796,
+    0.003319981686146334
+   ],
+   "finest_change": [
+    -0.0013134458672929838,
+    -0.11811170263604254,
+    -2.260658635263235e-05
+   ],
+   "step_change": [
+    -6.372080798655588e-05,
+    -0.005549326731852489,
+    -1.4122072340416736e-06
+   ],
+   "previous_U": 0.0033330587992435787,
+   "continuous_gaussian": 0.0033211415088154617,
+   "centroid": [
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 1.3401503584424372e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.015015915152612136,
+      1.346393707567529
+     ]
+    },
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 1.3401503584424372e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.014245659026393076,
+      1.3176016171194025
+     ]
+    },
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 1.3401503584424372e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.013068496886128655,
+      1.3527740542144993
+     ]
+    }
+   ]
+  },
+  {
+   "task": 2,
+   "index": 0,
+   "n": 150,
+   "T": 0.16,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    0.1503999485087817,
+    0.1505408036873297,
+    0.15057371566669786
+   ],
+   "spatial": null,
+   "moments": [
+    15.74218886072159,
+    631.4974056414082,
+    0.15058468632648725
+   ],
+   "sampling": [
+    5.6173472155722525e-05,
+    0.006527815781573761,
+    2.8545309822636135e-06
+   ],
+   "half_difference": [
+    -5.6578225832382145e-05,
+    -0.005770766830892171,
+    1.65715251812526e-06
+   ],
+   "quadratic": [
+    15.741877748882123,
+    631.4795613499673,
+    0.15057511531865997
+   ],
+   "finest_change": [
+    -0.0012339506423248991,
+    -0.0908306432278323,
+    -1.0970659789388826e-05
+   ],
+   "step_change": [
+    -0.00010447668221225115,
+    -0.010805688754203402,
+    3.0690870251037783e-06
+   ],
+   "previous_U": 0.15058468632648722,
+   "continuous_gaussian": 0.15057653144314498,
+   "centroid": [
+    {
+     "previous": 38,
+     "added": [],
+     "lost_before": -2.220446049250313e-16,
+     "lost_after": 3.3402161175835883e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.010624263840341819,
+      0.8875011326827978
+     ]
+    },
+    {
+     "previous": 38,
+     "added": [],
+     "lost_before": -2.220446049250313e-16,
+     "lost_after": 3.3402161175835883e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.011999326809145672,
+      0.9681349266938285
+     ]
+    },
+    {
+     "previous": 38,
+     "added": [],
+     "lost_before": -2.220446049250313e-16,
+     "lost_after": 3.3402161175835883e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.011943475348160204,
+      1.5030043704788327
+     ]
+    }
+   ]
+  },
+  {
+   "task": 2,
+   "index": 1,
+   "n": 350,
+   "T": 0.16,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.2508339694707973,
+    -0.25042142502111786,
+    -0.250315121794487
+   ],
+   "spatial": null,
+   "moments": [
+    17.327670849422447,
+    1126.1825856372443,
+    -0.2502796873856101
+   ],
+   "sampling": [
+    3.66562442660366e-05,
+    0.0026685463868442593,
+    2.3468224173547688e-06
+   ],
+   "half_difference": [
+    -3.34807424060557e-05,
+    -0.002390675778087825,
+    -2.1776312276178267e-06
+   ],
+   "quadratic": [
+    17.327451464416047,
+    1126.1663768037727,
+    -0.25029335218548926
+   ],
+   "finest_change": [
+    -0.0012594596515818068,
+    -0.13178898663545624,
+    -3.5434408876933166e-05
+   ],
+   "step_change": [
+    -9.776871488398342e-05,
+    -0.00898354706646387,
+    -4.2228189479631695e-06
+   ],
+   "previous_U": -0.2502796873856101,
+   "continuous_gaussian": -0.2502943315817321,
+   "centroid": [
+    {
+     "previous": 33,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 3.969176168575934e-22,
+     "flags": [
+      0.0,
+      0.0,
+      0.006571426638451949,
+      0.8875011326827978
+     ]
+    },
+    {
+     "previous": 33,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 3.969176168575934e-22,
+     "flags": [
+      0.0,
+      0.0,
+      0.007314634952278298,
+      0.9681349266938285
+     ]
+    },
+    {
+     "previous": 33,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 3.969176168575934e-22,
+     "flags": [
+      0.0,
+      0.0,
+      0.005983944730163726,
+      1.5030043704788327
+     ]
+    }
+   ]
+  },
+  {
+   "task": 2,
+   "index": 2,
+   "n": 1000,
+   "T": 0.16,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.7131848072236588,
+    -0.7127446786463638,
+    -0.7126282032250106
+   ],
+   "spatial": null,
+   "moments": [
+    8.55684858716049,
+    376.1856224852965,
+    -0.7125893780845596
+   ],
+   "sampling": [
+    2.3450170375085108e-05,
+    0.0011320007869572279,
+    4.238313999769044e-06
+   ],
+   "half_difference": [
+    -2.0024692711118064e-05,
+    -0.0009507479807098207,
+    -3.6874566223810135e-06
+   ],
+   "quadratic": [
+    8.556793523095076,
+    376.1824270128332,
+    -0.7125968721606663
+   ],
+   "finest_change": [
+    -0.0005526273539313564,
+    -0.04005979897033285,
+    -3.882514045105978e-05
+   ],
+   "step_change": [
+    -6.211549647616721e-05,
+    -0.0036027870663701833,
+    -8.591036039340416e-06
+   ],
+   "previous_U": -0.7125893780845596,
+   "continuous_gaussian": -0.7126232877349556,
+   "centroid": [
+    {
+     "previous": 28,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 9.156472423006009e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.003712430484780649,
+      0.8875011326827978
+     ]
+    },
+    {
+     "previous": 28,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 9.156472423006009e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.004080246507938756,
+      0.9681349266938285
+     ]
+    },
+    {
+     "previous": 28,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 9.156472423006009e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.0026993440613709563,
+      1.5030043704788327
+     ]
+    }
+   ]
+  },
+  {
+   "task": 3,
+   "index": 0,
+   "n": 150,
+   "T": 0.214,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    0.28018709046678136,
+    0.2800920674050985,
+    0.28006799154041295
+   ],
+   "spatial": null,
+   "moments": [
+    14.401601426590517,
+    447.95991255861094,
+    0.28005996625218443
+   ],
+   "sampling": [
+    2.5434135974975892e-06,
+    0.0003136796312864341,
+    2.7738901351119946e-07
+   ],
+   "half_difference": [
+    6.5214846785011105e-06,
+    0.0008325417582000227,
+    -6.860791167961899e-07
+   ],
+   "quadratic": [
+    14.401630414818053,
+    447.96085523829856,
+    0.2800613494829142
+   ],
+   "finest_change": [
+    -0.00039279864560270994,
+    -0.029426353931228277,
+    8.025288228519223e-06
+   ],
+   "step_change": [
+    -1.1811965450192474e-05,
+    -0.001036033452862739,
+    4.267990197925897e-07
+   ],
+   "previous_U": 0.28005996625218443,
+   "continuous_gaussian": 0.2800613168535151,
+   "centroid": [
+    {
+     "previous": 39,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 3.249417951131921e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.0031166857881528287,
+      0.45603446053752456
+     ]
+    },
+    {
+     "previous": 39,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 3.249417951131921e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.0029672453084761408,
+      0.394817267259065
+     ]
+    },
+    {
+     "previous": 39,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 3.249417951131921e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.0034023915701584806,
+      0.40458783588572805
+     ]
+    }
+   ]
+  },
+  {
+   "task": 3,
+   "index": 1,
+   "n": 350,
+   "T": 0.214,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    0.2859756113369726,
+    0.2859210104873582,
+    0.28590720914752143
+   ],
+   "spatial": null,
+   "moments": [
+    23.46019581441853,
+    1179.0764513831678,
+    0.28590260870090917
+   ],
+   "sampling": [
+    8.650524409207406e-07,
+    0.00020404598254822676,
+    8.246906501655227e-08
+   ],
+   "half_difference": [
+    2.0320490925485046e-06,
+    0.0005440113575332362,
+    -2.0578364984258357e-07
+   ],
+   "quadratic": [
+    23.460210463347682,
+    1179.0772659893523,
+    0.28590300713098876
+   ],
+   "finest_change": [
+    -0.00042662549796190774,
+    -0.05047585671172783,
+    4.6004466122684384e-06
+   ],
+   "step_change": [
+    -1.3730393408906139e-05,
+    -0.0017520839933240495,
+    2.0150324420153964e-07
+   ],
+   "previous_U": 0.28590260870090894,
+   "continuous_gaussian": 0.28590298453215934,
+   "centroid": [
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 1.8686243980608797e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.0018076651997340765,
+      0.45603446053752456
+     ]
+    },
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 1.8686243980608797e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.0018208946559629124,
+      0.394817267259065
+     ]
+    },
+    {
+     "previous": 32,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 1.8686243980608797e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.0019820354622859804,
+      0.40458783588572805
+     ]
+    }
+   ]
+  },
+  {
+   "task": 3,
+   "index": 2,
+   "n": 1000,
+   "T": 0.214,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    0.2776252198787442,
+    0.2776001295436521,
+    0.27759378990971784
+   ],
+   "spatial": null,
+   "moments": [
+    42.430662639913834,
+    3901.787597286612,
+    0.2775916766984064
+   ],
+   "sampling": [
+    2.58762789222657e-07,
+    0.00011341551691893893,
+    1.6974309789200045e-08
+   ],
+   "half_difference": [
+    3.849307574910199e-07,
+    0.0003002537828251661,
+    -4.248556245700641e-08
+   ],
+   "quadratic": [
+    42.43066844499523,
+    3901.7882422075813,
+    0.27759175496299676
+   ],
+   "finest_change": [
+    -0.00047369997820823073,
+    -0.09852978511116817,
+    2.113211311438601e-06
+   ],
+   "step_change": [
+    -1.5189234737533752e-05,
+    -0.003320032324154454,
+    8.940021500869477e-08
+   ],
+   "previous_U": 0.2775916766984064,
+   "continuous_gaussian": 0.2775917437462695,
+   "centroid": [
+    {
+     "previous": 27,
+     "added": [],
+     "lost_before": -1.1102230246251565e-16,
+     "lost_after": 1.0532761452789013e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.0009656783232359634,
+      0.45603446053752456
+     ]
+    },
+    {
+     "previous": 27,
+     "added": [],
+     "lost_before": -1.1102230246251565e-16,
+     "lost_after": 1.0532761452789013e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.0010218462623079183,
+      0.394817267259065
+     ]
+    },
+    {
+     "previous": 27,
+     "added": [],
+     "lost_before": -1.1102230246251565e-16,
+     "lost_after": 1.0532761452789013e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.001062292725870051,
+      0.40458783588572805
+     ]
+    }
+   ]
+  },
+  {
+   "task": 4,
+   "index": 0,
+   "n": 700,
+   "T": 0.16,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.9263536551640612,
+    -0.9257575231216177,
+    -0.925600002543981
+   ],
+   "spatial": null,
+   "moments": [
+    11.224446126087798,
+    727.7887335754664,
+    -0.9255474956847687
+   ],
+   "sampling": [
+    2.3081715115872976e-05,
+    0.0012286264612123606,
+    4.6865572534372215e-06
+   ],
+   "half_difference": [
+    3.62847249899545e-05,
+    0.0019609764906363125,
+    7.261469638475404e-06
+   ],
+   "quadratic": [
+    11.22435110640688,
+    727.7815655302448,
+    -0.9255611323532681
+   ],
+   "finest_change": [
+    -0.0007544855401135919,
+    -0.07799226365784762,
+    -5.250685921232012e-05
+   ],
+   "step_change": [
+    -7.882025192706976e-05,
+    -0.0059839359460056585,
+    -1.1316756034496223e-05
+   ],
+   "previous_U": -0.9255474956847421,
+   "continuous_gaussian": -0.9255854990072341,
+   "centroid": [
+    {
+     "previous": 29,
+     "added": [
+      29
+     ],
+     "lost_before": 2.220446049250313e-16,
+     "lost_after": 6.1068564820076635e-22,
+     "flags": [
+      0.0,
+      0.0,
+      0.005831416007786916,
+      1.2675920408927173
+     ]
+    },
+    {
+     "previous": 29,
+     "added": [
+      29
+     ],
+     "lost_before": 2.220446049250313e-16,
+     "lost_after": 6.1068564820076635e-22,
+     "flags": [
+      0.0,
+      0.0,
+      0.0049624672126246105,
+      0.9431826761723606
+     ]
+    },
+    {
+     "previous": 29,
+     "added": [
+      29
+     ],
+     "lost_before": 2.220446049250313e-16,
+     "lost_after": 6.1068564820076635e-22,
+     "flags": [
+      0.0,
+      0.0,
+      0.0043359540713810985,
+      1.3823220556671625
+     ]
+    }
+   ]
+  },
+  {
+   "task": 4,
+   "index": 1,
+   "n": 750,
+   "T": 0.16,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.9399915547750362,
+    -0.9394097681018048,
+    -0.939255812649697
+   ],
+   "spatial": null,
+   "moments": [
+    10.58663018057207,
+    652.0191430831607,
+    -0.9392044941656611
+   ],
+   "sampling": [
+    2.1808764604936306e-05,
+    0.0011387893778430486,
+    4.618687598125474e-06
+   ],
+   "half_difference": [
+    3.4213860528709006e-05,
+    0.0018136562566724024,
+    7.140593126786499e-06
+   ],
+   "quadratic": [
+    10.58654533219042,
+    652.0129519752812,
+    -0.9392171653933549
+   ],
+   "finest_change": [
+    -0.0007039993262019095,
+    -0.06945935106909928,
+    -5.1318484035944856e-05
+   ],
+   "step_change": [
+    -7.494616287573308e-05,
+    -0.005454694057334564,
+    -1.1345045066502024e-05
+   ],
+   "previous_U": -0.9392044941656611,
+   "continuous_gaussian": -0.939244375411256,
+   "centroid": [
+    {
+     "previous": 29,
+     "added": [],
+     "lost_before": -1.1102230246251565e-16,
+     "lost_after": 4.8420614844279976e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.005598505064656645,
+      1.2675920408927173
+     ]
+    },
+    {
+     "previous": 29,
+     "added": [],
+     "lost_before": -1.1102230246251565e-16,
+     "lost_after": 4.8420614844279976e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.004779407606790909,
+      0.9431826761723606
+     ]
+    },
+    {
+     "previous": 29,
+     "added": [],
+     "lost_before": -1.1102230246251565e-16,
+     "lost_after": 4.8420614844279976e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.004170988625656125,
+      1.3823220556671625
+     ]
+    }
+   ]
+  },
+  {
+   "task": 4,
+   "index": 2,
+   "n": 800,
+   "T": 0.16,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.928281987425013,
+    -0.9277217095585248,
+    -0.9275733169687905
+   ],
+   "spatial": null,
+   "moments": [
+    10.037387216829151,
+    582.5891216319073,
+    -0.9275238527722124
+   ],
+   "sampling": [
+    2.061340231017499e-05,
+    0.0010577973293816347,
+    4.4313104601136435e-06
+   ],
+   "half_difference": [
+    3.228033830282584e-05,
+    0.001680676739511,
+    6.8376752031529264e-06
+   ],
+   "quadratic": [
+    10.037310976234728,
+    582.583772499747,
+    -0.9275354368535295
+   ],
+   "finest_change": [
+    -0.0006612066649740456,
+    -0.061802175754905875,
+    -4.946419657814172e-05
+   ],
+   "step_change": [
+    -7.148788922251015e-05,
+    -0.004979652814540714,
+    -1.1097497483070207e-05
+   ],
+   "previous_U": -0.9275238527722123,
+   "continuous_gaussian": -0.9275644975108066,
+   "centroid": [
+    {
+     "previous": 29,
+     "added": [],
+     "lost_before": 1.1102230246251565e-16,
+     "lost_after": 3.794186228133457e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.005389913861850282,
+      1.2675920408927173
+     ]
+    },
+    {
+     "previous": 29,
+     "added": [],
+     "lost_before": 1.1102230246251565e-16,
+     "lost_after": 3.794186228133457e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.004614686073576069,
+      0.9431826761723606
+     ]
+    },
+    {
+     "previous": 29,
+     "added": [],
+     "lost_before": 1.1102230246251565e-16,
+     "lost_after": 3.794186228133457e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.004022826447046768,
+      1.3823220556671625
+     ]
+    }
+   ]
+  },
+  {
+   "task": 5,
+   "index": 0,
+   "n": 2000,
+   "T": 0.16,
+   "L": 7,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.07681986761360138,
+    -0.07672451785743672,
+    -0.07670092371139892
+   ],
+   "spatial": null,
+   "moments": [
+    7.002250244708183,
+    158.37565250294125,
+    -0.07669305899605298
+   ],
+   "sampling": [
+    6.735872450739262e-06,
+    0.0002970964304268363,
+    2.869833117761824e-07
+   ],
+   "half_difference": [
+    3.7828715155896475e-06,
+    6.225065595799606e-05,
+    7.402200827150152e-07
+   ],
+   "quadratic": [
+    7.002231553313291,
+    158.37496444471904,
+    -0.07669412924136743
+   ],
+   "finest_change": [
+    -0.00045612984266707457,
+    -0.019473864571551758,
+    -7.864715345931583e-06
+   ],
+   "step_change": [
+    -4.101599292827274e-05,
+    -0.0019325875597644426,
+    3.243906711442035e-07
+   ],
+   "previous_U": -0.07669272688578295,
+   "continuous_gaussian": -0.0767007947965117,
+   "centroid": [
+    {
+     "previous": 45,
+     "added": [
+      45,
+      46,
+      47,
+      48
+     ],
+     "lost_before": 8.183675959116954e-11,
+     "lost_after": 1.7489475005660802e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.004107836030489254,
+      1.4230466426745179
+     ]
+    },
+    {
+     "previous": 45,
+     "added": [
+      45,
+      46,
+      47,
+      48
+     ],
+     "lost_before": 8.183675959116954e-11,
+     "lost_after": 1.7489475005660802e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.004174597887062426,
+      1.0023574974311042
+     ]
+    },
+    {
+     "previous": 45,
+     "added": [
+      45,
+      46,
+      47,
+      48
+     ],
+     "lost_before": 8.183675959116954e-11,
+     "lost_after": 1.7489475005660802e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.002364781417701023,
+      1.3007083127926522
+     ]
+    }
+   ]
+  },
+  {
+   "task": 5,
+   "index": 1,
+   "n": 8000,
+   "T": 0.16,
+   "L": 7,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.011186130999806254,
+    -0.011169354040188706,
+    -0.01116530374456226
+   ],
+   "spatial": null,
+   "moments": [
+    6.56281861524488,
+    130.654276425443,
+    -0.011163953646020111
+   ],
+   "sampling": [
+    1.6480975425786295e-06,
+    6.777542188824883e-05,
+    7.540971534276343e-08
+   ],
+   "half_difference": [
+    9.175957655926936e-07,
+    1.3000501098758832e-05,
+    1.8216211109846336e-07
+   ],
+   "quadratic": [
+    6.56281429063721,
+    130.65413331312078,
+    -0.011164178627401563
+   ],
+   "finest_change": [
+    -0.0004398582764428838,
+    -0.017336356853832058,
+    -1.3500985421490558e-06
+   ],
+   "step_change": [
+    -3.455151925635391e-05,
+    -0.0014328449605613969,
+    1.9192570392158326e-07
+   ],
+   "previous_U": -0.011163953637560953,
+   "continuous_gaussian": -0.011164176965765993,
+   "centroid": [
+    {
+     "previous": 26,
+     "added": [
+      26,
+      27
+     ],
+     "lost_before": 4.773959005888173e-15,
+     "lost_after": 1.3028361393986733e-17,
+     "flags": [
+      0.0,
+      0.0,
+      0.0012455857679281035,
+      1.4230466426745179
+     ]
+    },
+    {
+     "previous": 26,
+     "added": [
+      26,
+      27
+     ],
+     "lost_before": 4.773959005888173e-15,
+     "lost_after": 1.3028361393986733e-17,
+     "flags": [
+      0.0,
+      0.0,
+      0.0012775089323772137,
+      1.0023574974311042
+     ]
+    },
+    {
+     "previous": 26,
+     "added": [
+      26,
+      27
+     ],
+     "lost_before": 4.773959005888173e-15,
+     "lost_after": 1.3028361393986733e-17,
+     "flags": [
+      0.0,
+      0.0,
+      0.0007058884339867788,
+      1.3007083127926522
+     ]
+    }
+   ]
+  },
+  {
+   "task": 5,
+   "index": 2,
+   "n": 32000,
+   "T": 0.16,
+   "L": 7,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.00260082969674702,
+    -0.0025968451962856687,
+    -0.0025958878086038695
+   ],
+   "spatial": null,
+   "moments": [
+    6.475902616871881,
+    126.13849537730054,
+    -0.002595568679376603
+   ],
+   "sampling": [
+    4.10137116657667e-07,
+    1.663009158740856e-05,
+    1.9282129238182106e-08
+   ],
+   "half_difference": [
+    2.2797017162901057e-07,
+    3.136897248623427e-06,
+    4.566007024342164e-08
+   ],
+   "quadratic": [
+    6.475901553602665,
+    126.13846083046383,
+    -0.002595623301389812
+   ],
+   "finest_change": [
+    -0.00043681281350060885,
+    -0.016973604153989186,
+    -3.1912922726640147e-07
+   ],
+   "step_change": [
+    -3.29759049302325e-05,
+    -0.0013238418450640665,
+    5.1649911384735875e-08
+   ],
+   "previous_U": -0.0025955686782985765,
+   "continuous_gaussian": -0.0025956164255009906,
+   "centroid": [
+    {
+     "previous": 17,
+     "added": [
+      17
+     ],
+     "lost_before": 8.881784197001252e-16,
+     "lost_after": 4.7656120265643475e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.0002739976202101868,
+      1.4230466426745179
+     ]
+    },
+    {
+     "previous": 17,
+     "added": [
+      17
+     ],
+     "lost_before": 8.881784197001252e-16,
+     "lost_after": 4.7656120265643475e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.0002807227641576926,
+      1.0023574974311042
+     ]
+    },
+    {
+     "previous": 17,
+     "added": [
+      17
+     ],
+     "lost_before": 8.881784197001252e-16,
+     "lost_after": 4.7656120265643475e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.0001549435859793391,
+      1.3007083127926522
+     ]
+    }
+   ]
+  },
+  {
+   "task": 6,
+   "index": 0,
+   "n": 2000,
+   "T": 0.214,
+   "L": 7,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    0.2604730811702952,
+    0.2604589007421676,
+    0.2604553156506261
+   ],
+   "spatial": null,
+   "moments": [
+    61.17978528848758,
+    8304.285526626712,
+    0.26045412062011225
+   ],
+   "sampling": [
+    2.6978471282223576e-07,
+    0.00015791492456098899,
+    9.861838567294009e-09
+   ],
+   "half_difference": [
+    -2.2909618024868905e-07,
+    -4.8351666919188574e-05,
+    -1.233100621611527e-09
+   ],
+   "quadratic": [
+    61.17978805347357,
+    8304.285890301677,
+    0.2604541550794193
+   ],
+   "finest_change": [
+    -0.0005017816211108084,
+    -0.14963441632244212,
+    1.195030513823081e-06
+   ],
+   "step_change": [
+    -1.593671348132375e-05,
+    -0.004970895903170458,
+    5.331267949326701e-08
+   ],
+   "previous_U": 0.260454120621209,
+   "continuous_gaussian": 0.2604540542718733,
+   "centroid": [
+    {
+     "previous": 44,
+     "added": [
+      44,
+      45
+     ],
+     "lost_before": 3.141931159689193e-14,
+     "lost_after": 1.9156198571052011e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.0009383269520373272,
+      0.6714311992961758
+     ]
+    },
+    {
+     "previous": 44,
+     "added": [
+      44,
+      45
+     ],
+     "lost_before": 3.141931159689193e-14,
+     "lost_after": 1.9156198571052011e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.00077389691164928,
+      0.5820688015036586
+     ]
+    },
+    {
+     "previous": 44,
+     "added": [
+      44,
+      45
+     ],
+     "lost_before": 3.141931159689193e-14,
+     "lost_after": 1.9156198571052011e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.0007403943221405418,
+      0.49659491652125487
+     ]
+    }
+   ]
+  },
+  {
+   "task": 6,
+   "index": 1,
+   "n": 8000,
+   "T": 0.214,
+   "L": 7,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    0.18747846598232976,
+    0.187474390267222,
+    0.18747335868362858
+   ],
+   "spatial": null,
+   "moments": [
+    111.48574194721643,
+    30296.865926729744,
+    0.18747301482243076
+   ],
+   "sampling": [
+    7.607000052353884e-08,
+    6.850197031649804e-05,
+    1.061660109972567e-09
+   ],
+   "half_difference": [
+    -4.166182066001056e-08,
+    -2.2837644792161882e-05,
+    5.172196004821217e-12
+   ],
+   "quadratic": [
+    111.48574231990476,
+    30296.86604831606,
+    0.18747301699405736
+   ],
+   "finest_change": [
+    -0.0005108621926552814,
+    -0.2904771000976325,
+    3.4386119782126023e-07
+   ],
+   "step_change": [
+    -1.6124108611847987e-05,
+    -0.009437209460884333,
+    1.687308867626136e-08
+   ],
+   "previous_U": 0.18752919782504798,
+   "continuous_gaussian": 0.18747298218442798,
+   "centroid": [
+    {
+     "previous": 33,
+     "added": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+     ],
+     "lost_before": 2.691025933643232e-06,
+     "lost_after": 4.315758367574002e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.00043179486886713025,
+      0.6714311992961758
+     ]
+    },
+    {
+     "previous": 33,
+     "added": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+     ],
+     "lost_before": 2.691025933643232e-06,
+     "lost_after": 4.315758367574002e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.0003595582678668219,
+      0.5820688015036586
+     ]
+    },
+    {
+     "previous": 33,
+     "added": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+     ],
+     "lost_before": 2.691025933643232e-06,
+     "lost_after": 4.315758367574002e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.00034354067504865915,
+      0.49659491652125487
+     ]
+    }
+   ]
+  },
+  {
+   "task": 6,
+   "index": 2,
+   "n": 32000,
+   "T": 0.214,
+   "L": 7,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    0.07344585371128831,
+    0.07344453174510623,
+    0.07344419762418997
+   ],
+   "spatial": null,
+   "moments": [
+    153.3734905680287,
+    65387.31288631159,
+    0.07344408625055121
+   ],
+   "sampling": [
+    3.9561563349552356e-08,
+    3.380119957043132e-05,
+    1.3624421458924289e-10
+   ],
+   "half_difference": [
+    4.44958914158633e-09,
+    -7.697963155806065e-07,
+    6.466542579186552e-11
+   ],
+   "quadratic": [
+    153.37349045104585,
+    65387.31283854915,
+    0.07344408551392896
+   ],
+   "finest_change": [
+    -0.00041399427763622043,
+    -0.36085123670636676,
+    1.1137363875590722e-07
+   ],
+   "step_change": [
+    -1.358797049988425e-05,
+    -0.011957927759794984,
+    4.83916100246784e-09
+   ],
+   "previous_U": 0.11007002269318289,
+   "continuous_gaussian": 0.07344406357801403,
+   "centroid": [
+    {
+     "previous": 23,
+     "added": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+     ],
+     "lost_before": 0.0029950289084283988,
+     "lost_after": 3.917431247687846e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.00017971871103428239,
+      0.6714311992961758
+     ]
+    },
+    {
+     "previous": 23,
+     "added": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+     ],
+     "lost_before": 0.0029950289084283988,
+     "lost_after": 3.917431247687846e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.00015045833307497647,
+      0.5820688015036586
+     ]
+    },
+    {
+     "previous": 23,
+     "added": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+     ],
+     "lost_before": 0.0029950289084283988,
+     "lost_after": 3.917431247687846e-20,
+     "flags": [
+      0.0,
+      0.0,
+      0.00014365201926633264,
+      0.49659491652125487
+     ]
+    }
+   ]
+  },
+  {
+   "task": 7,
+   "index": 0,
+   "n": 237,
+   "T": 0.16,
+   "L": 7,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    0.0009924003394217173,
+    0.0012608360111475703,
+    0.001328744925050862
+   ],
+   "spatial": null,
+   "moments": [
+    17.770184995146497,
+    946.0582009238166,
+    0.0013513812296852927
+   ],
+   "sampling": [
+    6.2560555136118e-06,
+    0.000576440815859279,
+    2.247164325013289e-07
+   ],
+   "half_difference": [
+    -9.896687405586135e-06,
+    -0.0012912229758512694,
+    2.5074032946226406e-07
+   ],
+   "quadratic": [
+    17.769935332280813,
+    946.0434212549757,
+    0.0013389212436469473
+   ],
+   "finest_change": [
+    -0.0013134749160208514,
+    -0.11840066393722282,
+    -2.263630463443067e-05
+   ],
+   "step_change": [
+    -6.888086833711782e-05,
+    -0.006440193547973649,
+    -1.0666612957714854e-06
+   ],
+   "previous_U": 0.0013513812296850336,
+   "continuous_gaussian": 0.001356962870989964,
+   "centroid": [
+    {
+     "previous": 45,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 1.3515736589469286e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.012393300520696315,
+      1.5025267660192019
+     ]
+    },
+    {
+     "previous": 45,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 1.3515736589469286e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.010754533551284862,
+      1.2956582862399804
+     ]
+    },
+    {
+     "previous": 45,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 1.3515736589469286e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.010106236112689682,
+      1.2145228435850655
+     ]
+    }
+   ]
+  },
+  {
+   "task": 7,
+   "index": 1,
+   "n": 238,
+   "T": 0.16,
+   "L": 7,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.0009788923869409327,
+    -0.000709096272426768,
+    -0.0006408459787830001
+   ],
+   "spatial": null,
+   "moments": [
+    17.77859463411902,
+    948.8213738422546,
+    -0.0006180958809017442
+   ],
+   "sampling": [
+    6.240028631432408e-06,
+    0.000574604575780742,
+    2.2405469821338853e-07
+   ],
+   "half_difference": [
+    -9.87482571801479e-06,
+    -0.0012877090143774694,
+    2.4653858643475246e-07
+   ],
+   "quadratic": [
+    17.77834540444037,
+    948.8065822585551,
+    -0.0006305513359242306
+   ],
+   "finest_change": [
+    -0.0013136898705532474,
+    -0.11863756353204735,
+    -2.2750097881255927e-05
+   ],
+   "step_change": [
+    -6.88613219921308e-05,
+    -0.006453127285453775,
+    -1.0683533536355334e-06
+   ],
+   "previous_U": -0.0006180958809017442,
+   "continuous_gaussian": -0.0006125646764465476,
+   "centroid": [
+    {
+     "previous": 45,
+     "added": [],
+     "lost_before": 2.220446049250313e-16,
+     "lost_after": 1.1392697342921125e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.012363111761315215,
+      1.5025267660192019
+     ]
+    },
+    {
+     "previous": 45,
+     "added": [],
+     "lost_before": 2.220446049250313e-16,
+     "lost_after": 1.1392697342921125e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.010724369479269469,
+      1.2956582862399804
+     ]
+    },
+    {
+     "previous": 45,
+     "added": [],
+     "lost_before": 2.220446049250313e-16,
+     "lost_after": 1.1392697342921125e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.010080487358883894,
+      1.2145228435850655
+     ]
+    }
+   ]
+  },
+  {
+   "task": 8,
+   "index": 0,
+   "n": 350,
+   "T": 0.16,
+   "L": 7,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.25083274357388263,
+    -0.25042031780642127,
+    -0.2503151603235232
+   ],
+   "spatial": null,
+   "moments": [
+    17.325456142316195,
+    1125.8951003261525,
+    -0.25028010782922383
+   ],
+   "sampling": [
+    7.169709287254728e-06,
+    0.00037312115145590887,
+    7.853792771482709e-07
+   ],
+   "half_difference": [
+    7.144265069314315e-06,
+    0.00022646801198789035,
+    7.796752074518132e-07
+   ],
+   "quadratic": [
+    17.32525246889793,
+    1125.8805169357636,
+    -0.25029330940058414
+   ],
+   "finest_change": [
+    -0.0012531624111744577,
+    -0.13130167145004634,
+    -3.505249429935908e-05
+   ],
+   "step_change": [
+    -7.69066983536959e-05,
+    -0.007611173718714781,
+    -2.7347213769624013e-06
+   ],
+   "previous_U": -0.25028010782922383,
+   "continuous_gaussian": -0.2502943315817321,
+   "centroid": [
+    {
+     "previous": 42,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 2.141869975819603e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.009663879803458286,
+      1.539749178479814
+     ]
+    },
+    {
+     "previous": 42,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 2.141869975819603e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.009936962410463157,
+      1.4423842574597567
+     ]
+    },
+    {
+     "previous": 42,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 2.141869975819603e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.015536060627139747,
+      1.3991200803968034
+     ]
+    }
+   ]
+  },
+  {
+   "task": 8,
+   "index": 1,
+   "n": 750,
+   "T": 0.16,
+   "L": 7,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.93972652027702,
+    -0.9391400607774163,
+    -0.9389890432700945
+   ],
+   "spatial": null,
+   "moments": [
+    10.585759005019936,
+    651.8224859539615,
+    -0.9389387041009872
+   ],
+   "sampling": [
+    5.685289983940526e-06,
+    0.00021305455106585027,
+    1.5343842959666033e-06
+   ],
+   "half_difference": [
+    5.766927030137481e-06,
+    0.0001833037460983178,
+    1.567453267847796e-06
+   ],
+   "quadratic": [
+    10.585690977889755,
+    651.8172701312986,
+    -0.9389481093404628
+   ],
+   "finest_change": [
+    -0.0006989472053113843,
+    -0.0691501259306051,
+    -5.033916910723857e-05
+   ],
+   "step_change": [
+    -4.898791511820377e-05,
+    -0.004096290848110584,
+    -5.870176561173501e-06
+   ],
+   "previous_U": -0.9389387041009879,
+   "continuous_gaussian": -0.939244375411256,
+   "centroid": [
+    {
+     "previous": 38,
+     "added": [],
+     "lost_before": -1.1102230246251565e-16,
+     "lost_after": 6.524941444201015e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.005979777828346466,
+      1.539749178479814
+     ]
+    },
+    {
+     "previous": 38,
+     "added": [],
+     "lost_before": -1.1102230246251565e-16,
+     "lost_after": 6.524941444201015e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.006389361288791751,
+      1.4423842574597567
+     ]
+    },
+    {
+     "previous": 38,
+     "added": [],
+     "lost_before": -1.1102230246251565e-16,
+     "lost_after": 6.524941444201015e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.009962521496577614,
+      1.3991200803968034
+     ]
+    }
+   ]
+  },
+  {
+   "task": 8,
+   "index": 2,
+   "n": 1000,
+   "T": 0.16,
+   "L": 7,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    -0.7129066753800244,
+    -0.7124669105732799,
+    -0.7123533782615037
+   ],
+   "spatial": null,
+   "moments": [
+    8.556527309054614,
+    376.09722646424876,
+    -0.7123155341575783
+   ],
+   "sampling": [
+    4.531995851507588e-06,
+    0.0001728008933584472,
+    1.1015038168068383e-06
+   ],
+   "half_difference": [
+    4.581555813842897e-06,
+    0.00015648859175598773,
+    1.121283666805084e-06
+   ],
+   "quadratic": [
+    8.556487535557972,
+    376.0948819002876,
+    -0.7123207785324013
+   ],
+   "finest_change": [
+    -0.0005469888822347002,
+    -0.03977061776890878,
+    -3.7844103925377404e-05
+   ],
+   "step_change": [
+    -4.112205862583096e-05,
+    -0.0025915340352185012,
+    -4.788146786838254e-06
+   ],
+   "previous_U": -0.7123155341517,
+   "continuous_gaussian": -0.7126232877349556,
+   "centroid": [
+    {
+     "previous": 36,
+     "added": [
+      36
+     ],
+     "lost_before": 4.551914400963142e-15,
+     "lost_after": 7.558677596497159e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.005042030479674331,
+      1.539749178479814
+     ]
+    },
+    {
+     "previous": 36,
+     "added": [
+      36
+     ],
+     "lost_before": 4.551914400963142e-15,
+     "lost_after": 7.558677596497159e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.005433617651104727,
+      1.4423842574597567
+     ]
+    },
+    {
+     "previous": 36,
+     "added": [
+      36
+     ],
+     "lost_before": 4.551914400963142e-15,
+     "lost_after": 7.558677596497159e-19,
+     "flags": [
+      0.0,
+      0.0,
+      0.008465019998574408,
+      1.3991200803968034
+     ]
+    }
+   ]
+  },
+  {
+   "task": 9,
+   "index": 0,
+   "n": 750,
+   "T": 0.214,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    0.28181077651534603,
+    0.2817795724292762,
+    0.281771713025726
+   ],
+   "spatial": null,
+   "moments": [
+    36.18639343421727,
+    2821.4733035727186,
+    0.28176909322454263
+   ],
+   "sampling": [
+    6.718066477975575e-07,
+    0.00019654416940261376,
+    2.7397195317264234e-08
+   ],
+   "half_difference": [
+    3.055378670069331e-07,
+    4.535357447821298e-05,
+    5.813417525146747e-10
+   ],
+   "quadratic": [
+    36.18640224352217,
+    2821.4742554010177,
+    0.2817692006197834
+   ],
+   "finest_change": [
+    -0.0004597751333861311,
+    -0.08198579868167144,
+    2.6198011833789003e-06
+   ],
+   "step_change": [
+    -1.1249222993114927e-05,
+    -0.0021024476286584104,
+    7.784271027766465e-08
+   ],
+   "previous_U": 0.2817690932245424,
+   "continuous_gaussian": 0.2817691865399421,
+   "centroid": [
+    {
+     "previous": 28,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 3.863050237637688e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.00210419397241135,
+      0.7887298873313936
+     ]
+    },
+    {
+     "previous": 28,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 3.863050237637688e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.0019976718348720945,
+      0.6033025606851395
+     ]
+    },
+    {
+     "previous": 28,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 3.863050237637688e-18,
+     "flags": [
+      0.0,
+      0.0,
+      0.0008478285120641915,
+      0.4157769368195964
+     ]
+    }
+   ]
+  },
+  {
+   "task": 9,
+   "index": 1,
+   "n": 237,
+   "T": 0.214,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    0.2846111206769556,
+    0.2845408519272262,
+    0.28452326291673913
+   ],
+   "spatial": null,
+   "moments": [
+    18.738686525219652,
+    753.7001851530462,
+    0.28451739991324343
+   ],
+   "sampling": [
+    2.5402254624451566e-06,
+    0.000347513729603414,
+    1.505541342607908e-07
+   ],
+   "half_difference": [
+    2.3301691598476282e-07,
+    1.609047626516258e-05,
+    2.4972001133605204e-09
+   ],
+   "quadratic": [
+    18.738710383456507,
+    753.7014700968206,
+    0.28451800198914223
+   ],
+   "finest_change": [
+    -0.0004070007533414355,
+    -0.03891351048901015,
+    5.863003495698571e-06
+   ],
+   "step_change": [
+    -1.5823232786260633e-06,
+    -0.00019528392022039043,
+    2.9097406317735164e-08
+   ],
+   "previous_U": 0.2845173999132434,
+   "continuous_gaussian": 0.2845179746853087,
+   "centroid": [
+    {
+     "previous": 35,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 5.367668705941374e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.004872710114352197,
+      0.7887298873313936
+     ]
+    },
+    {
+     "previous": 35,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 5.367668705941374e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.004029856697723544,
+      0.6033025606851395
+     ]
+    },
+    {
+     "previous": 35,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 5.367668705941374e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.001714466165186529,
+      0.4157769368195964
+     ]
+    }
+   ]
+  },
+  {
+   "task": 9,
+   "index": 2,
+   "n": 238,
+   "T": 0.214,
+   "L": 8,
+   "slices": [
+    24,
+    48,
+    96
+   ],
+   "U": [
+    0.2846377982438205,
+    0.2845677215648088,
+    0.28455017998731746
+   ],
+   "spatial": null,
+   "moments": [
+    18.78425061273924,
+    757.3414538577437,
+    0.28454433279482033
+   ],
+   "sampling": [
+    2.5279646833828416e-06,
+    0.0003468237078922345,
+    1.4964192158094354e-07
+   ],
+   "half_difference": [
+    2.3492134815228383e-07,
+    1.6256751223409083e-05,
+    2.5155624250317032e-09
+   ],
+   "quadratic": [
+    18.78427438773781,
+    757.3427374512779,
+    0.2845449312286128
+   ],
+   "finest_change": [
+    -0.0004071856536889129,
+    -0.039020128207653215,
+    5.847192497132614e-06
+   ],
+   "step_change": [
+    -1.639655806684459e-06,
+    -0.00020120481190133432,
+    2.987698455303445e-08
+   ],
+   "previous_U": 0.2845443327948202,
+   "continuous_gaussian": 0.28454490397571675,
+   "centroid": [
+    {
+     "previous": 35,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 4.459113917429099e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.004856922206814884,
+      0.7887298873313936
+     ]
+    },
+    {
+     "previous": 35,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 4.459113917429099e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.004019043917213305,
+      0.6033025606851395
+     ]
+    },
+    {
+     "previous": 35,
+     "added": [],
+     "lost_before": 0.0,
+     "lost_after": 4.459113917429099e-21,
+     "flags": [
+      0.0,
+      0.0,
+      0.0017098706050175938,
+      0.4157769368195964
+     ]
+    }
+   ]
+  }
+ ],
+ "scope": "Finite-grid diagnostic, not a rigorous quadrature bound."
+}

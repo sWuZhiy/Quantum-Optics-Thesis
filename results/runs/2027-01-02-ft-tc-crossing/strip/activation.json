@@ -1,0 +1,104 @@
+{
+  "base": "a45f41dfe9b1105a43522dcf8dd4f56da04bcb69",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_strong_moments.py": "f6457cce7e7cdbae86610e0bd3e43b782dd1f4cd7f0b80d2d8db9e0d29e3ef95",
+    "code/src/ft_tc_strong_trace.py": "294f8ff8df1164b5c60c85d8a51a7d39d7af0d6203ac308231ea48bd836f0c74",
+    "code/src/ft_tc_deep_trace.py": "c6eddbf128ac16a6942a4f358ff088eb681f97f521d8629b3d027d6d3323adaf",
+    "code/src/ft_tc_enclosure.py": "2cb9fcb2f30950afa9f240b4d207da462f6e261592fa3a9e0da17d21d7208c11",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "code/src/ft_tc_scale_coeff.py": "f92819d47ba5c878df0a0165da0ed3ef284c9a24db40db4ce811258f20def2a9",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_rectangle.py": "4e2dc8eaa4646342227328857549902f7352eca0d0cb297b317e8dc10de608bc",
+    "code/src/ft_tc_rectangle_nodes.py": "f6e164941f47bcfac0aa0fb296fde9207bc3a6c7791defc7afe1aed01fd0fff9",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "code/src/ft_tc_crossing_strip_frost_grid.py": "82da9d2e02958b73aae6c9bfb89d14bcf1f03874c1d25d050209f98c467e02ad",
+    "code/src/ft_tc_crossing_strip_frost_cold.py": "0990036c1cc1c3905f0e8f2195a39313ed8ac6de8ee484af81e5d8acca0f02f0",
+    "code/src/ft_tc_crossing_strip_frost_energy.py": "ec2a35df9f3fb8c2dc15c9e1b753c5a9be2a9a27c46a2ec4e6ec087669202a39",
+    "code/src/ft_tc_crossing_strip_frost_quartic.py": "d93bbdd4a46d678e4d8a404fde1c1c4491e602d4c2ffd0ed46799fe0c46de00b",
+    "code/src/ft_tc_crossing_strip_cold.py": "345ed1e283bb64977d46c73aa9df175d1e8407267880ffb2c38b38a9f8298c0b",
+    "code/src/ft_tc_crossing_strip_local.py": "c74e43520a781184db14102d83f4d1baffb9f22708db790df987d30c36fd0a86",
+    "code/src/ft_tc_strong_cold.py": "f160b5f5e0d49e20a5eae63c5254cf2a6edf31e1786e204bee3a4eb81bc99ed4",
+    "code/src/ft_tc_strong_chart.py": "8f5fa0518bb12572114aaca72af3f28510a680b28db3884b481e8f59014a5162",
+    "code/src/ft_tc_low_peaks.py": "36baa0e8b10c0f5397d4c95208c6539b52957f70ab1ec5749d9ad5b7b82da078",
+    "code/src/ft_tc_pair_trace.py": "77f48c3dba4bafa907d7d898d584ae7e9501b97ef02364b3460460726546a106",
+    "code/src/ft_tc_upper_bounds.py": "2cbf51e01823a7522d68cad62c4a613409ed938424f5c70b2c68a21db4387f4b",
+    "code/src/ft_tc_crossing_strip_activation.py": "0ff70cbfca72aed4997551c924e561ab42df97bc2f8ebf4a3eb281b3bb11e947",
+    "results/runs/2027-01-02-ft-tc-crossing/strip/fold/cold.json": "61fe3d6b28442c3a67c05c1bd0bc134a3917a5770b3468e106a4e27c022911f9",
+    "results/runs/2027-01-02-ft-tc-crossing/strip/summary.json": "61b3b75d94b65a462fdc2214379d1c0bfbb9f12179a1b090062c69ba48fdf6f7",
+    "results/runs/2027-01-01-ft-tc-deep/edge.json": "1a5e7d4196cb448527dd83e4d12493a267ee01e52e08a565e152568d1221841a"
+  },
+  "passed": true,
+  "contour": {
+    "b": "33.5",
+    "c": "34.5",
+    "h": "0.24",
+    "norm": "0.146592743977711737862941325592350275865927309036656540182921",
+    "contraction": "0.010280050030823879292346999366450870021755586353206943338977",
+    "free": "0.657745257316664990096246572001640974750705086639131447439568",
+    "margin": "0.051950452636966771154314049915407269755199969167288038112352"
+  },
+  "ground_per_site": {
+    "3": [
+      "-5/24",
+      "0",
+      "0",
+      "78125/3538944"
+    ],
+    "4": [
+      "-5/24",
+      "0",
+      "4375/497664",
+      "-3125/2654208"
+    ],
+    "5": [
+      "-5/24",
+      "0",
+      "4375/497664",
+      "153125/95551488"
+    ],
+    "6": [
+      "-5/24",
+      "0",
+      "4375/497664",
+      "153125/95551488"
+    ]
+  },
+  "excitation": {
+    "4": [
+      "5/12",
+      "25/96"
+    ],
+    "5": [
+      "5/12",
+      "25/96"
+    ],
+    "6": [
+      "5/12",
+      "25/96"
+    ]
+  },
+  "exact": {
+    "alpha": "5/24",
+    "a6": "4375/497664",
+    "alpha_thermal": "5/12",
+    "alpha_T": "1/2",
+    "F_beta_thermal": "25/96",
+    "F_delta": "625/13824",
+    "edge_leading": "144/25",
+    "edge_subtraction": "232/5",
+    "x": "2592/175",
+    "P": "108/35",
+    "Q": "1296/175",
+    "barrier": "5184/1225",
+    "R_gain": "27/14",
+    "Q_over_P2": "7/9",
+    "Q_over_P": "12/5",
+    "barrier_over_P3": "35/243"
+  },
+  "scope": "Asymptotic coefficients for beta -> infinity, d=.4+O(beta*exp(-1.2*beta)). P,Q and the barrier constants refer to d=.4. No numerical onset temperature for these asymptotics is asserted."
+}

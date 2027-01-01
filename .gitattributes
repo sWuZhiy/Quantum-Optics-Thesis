@@ -93,3 +93,15 @@ results/runs/2027-01-01-ft-tc-scaleup/**/*.npz -text
 results/runs/2027-01-01-ft-tc-scaleup/**/*.ps1 text eol=lf
 results/runs/2027-01-01-ft-tc-scaleup/field/gaps/SHA256SUMS text eol=lf
 results/runs/2027-01-01-ft-tc-scaleup/**/*.log -text whitespace=cr-at-eol
+
+code/src/ft_tc_crossing_*.py text eol=lf
+code/tests/test_ft_tc_crossing*.py text eol=lf
+results/runs/2027-01-02-ft-tc-crossing/**/*.json -text whitespace=cr-at-eol
+results/runs/2027-01-02-ft-tc-crossing/**/*.z -text
+results/runs/2027-01-02-ft-tc-crossing/**/*.gz -text
+results/runs/2027-01-02-ft-tc-crossing/**/*.ps1 text eol=lf
+results/runs/2027-01-02-ft-tc-crossing/**/status.txt text eol=lf
+results/runs/2027-01-02-ft-tc-crossing/**/*.log -text whitespace=cr-at-eol
+results/runs/2027-01-02-ft-tc-crossing/**/*.npz -text
+results/runs/2027-01-02-ft-tc-crossing/**/*.svg binary
+docs/archive/2027-01-02-strip-frost/* -text whitespace=cr-at-eol

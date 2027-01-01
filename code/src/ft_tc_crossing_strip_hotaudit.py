@@ -1,0 +1,181 @@
+"""Enclose the full high-temperature strip by two nested real interpolants."""
+import argparse
+from fractions import Fraction as F
+import gzip
+import json
+from pathlib import Path
+
+from ft_tc_crossing_strip_hot import (SOURCES, LABELS, TAGS, DEGREE, S, I, ZERO, ONE,
+                                      roots, panels, node, demand, sources, digest)
+from ft_tc_crossing_strip_local import (CODE, DOMAIN, D0, STEP, matrix, horner)
+from ft_tc_enclosure import fmt, scaled
+from ft_tc_global import P
+from ft_tc_global_report import write
+from ft_tc_rectangle import contiguous
+from ft_tc_scale_field import point, power, box, dot, provenance
+from ft_tc_strong_window_bounds import limits, exp, square
+from ft_tc_strong_window_cover import transform, compress, weights, field_cells
+from ft_tc_upper_bounds import enclose, cos_lower
+from ft_tc_upper_join import verified
+
+MODULES = tuple(dict.fromkeys((*SOURCES,*CODE,"crossing_strip_hotaudit","strong_window_bounds",
+                               "strong_window_cover","strong_window_more")))
+RAD = point(".12")
+NODES = tuple(range(-3,4))
+
+
+def circle(beta,mode):
+    """Analytic majorants at complex distance .12 around any real interpolation point."""
+    d_lo,d_hi = D0-3*STEP-RAD,D0+3*STEP+RAD
+    w = (-beta*I((point(".8")+d_lo).lo,(point(".8")+d_hi).hi)/2).exp()
+    v = (-beta*I(d_lo.lo,d_hi.hi)).exp()
+    phi = beta*RAD
+    u,V = I(w.lo),I(w.hi)
+    a,b = I(v.lo),I(v.hi)
+    angle = I(phi.hi)
+    disc = square(1-b)-square(b*angle)+4*square(u)*cos_lower(angle)
+    demand(b.hi<=S and d_lo.lo>0 and d_hi.hi<scaled(".8") and disc.lo>0,"discriminant")
+    lam = (1+a*cos_lower(angle)+disc.sqrt())/2
+    diag = square(1-a)+b*square(angle)
+    proj = ((1+(diag+4*square(V))/disc)/2).sqrt()
+    k = point("3") if mode=="hot" else I(beta.hi)
+    def dwell(rate):
+        return ONE if not beta.lo else I(min(S,(I(beta.lo)*rate).inv().hi))
+    z = square(k)*proj/(4*square(lam))*(dwell(point(".8")+d_lo)+
+                       2*V*dwell(d_lo)+square(b)*dwell(point(".8")-d_hi))
+    return k,lam.inv(),z
+
+
+def major(spec):
+    edges = [enclose(F(spec.b0)+(F(spec.b1)-F(spec.b0))*j/256) for j in range(257)]
+    maxima = {name:0 for name in (*TAGS,"z")}
+    q = point("1.35")
+    r,end = point(spec.schur),point(spec.end)
+    for a,b in zip(edges,edges[1:]):
+        k,B,z = circle(I(a.lo,b.hi),spec.mode)
+        arg = k*r.sqrt()/2
+        m = (arg.exp()+(-arg).exp())/2-1
+        b2,D = 4*m*B*B,2*m*B
+        L = exp(z*r)
+        theta = point(".65")*r
+        W = 2*q*L+q*q*r+D*D/r
+        C = square(L+theta)*(L+2*B)+(L+2*theta)*b2+D*b2
+        G = W*C+2*q*square(D+theta)*b2
+        ring = exp(3*z*end)+8*power(B,3)*exp(3*k*end.sqrt()/2)
+        values = dict(W=W,shift=L+theta,trace=2*G,det=square(G/r),ring=ring,z=z)
+        for key,t in values.items():
+            maxima[key] = max(maxima[key],t.hi)
+    return {k:I(v) for k,v in maxima.items()}
+
+
+def budget(group):
+    # beta interpolation at fixed real node, then real divided-difference in Delta.
+    data = [limits(spec) for spec in group]
+    bound = major(group[0])
+    factor = I(sum(v.mag() for r in matrix(NODES) for v in r))
+    rem = 36*power(STEP/RAD,7)
+    field = I(max(scaled(r["errors"]["field"]) for r in data))*factor
+    z = I(max(scaled(r["errors"]["z0"]) for r in data))*factor
+    errors = {k:(rem*v+(z if k=="z" else field)).hi for k,v in bound.items()}
+    return errors,dict(Delta_major={k:fmt(v.hi) for k,v in bound.items()},
+                        beta_major=data,cardinal_sum=fmt(factor.hi),factor=fmt(rem.hi),
+                        errors={k:fmt(v) for k,v in errors.items()})
+
+
+def reconstruct(group,stream,index):
+    """Transform in beta first. Keep the last interval field coefficient intact."""
+    spec = group[0]
+    labels = [point(s.label).lo for s in group]
+    demand(labels==[(D0+i*STEP).lo for i in NODES],"longitudinal nodes")
+    d = spec.degree
+    sizes = [d+1,d+1,d+1,d-1,d+1,1,1]
+    anchors = []
+    for offset,part in enumerate(group):
+        demand(spec._replace(label=part.label)==part,"geometry")
+        values = []
+        for i in range(part.n):
+            j,k,row = json.loads(next(stream))
+            demand((j,k,len(row))==(index+offset,i,sum(sizes)),"worker row")
+            if i==(offset*13+3)%part.n:
+                demand(row==node(part,i),"node replay")
+            values.append([I(*v) for v in row])
+        anchors.append([compress(list(column)) for column in zip(*transform(values))])
+    transform_d = matrix(NODES)
+    u = I(-S,S)
+    columns = []
+    for h in zip(*anchors):
+        col = [horner([dot(r,v) for r in transform_d],u) for v in zip(*h)]
+        columns.append(col)
+    offset,by_name = 0,{}
+    for name,k in zip((*TAGS,"z","f"),sizes,strict=True):
+        by_name[name] = columns[offset:offset+k]
+        offset += k
+    return by_name
+
+
+def cover(group,curves):
+    error,info = budget(group)
+    spec = group[0]
+    center,radius = spec.geometry()
+    def visit(l,r,depth=0):
+        s = I(l,r)
+        b = center+radius*s
+        w = weights(l,r)
+        z = dot(curves["z"][0],w)+I(-error["z"],error["z"])
+        k = point("3") if spec.mode=="hot" else b
+        tail = 16*z*z*point(spec.end)-k*k
+        if z.lo>0 and tail.lo>0:
+            p = {key:P([dot(row,w) for row in curves[key]]) for key in TAGS}
+            cells = field_cells(spec,p,max(error.values()),ZERO)
+            if cells:
+                return [dict(s=s.pair(),z=fmt(z.lo),tail=fmt(tail.lo),cells=cells)]
+        demand(depth<15,"thermal subdivision "+str(s.pair()))
+        m = (l+r)//2
+        return visit(l,m,depth+1)+visit(m,r,depth+1)
+    rows = visit(-S,S)
+    contiguous(rows,"s",-S,S)
+    for row in rows:
+        contiguous(row["cells"],"x",0,scaled(spec.end))
+        demand(min(scaled(row[key]) for key in ("z","tail"))>0,"tail margin")
+        for cell in row["cells"]:
+            x = box(cell["x"])
+            if "ring" in cell:
+                demand(x.lo>0 and scaled(cell["ring"])>0,"periodic criterion")
+            else:
+                margins = cell["schur"]
+                demand(x.hi<=scaled(spec.schur) and set(margins)==set(TAGS[:-1])
+                       and min(map(scaled,margins.values()))>0,"Schur criterion")
+    return dict(specs=[q._asdict() for q in group],proof=info,rows=rows)
+
+
+def run(folder):
+    status,raw = folder/"hot"/"status.json",folder/"hot"/"grid.jsonl.gz"
+    info = provenance(MODULES,[status,raw])
+    rec = verified(status)
+    specs = panels()
+    demand(rec["panels"]==[s._asdict() for s in specs] and rec["scale"]==S and
+           rec["degree"]==DEGREE and rec["phase"]=="complete" and rec["exit"]==0
+           and rec["complete"]==sum(s.n for s in specs) and rec["sha256"]==digest(raw)
+           and rec["hashes"]==sources(),"worker provenance")
+    records = []
+    with gzip.open(raw,"rt",encoding="ascii") as stream:
+        for i in (0,7):
+            group = specs[i:i+7]
+            curves = reconstruct(group,stream,i)
+            result = cover(group,curves)
+            print(group[0].mode,len(result["rows"]),flush=True)
+            records.append(result)
+        demand(not stream.read(),"unexpected data")
+    demand(info["hashes"]==provenance(MODULES,[status,raw])["hashes"],"source drift")
+    return dict(**info,delta=DOMAIN.pair(),beta=["0","16/3"],passed=True,records=records,
+                replay="One node per longitudinal field and beta panel, 14/1344 in all.")
+
+
+if __name__=="__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--input",type=Path,required=True)
+    cli.add_argument("--output",type=Path,required=True)
+    args = cli.parse_args()
+    if args.output.exists():
+        raise FileExistsError(args.output)
+    write(args.output,run(args.input.resolve()))

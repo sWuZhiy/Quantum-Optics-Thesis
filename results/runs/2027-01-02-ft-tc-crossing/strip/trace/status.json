@@ -1,0 +1,23 @@
+{
+  "base": "a45f41dfe9b1105a43522dcf8dd4f56da04bcb69",
+  "python": "3.12.16",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "delta": "0.398",
+  "degree": 450,
+  "order": 9,
+  "scale": 1000000000000000000000000000000000000000000000000000000000000,
+  "den": 1000,
+  "hashes": {
+    "code/src/ft_tc_crossing_strip_low_trace.py": "2946e4862f040d42082e5551305af39ae9a11ecbe879ac48ef3271bf45357ab6",
+    "code/src/ft_tc_deep_trace.py": "c6eddbf128ac16a6942a4f358ff088eb681f97f521d8629b3d027d6d3323adaf"
+  },
+  "pid": 14384,
+  "start": "2027-01-01T18:19:23.394470+00:00",
+  "phase": "complete",
+  "complete": 2,
+  "exit": 0,
+  "end": "2027-01-01T18:35:01.393182+00:00",
+  "sha256": "5aa97a8613a7b3b7e01839f529dfa8acd7388bc7c42651c9f2fd477d8c21d737"
+}

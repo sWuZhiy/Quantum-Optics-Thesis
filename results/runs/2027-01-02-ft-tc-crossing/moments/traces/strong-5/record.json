@@ -1,0 +1,24 @@
+{
+  "base": "a45f41dfe9b1105a43522dcf8dd4f56da04bcb69",
+  "J": "-0.2",
+  "omega": "1",
+  "seed": null,
+  "python": "3.12.16",
+  "start": "2027-01-01T16:28:38.360881+00:00",
+  "end": "2027-01-01T16:28:39.708217+00:00",
+  "passed": true,
+  "n": 5,
+  "label": "strong",
+  "param": [
+    1,
+    168,
+    18,
+    22
+  ],
+  "hashes": {
+    "code/src/ft_tc_crossing_moments.py": "6ee4b1c2c762bfe2470f962f278968c779dc5a619b5c636d630391043a2098ca",
+    "code/src/ft_tc_deep_trace.py": "c6eddbf128ac16a6942a4f358ff088eb681f97f521d8629b3d027d6d3323adaf"
+  },
+  "packed": "e5c8202f5236076bd48ed7b02a9d6740cebccb49b17f179c47f3d73f3da67001",
+  "raw": "e0d1a06cbf25698d74a42168c63c50eb1333075a3380b329c4be06d460195f77"
+}
