@@ -73,3 +73,5 @@ results/runs/2027-01-01-ft-tc-bridge/**/*.gz -text
 results/runs/2027-01-01-ft-tc-bridge/**/SHA256SUMS -text whitespace=cr-at-eol
 code/src/ft_tc_scale*.py text eol=lf
 results/runs/2027-01-01-ft-tc-scaling/**/*.json -text whitespace=cr-at-eol
+code/src/ft_tc_peak*.py text eol=lf
+results/runs/2027-01-01-ft-tc-peaks/**/*.json -text whitespace=cr-at-eol

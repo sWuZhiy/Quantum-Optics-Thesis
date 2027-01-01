@@ -6,6 +6,9 @@
 
 | 文件 | 内容 |
 | --- | --- |
+| [finite-t-peak-mechanism.md](finite-t-peak-mechanism.md) · [计算界](finite-t-peak-bounds.md) | 热布居如何决定峰序、连续纵场的唯一性和峰线斜率 |
+| [finite-t-peak-control.md](finite-t-peak-control.md) · [He 四能级模型](finite-t-peak-he.md) | 可解对照的反转、重合与退化，以及另一种物质体系的峰序 |
+| [finite-t-peak-signal.md](finite-t-peak-signal.md) | 相对反差、间接重建和有限尺寸风险 |
 | [finite-t-scale-window.md](finite-t-scale-window.md) | 扩展升温窗口与两次入口变阶 |
 | [finite-t-scale-series.md](finite-t-scale-series.md) | 共存跳幅、潜热和失稳温差的标度与连续场误差 |
 | [finite-t-scale-fold.md](finite-t-scale-fold.md) | 两峰错位、双阈值合并和热力学轮廓 |

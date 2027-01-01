@@ -2,13 +2,34 @@
 
 更新于 2027-01-01。引用键对应 [references.bib](references.bib)，[本地 PDF 与来源索引](README.md)列出本地论文及辅助材料。在线核查与本地收录分开标记，各节注明核读范围。
 
+## He 正式版和公开数据
+
+2027-01-01。Shu He，[J. Phys. B 59(24), 245402，DOI 10.1088/1361-6455/aed068](https://iopscience.iop.org/article/10.1088/1361-6455/aed068/meta)（He2026Heating），12 月 17 日接收、29 日正式发表。核对期刊摘要、刊期、Data availability statement 和文献 [29]，正文需订阅。按题名、作者和 DOI 未找到能独立核读的开放全文。检索 Crossref、OpenAlex 和 Semantic Scholar 未查到可核实后引，发表时间短，收录存在时滞。不能据此推断全文未讨论某个量。
+
+**原作者的公开证据。** [Zenodo v2.0.0，DOI 10.5281/zenodo.24356819](https://zenodo.org/records/24356819)（He2026HeatingData，Shu He，CC BY 4.0）。下载 Data_and_Code_v2.zip，核对作者校验值，SHA-256 见[复算记录的 source](../results/runs/2027-01-01-ft-tc-peaks/he.json)。未执行或再分发作者程序。README 的图 2(b–d)、D1 和附录 D.2 索引与 data/summary.json、four_level/core.py、validation/internal_first_order.txt 相互对应。下列图号按作者索引，未逐页核对期刊排版。
+
+- 四能级体系用两对局域跃迁，存在固定耦合升温重入。图 2 样本中 $\lambda=0.62$ 连续进入，$0.70$ 一级进入，后者还给出跳幅、熵差和 $T\Delta s$。作者的 26.09% 描述由最大响应与零温响应之比定义的耦合窗口，不可同本链两峰间距比较。
+- summary.json 中低温的四次零点约 $T=0.05708019$，全场响应超过零场值。一级入口两端分别为临界终点和三临界点。作者另有超辐射相内部的跳变，不能算成正常相入口。
+
+**项目新增计算。** [独立推导及复算](../manuscript/theory/finite-t-peak-he.md)用两对闭式能级复核以上结果并沿整条一级入口另求两种峰位。位移按腔能归一化。检索到的公开数据未将两峰间距列作结论。投稿时明确列为我们对已发表模型的分析，不能归于 He，也不能排除订阅正文中已有类似讨论。
+
+## 两种峰的先例和实验参照
+
+2027-01-01。检索公开期刊页和 arXiv 的 latent heat、order parameter discontinuity、magnetization jump、maximum、peak separation、coalescing tricritical points，交叉 Dicke、腔自组织、Blume–Capel、磁热与超导。核读范围如下。
+
+- [Xu、Sun、Qiongyi He（2026），PRA 113, 023717](https://doi.org/10.1103/vph8-186g)（Xu2026Nesting），[v2 §VI，图 5(a,c,d) 及附录图 9](https://arxiv.org/html/2508.05273v2#S6)。一维腔内自组织无自旋费米气，固定填充 $k_F=0.938$ 的温度–泵强相图有两个三临界点，约在 $k_F=0.9358,T=0.048$ 合并。物质机制是高阶费米面嵌套，耗散动力学另行讨论。即使限于超辐射类模型，双变阶和合并也已有先例。该文作者 Qiongyi He 与上一条 Shu He 不同。
+- [Barducci 等（1993），第 5–6 页式 (2.10)、(2.14)–(2.15)](https://arxiv.org/pdf/hep-ph/9212276#page=5)（Barducci1993Discontinuity）给出相界斜率、共轭量跳变和潜热的一般联系。[Rocha-Neto 等（2023），第 9 页图 5 与图 11 附近](https://arxiv.org/pdf/2305.13107#page=9)（RochaNeto2023Thermal）以零态布居跳变及潜热研究 Blume–Capel 模型。不能把并列两种量或热力学关系单独当作首次贡献。上述核读范围内未见把两种峰的顺序反转、切触时的一次律和抵消时的二次律联立分析。这个判断不保证首创性。
+- [Yonezawa 等（2013），原稿第 2 页、图 3](https://arxiv.org/pdf/1212.4954#page=2)（Yonezawa2013FirstOrder）用磁热效应测超导潜热，再用磁化跳变与相界斜率复核。这个例子支持区分独立量热和热力学重建。
+- [Kroeger 等（2020），§4.1、§4.2、图 4](https://arxiv.org/pdf/1912.02505#page=8)（Kroeger2020Feedback）在约 $6.3\times10^4$ 原子的受驱动反馈系统中稳定了低至 $0.17(4)$ 的平均腔光子数。它没有测量本链的热平衡潜热。[Kim 等（2025），图 2、3B](https://arxiv.org/pdf/2401.01873#page=6)（Kim2025Magnonic）在磁振子体系用频谱观察 2 K、1.8 T 附近的相变信号，材料和观测量也不同。
+- [Gunyhó 等（2026），Nature Electronics 9, 611](https://doi.org/10.1038/s41928-026-01615-2)（Gunyho2026Calorimetry），[原稿第 8–9 页图 4b](https://arxiv.org/pdf/2412.14079#page=8)。测量 $8.40$ GHz、$1\,\mu\mathrm{s}$ 的微波脉冲，最低测试能量 $0.95\pm0.02$ zJ，估算半高全宽对应的能量分辨率约 $0.83\pm0.04$ zJ。该值仅给出量级参照，不能把吸热过程直接当成送入探测器的微波脉冲。模型换算和有限尺寸限制见[可分辨性分析](../manuscript/theory/finite-t-peak-signal.md)。
+
 ## 热重入与潜热的优先权复查
 
 2027-01-01。按 Dicke–Ising、ferromagnetic、fixed coupling、heating-induced、re-entrant、polariton condensation、tricritical jump、latent heat、spinodal 及中文同义词组合检索公开网页与 arXiv。对前次[双向引文核查](ft-tc-citation-audit-2026-11-20.md)的关键种子追读下列新版及后引论文。核对采用三重条件。第一，是否为热平衡且扫描时只变温度。第二，交换与纵场是否同轴且腔耦合垂直于二者，最近邻交换是否固定在一维链上。第三，给出的量是共存、失稳还是截断展开。全局自旋旋转会保留轴间夹角。由此可涵盖轴标签互换的写法。仅检索到的论文不能构成优先权证明。
 
 ### 热重入及入口可调已有先例
 
-- [He，2026，J. Phys. B，DOI 10.1088/1361-6455/aed068](https://iopscience.iop.org/article/10.1088/1361-6455/aed068)（He2026Heating）。**只核到 12 月 17 日上线的接收稿摘要，尤其倒数第 2 句。** 多能级 Dicke 模型可由热布居诱导超辐射，改变耦合可选连续或一级进入，再回正常相。足以排除广义现象的首例主张。全文对双阈值、热力学量和证明范围的处理待核。该摘要中的耦合相对宽度与本项目选择的验证窗口定义不同。
+- [He 的正式版和原始数据复查](#he-正式版和公开数据)已替代此前仅凭接收稿摘要的判断。
 - [Zhu、Dong 与 Pu，2016，Phys. Rev. A 94, 053621](https://doi.org/10.1103/PhysRevA.94.053621)（Zhu2016SpinOrbit）。[预印本第 8–9 页图 6(b,c) 和相邻正文](https://arxiv.org/pdf/1609.07815#page=8)的自旋轨道耦合 Tavis–Cummings 有效模型在非零反冲和固定 Raman 耦合下出现中温超辐射。图示的 Boltzmann 气体有适用温区。
 - [Ćwik 等，2014，EPL 105, 47009](https://doi.org/10.1209/0295-5075/105/47009)（Cwik2014Vibrational）。[第 3 页式 (2) 后、图 1(b)，第 5 页图 3](https://arxiv.org/pdf/1303.3720#page=3)讨论振动修饰分子和腔的平衡极化激元凝聚。固定化学势降温出现重入，另组振动参数出现一级边界。两图并非同一条变温路径。
 
