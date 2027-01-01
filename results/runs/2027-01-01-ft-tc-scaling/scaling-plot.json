@@ -1,0 +1,66 @@
+{
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "delta": "0.40024",
+  "scale_base": "36c54b4ce2654d748ed40ec55cfb656b26a70947",
+  "hashes": {
+    "results/runs/2027-01-01-ft-tc-scaling/scaling.json": "3054a6db9d7b9866f963a0a84bdd5f8784b0ad7022511c58c2edb5972f0d9df9",
+    "results/runs/2027-01-01-ft-tc-scaling/window.json": "0acd64b6968cfe788c919156344925d1a8ba11d29030fdd9fc5a59cd49038141",
+    "code/src/ft_tc_scale_plot.py": "25ca688fb64d02eb7f56caff5c50e0610c0e61dd05aa9c5729b7c3d2b5702446",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529"
+  },
+  "software": {
+    "font": "Microsoft YaHei",
+    "matplotlib": "3.11.2",
+    "python": "3.12.13",
+    "numpy": "2.5.3"
+  },
+  "dpi": 160,
+  "g_display": [
+    "0.54772",
+    "0.547762"
+  ],
+  "endpoint_order": [
+    "right",
+    "left"
+  ],
+  "g": [
+    "0.5477545626872531164059809050135013895667360087090950277688155",
+    "0.5477274751999862855079313159291003377015181662780209238485295"
+  ],
+  "amplitudes": {
+    "phi": [
+      1.30043629974245,
+      1.1373614609862799
+    ],
+    "Q": [
+      0.0013694967158884217,
+      0.0020870483778369768
+    ]
+  },
+  "count_by_endpoint": [
+    33,
+    35
+  ],
+  "scaled_panel_tags": [
+    "1e-14",
+    "1e-13",
+    "1e-12",
+    "1e-11",
+    "1e-10",
+    "1e-9",
+    "1e-8",
+    "1e-7",
+    "1e-6",
+    "1e-5"
+  ],
+  "max_relative_interval_width": {
+    "phi": "0.00017695356885469087522895862186158960751611617236751607086682592614356918207496806525795771360657",
+    "Q": "0.00035393885807355946628032420370998996004495160235130552319699769423001936019686444189817319518408"
+  },
+  "scope": "Sample midpoints and visual guides only. Dashed lines are asymptotic.",
+  "image": "scaling.png",
+  "sha256": "75db6d505fa0e560bee9b24823e2b0cf5eb2b32f85d8fed1742dffdaf888b131"
+}

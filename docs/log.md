@@ -177,3 +177,4 @@
 | 2027-01-01 | 按 [P163](viewpoints.md) 在对话中起草第四阶段第一节，核对第三阶段末节与弱一级相变算例。 | [第三阶段源稿](../manuscript/notes/03-thermal-numerics.tex)、[同温同场比较](../manuscript/theory/finite-t-pocket-numeric.md)。本轮未改动论文源稿和 PDF。 | 待用户审阅第一节，再衔接连续虚时转移算子。 |
 | 2027-01-01 | 按 [P164](viewpoints.md) 完成第四阶段八节推导与编译，交叉核对转折、宽度表和证据边界，检查图表、链接与分页。 | [阅读稿与分节源稿索引](../manuscript/notes/README.md)，新增六阶共存示意与独立自旋验算。 | 按[投稿前复核](roadmap.md#投稿前复核)检查上下两个窗口能否衔接。 |
 | 2027-01-01 | 按 [P165](viewpoints.md) 衔接两个参数窗口，检验固定耦合热重入与入口变阶，复核弱一级共存并收紧熵跳和潜热区间。 | [运行、图与复算](../results/runs/2027-01-01-ft-tc-bridge/README.md)、[现行主张](claims.md#c04-衔接与固定耦合升温)，全套 190 项测试通过。 | 按[投稿前复核](roadmap.md#投稿前复核)核查同模型热重入先例并拓展可观测量。 |
+| 2027-01-01 | 按 [P166](viewpoints.md) 复查热重入先例、复算异轴链，检验两端标度、峰位差、阈值合并及五条共存曲线的潜热积分。 | [原文与优先权](../literature/reading-list.md#热重入与潜热的优先权复查)、[程序、图与复算](../results/runs/2027-01-01-ft-tc-scaling/README.md)、[主张边界](claims.md#c04-投稿增量与标度)。215 项测试通过。 | 依[投稿前复核](roadmap.md#投稿前复核)分析峰位分辨率，补查最近先例全文。 |

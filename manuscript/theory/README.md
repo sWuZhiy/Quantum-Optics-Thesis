@@ -6,6 +6,9 @@
 
 | 文件 | 内容 |
 | --- | --- |
+| [finite-t-scale-window.md](finite-t-scale-window.md) | 扩展升温窗口与两次入口变阶 |
+| [finite-t-scale-series.md](finite-t-scale-series.md) | 共存跳幅、潜热和失稳温差的标度与连续场误差 |
+| [finite-t-scale-fold.md](finite-t-scale-fold.md) | 两峰错位、双阈值合并和热力学轮廓 |
 | [finite-t-bridge.md](finite-t-bridge.md) | 起始变阶线的连续衔接、固定耦合升温重入及入口阶数 |
 | [finite-t-bridge-analytic.md](finite-t-bridge-analytic.md) | 衔接区和高温段的连续插值与全场误差预算 |
 | [finite-t-bridge-jump.md](finite-t-bridge-jump.md) | 升温一级入口的唯一性、双侧舒尔补、周期环复核和潜热 |
