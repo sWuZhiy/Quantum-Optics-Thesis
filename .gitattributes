@@ -75,3 +75,5 @@ code/src/ft_tc_scale*.py text eol=lf
 results/runs/2027-01-01-ft-tc-scaling/**/*.json -text whitespace=cr-at-eol
 code/src/ft_tc_peak*.py text eol=lf
 results/runs/2027-01-01-ft-tc-peaks/**/*.json -text whitespace=cr-at-eol
+code/src/ft_tc_low_*.py text eol=lf
+results/runs/2027-01-01-ft-tc-lower/**/*.json -text whitespace=cr-at-eol
