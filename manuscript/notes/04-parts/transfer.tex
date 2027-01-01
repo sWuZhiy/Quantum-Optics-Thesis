@@ -1,0 +1,488 @@
+\section{连续虚时转移算子与无限链自由能}\label{sec:transfer}
+
+在零横场下，沿空间方向逐站加入一个自旋时，只需记住上一站的自旋朝向。
+这是第二阶段可以用一个 $2\times2$ 转移矩阵求解无限链的原因。
+现在横场使自旋有可能翻转。相邻两站的交换能取决于它们\emph{何时}
+同向、何时反向，仅知道两站的初态已不够。
+本节先求出一条自旋在整个热迹中留下的翻转记录，再把两条相邻记录之间的
+权重写成一个转移算子。这样依然可以沿空间方向逐站求和。
+
+\subsection{指数算符为何产生一条闭合的自旋路径}
+
+固定 $T>0$ 与 $h\ge0$，令 $\beta=1/T$。把第一节的自旋哈密顿量分成
+\[
+ H_0=J\sum_i\sigma_i^z\sigma_{i+1}^z+\frac{\Delta}{2}\sum_i\sigma_i^z,
+ \qquad V=\frac h2\sum_i\sigma_i^x .
+\]
+在 $\sigma^z$ 的共同本征基底里，$H_0$ 是对角矩阵，$V$ 的每一项把一个格点
+的自旋翻转一次。一般有 $[H_0,V]\ne0$，直接把两个矩阵指数相乘会漏掉翻转顺序的影响。
+
+为保留顺序，考察 $Y(\tau)=e^{\tau H_0}e^{-\tau(H_0+V)}$。
+这里 $0\le\tau\le\beta$ 称为虚时间（imaginary time），用来分解热权重，
+与实验中光场随实时间的演化无关。由乘积求导法则，
+\[
+ Y'(\tau)=-e^{\tau H_0}V e^{-\tau H_0}Y(\tau),
+ \qquad Y(0)=I .
+\]
+把导数从 $0$ 积分到 $\tau$，再将所得的 $Y$ 反复代回积分右侧。
+每迭代一次，多插入一个 $V$，新积分的上限等于上一次的积分变量。
+最后左乘 $e^{-\beta H_0}$，得到虚时有序展开（Dyson expansion）
+\begin{equation}\label{eq:dyson4}
+\begin{aligned}
+ e^{-\beta(H_0+V)}
+ ={}&e^{-\beta H_0}\\
+ &+\sum_{m=1}^{\infty}(-1)^m
+ \int_{0<\tau_1<\cdots<\tau_m<\beta}
+ e^{-(\beta-\tau_m)H_0}V
+ e^{-(\tau_m-\tau_{m-1})H_0}\cdots
+ V e^{-\tau_1 H_0}\,\mathrm d^m\tau .
+\end{aligned}
+\end{equation}
+积分中的乘积按 $m$ 次插入理解，$m=1$ 时只有
+$e^{-(\beta-\tau_1)H_0}V e^{-\tau_1 H_0}$。
+
+现在对式~\eqref{eq:dyson4} 取迹，并在每次翻转的前后插入完整的自旋基底。
+在两个相邻时刻之间，构型不变，对角部分只贡献
+$e^{-(\tau_{j+1}-\tau_j)E_j}$，其中 $E_j$ 是该段构型的 $H_0$ 能量。
+每次翻转的非零矩阵元为 $h/2$。最后，迹只保留末态与初态逐站相同的项。
+因而\textbf{每一站}的翻转数都必须为偶数。譬如第四阶中，两站各翻两次可以返回初态，
+一站翻一次、另一站翻三次则两站都无法返回。
+
+令 $u=\tau/\beta$，以 $s_i(u)=\pm1$ 表示第 $i$ 站的泡利矩阵 $\sigma_i^z$
+的本征值。这里的 $s_i(u)$ 是路径上的数，物理自旋分量相应为 $s_i(u)/2$。
+一条单站路径 $s$ 由初值 $\eta=\pm1$ 和 $n=n(s)$ 个有序翻转时刻确定。
+记所有路径的求和与积分为
+\begin{equation}\label{eq:pathmeasure}
+ \int b(s)\,\mathrm d\mu(s)=
+ \sum_{\eta=\pm1}\sum_{n=0,2,4,\ldots}
+ \int_{0<u_1<\cdots<u_n<1}
+ b(s_{\eta;u_1,\ldots,u_n})\,\mathrm d^n u .
+\end{equation}
+$n=0$ 时没有积分，两个初值分别给出一条常路径。$n>0$ 时，单位立方体内
+$n!$ 种时间排序的体积相同，故每个有序积分域的体积是 $1/n!$。
+式~\eqref{eq:pathmeasure} 已经用积分上下限体现了这一因子。
+
+\subsection{相邻路径之间的权重从哪里来}
+
+先看一个例子。左站一直取 $+1$，右站初值为 $+1$，在 $u_1,u_2$ 两次翻转。
+两站反向的时间占比是 $u_2-u_1$，同向占比是 $1-(u_2-u_1)$，所以
+\[
+ \int_0^1 s(u)t(u)\,\mathrm du=1-2(u_2-u_1).
+\]
+当 $J<0$ 时，两站反向的时间越长，交换能越高，热权重越小。
+即使两站的初、末态完全相同，交换作用仍然能区分中途经历的不同路径。
+
+一般地，把同一格点的翻转时刻归在一起。给定各站的有序时刻以后，将它们
+合并排序，就恢复了式~\eqref{eq:dyson4} 的全链时间顺序。不同站恰好同时翻转的
+集合体积为零。对所有交错顺序求和，恰好得到各站路径测度的乘积。
+每次换元 $\mathrm d\tau=\beta\,\mathrm du$，故一站的场因子是
+$(-\beta h/2)^{n(s)}=(\beta h/2)^{n(s)}$。
+
+要把全链权重写成各条键的乘积，就把每站的纵场能量和翻转因子的幂次各分一半
+给左右两条键，交换能则全部留给原来的键。由此得到相邻路径的核（kernel）
+\begin{equation}\label{eq:ker}
+\begin{aligned}
+ K_h(s,t)
+ &=
+ \left(\frac{\beta h}{2}\right)^{[n(s)+n(t)]/2}
+ \exp\left[-\beta\int_0^1 e_{s,t}(u)\,\mathrm du\right],\\
+ e_{s,t}(u)&=J s(u)t(u)+\frac{\Delta}{4}\bigl[s(u)+t(u)\bigr].
+\end{aligned}
+\end{equation}
+这里约定零次幂为 $1$。检查一站 $i$ 左右两条键可见，其纵场项相加为
+$\Delta s_i(u)/2$，翻转幂次相加为 $n(s_i)$，与原哈密顿量的展开一致。
+
+核在这里起到连续指标矩阵元的作用。若 $b(t)$ 表示已经累积到路径 $t$ 的权重，
+再加入一站的操作为
+\[
+ (K_h b)(s)=\int K_h(s,t)b(t)\,\mathrm d\mu(t).
+\]
+两个这样的算子相乘，就是对中间站的所有允许路径求和。沿周期链绕一圈后，
+末端指标必须回到起点，因此对 $N\ge3$ 有
+\begin{equation}\label{eq:pathtrace}
+ Z_N(T,h)=
+ \int\prod_{i=1}^{N}K_h(s_i,s_{i+1})
+ \prod_{i=1}^{N}\mathrm d\mu(s_i)
+ =\operatorname{Tr}K_h^N,\qquad s_{N+1}=s_1 .
+\end{equation}
+这里先后出现的两次取迹各有作用。原来的量子热迹要求\emph{每一站沿虚时闭合}，
+转移算子取迹要求\emph{整条链沿空间闭合}。$K_h$ 的幂次 $N$ 数的是空间格点。
+推导中从未选取虚时步长，因而此恒等式本身没有时间切片误差。
+
+\subsection{为什么最大本征值就能给出无限链自由能}
+
+先取 $h=0$ 检验。只要两条路径中有一条发生翻转，式~\eqref{eq:ker} 的核就为零。
+按 $-1,+1$ 排列两条常路径，剩余矩阵为
+\[
+ K_0\big|_{\rm const}=
+ \begin{pmatrix}
+ e^{-\beta(J-\Delta/2)} & e^{\beta J}\\
+ e^{\beta J} & e^{-\beta(J+\Delta/2)}
+ \end{pmatrix}.
+\]
+这正是零横场经典 Ising 链的转移矩阵。记其两个本征值为 $\lambda_0,\lambda_-$，
+其中 $\lambda_0$ 较大。非零的非对角元保证二者不同，行列式
+$e^{-2\beta J}-e^{2\beta J}>0$ 保证二者同为正数。写 $\rho=\lambda_-/\lambda_0$，
+则 $0<\rho<1$ 且
+\[
+ f_N(0)=-T\ln\lambda_0-\frac{T}{N}\ln(1+\rho^N).
+\]
+这给出了一个可见的有限尺寸修正。它随 $N$ 增大而消失，但要估计其对自由能差
+的影响，还须知道非零横场下的修正。
+
+$h>0$ 时路径有无穷多条，需要先说明本征值求和可控。对称核对应自伴算子。
+在路径平方可积函数空间 $L^2(\mu)$ 上，它的希尔伯特--施密特范数
+（Hilbert--Schmidt norm）满足
+\begin{align}
+ \|K_h\|_{\rm HS}^2
+ &=\iint |K_h(s,t)|^2\,\mathrm d\mu(s)\,\mathrm d\mu(t) \notag\\
+ &\le e^{2\beta C}
+ \left(2\sum_{n=0,2,\ldots}\frac{(\beta |h|/2)^n}{n!}\right)^2
+ =4e^{2\beta C}\cosh^2(\beta |h|/2),\quad C=|J|+|\Delta|/2 .
+ \label{eq:hskernel}
+\end{align}
+上界使用了 $|e_{s,t}|\le C$ 及每站有序积分域的体积。有限的平方积分保证
+$K_h$ 是紧算子，其非零本征值只能在零处聚集，且本征值的平方和有限。
+
+还需区分核的逐点正性与算子的正半定性。后者要求任意试验函数的二次型均非负。
+从核中提出分别只依赖 $s$ 或 $t$ 的实乘子后，铁磁号 $J<0$ 使剩下的交换因子为
+\[
+ e^{\beta |J|\langle s,t\rangle}
+ =\sum_{k=0}^{\infty}\frac{(\beta |J|)^k}{k!}
+ \langle s^{\otimes k},t^{\otimes k}\rangle,
+ \qquad \langle s,t\rangle=\int_0^1 s(u)t(u)\,\mathrm du .
+\]
+其中 $s^{\otimes k}$ 表示 $k$ 个时间变量上的乘积
+$s(u_1)\cdots s(u_k)$。每一项都是两组函数的内积，对应二次型是一个范数平方
+乘以非负系数。左右乘回相同形式的单站因子仍保持此性质。由
+$|\langle s,t\rangle|\le1$ 和式~\eqref{eq:hskernel} 可在平方积分意义下求和，
+故所有本征值均非负。这个论证使用了铁磁作用的符号。
+
+把本征值按 $\lambda(h)=\lambda_1(h)\ge\lambda_2(h)\ge\cdots\ge0$ 排列。
+用任一常路径作试验函数即知 $\lambda(h)>0$。对 $N\ge3$，
+\[
+ 1\le\frac{Z_N(T,h)}{\lambda(h)^N}
+ =\sum_j\left(\frac{\lambda_j(h)}{\lambda(h)}\right)^N
+ \le\sum_j\left(\frac{\lambda_j(h)}{\lambda(h)}\right)^2
+ =\frac{\|K_h\|_{\rm HS}^2}{\lambda(h)^2}.
+\]
+两边界都与 $N$ 无关，取对数后再除以 $N$，中间项趋于零。故
+\begin{equation}\label{eq:thermo}
+ \boxed{\displaystyle f(h)=-T\ln\lambda(h).}
+\end{equation}
+这个极限直接给出无限链的物理量。如何在无穷维的路径空间中控制
+$\lambda(h)$，仍需要下一节的估计。
+
+\subsection{何时可以把有限环的零场导数带到无限链}
+
+仅由 $f_N(h)\to f(h)$ 逐点成立，不能推出两边的导数也收敛。这里可以借助
+零场最大本征值与其余谱的间隔给出更强的结论。
+
+允许 $h$ 在零点附近取复值。式~\eqref{eq:ker} 的幂次均为整数，由
+式~\eqref{eq:hskernel} 的同一阶乘尾和，按总翻转数截断的多项式在任意有界圆盘上
+一致逼近 $K_h$。故算子对 $h$ 解析。各站有序积分的阶乘尾和也保证有限环路径级数绝对收敛，式~\eqref{eq:pathtrace} 因而可以逐项延拓。正半定性仅用于实横场。取一个只围住 $\lambda_0$ 的小圆 $\Gamma$。
+对充分小的 $h$，在圆周上有
+$\|(K_h-K_0)(zI-K_0)^{-1}\|<1$，逆算子可以用收敛的几何级数展开。
+于是谱投影
+\[
+ \Pi_h=\frac{1}{2\pi\mathrm i}\oint_\Gamma (zI-K_h)^{-1}\,\mathrm dz
+\]
+随 $h$ 解析变化。它与 $\Pi_0$ 的距离小于 $1$ 时，两者在彼此的像空间上都单射，
+秩相同，因而圆内仍只有一个简单本征值 $\lambda(h)$。它给出零场主本征值
+的解析延拓，缩小圆盘可保证其不为零。
+
+令 $B_h=K_h/\lambda(h)-\Pi_h$。因投影已抽去主本征值，$B_h\Pi_h=\Pi_h B_h=0$。
+在零点 $\|B_0\|=\rho<1$，所以存在足够小的闭圆盘及常数 $b<1,C_1<\infty$，
+使得 $\|B_h\|\le b$、$\|B_h\|_{\rm HS}\le C_1$。于是
+\[
+ \frac{Z_N}{\lambda(h)^N}=1+\operatorname{Tr}B_h^N,\qquad
+ |\operatorname{Tr}B_h^N|
+ \le\|B_h\|_{\rm HS}^2\|B_h\|^{N-2}\le C_1^2 b^{N-2}.
+\]
+迹修正随 $N$ 在整个小圆盘上一致趋于零。选取与实轴一致的对数支，
+$f_N-f$ 也一致趋于零。由柯西积分公式，在盘内取半径 $r_0>0$ 可得
+\[
+ \left|\frac{f_N^{(k)}(0)-f^{(k)}(0)}{k!}\right|
+ \le r_0^{-k}\max_{|h|=r_0}|f_N(h)-f(h)|\longrightarrow0 .
+\]
+这就说明对任意固定阶数，可以先在有限环上取零场系数，再令 $N\to\infty$。
+这里得到的是局部解析性，尚未给出覆盖任意有限横场的展开半径。
+
+\subsection{关闭最近邻交换时的独立验算}
+暂时令 $J=0$。这个极限的自旋彼此独立，正好用来检查横场前的 $1/2$、配分函数中的迹和每站归一化。单个自旋的哈密顿量及其平方为
+\[
+ H_1=\frac12\begin{pmatrix}\Delta&h\\h&-\Delta\end{pmatrix},\qquad
+ H_1^2=\frac{\Delta^2+h^2}{4}I .
+\]
+记 $E=\sqrt{\Delta^2+h^2}$。两能级为 $\pm E/2$，因此单站配分函数为
+$Z_1=2\cosh(\beta E/2)$，全链则有 $Z_N=Z_1^N$。查看式~\eqref{eq:ker}，
+$J=0$ 后路径之间的相互作用消失，核可写成两个单路径权重的乘积，算子只有一个非零本征值。由 $\operatorname{Tr}K_h^N=Z_1^N$ 及本征值为正，直接得到 $\lambda(h)=Z_1$。两种算法给出同一自由能
+\[
+ f(h)=-T\log\left[2\cosh\!\left(\frac{\beta E}{2}\right)\right].
+\]
+对 $x=h^2$ 求导，利用 $\mathrm d E/\mathrm dx=1/(2E)$，得
+\[
+ \frac{\mathrm df}{\mathrm dx}=-\frac{\tanh(\beta E/2)}{4E},
+ \qquad a_2=-\frac{\tanh(\beta\Delta/2)}{4\Delta}\quad(\Delta>0).
+\]
+于是 $g_{\rm local}^2=\omega\Delta/[4\tanh(\beta\Delta/2)]$。取 $\Delta\to0$ 并用 $\tanh y\simeq y$，得到 $a_2\to-\beta/8$ 和 $g_{\rm local}^2\to\omega T/2$，看似出现的零分母可以消去。
+
+即使在这个简单极限，也可以检验全场判据。对 $y>0$，
+$\tanh y-y\,\operatorname{sech}^2 y$ 在原点为零，导数为 $2y\operatorname{sech}^2 y\tanh y>0$，故 $\tanh y/y$ 严格递减。由此 $-\mathrm df/\mathrm dx$ 随 $x$ 递减，从 0 积分到 $x>0$ 就有
+\[
+ f(0)-f(\sqrt x)<(-a_2)x .
+\]
+这正是式~\eqref{eq:strict}。恢复 $J=-0.2$ 后，路径间重新耦合，下一节将改用分块算子来控制所有正场。
+
+\noindent\smallskip
+{\small 推导依据见\repo{manuscript/theory/finite-t-onset-component.md}{连续虚时核与零场极限}和
+\repo{manuscript/theory/finite-t-global-schur.md}{铁磁核的正半定性}。}
+
+\clearpage
+\section{舒尔补与全局自由能排除判据}\label{sec:schur}
+
+第一节把连续起始的检验归结为 $D_{g_{\rm local}}(h)>0$ 对所有 $h>0$ 成立。
+若直接计算 $f(h)-f(0)$，再加上腔场代价 $\alpha h^2$，两个二次项必须相消，
+随后还可能消去四次项。本节先把这些消去关系写成解析恒等式，再对留下的量求界。
+
+\subsection{把自由能的符号问题改写为谱上界}
+
+沿用 $\alpha=-a_2>0$，令 $x=h^2$，并用零场最大本征值归一化，
+\[
+ P=\frac{K_h}{\lambda_0},\qquad
+ \ell(h)=\frac{\lambda(h)}{\lambda_0},\qquad
+ L=e^{\beta\alpha x}.
+\]
+这里 $L$ 是目标上界。由式~\eqref{eq:thermo}，
+\begin{equation}\label{eq:targetschur}
+ D_{g_{\rm local}}(h)=\alpha x-T\ln\ell(h)
+ =T\ln\frac{L}{\ell(h)} .
+\end{equation}
+由于 $T>0$，只要证明 $\ell(h)<L$，就能排除该位移在局部失稳时与正常态
+等能或更低的可能。对 $g<g_{\rm local}$，同一 $h$ 的腔场代价更大，结论随之成立。
+
+先处理很大的场。把横场从 $u$ 增至 $v$，相应哈密顿量之差的算子范数至多为
+$N(v-u)/2$，因为每个 $\sigma_i^x$ 的范数为 $1$。用两个场的热平衡密度矩阵
+互作 Gibbs 变分试验态，除以 $N$ 再取极限，得 $|f(v)-f(u)|\le(v-u)/2$。故
+\[
+ D_{g_{\rm local}}(v)-D_{g_{\rm local}}(u)
+ \ge (v-u)\left[\alpha(v+u)-\tfrac12\right]\qquad(v>u\ge0).
+\]
+只要 $u\ge h_{\rm end}=1/(4\alpha)$，右端即严格为正。
+所以只需检验 $0<h\le h_{\rm end}$，包括截止点本身。
+若温度与纵场在一个区域内变化，可以用该区域的正下界 $\alpha_{\min}$ 代替
+$\alpha$，让每组参数都落在验证范围内。
+
+\subsection{将所有有翻转的路径合并到二维判据中}
+
+把零次翻转的两条路径称为常路径，发生过翻转的闭合路径称为动路径。
+按这两个子空间分块，有
+\begin{equation}\label{eq:blockP}
+ P=\begin{pmatrix} A&B\\ B^\dagger&D\end{pmatrix},\qquad
+ A=K_0\big|_{\rm const}/\lambda_0 .
+\end{equation}
+$A$ 是本征值为 $1,\rho$ 的二阶矩阵。$B$ 把动路径上的函数映到常路径子空间，
+$B^\dagger$ 表示其伴随，$D$ 则在动路径之间传递。这里不带下标的 $D$ 是算子，
+与自由能差 $D_g(h)$ 分开使用。式~\eqref{eq:ker} 中每条动路径至少贡献一个
+$h$，所以 $B=O(h)$、$D=O(h^2)$。由 $P$ 正半定可知 $D$ 也正半定。
+
+设 $U$ 是 $\|D\|$ 的上界，先假设 $L>U$。此时 $R=LI-D$ 满足
+$R\succeq (L-U)I\succ0$。这里 $X\succeq Y$ 表示对任意向量 $v$，
+$\langle v,(X-Y)v\rangle\ge0$，严格正定用 $\succ0$ 表示。
+因为 $\ell(h)$ 是 $P$ 的最大本征值，要求 $\ell(h)<L$ 就是要求
+$LI-P$ 有严格正的下界。将试验向量分成常路径部分 $y$ 与动路径部分 $z$，
+对含 $z$ 的项配方，
+\begin{align}
+ \left\langle \binom{y}{z},(LI-P)\binom{y}{z}\right\rangle
+ &=y^\dagger(LI-A)y-2\operatorname{Re}(y^\dagger Bz)+\langle z,Rz\rangle
+ \notag\\
+ &=y^\dagger \mathcal S(L)y+\langle z-R^{-1}B^\dagger y,\,
+ R(z-R^{-1}B^\dagger y)\rangle ,
+ \label{eq:completeSchur}\\
+ \mathcal S(L)&=LI-A-B(LI-D)^{-1}B^\dagger .\label{eq:schurS}
+\end{align}
+固定 $y$ 时，取 $z=R^{-1}B^\dagger y$ 就能使第二项达到最小值零。
+因而在 $L>U$ 的条件下，$\ell(h)<L$ 与 $\mathcal S(L)\succ0$ 等价。
+这里 $\mathcal S(L)$ 称为舒尔补（Schur complement）。
+它只剩两行两列，所有动路径对判定的影响都保留在含逆算子的那一项中。
+
+\subsection{如何用短开段的热迹计算算子矩}
+
+要估计式~\eqref{eq:schurS} 的最后一项，先定义
+\[
+ M_0=A,\qquad M_n=BD^{n-1}B^\dagger\quad(n\ge1).
+\]
+$M_n$ 称为这里的算子矩（operator moments）。固定左右两个常路径端点，
+中间依次通过 $n$ 条动路径，就得到相应的矩阵元。
+由于 $B=O(h)$、$D=O(x)$，有 $M_n=O(x^n)$。
+
+直接枚举所有动路径仍需处理任意多次翻转。先放宽条件，令 $F_n$ 为
+$P^{n+1}$ 在常路径子空间的压缩，即两端保持常路径，内部 $n$ 站允许任意闭合路径。
+没有内部站时单独定义 $F_0=A$。对 $n\ge1$，给定两端朝向 $s,t=\pm1$，内部站构成带固定边界的开段，
+\begin{equation}\label{eq:opentrace}
+\begin{aligned}
+ H_n^{s,t}(h)
+ &=J\left(s\sigma_1^z+\sum_{i=1}^{n-1}\sigma_i^z\sigma_{i+1}^z+
+ t\sigma_n^z\right)+\frac{\Delta}{2}\sum_{i=1}^n\sigma_i^z+
+ \frac{h}{2}\sum_{i=1}^n\sigma_i^x ,\\
+ (F_n)_{st}
+ &=\frac{e^{-\beta\Delta(s+t)/4}}{\lambda_0^{\,n+1}}
+ \operatorname{Tr}_{1,\ldots,n}\exp[-\beta H_n^{s,t}(h)] .
+\end{aligned}
+\end{equation}
+分母的幂次来自 $n+1$ 条键。内部每一站都有左右两条键，已得到完整纵场。
+两个端点各自只接一条键，在迹之外各保留一半纵场权重。
+
+以 $n=1$ 为例，两个端点都作用在唯一的内部站上。设
+$b=J(s+t)+\Delta/2$，则 $H_1^{s,t}=b\sigma^z+(h/2)\sigma^x$。
+由两种泡利矩阵反对易，$(H_1^{s,t})^2=(b^2+h^2/4)I$，两个能级为
+$\pm\sqrt{b^2+h^2/4}$。从而
+\[
+ (F_1)_{st}=\frac{2e^{-\beta\Delta(s+t)/4}}{\lambda_0^2}
+ \cosh\!\left(\beta\sqrt{b^2+h^2/4}\right).
+\]
+其中内部站始终不翻转的贡献为 $\sum_{r=\pm1}A_{sr}A_{rt}=(A^2)_{st}$，
+扣除它便得到 $M_1=F_1-A^2$。
+
+一般地，若一段内部有常路径，就按\emph{第一次}出现常路径的位置分类。
+设前 $i$ 站都是动路径，第 $i+1$ 站是常路径，余下 $n-1-i$ 站不加限制。
+对这个常路径的两种朝向求和，得到 $M_iF_{n-1-i}$。
+每条含常路径的记录恰好只被扣除一次，于是
+\begin{equation}\label{eq:momentrec}
+ M_n=F_n-\sum_{i=0}^{n-1}M_iF_{n-1-i}.
+\end{equation}
+譬如 $M_2=F_2-AF_1-M_1A$。这一步说明了本阶段短链计算的用途。
+三站开段给出前三个矩，尚未计入的任意长动路径段由下文的余项上界一并控制。
+
+\subsection{动路径范数与移位余项的上界}
+
+取 $U=\|D\|_{\rm HS}\ge\|D\|$。由于对称核的平方积分可写成两站周期迹，
+用 $Z_2(h_1,h_2)$ 表示磁场分别为 $h_1,h_2$ 的两站环配分函数。
+从第一站到第二站、从第二站回到第一站各有一条键，故交换项为
+$2J\sigma_1^z\sigma_2^z$。将任一站的场置零，只保留该站的常路径。
+从全部路径中减去第一站或第二站为常路径的贡献，再加回被重复减去的部分，得到
+\begin{equation}\label{eq:doubletrace}
+ U^2=\frac{Z_2(h,h)-2Z_2(h,0)+Z_2(0,0)}{\lambda_0^2}.
+\end{equation}
+两站各至少翻转两次才留下贡献，故 $U^2=O(x^2)$。
+记 $V(x)=U^2/x^2$，零点取解析延拓值。为避免在区间计算中直接对小量开方，
+选 $q>0$，由 $(q-\sqrt V)^2\ge0$ 得
+\begin{equation}\label{eq:Uhat}
+ U=x\sqrt V\le\widehat U=\frac{x(q^2+V)}{2q},\qquad
+ W=2q(L-\widehat U)=2qL-x(q^2+V).
+\end{equation}
+于是 $W>0$ 就能确保配方所需的 $L>U$。
+
+再取移位 $\theta=cx$，要求 $L>\theta$。对 $D$ 的任一本征值 $s\in[0,U]$，
+连续两次拆分分式，得到恒等式
+\begin{equation}\label{eq:shiftrem}
+ \frac1{L-s}
+ =\frac1{L-\theta}+\frac{s-\theta}{(L-\theta)^2}
+ +\frac{(s-\theta)^2}{(L-\theta)^2(L-s)} .
+\end{equation}
+末项分子是平方，将分母中的 $L-s$ 换成更小的正数 $L-\widehat U$，就得到上界。
+逐个谱分量使用这一估计，并在两侧乘以 $B,B^\dagger$，得到
+\begin{align*}
+ B(LI-D)^{-1}B^\dagger
+ &\preceq \frac{M_1}{L-\theta}
+ +\frac{M_2-\theta M_1}{(L-\theta)^2}
+ +\frac{M_3-2\theta M_2+\theta^2M_1}{(L-\theta)^2(L-\widehat U)} .
+\end{align*}
+移位使余项取决于 $(s-\theta)^2$。选择靠近相关谱分量的 $\theta$ 可使上界更紧。
+$q,c$ 只影响估计的松紧，不改变自旋哈密顿量。
+
+将右侧代入式~\eqref{eq:schurS} 并通分，定义
+\begin{equation}\label{eq:Gtheta}
+\begin{aligned}
+ C_\theta&=(L-\theta)^2(LI-A)-(L-2\theta)M_1-M_2,\\
+ G_\theta&=W C_\theta-2q(M_3-2\theta M_2+\theta^2 M_1).
+\end{aligned}
+\end{equation}
+由于逆算子项在舒尔补中带负号，代入其上界后得到
+$\mathcal S(L)\succeq G_\theta/[W(L-\theta)^2]$。实对称二阶矩阵的迹、行列式分别为两个
+本征值之和与积。二者同时为正，两本征值便同为正数。因此有充分条件
+\begin{equation}\label{eq:schurtest}
+ \boxed{\ W>0,\quad L-\theta>0,\quad
+ \operatorname{tr}G_\theta>0,\quad \det G_\theta>0\
+ \Longrightarrow\ D_{g_{\rm local}}(h)>0 .\ }
+\end{equation}
+这里 $\operatorname{tr}$ 表示二阶矩阵的迹。式~\eqref{eq:schurtest} 未通过时，
+只能说现有上界还没有排除该位移，不能由此断定它具有更低的自由能。
+
+\subsection{保留三临界信号的零场消项}
+
+原点必有 $D_{g_{\rm local}}(0)=0$。一个包含原点的闭区间无法直接给出
+$\det G_\theta$ 的严格正下界。为找出应提取的幂次，先对精确舒尔补
+$\mathcal S(z)=zI-A-B(zI-D)^{-1}B^\dagger$ 考察其行列式。
+
+零场时 $B=D=0$，有 $\det \mathcal S(z)=(z-1)(z-\rho)$，在 $z=1$ 的导数为 $1-\rho$。
+小场时 $D=O(x)$，故主本征值附近 $zI-D$ 可逆。由分块本征方程消去动路径分量，
+得到 $\det \mathcal S(\ell(h))=0$。再由式~\eqref{eq:targetschur} 及第一节的展开，
+\[
+ \ell(h)=L\exp[-\beta(a_4x^2+a_6x^3+O(x^4))].
+\]
+由式~\eqref{eq:ker}，将 $h$ 变号只需在每条路径左右各乘 $(-1)^{n(s)/2}$，
+复场下，实轴上的 $B^\dagger$ 按核转置延拓，不能再对场变量取复共轭。常路径的乘子为 $1$，故 $\mathcal S(z)$ 是 $h$ 的偶函数。它在零场附近对 $x$ 解析。
+把 $\det \mathcal S(z)$ 从 $\ell(h)$ 展至 $L$，可得
+\[
+ \det \mathcal S(L)=\bigl[1-\rho+O(x)\bigr]\bigl[L-\ell(h)\bigr].
+\]
+因此一般点的首个可能非零项为 $(1-\rho)\beta a_4 x^2$，
+恰在 $a_4=0$ 时则为 $(1-\rho)\beta a_6 x^3$。
+
+还须确认用上界代替分母的步骤不会改变这两项。式~\eqref{eq:shiftrem} 末项
+在乘回 $B,B^\dagger$ 后，其分子 $B(D-\theta I)^2 B^\dagger=O(x^3)$。
+分母替换带来的额外差由
+\[
+ \frac1{L-\widehat U}-\frac1{L-s}
+ =\frac{\widehat U-s}{(L-\widehat U)(L-s)}=O(x)
+\]
+给出，因此舒尔补的误差为 $O(x^4)$。从舒尔补下界恢复 $G_\theta$ 时还需乘
+$W(L-\theta)^2=2q+O(x)$。对二阶方阵取行列式，这个因子要平方。
+取固定 $q>0$，记 $C_q=4q^2(1-\rho)\beta$，得到
+\begin{equation}\label{eq:regH}
+ H(x)=\frac{\det G_\theta(x)-C_q a_4x^2}{x^3},
+ \qquad \left.H(0)\right|_{a_4=0}=C_q a_6 .
+\end{equation}
+此处 $H(x)$ 是去掉已知低阶项的标量函数，$H(0)$ 由幂级数给出。
+在 $a_4\ge0$ 的参数子集上，若 $H(x)>0$，那么对任意 $x>0$，
+$\det G_\theta=C_q a_4x^2+x^3H(x)>0$。同一检验在四阶根上还能给出六阶系数的符号。
+若一个参数区间横跨四阶根，构造 $H$ 时须减去各点实际的二次项，
+只在最后作判定时使用 $a_4\ge0$ 这一条件。
+
+\subsection{用三站周期迹补齐横场区间}
+
+由第~\ref{sec:transfer} 节的正半定性，$P$ 的所有本征值均非负，最大本征值的
+三次方不超过全部本征值的三次方之和。因此另一条充分条件为
+\begin{equation}\label{eq:pertrace}
+ R_3(x)=L^3-\operatorname{Tr}P^3
+ =L^3-\frac{Z_3(T,h)}{\lambda_0^3}>0
+ \quad\Longrightarrow\quad\ell(h)<L .
+\end{equation}
+此处三站周期环有三条交换键。原点处 $R_3(0)=1-(1+\rho^3)=-\rho^3<0$，
+可见这个简单上界在极小场区必然失去分辨能力。实际验证在原点附近使用
+式~\eqref{eq:regH} 与舒尔补，正场区间可按适用条件改用式~\eqref{eq:pertrace}，
+最后用远场单调性延伸到无穷远。各段必须连续衔接。
+
+若所有正场均已排除，$g_{\rm local}$ 处就只有零位移取得全局最低值。
+当 $g$ 从上方趋于 $g_{\rm local}$ 时，平衡横场 $h_g$ 满足
+$0\ge D_g(h_g)\ge\omega h_g^2/(16g^2)-h_g/2$，所以 $h_g$ 有界。
+任一收敛子列的极限依连续性都必须是临界处的全局极小场，因而只能为零。
+这就排除了从远处跳到非零位移的可能。对 $x=h^2$ 的小场驻点方程
+\[
+ 0=r(g)+2a_4 x+3a_6x^2+O(x^3)
+\]
+可知，$a_4>0$ 时 $x\sim-r/(2a_4)$，而 $a_4=0,\ a_6>0$ 时
+$x\sim\sqrt{-r/(3a_6)}$。由于 $r(g)$ 在局部阈值处线性过零，平衡位移分别按
+$(g-g_{\rm local})^{1/2}$ 和 $(g-g_{\rm local})^{1/4}$ 起始。
+要判为三临界点，还需检验相邻参数的相变阶数确实改变。
+
+上述判据把无穷多条路径的比较化为短链热迹及若干标量函数的符号。
+下一节将说明如何把 $\alpha,W,L-\theta,\operatorname{tr}G_\theta,H,R_3$
+在连续参数和横场区间内的误差一并计入。各判据的正下界反映不等式的裕量，
+不能直接当作自由能差或位移跳幅。
+
+\noindent\smallskip
+{\small 详细界见\repo{manuscript/theory/finite-t-global-schur.md}{短开段矩与移位舒尔补}。
+可复核\repo{code/src/ft_tc_open_trace.py}{短链热迹}及
+\repo{code/src/ft_tc_global.py}{全场判据}的实现。}

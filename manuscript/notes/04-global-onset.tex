@@ -1,0 +1,76 @@
+% 在项目根目录按 notes/README.md 的 latexmk -cd -xelatex -outdir=build 命令编译。
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage{fttcnotes}
+\usepackage{mathtools,graphicx,caption,needspace,etoolbox,tikz}
+\noteinfo{第四阶段}{无限链全局判据与三临界结构}{2027.01.01}
+\title{无限链全局相变判据与有限温三临界结构的验证}
+\hypersetup{pdftitle={第四阶段 · 无限链全局相变判据与有限温三临界结构的验证},bookmarksdepth=2}
+\newcommand{\repo}[2]{\href{https://github.com/sWuZhiy/Quantum-Optics-Thesis/blob/f6754d05675faa00252b0f78921bf984f0891cf8/#1}{#2}}
+\newcommand{\focus}[1]{\focusbox{要点}{#1}}
+\newcommand{\navrow}[2]{\hyperref[sec:#1]{\ref*{sec:#1}}\enspace &\hyperref[sec:#1]{#2}&\pageref{sec:#1}\\[3pt]}
+\newcommand{\runfig}[4]{\begin{figure}[htbp]\centering
+  \includegraphics[width=\linewidth]{../../results/runs/2027-01-01-ft-tc-#1/#2.png}
+  \caption{#3\quad\repo{results/runs/2027-01-01-ft-tc-#1/README.md}{图源与复算}}\label{#4}
+  \end{figure}}
+\captionsetup{hypcap=false,font=small,labelfont={bf,color=sea},skip=5pt}
+\ctexset{subsubsection={format=\normalsize\sffamily\bfseries\color{ink},beforeskip=8pt,afterskip=3pt}}
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+\setlength{\parskip}{2pt plus 0.3pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\textfloatsep}{12pt}
+\setlength{\intextsep}{10pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[1]
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\Needspace{4\baselineskip}}{}{}
+\begin{document}
+\pdfbookmark[1]{第四阶段导读}{guide}
+\maketitle
+
+固定温度 $T$ 和纵场 $\Delta$，从零逐渐增大光与物质的耦合 $g$，腔位移是连续出现，还是突然跳到有限值？第三阶段发现，在低温的一个截面上，周期环从 12 个自旋增加到 14 个，试探态和正常态的自由能高低竟然互换。本册从这个算例出发，推导如何在无限链上比较所有横场，并检验变阶线的两个转折。
+
+\focusbox{如何读图}{每个 $(\Delta,T)$ 点都对应一次增大 $g$ 的过程。图中的颜色标记首次进入超辐射相时的相变阶数。判断某一给定 $g$ 下系统所处的相，还需要该点的临界耦合。}
+
+\tblhead{阅读路线\quad\textnormal{点击问题跳转到相应节}}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clr@{}}
+\toprule
+节 & 本节回答的问题 & 页\\ \midrule
+\navrow{limits}{自由能差只有 $10^{-15}$ 量级时，有限环还能判断相变阶数吗？}
+\navrow{transfer}{如何用一条自旋的虚时路径表示一个格点，并取无限链极限？}
+\navrow{schur}{如何排除所有非零横场处的竞争态？}
+\navrow{errors}{怎样从有限个节点得到整片连续参数区域的符号？}
+\navrow{upper}{上支在何处达到最高温度，怎样确定只有一个拱顶？}
+\navrow{pocket}{低温一级窗口为何收窄，两个温度根在哪里合并？}
+\navrow{width}{两种宽度为何都有平方根首项，高阶修正改善了多少？}
+\navrow{checks}{短周期环能独立复核什么，哪些问题仍然开放？}
+\bottomrule
+\end{tabular*}
+
+\tblhead{两处转折的坐标与读法}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}
+\toprule
+位置 & $\Delta$ & $T$ & $g_{\rm TC}$ & 合并的两个根\\ \midrule
+上支拱顶 & 0.21300378 & 0.25747412 & 0.49305686 & 定温的纵场根\\
+低温切触 & 0.40025851 & 0.12559936 & 0.54774613 & 定纵场的温度根\\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+本册讨论单模平衡有效哈密顿量，取 $J=-0.2$、$\omega=\hbar=k_{\rm B}=1$。
+全局比较覆盖每个已验证参数点的全部候选腔位移。第~\ref{sec:upper}、\ref{sec:pocket} 节的两个参数矩形分开报告，其间变阶线的连接仍待核实。数值按显示位数圆整，计算记录及原始区间可由各节链接查阅。
+\notelinks{\repo{manuscript/notes/02-supp-derivation.pdf}{第二阶段推导}\quad
+\repo{manuscript/notes/03-thermal-numerics.pdf}{第三阶段数值复核}\quad
+\repo{docs/claims.md}{证据范围与反证条件}}
+
+\clearpage\input{04-parts/limits}
+\clearpage\input{04-parts/transfer}
+\clearpage\input{04-parts/errors}
+\clearpage\input{04-parts/windows}
+\clearpage\input{04-parts/width}
+\clearpage\input{04-parts/checks}
+\end{document}

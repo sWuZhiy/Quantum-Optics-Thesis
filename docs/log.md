@@ -175,3 +175,4 @@
 | 2027-01-01 | 按 [P161](viewpoints.md) 先复核连续侧，再验收低温转折，优化共存位置和宽度展开。 | [全场、回传与复算](../results/runs/2027-01-01-ft-tc-global/README.md)、[C04](claims.md#c04-全场起始与低温切触)、[方法选择](decisions.md)。 | 按[投稿前复核](roadmap.md#投稿前复核)独立检查窄袋共存解，扩展上支参数覆盖。 |
 | 2027-01-01 | 按 [P162](viewpoints.md) 完成上支连续参数核验、周期环及有限场交叉、宽度展开改进和第四阶段写作准备。 | [运行与复算](../results/runs/2027-01-01-ft-tc-upper/README.md)、[主张范围](claims.md#c04-上支窗口与独立复核)、[推导](../manuscript/theory/finite-t-upper.md)。 | 按[投稿前复核](roadmap.md#投稿前复核)起草第四阶段，单独核查上下两个窗口的衔接。 |
 | 2027-01-01 | 按 [P163](viewpoints.md) 在对话中起草第四阶段第一节，核对第三阶段末节与弱一级相变算例。 | [第三阶段源稿](../manuscript/notes/03-thermal-numerics.tex)、[同温同场比较](../manuscript/theory/finite-t-pocket-numeric.md)。本轮未改动论文源稿和 PDF。 | 待用户审阅第一节，再衔接连续虚时转移算子。 |
+| 2027-01-01 | 按 [P164](viewpoints.md) 完成第四阶段八节推导与编译，交叉核对转折、宽度表和证据边界，检查图表、链接与分页。 | [阅读稿与分节源稿索引](../manuscript/notes/README.md)，新增六阶共存示意与独立自旋验算。 | 按[投稿前复核](roadmap.md#投稿前复核)检查上下两个窗口能否衔接。 |

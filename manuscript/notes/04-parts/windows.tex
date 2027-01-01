@@ -1,0 +1,419 @@
+\section{上支三临界线及唯一拱顶}\label{sec:upper}
+
+固定 $T=0.255$，第三阶段在 $\Delta=0.15$ 和 $0.30$ 看到连续起始，在
+$0.20$ 和 $0.25$ 看到一级起始。两个一级起始点之间是否一直保持一级？
+升高温度后，这个区间会在哪里消失？为了回答这两个问题，需要把定温下的四次扫描推广到
+\[
+ \mathcal R_{\mathrm u}=
+ [0.185,0.260]_{T}\times[0.12,0.39]_{\Delta}.
+\]
+本节仍取 $J=-0.2$、$\omega=1$。在矩形内每一点固定 $T,\Delta$，
+独立地从小到大增加 $g$，记录系统\textbf{首次从正常相进入超辐射相}的方式。
+例如，图中某处标为一级，表示沿该处的 $g$ 轴会发生位移跳跃。
+同一处若给定 $g<g_c$，系统仍在正常相。
+
+\runfig{upper}{upper}{固定纵场沿竖线读取变阶温度。左图显示整个上支窗口，右图放大拱顶。虚线为数值求根后的插值示意，唯一性来自本节的连续区间检验。}{fig:upper}
+
+\subsection{怎样把四阶系数的零点认作三临界点}
+
+令 $F(T,\Delta)=a_4(T,\Delta)$，并记 $\alpha=-a_2>0$、$v=a_6$。
+在零场附近用 $x=h^2$ 作为变量，定义
+\begin{equation}
+ R(x)=\frac{f(0)-f(\sqrt{x})}{x}
+     =\alpha-Fx-vx^2+O(x^3),\qquad R(0)=\alpha .
+ \label{eq:windows-R}
+\end{equation}
+$R(x)$ 衡量单位横场平方所带来的自旋自由能收益。对于同一个 $g$，
+腔场的单位代价 $c(g)=1/(16g^2)$ 与 $x$ 无关，因而
+\begin{equation}
+ D_g(\sqrt{x})=x[c(g)-R(x)],\qquad
+ g_c=\frac{1}{4\sqrt{\max_{x\ge0}R(x)}} .
+ \label{eq:windows-max}
+\end{equation}
+由此可以区分两件事。$F$ 决定 $R$ 离开原点时向上还是向下走，
+全横场检验则判断曲线在别处是否会达到或超过 $R(0)$。
+
+在 $\mathcal R_{\mathrm u}$ 的 $F\ge0$ 子集上，第 3、4 节的区间检验给出
+$D_{g_{\mathrm{local}}}(h)>0$ 对每个 $h>0$ 成立，亦即 $R(x)<\alpha$ 对每个 $x>0$ 成立。
+在 $F=0$ 的准确根上，包含 $x=0$ 的舒尔补检验还给出 $v>0$。
+这里的严格不等式只要求在每个非零场处成立。由于 $D_g(0)=0$，不能要求
+所有非零场共享一个与 $h$ 无关的正下界。
+
+为看清这两个检验如何保证两类相界相接，考察一个满足上述条件的准确根。
+由式~\eqref{eq:windows-R}，在该根处 $R''(0)=-2v<0$，故可取足够小的
+$\epsilon>0$，使 $R$ 在 $[0,\epsilon]$ 上严格凹，且 $R'(\epsilon)<0$。
+零场主特征值的孤立性使这个性质在参数的小邻域内仍成立。还需保证改变参数时，
+全局最大点不会突然移到 $\epsilon$ 以外。分两段来看。
+
+\begin{enumerate}
+ \item 由 $|f(h)-f(0)|\le |h|/2$，有 $R(x)\le 1/(2\sqrt{x})$。
+ 由于根附近的 $\alpha$ 有正下界，可取足够大的 $X$，使 $x\ge X$ 时 $R(x)<\alpha$。
+ \item 在闭区间 $[\epsilon,X]$ 上，根处的 $\alpha-R(x)$ 连续且处处为正，
+ 故它在该段有一个严格为正的最小值。由自由能对 $T,\Delta,h$ 的连续性，
+ 参数稍作改变后，这一段仍有 $R(x)<\alpha$。
+\end{enumerate}
+
+因此，根附近的全局最大点都在小场区间内。若 $F<0$，则 $R'(0)=-F>0$。
+结合 $R'(\epsilon)<0$ 和严格凹性，区间内恰有一个最大点 $x_\ast>0$。
+令 $R'(x_\ast)=0$，得到
+\[
+ 0=-F-2v x_\ast+O(x_\ast^2),\qquad
+ x_\ast=-\frac{F}{2v}+O(F^2).
+\]
+当 $F$ 从负侧趋于零时，$h_\ast=\sqrt{x_\ast}$ 及位移跳幅同时趋于零，
+且 $g_c$ 趋于 $g_{\mathrm{local}}$。在 $F\ge0$ 一侧，最大点留在原点。
+
+第~\ref{sec:schur} 节已从驻点方程得到，连续侧的位移在 $F>0$ 时按
+$(g-g_c)^{1/2}$ 起始，在 $F=0$ 且 $v>0$ 时按 $(g-g_c)^{1/4}$ 起始。
+若 $F$ 穿过零点时变号，一级起始与普通连续起始就在这里汇合。
+这一步把\repo{manuscript/theory/finite-t-fold-continuation.md}{根附近的极小值分析}
+与全横场检验联系起来。
+
+\subsection{固定纵场为何只有一个变阶温度}
+
+计算以逆温度 $\beta=1/T$ 为坐标。由于
+\[
+ F_T=\frac{\partial F}{\partial\beta}\frac{\mathrm d\beta}{\mathrm dT}
+     =-\beta^2F_\beta ,
+\]
+验证 $F_\beta<0$ 就等于验证 $F$ 随温度严格增加。为分别控制导数和全场判据的误差，
+将上支矩形分为三个有公共边界或重叠区的闭区域。
+
+\begin{center}
+\begin{minipage}{0.99\linewidth}
+\centering\small
+\captionof{table}{上支各区域的符号检验。偏导数的另一自变量保持不变。}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+区域 & $T$ & $\Delta$ & 整块满足的条件\\
+\midrule
+左下 & $[0.185,0.247]$ & $[0.12,0.30]$ & $F_\beta<0$\\
+顶部 & $[0.247,0.26]$ & $[0.12,0.304]$ & $F_\beta<0$\\
+右侧 & $[0.185,0.26]$ & $[0.30,0.39]$ & $F_\beta<0,\ F_\Delta>0$\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+右侧整条低温边 $T=0.185$ 已验证 $F<0$。左下块在 $T=0.246$ 的全段有 $F<0$，
+由温度单调性可将负号延伸到 $T=0.185$。顶部和右侧的高温边 $T=0.26$ 均有 $F>0$。
+因此，对任意固定的 $\Delta\in[0.12,0.39]$，
+\[
+ F(0.185,\Delta)<0,\qquad F(0.26,\Delta)>0,\qquad F_T>0 .
+\]
+由连续性，至少有一个温度使 $F=0$。由严格单调性，这个温度至多有一个。
+将唯一的根记为 $U(\Delta)$。
+
+全场检验尤其要留意左下块的左上角。该块在 $T=0.247$、$\Delta\ge0.138$ 时
+已验证 $F<0$，所以只有 $0.246\le T\le0.247$、$0.12\le\Delta\le0.138$
+仍可能出现非负四阶系数。这里使用顶部的外延检验，覆盖至 $\Delta=0.1384$。
+顶部和右侧的全场检验分别做到 $x=1.2$ 和 $1.45$，其后用单调性排除。
+\repo{results/runs/2027-01-01-ft-tc-upper/joined.json}{分块与接缝审计}
+保证这一步没有把两块之间的狭小区域遗漏。
+
+\focus{在上支矩形内，每个纵场都有一个变阶温度 $U(\Delta)$。
+$T<U(\Delta)$ 时，随 $g$ 增大出现一级相变。
+$T>U(\Delta)$ 时，位移从零连续增长。
+$T=U(\Delta)$ 时，系统在 $g_{\mathrm{TC}}=1/(4\sqrt{\alpha})$ 处经历六阶稳定的三临界起始。}
+
+\subsection{拱顶的存在、唯一性与位置}
+
+将上支写成 $F(U(\Delta),\Delta)=0$。由于 $F_T>0$，隐函数定理
+（implicit function theorem）保证 $U$ 在内部光滑。沿曲线对 $\Delta$ 求导，
+\[
+ F_T U'+F_\Delta=0,\qquad U'=-\frac{F_\Delta}{F_T}.
+\]
+再对上式求导并合并两个混合偏导项，
+\[
+ F_T U''+F_{TT}(U')^2+2F_{T\Delta}U'+F_{\Delta\Delta}=0.
+\]
+在驻点 $U'=0$ 处即有
+\begin{equation}
+ F_\Delta=0,\qquad U''=-\frac{F_{\Delta\Delta}}{F_T}.
+ \label{eq:upper-turn}
+\end{equation}
+
+顶部区间计算给出了三个相邻纵场段的导数符号。
+\[
+\begin{array}{rcll}
+ 0.12   &\le\Delta\le&0.166  & F_\Delta<0,\\
+ 0.166  &\le\Delta\le&0.2304 & F_{\Delta\Delta}>0,\\
+ 0.2304 &\le\Delta\le&0.304  & F_\Delta>0 .
+\end{array}
+\]
+左下块可能含根的角落也有 $F_\Delta<0$，右侧块则有 $F_\Delta>0$。
+因此，上支在左段上升，在右段下降，中间至少有一个驻点。
+由式~\eqref{eq:upper-turn}，每个可能的驻点都满足 $U''<0$，即经过它时，
+斜率只能从正变负。若有两个不同的极大点，中间的斜率就必须至少一次由负变正，
+与已知的驻点性质矛盾。故矩形内的最高点唯一。
+
+联立 $F=F_\Delta=0$，将\repo{results/runs/2027-01-01-ft-tc-enclosure/certificate.json}{转折点区间}
+与全场检验结合，得到
+\begin{equation}
+ \boxed{
+ \begin{aligned}
+ \Delta_p&\simeq0.213003783277,&
+ T_p&\simeq0.257474118100,\\
+ g_p&\simeq0.493056856554,&
+ a_6(T_p,\Delta_p)&\simeq0.03394047 .
+ \end{aligned}}
+ \label{eq:windows-peak}
+\end{equation}
+例如 $\Delta=0.213$ 的变阶温度只比 $T_p$ 低约 $1.79\times10^{-11}$。
+仅凭离散点的最高温度几乎无法区分该截面与真正的拱顶。上述唯一性来自整段导数符号。
+
+\begin{center}
+\begin{minipage}{0.99\linewidth}
+\centering\small
+\captionof{table}{上支九个纵场的三临界坐标及六阶系数，按显示位数圆整。}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\toprule
+$\Delta$ & $U(\Delta)$ & $g_{\mathrm{TC}}$ & $a_6$\\
+\midrule
+0.12  & 0.2462485860 & 0.4601951150 & 0.07584420\\
+0.15  & 0.2524650122 & 0.4714850639 & 0.05700358\\
+0.20  & 0.2572636163 & 0.4888020431 & 0.03749898\\
+0.213 & 0.2574741181 & 0.4930556317 & 0.03394144\\
+0.25  & 0.2557266597 & 0.5047060267 & 0.02596996\\
+0.30  & 0.2470823721 & 0.5195688615 & 0.01859793\\
+0.35  & 0.2273218969 & 0.5336822478 & 0.01350350\\
+0.38  & 0.2025477088 & 0.5419416595 & 0.01099912\\
+0.39  & 0.1870799636 & 0.5447083705 & 0.01014693\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+\subsection{回到第三阶段的定温截面}
+
+\repo{results/runs/2027-01-01-ft-tc-upper/sections.json}{九个截面的根区间}给出 $U(0.39)<U(0.12)<T_p$。当 $U(0.12)<T<T_p$ 时，水平线与上支恰交于两点，之间是连通的一级起始区间。温度介于两个端温时，窗口内只剩右侧交点。低于 $U(0.39)$ 时全段为一级起始，高于 $T_p$ 时全段为普通连续起始。线上各点均为三临界起始。
+
+取 $T=0.255$，从\repo{results/runs/2027-01-01-ft-tc-global/summary.json}{两根的夹定结果}得到
+\[
+ \Delta_-\simeq0.16851242,\qquad
+ \Delta_+\simeq0.25687574,\qquad
+ W_\Delta=\Delta_+-\Delta_-\simeq0.08836332.
+\]
+这就回答了本节开头的问题。$\Delta=0.20$ 和 $0.25$ 同处一级区间内，
+其间没有连续起始的空隙。随着温度上升，两端向拱顶靠拢，最终在 $T_p$ 处合并。
+这里的最高温度只在 $\mathcal R_{\mathrm u}$ 内比较。
+
+\subsection{与已有模型的对照}
+Gammelmark 和 Mølmer（2011）已比较有限温自由能极小值并用四次展开研究变阶\cite{Gammelmark2011Thermal}（预印本第 9--11 页式 (8)、(9) 及图 4）。该文第 2、4 页式 (1)、(5) 的交换、静场和腔耦合依次沿 $yy,z,x$。两场均垂直于交换轴，绕该轴旋转即可把两场合并为一个横场。
+
+本模型的三个方向为 $zz,z,x$。静场平行于交换轴，整体旋转保持轴间夹角，无法把非零纵场也转成横场。因此可以借鉴全局极小值的比较思路，但不能照搬可积横场链的自由能公式。
+
+Koziol（2026）预印本第二节式 (1) 采用铁磁交换 $-J_{\rm K}\sigma_i^z\sigma_j^z$ 和静场 $-\epsilon\sigma_i^z$，第三节讨论零温三临界的 Landau 描述\cite{Koziol2026Criticality}。限制到一维最近邻链，绕 $x$ 轴整体旋转 $\pi$ 后有 $J_{\rm K}=-J$、$\epsilon=\Delta/2$。本节具体检验的是这个轴向约定下有限温变阶线的形状及其全横场稳定性。
+
+\begingroup
+\setlength{\bibitemsep}{2pt}
+\renewcommand*{\bibfont}{\footnotesize\raggedright}
+\printbibliography[heading=none]
+\endgroup
+
+\clearpage
+\section{低温重入窄袋与切触端点}\label{sec:pocket}
+
+上一节固定温度寻找两个纵场根。本节交换观察方向，在
+\[
+ \mathcal R_{\mathrm l}=
+ [0.10,0.14]_T\times[0.4001,0.40026]_\Delta
+\]
+内固定纵场，考察随温度变化，一级起始是否会在两个普通连续起始区间之间重新出现。
+这里沿用前文的“重入窄袋”一词，特指\textbf{超辐射起始阶数随温度的重入}。
+每个温度都要重新寻找 $g_c(T,\Delta)$。要回答同一个样品保持 $g$ 不变、升温时
+会不会先进入再离开超辐射相，还需研究一条固定 $g$ 的路径与相界的交点。
+
+\runfig{global}{rectangle}{低温窗口内固定纵场的橙色线段连接两个温度根。右图放大最靠近切触点的截面，横轴为相对指定纵场的偏移。虚线仅引导读图。}{fig:pocket}
+
+\subsection{一条纵场截面为什么至多有两个温度根}
+
+在低温矩形上同样令 $F=a_4$。固定 $\Delta$ 后，先以逆温度作为自变量，
+写作 $\widehat F(\beta,\Delta)=F(1/\beta,\Delta)$。矩形的温度端点对应
+$\beta\in[1/0.14,1/0.10]$。按 $\beta$ 从小到大的方向，
+\repo{results/runs/2027-01-01-ft-tc-global/rectangle.json}{低温矩形的区间检验}
+得到如下性质。
+
+\begin{enumerate}
+ \item 两个温度端点均有 $F>0$。这能保证出现的负号区不会延伸出温度窗口。
+ \item 在逆温度的左段 $\widehat F_\beta<0$，右段 $\widehat F_\beta>0$，
+ 连接两段的中间区域有 $\widehat F_{\beta\beta}>0$。
+ 因此中间区域的导数严格递增，且从负值变到正值，只能经过一次零。
+ \item 整个矩形都有 $F_\Delta>0.04519$。在相同温度下增大纵场，
+ 四阶系数随之严格增大。
+\end{enumerate}
+
+由前两条，每个纵场截面只有一个内部极小值。逆温度的次序与温度相反，
+函数值的高低却不随坐标变换而改变。具体地，
+\begin{align}
+ F_T&=-\beta^2\widehat F_\beta ,\\
+ F_{TT}&=2\beta^3\widehat F_\beta+\beta^4\widehat F_{\beta\beta}.
+\end{align}
+在极小点，第一项消失，故 $F_{TT}=\beta^4\widehat F_{\beta\beta}>0$。
+令极小值所在温度为 $T_m(\Delta)$，最小值为
+\[
+ m(\Delta)=F(T_m(\Delta),\Delta)=\min_{0.10\le T\le0.14}F(T,\Delta).
+\]
+对 $\Delta$ 求全导数，
+\[
+ m'(\Delta)=
+ \underbrace{F_T(T_m,\Delta)}_{=0}\,T_m'(\Delta)+F_\Delta(T_m,\Delta)
+ >0.04519 .
+\]
+极小点随纵场移动，极小值却始终单调上升。
+当 $m<0$ 时，曲线从正值降到负值再回到正值，恰有两个温度根。
+当 $m=0$ 时，两根在极小点合并。
+当 $m>0$ 时，整条温度截面均无根。由于 $m$ 严格递增，两根合并的纵场至多有一个。
+
+\subsection{为什么这里称为切触端点}
+
+在上述严格凸的中间段，\repo{results/runs/2027-01-01-ft-tc-enclosure/certificate.json}{转折点求根区间}
+夹住了 $F=F_T=0$ 的一个解。结合唯一性，确定了两温度根合并的位置
+\begin{equation}
+ \boxed{
+ \begin{aligned}
+ \Delta_t&\simeq0.400258514827,&
+ T_t&\simeq0.125599363850,\\
+ g_t&\simeq0.547746133096,&
+ a_6(T_t,\Delta_t)&\simeq0.00886089 .
+ \end{aligned}}
+ \label{eq:windows-touch}
+\end{equation}
+在这里，沿 $T$ 方向经过零点时 $F_T=0$、$F_{TT}>0$。
+固定 $\Delta=\Delta_t$ 有
+\[
+ F(T,\Delta_t)=\tfrac12 F_{TT}(T_t,\Delta_t)(T-T_t)^2
+                 +O\bigl((T-T_t)^3\bigr).
+\]
+所以 $F$ 在温度轴上降至零后又升高，两侧均为正。
+通常穿过一个简单根时，$F$ 的符号会改变。这里它恰好接触零值，这就是“切触”的含义。
+
+若沿纵场方向穿过相同的点，由于 $F_\Delta>0$，$F$ 仍会变号。
+利用隐函数定理，可以在切触点附近把零点曲线写成 $\Delta=V(T)$。
+对恒等式 $F(T,V(T))=0$ 求两次导数，
+\begin{align*}
+ 0&=F_T+F_\Delta V',\\
+ 0&=F_{TT}+2F_{T\Delta}V'+F_{\Delta\Delta}(V')^2+F_\Delta V''.
+\end{align*}
+代入 $F_T=0$ 得
+\[
+ V'(T_t)=0,\qquad V''(T_t)=-\frac{F_{TT}}{F_\Delta}<0 .
+\]
+因此曲线在该处向纵场增大的方向伸得最远。所谓“端点”指固定纵场时，
+两个温度根围出的一级区间在这里缩为零。三临界曲线本身可以光滑地通过此点，
+在以 $\Delta$ 为横轴、$T$ 为纵轴的图上向左折回。
+
+\subsection{从两个温度根到全局起始阶数}
+
+仅凭极小值穿过零点，还不能确定系统在两根外侧会连续起始。
+要排除有限位移处更低的自由能，低温计算在 $64\times8$ 个逆温度和纵场节点上
+构造插值，并将误差计入整个参数区域。
+四阶系数的导数检查覆盖 14 个逆温度区间。全场检查另用 11 个逆温度区间，
+每个区间均覆盖全部纵场。
+
+在 $F\ge0$ 子集上，取 $0\le x=h^2\le1.6$，总计有 26 个场区间通过舒尔补，
+28 个场区间通过周期迹检验。包含 $x=0$ 的区间均由舒尔补处理，确保
+$F=0$ 时 $a_6>0$。对更大横场，利用 $\alpha>0.20827$，
+\[
+ 16\alpha^2 x\ \ge\ 16\alpha^2\times1.6\
+ >16(0.20827)^2\times1.6>1 .
+\]
+于是 $2\alpha h>1/2$，腔场代价的增长率超过自旋自由能所能提供的最大降低率，
+不会出现遗漏的更低极小值。对 $F<0$ 子集，式~\eqref{eq:windows-R} 已经保证
+$R'(0)>0$，从而存在有限位移的一级起始。
+
+\focus{在低温矩形内，$\Delta<\Delta_t$ 时存在两个温度根 $T_-<T_+$。
+两根之间为一级起始，两根以外为普通连续起始。$\Delta=\Delta_t$ 时仅在
+$T_t$ 为三临界起始，其他温度均为普通连续起始。$\Delta>\Delta_t$ 时
+整条温度截面均为普通连续起始。}
+
+\begin{center}
+\begin{minipage}{0.99\linewidth}
+\centering\small
+\captionof{table}{四个纵场下一级起始温区的端点与宽度。端点为三临界起始。先用未舍入的根求差，再将各列独立圆整。}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\toprule
+$\Delta$ & $T_-$ & $T_+$ & $W_T=T_+-T_-$\\
+\midrule
+0.4001     & 0.102548561 & 0.138233309 & 0.035684748\\
+0.4002     & 0.114416014 & 0.133770619 & 0.019354605\\
+0.40024    & 0.119883067 & 0.130427493 & 0.010544426\\
+0.40025851 & 0.125515249 & 0.125683254 & 0.000168006\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+以 $\Delta=0.40024$ 为例，由上述判据可预言，若在 $T=0.11$ 增加耦合时，腔位移从零连续出现。
+若改在 $T=0.12559936$ 增加耦合，位移在起始处跳到有限值。
+到 $T=0.135$ 再增加耦合，起始方式恢复为连续。
+这三个温度分别在窄袋的下方、内部和上方。
+
+\subsection{怎样分辨极弱的一级共存}
+
+$F<0$ 已能判定有一级相变。为了求出相变实际发生的 $g_c$ 以及位移跳幅，
+还需找出式~\eqref{eq:windows-max} 中 $R(x)$ 的全局最大点。
+取 $T=0.12559936$，在上表四个纵场上分别计算。这里采用共同温度并优化横场，
+与第 1 节中沿用历史温度、指定某个试探横场的比较分开。
+
+首先，从短开链的算子矩递推恢复无限链自由能至 $h^{12}$ 的系数。
+由于 $R(x)$ 已除以 $x$，相应近似是关于 $x$ 的五次多项式 $P_5(x)$。
+在 $0\le h\le0.05$ 上，由复场解析半径和柯西估计计算导数余项界 $E_1,E_2$，
+使 $|R'-P_5'|\le E_1$、$|R''-P_5''|\le E_2$。检查
+\[
+ P_5''(x)+E_2(x)<0,\qquad
+ R'(0)>0,\qquad P_5'(0.05^2)+E_1(0.05^2)<0 .
+\]
+第一式使 $R'$ 严格递减，后两式保证它在区间内部经过零。
+故用导数符号二分可夹住唯一最大点 $x_\ast$。若二分所得区间中点为 $x_m$，
+严格凹函数的切线在函数上方，给出
+\[
+ 0\le R(x_\ast)-R(x_m)\le R'(x_m)(x_\ast-x_m).
+\]
+这样可以同时控制最大点的位置和最大值。小场展开还在 $0.05\le h\le0.08$
+验证 $R(h^2)<\alpha$，并与从 $h=0.05$ 开始的全场检验相接。
+这里对负四阶参数的外场检验只用于这四组坐标。由此，其他场域的值都低于 $R(x_\ast)$。
+
+令 $L_\ast=R(x_\ast)-\alpha>0$。由式~\eqref{eq:windows-max}，
+\begin{align}
+ h_\ast&=\sqrt{x_\ast},&
+ g_c&=\frac{1}{4\sqrt{\alpha+L_\ast}},&
+ \Delta\varphi&=\sqrt{x_\ast(\alpha+L_\ast)} .
+\end{align}
+为保留很小的耦合差，先通分，再乘以根式的共轭因子，
+\begin{align}
+ g_{\mathrm{local}}-g_c
+ &=\frac{\sqrt{\alpha+L_\ast}-\sqrt\alpha}
+          {4\sqrt\alpha\sqrt{\alpha+L_\ast}}\notag\\
+ &=\frac{L_\ast}{4\sqrt\alpha\sqrt{\alpha+L_\ast}
+                  \bigl(\sqrt\alpha+\sqrt{\alpha+L_\ast}\bigr)} .
+ \label{eq:windows-depth}
+\end{align}
+
+\begin{center}
+\begin{minipage}{0.99\linewidth}
+\centering\small
+\captionof{table}{共同温度 $T=0.12559936$ 下的一级共存。各列为夹定区间的代表值，末位不表示严格精度。}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+$\Delta$ & $h_\ast$ & $g_c$ & $g_{\mathrm{local}}-g_c$ & $\Delta\varphi$\\
+\midrule
+0.4001     & 0.020156   & 0.5477098891873 & $1.9239\times10^{-9}$  & 0.009200\\
+0.4002     & 0.01224685 & 0.5477327546160 & $2.62123\times10^{-10}$ & 0.00558979\\
+0.40024    & 0.00688909 & 0.5477419000778 & $2.62413\times10^{-11}$ & 0.00314432\\
+0.40025851 & 0.00011123 & 0.5477461320030 & $1.78336\times10^{-18}$ & 0.00005077\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+最后一行的位移仍跳过约 $5.08\times10^{-5}$，耦合差却已小到约
+$1.78\times10^{-18}$。若先把两个耦合舍入到表中位数再相减，得到的差将是零。
+式~\eqref{eq:windows-depth} 中的正增益及其区间界保留了这部分信息。
+\repo{manuscript/theory/finite-t-pocket-numeric.md}{小场余项与夹定推导}和
+\repo{results/runs/2027-01-01-ft-tc-global/summary.json}{全场拼接记录}
+分别给出误差控制和四组解的原始端点。
+
+两节的转折采用不同的截面。上支拱顶处合并的是两个纵场根，低温切触处合并的是两个温度根。
+两处已核验的矩形之间还留有未覆盖区域，因而目前仍分开讨论这两段三临界线。
+下一节将用同一种局部展开计算两种区间的收缩速度。

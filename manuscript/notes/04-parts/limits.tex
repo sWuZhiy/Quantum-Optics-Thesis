@@ -1,0 +1,407 @@
+\section{第三阶段遗留问题与有限尺寸局限}\label{sec:limits}
+
+前两个阶段建立了一维量子 Dicke--Ising 链的热力学自由能泛函，并在零横场处求得二阶、四阶和六阶 Landau 系数。第三阶段进一步计算有限横场下的自旋自由能，通过比较不同腔位移，研究了临界耦合、相变阶数及有限温三临界点的分布。已有结果提示，变阶线具有拱形上支，低温区还存在极窄的一级相变窗口。
+
+接近三临界点时，正常态与超辐射态之间的自由能差迅速减小。有限尺寸效应、自由能计算误差以及扫描分辨率都可能影响判阶。我们需要回答的核心问题是，\textbf{如何在热力学极限下，比较正常态与所有非零腔位移态的自由能，确定超辐射起始的真实相界及其阶数？}
+
+\subsection{从有限链自旋自由能到无限链平衡态}
+\subsubsection{模型与腔位移的引入}
+取 $\hbar=k_{\rm B}=1$。考虑 $N$ 个自旋 $1/2$ 组成的周期链，$s_{N+1}^\alpha=s_1^\alpha$。所有自旋与同一个腔光场模式集体耦合。沿用\repo{manuscript/theory/model.md}{第二阶段的约定}，
+\begin{equation}
+H_N=\omega a^\dagger a+\Delta\sum_{i=1}^N s_i^z
++4J\sum_{i=1}^N s_i^zs_{i+1}^z
++\frac{2g}{\sqrt N}(a+a^\dagger)\sum_{i=1}^N s_i^x .
+\end{equation}
+其中 $a^\dagger,a$ 为腔光子的产生和湮灭算符，$\omega>0$ 为腔频率，$\Delta$ 为纵向能级劈裂，$J$ 为最近邻 Ising 交换强度，$g$ 为光与物质的集体耦合强度。$s_i^\alpha=\sigma_i^\alpha/2$，$\sigma_i^\alpha$ 为泡利矩阵。本文考虑铁磁耦合 $J<0$，数值部分取 $J=-0.2,\ \omega=1$。
+
+根据第二阶段的热力学变分原理，在热力学极限（thermodynamic limit）下引入实腔位移
+\begin{equation}
+ \varphi=\frac{\operatorname{Re}\langle a\rangle}{\sqrt N}.
+\end{equation}
+平衡值在选定对称破缺分支后理解。对给定候选位移，宏观相干光场部分给出 $a+a^\dagger\longrightarrow 2\sqrt N\varphi$，于是
+\[
+ \frac{2g}{\sqrt N}(a+a^\dagger)\sum_i s_i^x
+ \longrightarrow \frac{2g}{\sqrt N}(2\sqrt N\varphi)\sum_i s_i^x
+ =4g\varphi\sum_i s_i^x .
+\]
+定义腔位移产生的有效横场
+\begin{equation}\boxed{h=4g\varphi.}\label{eq:field}\end{equation}
+用泡利矩阵表示后，对应的自旋哈密顿量为
+\begin{equation}\boxed{
+ H_{\mathrm{spin},N}(h)=J\sum_i\sigma_i^z\sigma_{i+1}^z+
+ \frac{\Delta}{2}\sum_i\sigma_i^z+\frac h2\sum_i\sigma_i^x.}
+ \label{eq:spin}\end{equation}
+$g$ 是给定的控制参数，$\varphi$ 是需要通过最小化确定的变量，$h$ 则是自旋感受到的横场。即使固定了 $g>0$，依然可以试探不同的 $\varphi$。由于 $\varphi=h/(4g)$，扫遍 $h$ 与扫遍腔位移一一对应。系统最终选择哪个位移，需要由总自由能决定。
+
+\subsubsection{有限链自旋自由能}
+每个格点有两个自旋状态，故自旋空间维数为 $2^N$。设式~\eqref{eq:spin} 的本征值为 $E_{\nu,N}(h)$。在 $T>0$、$\beta=1/T$ 时，自旋配分函数为
+\begin{equation}
+ Z_N(T,h)=\operatorname{Tr}e^{-\beta H_{\mathrm{spin},N}(h)}
+ =\sum_{\nu=1}^{2^N} e^{-\beta E_{\nu,N}(h)} .
+\end{equation}
+迹（trace）是算符在一组完备正交基中对角元的总和。在能量本征基中，每个对角元恰好是一个态的玻尔兹曼权重。有限温下激发态也参与热分布，这正是取迹的物理原因。由亥姆霍兹自由能 $F_N=-T\ln Z_N$ 得单位格点自由能
+\begin{equation}
+ \boxed{f_N(T,h)=-\frac TN\ln\operatorname{Tr} e^{-\beta H_{\mathrm{spin},N}(h)}.}
+\end{equation}
+总自由能随系统规模增长。除以 $N$ 后，才能在不同尺寸之间比较每个格点的热力学贡献。
+\begin{center}\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+格点数 $N$ & 10 & 12 & 14 & 16 & 18 & 20 & 24\\
+维数 $2^N$ & 1\,024 &4\,096&16\,384&65\,536&262\,144&1\,048\,576&16\,777\,216\\
+\bottomrule
+\end{tabular*}
+\end{center}
+每增加一个自旋，完整空间的维数就增加一倍。精确对角化（exact diagonalization，ED）可以借助平移、反演等对称性分块，但有限温完整能谱计算的资源需求仍会迅速增长。
+
+\subsubsection{无限链自由能与热力学相变}
+最终需要的自旋自由能密度为
+\begin{equation}
+ \boxed{f_{\mathrm{spin}}(T,h)=\lim_{N\to\infty} f_N(T,h).}
+\end{equation}
+固定 $T,J,\Delta$ 时简记为 $f(h)$。宏观光场的单位格点能量贡献为 $\omega\langle a^\dagger a\rangle/N\to\omega\varphi^2$，于是得到
+\begin{equation}
+ \boxed{\Phi_{T,g}(\varphi)=\omega\varphi^2+f(4g\varphi).}
+\end{equation}
+第一项是形成宏观光场的能量代价，第二项是自旋受到横场后的自由能。若自旋自由能的降低量能够补偿光场代价，系统就可能选择非零位移。自由能最小原理给出
+\begin{equation} \mathcal F(T,g)=\min_{\varphi\in\mathbb R}\Phi_{T,g}(\varphi),\end{equation}
+\begin{equation} \varphi_{\mathrm{eq}}\in\underset{\varphi\in\mathbb R}{\arg\min}\,\Phi_{T,g}(\varphi).\end{equation}
+$\min$ 给出最低的函数值，$\arg\min$ 给出使函数达到最低值的自变量集合。例如，若自由能在 $0,\pm0.1$ 处都有局部极小值，而最低值只出现在 $\pm0.1$，则可选的平衡位移为 $\{-0.1,0.1\}$。
+
+选定分支后，$\varphi_{\mathrm{eq}}=0$ 对应正常相（normal phase，NP），$|\varphi_{\mathrm{eq}}|>0$ 对应超辐射相（superradiant phase，SR）。若零位移和有限位移同时达到全局最低值，就出现两相共存。
+
+任意有限 $N$ 下，自旋配分函数是有限维矩阵指数的迹，对实横场严格为正，因此 $T>0$ 时 $f_N(h)$ 平滑。把它代入 $\Phi_{T,g}^{(N)}(\varphi)=\omega\varphi^2+f_N(4g\varphi)$，所得泛函近似的是热力学变分问题。有限 $N$ 的完整光子与自旋系统仍保留光场涨落，不能直接用上述泛函的最小值替代其精确自由能。
+
+\subsection{正常态与超辐射态的全局自由能判据}
+\subsubsection{构造相对于正常态的自由能差}
+正常态满足 $\varphi=h=0$，其自由能密度为 $\Phi_{T,g}(0)=f(0)$。给定 $g>0$，以 $h/(4g)$ 表示候选位移，定义
+\begin{equation} D_g(h)=\Phi_{T,g}\!\left(\frac{h}{4g}\right)-\Phi_{T,g}(0)
+ =\frac{\omega h^2}{16g^2}+f(h)-f(0). \label{eq:Dg}\end{equation}
+进一步定义自旋自由能降低量
+\begin{equation} A_T(h)=f(0)-f(h),\end{equation}
+便有
+\begin{equation} \boxed{D_g(h)=\underbrace{\frac{\omega h^2}{16g^2}}_{\text{形成腔光场的代价}}
+ -\underbrace{A_T(h)}_{\text{自旋自由能的降低量}}.}\end{equation}
+
+为什么 $A_T(h)$ 非负？令 $U=\prod_{i=1}^N\sigma_i^z$。由于 $U\sigma_i^xU^\dagger=-\sigma_i^x$ 且 $U\sigma_i^zU^\dagger=\sigma_i^z$，有
+\[
+ UH_{\mathrm{spin},N}(h)U^\dagger=H_{\mathrm{spin},N}(-h).
+\]
+两者能谱相同，所以 $f_N(h)=f_N(-h)$，取极限后仍有 $f(h)=f(-h)$。另一方面，Gibbs 变分原理给出
+\[
+ f_N(h)=\frac1N\min_{\rho}\left[
+ \operatorname{Tr}(\rho H_{\mathrm{spin},N}(h))+T\operatorname{Tr}(\rho\ln\rho)\right],
+\]
+其中 $\rho$ 为归一化密度矩阵。固定 $\rho$ 后，括号内是 $h$ 的仿射函数。任取两点 $h_1,h_2$，对同一个 $\rho$ 取加权平均后再最小化，所得值至少等于在两点分别最小化后再取加权平均的结果。这就是凹性，取热力学极限后不等号仍成立。于是
+\[
+ f(0)=f\left(\frac{h+(-h)}2\right)
+ \ge \frac{f(h)+f(-h)}2=f(h),\qquad A_T(h)\ge0.
+\]
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+自由能差 & 对该候选位移可以作出的判断\\ \midrule
+$D_g(h)>0$ & 自由能高于正常态，该位移不能成为全局平衡态。\\
+$D_g(h)=0$ & 与正常态等能，仍须比较其他位移。\\
+$D_g(h)<0$ & 自由能低于正常态，正常态已失去全局最低地位。\\ \bottomrule
+\end{tabular}
+\end{center}
+找到一个负值即可排除正常态。若想知道实际位移，还要寻找使 $D_g$ 最小的 $h$，因为别的位移可能把自由能降得更低。
+
+\subsubsection{从等能条件得到临界耦合}
+对于给定的 $h>0$，令 $D_g(h)=0$，即 $\omega h^2/(16g^2)=A_T(h)$。当 $A_T(h)>0$，移项并取正根可得
+\begin{equation} \boxed{g_{\mathrm{equal}}(h)=\frac{\sqrt{\omega}\,h}{4\sqrt{A_T(h)}}.}\end{equation}
+若 $A_T(h)=0$，该候选在任何有限 $g$ 下都不能等能，约定其阈值为 $+\infty$。由偶对称性只需考虑正横场。在固定 $h>0$ 时，
+\[
+ \partial_g D_g(h)=-\frac{\omega h^2}{8g^3}<0 .
+\]
+故
+\begin{equation}
+\begin{cases}
+g<g_{\mathrm{equal}}(h),&D_g(h)>0,\\
+g=g_{\mathrm{equal}}(h),&D_g(h)=0,\\
+g>g_{\mathrm{equal}}(h),&D_g(h)<0 .
+\end{cases}
+\end{equation}
+在这个比较中保持 $h$ 固定而增大 $g$，对应的试探位移 $h/(4g)$ 变小。每个 $g$ 的平衡位移仍须单独最小化确定。只要存在一个横场使 $g>g_{\mathrm{equal}}(h)$，正常态就失去全局优势。因而首次进入超辐射相的临界耦合为
+\begin{equation} \boxed{g_c=\inf_{h>0}g_{\mathrm{equal}}(h).}\label{eq:inf}\end{equation}
+下确界（infimum）是所有等能耦合的最大下界。低于它，所有非零位移的自由能都较高。高于它，总能找到至少一个自由能较低的非零位移。这个下界可能在某个有限横场处取得，也可能只有在 $h\to0$ 时才能逼近。
+
+\subsection{局部失稳与全局相变的区别}
+\subsubsection{正常态何时发生局部失稳}
+第二阶段给出零场展开，第~\ref{sec:transfer} 节将说明无限链展开的依据。
+\begin{equation} f(h)-f(0)=a_2h^2+a_4h^4+a_6h^6+O(h^8).\end{equation}
+其中 $a_{2j}=f^{(2j)}(0)/(2j)!$，$j=1,2,3$。奇数阶系数因偶对称性而消失。代入式~\eqref{eq:Dg} 后，腔场代价只改变二次项。记
+\begin{equation} r(g)=\frac{\omega}{16g^2}+a_2,\end{equation}
+则
+\begin{equation} \boxed{D_g(h)=r(g)h^2+a_4h^4+a_6h^6+O(h^8).}\end{equation}
+当 $h$ 足够小时，只要 $r(g)\ne0$，二次项就决定符号。
+
+\textbf{若 $r(g)>0$，}足够小的非零位移使 $D_g(h)>0$，系统在零位移附近具有局部稳定性。
+
+\textbf{若 $r(g)<0$，}任意足够小的非零位移都能降低自由能，正常态失去局部稳定性。
+
+\textbf{若 $r(g)=0$，}二次项消失，四次项或更高阶项决定此处是否仍为局部极小值。由 $\omega/(16g_{\rm local}^2)+a_2=0$ 及本模型的 $a_2<0$ 得
+\begin{equation} \boxed{g_{\rm local}=\sqrt{-\frac{\omega}{16a_2}}.}\end{equation}
+这就是正常态的局部失稳阈值（local instability threshold）。对横场求二阶导数得 $D_g''(0)=2r(g)$，而 $D_g(0)=0$ 在所有耦合处都成立。前者描述自由能在原点附近如何弯曲，后者只是参考值。
+
+\subsubsection{为什么局部稳定不能保证全局稳定}
+即使 $r(g)>0$，在较远位置上高次项的贡献也可能使自由能重新下降。举例说，若 $D_g(0)=0$，$0<h<\varepsilon$ 时 $D_g(h)>0$，却存在 $h_\ast>\varepsilon$ 使 $D_g(h_\ast)<0$，正常态仍为局部极小值，但已有更低的状态。这时正常态称为亚稳态（metastable state）。
+
+把 $A_T(h)=-a_2h^2-a_4h^4-a_6h^6+O(h^8)$ 代入等能条件，约去 $h^2$，
+\[
+ g_{\rm equal}^2(h)=\frac{\omega}{16[-a_2-a_4h^2-a_6h^4+O(h^6)]}.
+\]
+令 $h\to0$，取正根便得到
+\begin{equation} \lim_{h\to0}g_{\rm equal}(h)=g_{\rm local}.\end{equation}
+式~\eqref{eq:inf} 的下确界不能高于该极限，因而
+\begin{equation}\boxed{g_c\le g_{\rm local}.}\end{equation}
+正常态有可能在局部失稳之前就因有限腔位移的竞争而失去全局最低地位。只求 $a_2$ 还不能确定一级相变的临界耦合。
+
+\subsection{相变阶数与全局自由能之间的联系}
+\subsubsection{一级相变的判断}
+假设等能曲线在 $h_\ast>0$ 处取得最低值，且 $g_c=g_{\rm equal}(h_\ast)<g_{\rm local}$。在 $g_c$ 处有
+\[
+ D_{g_c}(0)=D_{g_c}(h_\ast)=0,\qquad D_{g_c}(h)\ge0\quad(\forall h).
+\]
+正常态与有限位移态 $\varphi_\ast=h_\ast/(4g_c)$ 因而同时达到全局最低自由能，这就是共存。$g<g_c$ 时，正常态的自由能最低。$g>g_c$ 时，$D_g(h_\ast)<0$。由于 $r(g_c)>0$，零位移附近仍有一小段正场的自由能高于正常态，跨界后被选中的极小值无法从零连续产生。
+
+还可以直接看出跳跃的下界。令 $\eta=\omega(g_c^{-2}-g^{-2})/16>0$。若 $h_g$ 为 $g>g_c$ 时的非负全局极小点，由 $D_g(h)=D_{g_c}(h)-\eta h^2$ 有
+\[
+ -\eta h_g^2\le D_g(h_g)\le D_g(h_\ast)=-\eta h_\ast^2,
+ \qquad h_g\ge h_\ast .
+\]
+因此从正常侧趋近，$|\varphi_{\rm eq}|$ 为零。从超辐射侧趋近，$|\varphi_{\rm eq}|$ 留有有限跳幅。取跨界后被选中的共存分支，一级相变（first-order phase transition）的跳幅为
+\begin{equation} \boxed{\Delta\varphi=\frac{h_\ast}{4g_c}.}\end{equation}
+跳跃描述的是跨界瞬间的变化。继续增大 $g$ 后，平衡位移仍可随之改变。
+
+\subsubsection{连续相变的判断}
+若所有 $h>0$ 均有 $g_{\rm equal}(h)>g_{\rm local}$，则 $g_c=g_{\rm local}$，且在临界处，零位移是唯一全局极小点。为什么刚跨界时的极小点必定趋近于零？由 $\|\sum_i\sigma_i^x/2\|\le N/2$ 及变分原理，$|f(h)-f(0)|\le |h|/2$。所以 $D_g(h)\ge\omega h^2/(16g^2)-|h|/2$。当 $g$ 限制在 $g_c$ 附近，足够大的横场不可能成为极小点。若有一列趋近 $g_c$ 的耦合，其极小点始终远离零，就可以从有界区间中取出收敛子列。连续性将给出 $g_c$ 处另一个非零全局极小点，与唯一性矛盾。
+
+当 $g$ 略大于 $g_c$，$r(g)<0$。若 $a_4>0$，小场保留到四次有
+\[
+ D_g(h)\simeq r(g)h^2+a_4h^4,\qquad
+ \partial_hD_g\simeq 2h[r(g)+2a_4h^2].
+\]
+非零驻点满足 $h_{\rm eq}^2\simeq-r(g)/(2a_4)$。代入二阶导数，
+\[
+ D_g''(h_{\rm eq})\simeq 2r(g)+12a_4h_{\rm eq}^2\simeq-4r(g)>0.
+\]
+该驻点对应极小值。随着 $g\to g_c^+$，$r(g)\to0^-$，因而
+\begin{equation} \boxed{|\varphi_{\rm eq}|=\frac{h_{\rm eq}}{4g}
+ \simeq\frac{1}{4g}\sqrt{-\frac{r(g)}{2a_4}}\longrightarrow0.}\end{equation}
+这就是普通连续相变（continuous phase transition），即通常所称的二级相变。
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+比较量 & 典型一级相变 & 普通连续相变\\ \midrule
+临界处平衡位移 & 有限跳跃 & 从零连续出现\\
+等能曲线的最低位置 & 有限 $h_\ast>0$ & $h\to0$\\
+临界耦合 & $g_c<g_{\rm local}$ & $g_c=g_{\rm local}$\\
+自由能极小值 & 正常态与有限位移态共存 & 非零极小值从原点长出\\
+\bottomrule
+\end{tabular}
+\end{center}
+仅有 $g_c=g_{\rm local}$ 仍不足以判定连续相变。若某个有限横场同时等能，前述跳幅不等式仍然适用。
+
+\subsection{为什么越接近三临界点，数值计算越困难}
+\subsubsection{六阶 Landau 展开下的弱一级相变}
+为简化推导，在本小节记 $u=a_4,\ v=a_6$，于是
+\begin{equation} D_g(h)=rh^2+uh^4+vh^6+O(h^8).\end{equation}
+考虑三临界点附近 $u<0,\ v>0$ 的区域。若共存横场足够小，可以先在六阶截断下研究。令 $x=h^2\ge0$，得
+\begin{equation} D(x)=rx+ux^2+vx^3.\end{equation}
+在非零共存点 $x_\ast>0$，等能要求 $D(x_\ast)=0$，除以 $x_\ast$ 得
+\begin{equation} r+ux_\ast+vx_\ast^2=0.\label{eq:co1}\end{equation}
+同时该点是极小值。由于 $\mathrm dD/\mathrm dh=2h\,\mathrm dD/\mathrm dx$，在非零场处可以用 $x$ 求驻点，
+\begin{equation} r+2ux_\ast+3vx_\ast^2=0.\label{eq:co2}\end{equation}
+式~\eqref{eq:co2} 减去式~\eqref{eq:co1} 得 $x_\ast(u+2vx_\ast)=0$。舍去零解，
+\begin{equation} \boxed{x_\ast=h_\ast^2=-\frac{u}{2v}.}\end{equation}
+代回式~\eqref{eq:co1}，有 $r-u^2/(2v)+u^2/(4v)=0$，故
+\begin{equation} \boxed{r_c=\frac{u^2}{4v}.}\end{equation}
+此时 $D''(x_\ast)=2u+6vx_\ast=-u>0$。进一步把多项式因式分解为 $D(x)=vx(x-x_\ast)^2$，可以直接看出，在这个截断模型内，$0$ 和 $x_\ast$ 都取得全局最小值。腔位移跳幅为
+\begin{equation} \boxed{\Delta\varphi=\frac{1}{4g_c}\sqrt{-\frac{u}{2v}}.}\end{equation}
+趋近三临界点时，若 $v$ 和 $g_c$ 趋于有限正值，则
+\begin{equation} \Delta\varphi\propto|a_4|^{1/2}.\label{eq:jump}\end{equation}
+图~\ref{fig:landau} 给出共存及随后的变化。跳跃越来越小，有限分辨率下容易把这样的弱一级相变（weak first-order phase transition）误认成连续相变。
+
+\begin{figure}[htbp]
+\centering
+% y=h/h_*, b=r/r_c, D/(v h_*^6)=y^6-2y^4+b y^2. 有限极小 y=sqrt((2+sqrt(4-3b))/3).
+\begin{tikzpicture}[font=\small]
+\foreach \pos/\rr/\hh/\ss/\lab in
+{0/1/1.75/7.3/{共存处},5.32/0.8/1.75/7.3/{跨过一级相界},10.64/0/2.68/1.75/{局部失稳阈值}}{
+\begin{scope}[shift={(\pos,0)}]
+ \node[font=\small\sffamily\bfseries,text=ink] at (2.28,4.1) {\lab};
+ \node[text=stone] at (2.28,3.57) {$r/r_c=\rr$};
+ \draw[->,stone] (0,0.13)--(0,3.18) node[right,font=\footnotesize] {$D/(vh_\ast^6)$};
+ \draw[->,stone] (-.15,\hh)--(4.73,\hh);
+ \node[font=\footnotesize,text=stone] at (2.26,-.12) {$h/h_\ast$};
+ \begin{scope}
+ \clip (-.15,0.13) rectangle (4.5,3.12);
+ \draw[very thick,sea,domain=0:1.5,samples=100,variable=\t]
+ plot ({3*\t},{\hh+\ss*(\t^6-2*\t^4+\rr*\t^2)});
+ \end{scope}
+ \pgfmathsetmacro{\xm}{sqrt((2+sqrt(4-3*\rr))/3)}
+ \pgfmathsetmacro{\ym}{\hh+\ss*(\xm^6-2*\xm^4+\rr*\xm^2)}
+ \draw[dashed,stone] (3*\xm,\hh)--(3*\xm,\ym);
+ \fill[orange!80!black] (3*\xm,\ym) circle(2.15pt);
+ \draw[fill=white,ink,thick] (0,\hh) circle(2pt) node[below left,font=\footnotesize] {$0$};
+\end{scope}}
+\end{tikzpicture}
+\caption{六阶截断的解析示意。令 $y=h/h_\ast$，则 $D/(vh_\ast^6)=y^6-2y^4+(r/r_c)y^2$。随 $g$ 增大从左向右读。空心点为正常态，实心点为有限场极小值。中图的正常态仍是局部极小值，右图的任意小正横场均可降低自由能。右图压缩了纵轴，三图均由本节公式生成。}
+\label{fig:landau}
+\end{figure}
+
+\subsubsection{临界耦合差为什么缩小得更快}
+定义一级相界相对局部阈值的提前量
+\begin{equation} d=g_{\rm local}-g_c .\end{equation}
+由 $r(g_{\rm local})=0$ 得
+\[
+\begin{aligned}
+ r_c&=r(g_c)-r(g_{\rm local})
+ =\frac{\omega}{16}\left(\frac{1}{g_c^2}-\frac{1}{g_{\rm local}^2}\right)\\
+ &=\frac{\omega(g_{\rm local}-g_c)(g_{\rm local}+g_c)}
+ {16g_c^2g_{\rm local}^2}
+ \simeq \frac{\omega}{8g_{\rm local}^3}(g_{\rm local}-g_c).
+\end{aligned}
+\]
+最后一步在 $g_c$ 接近 $g_{\rm local}$ 时保留 $d$ 的一次项。结合 $r_c=u^2/(4v)$，
+\begin{equation} \boxed{g_{\rm local}-g_c\simeq \frac{8g_{\rm local}^3}{\omega}r_c
+ =\frac{2g_{\rm local}^3}{\omega a_6}a_4^2.}\end{equation}
+因此在上述条件下，
+\begin{equation} \boxed{g_{\rm local}-g_c\propto |a_4|^2.}\end{equation}
+
+\subsubsection{自由能差的三次方缩小}
+现在取 $g=g_{\rm local}$，仍用刚才求得的共存场 $h_\ast$ 做试探。此时 $r=0$，且 $h_\ast^4=u^2/(4v^2)$、$h_\ast^6=-u^3/(8v^3)$。代入六阶截断得
+\[
+ D_{g_{\rm local}}(h_\ast)=uh_\ast^4+vh_\ast^6
+ =\frac{u^3}{4v^2}-\frac{u^3}{8v^2}=\frac{u^3}{8v^2}.
+\]
+由于 $u<0$，
+\begin{equation} \boxed{D_{g_{\rm local}}(h_\ast)=-\frac{|a_4|^3}{8a_6^2}.}\label{eq:cubic}\end{equation}
+请注意耦合的取值。在 $g_c$ 处，$D_{g_c}(h_\ast)=0$。式~\eqref{eq:cubic} 考察的是把耦合增加至 $g_{\rm local}$ 后，同一横场所对应候选态的自由能差。
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+物理量 & 主导标度 & $|a_4|$ 降至十分之一后保留的比例\\ \midrule
+位移跳幅 $\Delta\varphi$ & $|a_4|^{1/2}$ & $31.6\%$\\
+耦合差 $d$ & $|a_4|^2$ & $1\%$\\
+试探自由能差 $|D_{g_{\rm local}}(h_\ast)|$ & $|a_4|^3$ & $0.1\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+表中比例假定其他因子近似不变。位移跳跃仍可见时，判断它能否发生的自由能差可能已经很难分辨。上述标度适用于小场、六阶稳定且高阶修正可控的区域。还需用完整自由能排除更远的竞争分支。
+
+\subsection{有限尺寸计算为何可能改变相变判断}
+\subsubsection{有限尺寸误差如何进入自由能差}
+写成
+\begin{equation} f_N(h)=f(h)+\varepsilon_N(h),\end{equation}
+其中 $\varepsilon_N(h)$ 是有限环单位格点自由能相对于无限链的偏差。若 $f_N$ 收敛，则对每个固定横场 $\varepsilon_N(h)\to0$。在同一尺寸内配对相减可得
+\[
+ A_{T,N}(h)=f_N(0)-f_N(h)=A_T(h)+\varepsilon_N(0)-\varepsilon_N(h).
+\]
+令 $\delta A_N(h)=\varepsilon_N(0)-\varepsilon_N(h)$，则
+\begin{equation} A_{T,N}(h)=A_T(h)+\delta A_N(h).\end{equation}
+于是 $D_{g,N}(h)=\omega h^2/(16g^2)-A_{T,N}(h)$，从而
+\begin{equation} \boxed{D_{g,N}(h)-D_g(h)=\varepsilon_N(h)-\varepsilon_N(0).}\end{equation}
+零场和非零场的有限尺寸偏差可能部分抵消。只要 $|\delta A_N(h)|<|D_g(h)|$，有限环与无限链的自由能差就同号。若二者相当，仅凭 $f_N(h)$ 前几位小数稳定仍难判断符号。实际求解时还须计入截断与舍入误差。
+
+\subsubsection{低温重入区域的符号反转}
+取 $\Delta=0.40024$，旧计算选定的温度和试探横场为
+\[
+ T=0.1256019138572199,\qquad h_{\rm p}=0.006889134658704381.
+\]
+这里 $h_{\rm p}$ 是六阶近似预先给出的试探值。无限链零场二阶系数给出 $g_{\rm local}\simeq0.5477418934403574$。定义固定场的耦合差
+\begin{equation} d(h_{\rm p})=g_{\rm local}-g_{\rm equal}(h_{\rm p}).\end{equation}
+若 $d(h_{\rm p})>0$，则 $g_{\rm local}>g_{\rm equal}(h_{\rm p})$，故 $D_{g_{\rm local}}(h_{\rm p})<0$。反之 $d(h_{\rm p})<0$ 时，该试探位移的自由能高于正常态。
+
+\begin{center}\small
+\captionof{table}{同一温度、同一试探横场及同一无限链局部阈值下的比较。}\label{tab:probe}
+\begin{tabular}{lcl}
+\toprule
+计算方法 & $d(h_{\rm p})$ & 所得试探态自由能\\ \midrule
+$N=12$ 周期环 ED & $+4.309\times10^{-11}$ & 低于正常态\\
+$N=14$ 周期环 ED & $-5.686\times10^{-11}$ & 高于正常态\\
+NLCE 与 Aitken 外推 & $-4.213\times10^{-10}$ & 高于正常态\\
+无限链区间计算 & $[2.6241309,\,2.6241310]\times10^{-11}$ & 低于正常态\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+周期环 ED 将同一尺寸的零场与非零场结果配对。数值关联簇展开（numerical linked-cluster expansion，NLCE）对开链自由能增量作 Aitken 外推，再与无限链零场值比较。周期环从 12 站增至 14 站后符号翻转，最新的同坐标无限链区间则完全为正。由此可知，旧方法的综合偏差足以影响判阶。单凭这组对照无法把有限尺寸、截断和舍入的影响逐项分离。
+
+由等能式消去 $A_T(h_{\rm p})$，记 $g_0=g_{\rm local}$、$d_{\rm p}=d(h_{\rm p})$，有
+\[
+\begin{aligned}
+ D_{g_0}(h_{\rm p})
+ &=\frac{\omega h_{\rm p}^2}{16}
+ \left[\frac1{g_0^2}-\frac1{(g_0-d_{\rm p})^2}\right]\\
+ &=-\frac{\omega h_{\rm p}^2(2g_0-d_{\rm p})d_{\rm p}}
+ {16g_0^2(g_0-d_{\rm p})^2}.
+\end{aligned}
+\]
+由于 $|d_{\rm p}|\ll g_0$，在已提出的因子 $d_{\rm p}$ 之外令 $g_0-d_{\rm p}\simeq g_0$，
+\begin{equation} D_{g_0}(h_{\rm p})\simeq-\frac{\omega h_{\rm p}^2}{8g_0^3}d_{\rm p}.\end{equation}
+代入表~\ref{tab:probe} 的无限链数值，
+\begin{equation} \boxed{D_{g_{\rm local}}(h_{\rm p})\simeq-9.47\times10^{-16}.}\end{equation}
+腔场代价约为 $9.88684\times10^{-6}$，自旋自由能降低量在同一显示精度下也是 $9.88684\times10^{-6}$。两个约 $10^{-5}$ 的量相减，只剩下 $10^{-15}$ 量级的差值。直接相减会损失许多有效数字，这种现象称为数值消去（numerical cancellation）。上式先提取很小的 $d_{\rm p}$，可以避免再次把两项相减。
+
+由于 $g_c\le g_{\rm equal}(h_{\rm p})$，
+\[
+ g_{\rm local}-g_c\ge g_{\rm local}-g_{\rm equal}(h_{\rm p})>0 .
+\]
+因此这一个正值就足以确定一级起始，但只给出 $d$ 的下界。实际共存横场与临界耦合还须优化。第~\ref{sec:pocket} 节在稍有不同的温度 $T=0.12559936$ 求最优解，不能把该结果与本表直接作差来估计旧方法偏差。
+
+{\small\noindent\textbf{数据核对}\quad
+\repo{results/runs/2026-11-23-ft-tc-32gb-n14/ed-N14-Delta0.40024.json}{周期环与旧外推原值}\quad
+\repo{manuscript/theory/finite-t-pocket-numeric.md}{同温同场复算方法}\quad
+\repo{results/runs/2027-01-01-ft-tc-global/pocket.json}{无限链区间记录}\par}
+
+\subsection{从离散扫描到无限链全局验证}
+\subsubsection{第三阶段已经获得的信息}
+第三阶段利用 ED、NLCE 与 Suzuki--Trotter 转移矩阵交叉检验。在 $T=0.255$ 下，每个纵场分别从小到大扫描 $g$，得到表~\ref{tab:isotherm}。
+\begin{center}\small
+\captionof{table}{\repo{manuscript/notes/03-thermal-numerics.pdf}{第三阶段首页}的定温全场数值结果。}\label{tab:isotherm}
+\begin{tabular}{cccc}
+\toprule
+$\Delta$ & 临界耦合 $g_c$ & 腔位移跳幅 & 起始类型\\ \midrule
+0.15 &0.4713923 & 趋于零 & 连续\\
+0.20 &0.4889095 & 0.053968 & 一级\\
+0.25 &0.5047415 & 0.028403 & 一级\\
+0.30 &0.5192227 & 趋于零 & 连续\\ \bottomrule
+\end{tabular}
+\end{center}
+纵场增大时，起始方式依次为连续、一级、一级、连续。即使假定一级区连通，四个点也只能把两端分别夹在 $(0.15,0.20)$ 和 $(0.25,0.30)$。零场四阶系数预测上支拱顶在 $(\Delta_p,T_p)\simeq(0.213004,0.2574741)$，低温两个温度根在 $(\Delta_{\rm t},T_{\rm t})\simeq(0.4002585,0.1255994)$ 合并。这些预测仍须接受全场检验。
+
+\subsubsection{为什么加密扫描仍然不够}
+要验证普通连续起始，需要在 $g=g_{\rm local}$ 时对所有 $h>0$ 确定 $D_{g_{\rm local}}(h)>0$。即使每个网格点 $h_i$ 都通过，也可能有某个 $h_i<h_\ast<h_{i+1}$ 落在极窄的负值区间。减小步长能降低遗漏风险，却无法单独给出整段的符号保证。
+
+此外，在精确四阶根上 $D_{g_{\rm local}}(h)\simeq a_6h^6$。若横场减小至原来的十分之一，差值只剩原来的百万分之一。靠近原点加密网格使横场分辨率提高，同时也使自由能差更难分辨。
+
+\subsubsection{将全局稳定性转化为可验证的不等式}
+由 $\omega/(16g_{\rm local}^2)=-a_2$，记 $\alpha=-a_2>0$，则
+\begin{equation} \boxed{D_{g_{\rm local}}(h)=\alpha h^2+f(h)-f(0).}\end{equation}
+正常态在局部阈值处仍具有全局最低自由能的条件是
+\begin{equation} f(h)-f(0)+\alpha h^2\ge0,\qquad \forall h\ge0.\end{equation}
+若进一步验证
+\begin{equation} f(h)-f(0)+\alpha h^2>0,\qquad \forall h>0,\label{eq:strict}\end{equation}
+就可以排除所有非零横场处的竞争极小值，包括恰好等能的情形。
+
+另一方面，$D_{g_{\rm local}}(h)/h^4\to a_4$。若 $a_4<0$，由极限的定义，足够小的正场上这一比值必为负，从而 $g_c<g_{\rm local}$。这一推论不依赖六阶截断。若 $a_4>0$，仅保证零场附近稳定，仍要检查远处的横场。若 $a_4=0$ 且 $a_6>0$，小场首项变为 $a_6h^6$。再验证式~\eqref{eq:strict} 和邻域内四阶系数的变号，才能确定一级与连续相变确实在此相接。
+
+\subsection{本阶段需要建立的计算方法}
+\textbf{先取无限链极限。}从 $Z_N=\operatorname{Tr}e^{-\beta H_{\rm spin,N}(h)}$ 出发，构造沿空间方向传递的转移算子（transfer operator）$K_h$，使 $Z_N=\operatorname{Tr}K_h^N$。若最大本征值 $\lambda(h)$ 主导大 $N$ 行为，便有
+\[
+ f(h)=-T\lim_{N\to\infty}N^{-1}\ln\operatorname{Tr}K_h^N=-T\ln\lambda(h).
+\]
+\textbf{再验证所有正横场。}代入自由能差可得
+\[
+ D_{g_{\rm local}}(h)=T\ln\frac{e^{\beta\alpha h^2}\lambda(0)}{\lambda(h)} .
+\]
+对数函数单调递增，$T>0$，故严格排除的条件等价于
+\begin{equation} \boxed{\lambda(h)<\lambda(0)e^{\beta\alpha h^2},\qquad h>0.}\label{eq:specgoal}\end{equation}
+现在可以直接给转移算子的最大本征值做上界。第~\ref{sec:schur} 节将借助舒尔补（Schur complement）与周期迹完成这一步。
+
+\textbf{最后覆盖连续参数。}令 $F(T,\Delta)=a_4$。上支拱顶处要考察 $F=F_\Delta=0$，低温切触处要考察 $F=F_T=0$。两组方程分别对应固定温度的两个纵场根、固定纵场的两个温度根合并。还需结合高阶导数、六阶稳定性和式~\eqref{eq:specgoal}，判定两个转折的唯一性及物理意义。
+
+\focus{在三临界点附近，位移跳幅、耦合差和试探自由能差按 $|a_4|^{1/2}$、$|a_4|^2$ 和 $|a_4|^3$ 缩小。找到一个负值就足以判定一级起始。要确认连续起始，则需对整个正横场范围给出排除依据。}
