@@ -66,3 +66,8 @@ code/src/ft_tc_next_width.py text eol=lf
 results/runs/2027-01-01-ft-tc-upper/**/*.json -text whitespace=cr-at-eol
 results/runs/2027-01-01-ft-tc-upper/**/*.log -text whitespace=cr-at-eol
 results/runs/2027-01-01-ft-tc-upper/**/*.gz -text
+code/src/ft_tc_bridge*.py text eol=lf
+results/runs/2027-01-01-ft-tc-bridge/**/*.json -text whitespace=cr-at-eol
+results/runs/2027-01-01-ft-tc-bridge/**/*.log -text whitespace=cr-at-eol
+results/runs/2027-01-01-ft-tc-bridge/**/*.gz -text
+results/runs/2027-01-01-ft-tc-bridge/**/SHA256SUMS -text whitespace=cr-at-eol

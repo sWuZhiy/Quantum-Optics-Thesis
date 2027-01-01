@@ -1,0 +1,69 @@
+{
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "sections_base": "9c92642f4f39a3f3b163a1e92d8130ffd4efdaac",
+  "hashes": {
+    "results/runs/2027-01-01-ft-tc-upper/sections.json": "8588f0438de34c179b70af02d005da3f30068ec8b4182bfca2f7402b04c60595",
+    "results/runs/2027-01-01-ft-tc-upper/joined.json": "ccb6d0ae7db0c40e48156d8905e6ff6d6ef09931706152aad1620694d0744caa",
+    "results/runs/2027-01-01-ft-tc-global/summary.json": "588c2e745fa5138f1ee994b72b9658e3f65a3bea351462a9bc5a6bddc08678c6",
+    "results/runs/2027-01-01-ft-tc-global/rectangle.json": "dee50c58658dcd2d94086546dfeb8edebfe52b47ec48f3dc97aa0dad6d8f0ac8",
+    "results/runs/2027-01-01-ft-tc-bridge/sections.json": "2551f9fa1f229fff0615e69ab1e2914a8bb4d4baf30a53f43e31a7f482e23bec",
+    "results/runs/2027-01-01-ft-tc-bridge/joined.json": "cdd9ad76cf3daf81b08a5a2dd9ea3c775199850220fb4442f7284d3dc5268993",
+    "results/runs/2027-01-01-ft-tc-enclosure/certificate.json": "6afa1309bbef1a80cbc1690103937f59842b92107221f23bbf53764ca220911b",
+    "results/runs/2026-12-18-ft-tc-bracket-summary/summary.csv": "bf042d5ac4afe1ba2ce9742fd197c03532d9eb70f7584f0fd7f1a8ff6dc7f54d",
+    "code/src/ft_tc_bridge_plot.py": "29eff8fbf48c1d614796d82feec2cf676610b7dd6ca64873773305a1284caf73",
+    "code/src/ft_tc_upper_plot.py": "028f395e0440080a016b874279d3a8ea2b6fdca4efec9542e1923f893a859bcb",
+    "code/src/ft_tc_enclosure.py": "2cb9fcb2f30950afa9f240b4d207da462f6e261592fa3a9e0da17d21d7208c11",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529"
+  },
+  "software": {
+    "font": "Microsoft YaHei",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1",
+    "numpy": "2.5.3",
+    "python": "3.12.13"
+  },
+  "interpolation": "Cubic Hermite, illustration only",
+  "landmarks": {
+    "peak": [
+      0.21300378327716912,
+      0.2574741180995879
+    ],
+    "touch": [
+      0.4002585148267264,
+      0.1255993638499699
+    ],
+    "upper_seam": [
+      0.39,
+      0.18707996361151763
+    ],
+    "plan_edge": [
+      0.4000425334440856,
+      0.14
+    ],
+    "low_seam": [
+      0.4001,
+      0.13823330898437292
+    ],
+    "max_anchor_residual": 2.1388816414479037e-18
+  },
+  "midpoint_checks": {
+    "A": {
+      "samples": 93,
+      "max_newton_shift_px": 0.0006658558525393143
+    },
+    "B": {
+      "samples": 17,
+      "max_newton_shift_px": 0.0037660726815059047
+    },
+    "C": {
+      "samples": 11,
+      "max_newton_shift_px": 0.01461241276741282
+    }
+  },
+  "dpi": 160,
+  "image": "bridge.png",
+  "sha256": "5826a54591c98e29e99f39e6b3946fedd475f27259d8a69967255d4ef3ebd948"
+}

@@ -1,0 +1,66 @@
+{
+  "seed": null,
+  "thermal_base": "9c92642f4f39a3f3b163a1e92d8130ffd4efdaac",
+  "J": "-0.2",
+  "omega": "1",
+  "g": "0.54776",
+  "delta": "0.40024",
+  "T_c": [
+    [
+      "0.116620760895225903817171361632240133755077118878589045522504",
+      "0.116620760895225903817171361633229680874586356087297517834795"
+    ],
+    [
+      "0.363852154621851924404055460662708885411676137068267656920426",
+      "0.363852154621851924404055460663469347324309192448684563257358"
+    ]
+  ],
+  "phases": [
+    "NP",
+    "SR",
+    "NP"
+  ],
+  "vertical": "m(T) = -a2(T) - 1/(16 g^2)",
+  "rendering": "Linear segments through interval midpoints and the two zeros. Phase labels require the global audit; no amplitude is plotted.",
+  "diagnostics": [
+    {
+      "T": [
+        ".10",
+        ".601"
+      ],
+      "step": ".0005",
+      "scale": 1000,
+      "plotted": 1005,
+      "sampled_midpoint_error_px": 0.0004244137212805343
+    },
+    {
+      "T": [
+        ".10",
+        ".14"
+      ],
+      "step": ".00005",
+      "scale": 1000000,
+      "plotted": 802,
+      "sampled_midpoint_error_px": 0.00038301775576858935
+    }
+  ],
+  "dpi": 160,
+  "software": {
+    "font": "Microsoft YaHei",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "python": "3.12.13"
+  },
+  "hashes": {
+    "results/runs/2027-01-01-ft-tc-bridge/thermal.json": "a1b3e5cd4541650a28b7439e928d596228d18651dce524d1a9ce3ebd9a0bf1e2",
+    "results/runs/2027-01-01-ft-tc-bridge/thermal-check.json": "c2bd6dc1280fb82b375526a4c42e3a5fce85cce6c8aa6aca3a632d91bf36e3c5",
+    "code/src/ft_tc_bridge_reentry_plot.py": "817181d6431ad6a298f6c5f6e0598fd77bef96c80db8350705e3eb86237bf2f5",
+    "code/src/ft_tc_bridge_thermal.py": "934f3cdcd890d52e5fcd53fcf6bbb9c883befcffe7866cd0308ab5c45b006b5b",
+    "code/src/ft_tc_enclosure.py": "2cb9fcb2f30950afa9f240b4d207da462f6e261592fa3a9e0da17d21d7208c11",
+    "code/src/ft_tc_global.py": "4414ecedcd6b388527731bc00ce08a6e8af7faf7f1e258d5f60af03c2904929e",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529"
+  },
+  "image": "reentry.png",
+  "sha256": "3b662814f69ec5300e7d12b5e7141cea6205d5cde36a9d9ca006886b50b7f6d3"
+}

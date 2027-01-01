@@ -6,6 +6,9 @@
 
 | 文件 | 内容 |
 | --- | --- |
+| [finite-t-bridge.md](finite-t-bridge.md) | 起始变阶线的连续衔接、固定耦合升温重入及入口阶数 |
+| [finite-t-bridge-analytic.md](finite-t-bridge-analytic.md) | 衔接区和高温段的连续插值与全场误差预算 |
+| [finite-t-bridge-jump.md](finite-t-bridge-jump.md) | 升温一级入口的唯一性、双侧舒尔补、周期环复核和潜热 |
 | [finite-t-upper.md](finite-t-upper.md) · [解析误差](finite-t-upper-analytic.md) | 上支的全横场判阶、三个区域的拼接及唯一拱顶 |
 | [finite-t-independent-check.md](finite-t-independent-check.md) · [周期环留数](finite-t-projection-audit.md) | 独立复核热力学系数、低温共存点与转折 |
 | [finite-t-width-next.md](finite-t-width-next.md) | 宽度的下一阶修正及适用边界 |
