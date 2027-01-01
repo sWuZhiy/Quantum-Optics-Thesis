@@ -565,3 +565,8 @@ Mendonça 是用户原始选题的重要来源，涉及 Ising/XXZ 和混合变�
 
 - [Xiaoqun Wang 与 Tao Xiang，Phys. Rev. B 56, 5061（1997）](https://doi.org/10.1103/PhysRevB.56.5061)，`Wang1997TMRG`。2026-12-18 补核[预印本第 2–3 页](https://arxiv.org/pdf/cond-mat/9705301#page=2)。转移矩阵密度矩阵重整化群（TMRG）用主本征值给无限链自由能，直接求磁化以避免数值微分。作者在各向异性 Heisenberg 链上区分虚时间步长和保留态数引入的两类误差，以可解极限校验。原文磁化率精度不能转用作本项目相界精度。
 - [TeNPy 官方 SpinModel 文档](https://tenpy.readthedocs.io/en/stable/reference/tenpy.models.spins.SpinModel.html)给出自旋算符与 `Jz, hx, hz` 的符号约定；[无限链 DMRG 示例](https://tenpy.readthedocs.io/en/latest/examples/advanced/tfi_phase_transition.html)给出 `bc_MPS='infinite'` 用法。它们支持[数值方法记录](../manuscript/theory/numerics.md)中的可实施映射，但本项目尚未安装或运行 TeNPy。软件文档会更新，实际实施前须核对安装版本。
+
+## 有限量子腔读出的不等式来源
+
+- Lieb、Seiringer、Yngvason（2005），[正式题录](https://doi.org/10.1103/PhysRevLett.94.080401)，[预印本 v3 第 2 页式 (5)–(7) 及其前后的符号表与证明](https://arxiv.org/pdf/math-ph/0412023#page=2)。作者用相干态的上下符号分别夹住玻色系统配分函数，数算符上符号比下符号少 1。本文只借用迹不等式。自旋链周期拼接、有限尺寸余量和两温点的判据均需另推，见[热力学界](../manuscript/theory/finite-t-deep-bound.md)。
+- Björnberg、Fröhlich、Ueltschi（2020），[正式版](https://doi.org/10.1007/s00220-019-03634-x)，[公开正文第 1656 页式 (7.23)–(7.27)](https://wrap.warwick.ac.uk/id/eprint/136955/1/WRAP-Quantum-spins-random-graphs-Ueltschi-2020.pdf#page=28)。原文对完全图量子自旋讨论 Falk–Bruch 相关不等式，使用正谱测度、双对易子与 Jensen 不等式。本项目改用线性耦合腔的两个对易子，在振子频率平方变量上直接证明凹性，见[正交分量与背景](../manuscript/theory/finite-t-deep-bound.md)。这篇论文没有给出本链的光场分布。

@@ -77,3 +77,7 @@ code/src/ft_tc_peak*.py text eol=lf
 results/runs/2027-01-01-ft-tc-peaks/**/*.json -text whitespace=cr-at-eol
 code/src/ft_tc_low_*.py text eol=lf
 results/runs/2027-01-01-ft-tc-lower/**/*.json -text whitespace=cr-at-eol
+code/src/ft_tc_deep_*.py text eol=lf
+results/runs/2027-01-01-ft-tc-deep/**/*.json -text whitespace=cr-at-eol
+results/runs/2027-01-01-ft-tc-deep/worker/*.ps1 text eol=lf
+results/runs/2027-01-01-ft-tc-deep/worker/**/*.log -text whitespace=cr-at-eol

@@ -6,6 +6,10 @@
 
 | 文件 | 内容 |
 | --- | --- |
+| [0.40005 升温窗口](finite-t-deep-window.md) · [共存峰](finite-t-deep-peaks.md) | 低温域扩充、二十阶谱矩与双峰排序 |
+| [下根趋零](finite-t-deep-edge.md) · [固定温度强信号](finite-t-deep-slice.md) | 零温三临界纵场两侧的局部渐近与全场对照 |
+| [小环热迹](finite-t-deep-light.md) · [静态盲反演](finite-t-deep-static.md) | 平滑背景伪信号、投影噪声与静态近似的偏差 |
+| [热背景与压力](finite-t-deep-bound.md) · [光场窗口](finite-t-deep-bins.md) · [跳幅抽样](finite-t-deep-readout.md) · [定位](finite-t-deep-center.md) | 有限量子态均值、窗概率、跳幅恢复和间接潜热 |
 | [较低纵场的升温窗口](finite-t-low-window.md) · [两条共存支](finite-t-low-peaks.md) | 全场排除、十四阶谱矩与峰距加密 |
 | [相界读出](finite-t-low-signal.md) · [静态窗口](finite-t-low-static.md) | 两种排序的分辨误差与静态零模的条件规模 |
 | [完整量子腔热迹](finite-t-low-photon.md) · [光子截断界](finite-t-low-fock.md) | 有限环分布、温度与耦合交换对照、窗口概率误差 |

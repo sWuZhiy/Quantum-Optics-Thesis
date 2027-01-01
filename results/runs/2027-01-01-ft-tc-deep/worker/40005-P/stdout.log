@@ -1,0 +1,167 @@
+faulthandler enabled, coretype None
+N=12 0.40005 P plan {'spin_sector_widths': [224, 128, 335, 344, 338, 346, 335, 158, 190], 'multiplicity': [1, 1, 2, 2, 2, 2, 2, 1, 1], 'largest_block': 5190, 'photon_marginals': 71940, 'reduced_bytes': 258984000, 'one_matrix_bytes': 215488800}
+diagonalizing 24
+build 24 1 / 9 parity 0 dim 2688
+eigh evr 24 1 0 2688
+reduce 24 1 0 eigh seconds 1.6376751999923727
+done 24 1 0 rows 2688 seconds 1.6894562999950722
+build 24 1 / 9 parity 1 dim 2688
+eigh evr 24 1 1 2688
+reduce 24 1 1 eigh seconds 1.8454913000023225
+done 24 1 1 rows 5376 seconds 1.8966813000006368
+build 24 2 / 9 parity 0 dim 1536
+eigh evr 24 2 0 1536
+reduce 24 2 0 eigh seconds 0.45188280000002123
+done 24 2 0 rows 6912 seconds 0.4757389000005787
+build 24 2 / 9 parity 1 dim 1536
+eigh evr 24 2 1 1536
+reduce 24 2 1 eigh seconds 0.43508460000157356
+done 24 2 1 rows 8448 seconds 0.46527919999789447
+build 24 3 / 9 parity 0 dim 4020
+eigh evr 24 3 0 4020
+reduce 24 3 0 eigh seconds 7.54596329999913
+done 24 3 0 rows 12468 seconds 7.692980499996338
+build 24 3 / 9 parity 1 dim 4020
+eigh evr 24 3 1 4020
+reduce 24 3 1 eigh seconds 7.92100789998949
+done 24 3 1 rows 16488 seconds 8.153920699987793
+build 24 4 / 9 parity 0 dim 4128
+eigh evr 24 4 0 4128
+reduce 24 4 0 eigh seconds 8.839807099997415
+done 24 4 0 rows 20616 seconds 9.082335300001432
+build 24 4 / 9 parity 1 dim 4128
+eigh evr 24 4 1 4128
+reduce 24 4 1 eigh seconds 8.01520619999792
+done 24 4 1 rows 24744 seconds 8.22950060000585
+build 24 5 / 9 parity 0 dim 4056
+eigh evr 24 5 0 4056
+reduce 24 5 0 eigh seconds 7.970462600002065
+done 24 5 0 rows 28800 seconds 8.111128200005624
+build 24 5 / 9 parity 1 dim 4056
+eigh evr 24 5 1 4056
+reduce 24 5 1 eigh seconds 8.81516479999118
+done 24 5 1 rows 32856 seconds 8.974801699994714
+build 24 6 / 9 parity 0 dim 4152
+eigh evr 24 6 0 4152
+reduce 24 6 0 eigh seconds 8.891925200005062
+done 24 6 0 rows 37008 seconds 9.089230199999292
+build 24 6 / 9 parity 1 dim 4152
+eigh evr 24 6 1 4152
+reduce 24 6 1 eigh seconds 9.09920989999955
+done 24 6 1 rows 41160 seconds 9.308067899997695
+build 24 7 / 9 parity 0 dim 4020
+eigh evr 24 7 0 4020
+reduce 24 7 0 eigh seconds 7.703188900006353
+done 24 7 0 rows 45180 seconds 7.928517300009844
+build 24 7 / 9 parity 1 dim 4020
+eigh evr 24 7 1 4020
+reduce 24 7 1 eigh seconds 8.933809100009967
+done 24 7 1 rows 49200 seconds 9.168018099997425
+build 24 8 / 9 parity 0 dim 1896
+eigh evr 24 8 0 1896
+reduce 24 8 0 eigh seconds 0.9245913999911863
+done 24 8 0 rows 51096 seconds 0.9628052000043681
+build 24 8 / 9 parity 1 dim 1896
+eigh evr 24 8 1 1896
+reduce 24 8 1 eigh seconds 0.7950810000038473
+done 24 8 1 rows 52992 seconds 0.835084000005736
+build 24 9 / 9 parity 0 dim 2280
+eigh evr 24 9 0 2280
+reduce 24 9 0 eigh seconds 1.561953900003573
+done 24 9 0 rows 55272 seconds 1.6247441000014078
+build 24 9 / 9 parity 1 dim 2280
+eigh evr 24 9 1 2280
+reduce 24 9 1 eigh seconds 1.6177097000036156
+done 24 9 1 rows 57552 seconds 1.666815000004135
+virial residual 3.219646771412954e-14
+all eigenstates 98304 seconds 95.41337829999975
+analyze: Gibbs weights 24
+thermal: ensemble trace 24 (57, 57552)
+thermal: Hermitian checks 24
+analyze: coefficients 24
+analyze: intercepts 24
+completed 24 seconds 95.86724639999738
+diagonalizing 30
+build 30 1 / 9 parity 0 dim 3360
+eigh evr 30 1 0 3360
+reduce 30 1 0 eigh seconds 4.167716600000858
+done 30 1 0 rows 3360 seconds 4.301145999997971
+build 30 1 / 9 parity 1 dim 3360
+eigh evr 30 1 1 3360
+reduce 30 1 1 eigh seconds 5.1169148000044515
+done 30 1 1 rows 6720 seconds 5.268692800003919
+build 30 2 / 9 parity 0 dim 1920
+eigh evr 30 2 0 1920
+reduce 30 2 0 eigh seconds 0.9867736000014702
+done 30 2 0 rows 8640 seconds 1.0335997999936808
+build 30 2 / 9 parity 1 dim 1920
+eigh evr 30 2 1 1920
+reduce 30 2 1 eigh seconds 0.9306054000044242
+done 30 2 1 rows 10560 seconds 0.9658024999953341
+build 30 3 / 9 parity 0 dim 5025
+eigh evr 30 3 0 5025
+reduce 30 3 0 eigh seconds 17.06390090000059
+done 30 3 0 rows 15585 seconds 17.382847600005334
+build 30 3 / 9 parity 1 dim 5025
+eigh evr 30 3 1 5025
+reduce 30 3 1 eigh seconds 16.81330350000644
+done 30 3 1 rows 20610 seconds 17.072520300003816
+build 30 4 / 9 parity 0 dim 5160
+eigh evr 30 4 0 5160
+reduce 30 4 0 eigh seconds 18.16599490000226
+done 30 4 0 rows 25770 seconds 18.383819500013487
+build 30 4 / 9 parity 1 dim 5160
+eigh evr 30 4 1 5160
+reduce 30 4 1 eigh seconds 17.094124700000975
+done 30 4 1 rows 30930 seconds 17.40125999999873
+build 30 5 / 9 parity 0 dim 5070
+eigh evr 30 5 0 5070
+reduce 30 5 0 eigh seconds 16.71109980001347
+done 30 5 0 rows 36000 seconds 17.0252482000069
+build 30 5 / 9 parity 1 dim 5070
+eigh evr 30 5 1 5070
+reduce 30 5 1 eigh seconds 18.245292099993094
+done 30 5 1 rows 41070 seconds 18.657635499999742
+build 30 6 / 9 parity 0 dim 5190
+eigh evr 30 6 0 5190
+reduce 30 6 0 eigh seconds 18.401576800009934
+done 30 6 0 rows 46260 seconds 18.686414399999194
+build 30 6 / 9 parity 1 dim 5190
+eigh evr 30 6 1 5190
+reduce 30 6 1 eigh seconds 19.484618600006797
+done 30 6 1 rows 51450 seconds 19.820920500002103
+build 30 7 / 9 parity 0 dim 5025
+eigh evr 30 7 0 5025
+reduce 30 7 0 eigh seconds 16.324560199995176
+done 30 7 0 rows 56475 seconds 16.594903000004706
+build 30 7 / 9 parity 1 dim 5025
+eigh evr 30 7 1 5025
+reduce 30 7 1 eigh seconds 17.101943200003006
+done 30 7 1 rows 61500 seconds 17.4057296999963
+build 30 8 / 9 parity 0 dim 2370
+eigh evr 30 8 0 2370
+reduce 30 8 0 eigh seconds 1.442139999999199
+done 30 8 0 rows 63870 seconds 1.4968121999991126
+build 30 8 / 9 parity 1 dim 2370
+eigh evr 30 8 1 2370
+reduce 30 8 1 eigh seconds 1.5072336000012
+done 30 8 1 rows 66240 seconds 1.5744203999929596
+build 30 9 / 9 parity 0 dim 2850
+eigh evr 30 9 0 2850
+reduce 30 9 0 eigh seconds 2.9314442000031704
+done 30 9 0 rows 69090 seconds 2.9932554999977583
+build 30 9 / 9 parity 1 dim 2850
+eigh evr 30 9 1 2850
+reduce 30 9 1 eigh seconds 2.7031838000111748
+done 30 9 1 rows 71940 seconds 2.7843349000031594
+virial residual 4.196643033083092e-14
+all eigenstates 122880 seconds 294.7262802000041
+analyze: Gibbs weights 30
+thermal: ensemble trace 30 (57, 71940)
+thermal: Hermitian checks 30
+analyze: coefficients 30
+analyze: intercepts 30
+analyze: decimal 30 0.0004
+analyze: decimal 30 9.765625e-08
+completed 30 seconds 320.43796270000166
+Fock check True {'max_trace_distance': 1.271599379326824e-08, 'samples': 57, 'max_relative_data': 5.669575919853287e-12, 'max_relative_slopes': 4.176214929429989e-11, 'max_relative_orders_1_3_5': 6.05460348523934e-10, 'max_relative_false_match_h': 4.197109326753434e-11}

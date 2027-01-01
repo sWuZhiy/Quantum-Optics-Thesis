@@ -1,0 +1,15 @@
+{
+  "delta": "0.4001",
+  "N": 12,
+  "station": "Q",
+  "start": "2027-01-01T13:38:41.420914+00:00",
+  "base": "894047b30871cb483e2f4f82dd1d74f0be1a599a",
+  "sha256": "f57f3caeecff2e08cbae4b8cbadb634776c78a1e057607b79c86430fe959a072",
+  "phase": "complete",
+  "python": "3.12.16",
+  "seed": null,
+  "pid": 15504,
+  "end": "2027-01-01T13:44:13.271030+00:00",
+  "exit": 0,
+  "hash": "c583452e5fb25730b8340ca8b0950218d5f33e16748f5e161f1d5ef26bdd51da"
+}

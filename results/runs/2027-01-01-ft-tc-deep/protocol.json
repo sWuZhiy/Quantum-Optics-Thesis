@@ -1,0 +1,274 @@
+{
+  "base": "894047b30871cb483e2f4f82dd1d74f0be1a599a",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_low_chart.py": "15005d1ba39c00f441b3f1c2d0fb1dea0fb165a0c3da67283ef090937950cf10",
+    "code/src/ft_tc_peak_chart.py": "ce09def34ee615ef82e5bb848e5a472c08693c2886f46af965f133904b57cafd",
+    "code/src/ft_tc_independent_rings.py": "1ed7c383c6789058f64407b9b99ddeb7cd0cc77e16fb6e3345165c8ca99142d6",
+    "code/src/ft_tc_scale_coeff.py": "f92819d47ba5c878df0a0165da0ed3ef284c9a24db40db4ce811258f20def2a9",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_enclosure.py": "2cb9fcb2f30950afa9f240b4d207da462f6e261592fa3a9e0da17d21d7208c11",
+    "code/src/ft_tc_rectangle_nodes.py": "f6e164941f47bcfac0aa0fb296fde9207bc3a6c7791defc7afe1aed01fd0fff9",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "code/src/ft_tc_low_moments.py": "7e6e67a02a6362535ef09161b0abda2f8fc0cb808d2f20234b58e97364d52361",
+    "code/src/ft_tc_deep_moments.py": "3a11e8d945aefb6cf7476e174abea51a7ebe17ff52346fbbc8bbe4a2386b075f",
+    "code/src/ft_tc_rectangle.py": "4e2dc8eaa4646342227328857549902f7352eca0d0cb297b317e8dc10de608bc",
+    "code/src/ft_tc_bridge_thermal.py": "934f3cdcd890d52e5fcd53fcf6bbb9c883befcffe7866cd0308ab5c45b006b5b",
+    "code/src/ft_tc_upper_bounds.py": "2cbf51e01823a7522d68cad62c4a613409ed938424f5c70b2c68a21db4387f4b",
+    "code/src/ft_tc_deep_chart.py": "d8eccc11f79e83ad7da328e46469c91f7be8913597db798b62c80835eaff5fb4",
+    "code/src/ft_tc_low_surface.py": "c65efc9bbcf476fe8a11deafacbe948b7aeb819a3ed9c3aa1bca159d3dc13356",
+    "code/src/ft_tc_low_refine.py": "72c9ffc8b21b5351fb09080dc90e22be0a26219f3bf6783028f93191a107259d",
+    "code/src/ft_tc_low_peaks.py": "36baa0e8b10c0f5397d4c95208c6539b52957f70ab1ec5749d9ad5b7b82da078",
+    "code/src/ft_tc_scale_series.py": "aeef212aea83e9c793682e8e33b9eba845a601c9ce93dc33ad4febcca3a6925d",
+    "code/src/ft_tc_pair_trace.py": "77f48c3dba4bafa907d7d898d584ae7e9501b97ef02364b3460460726546a106",
+    "code/src/ft_tc_sextic_box.py": "9f8ad54a7f2361d1a877a32939c5651d6e669021c223f338dbbfa4f3cbfa1937",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "code/src/ft_tc_deep_peaks.py": "b17e2df729acd209c20f88baa3e76170ef0a8a97665cedb10827a3fddef2c6ad",
+    "code/src/ft_tc_deep_trace.py": "c6eddbf128ac16a6942a4f358ff088eb681f97f521d8629b3d027d6d3323adaf",
+    "code/src/ft_tc_deep_series.py": "ff93f0d10ce13d827c8d2e01ff893974de7fd65c8e315dec15a4c8031d71adea",
+    "code/src/ft_tc_low_signal.py": "8ba50b9004451c4af3bd4f66476249e789cc98f2cca3fb2862537502f585db92",
+    "code/src/ft_tc_deep_adapt.py": "0e4c232bbcc942b44a897867327a72f1c32f6d61c4e61b7d1178b6b3d7699ec9",
+    "code/src/ft_tc_deep_center.py": "9bc95ddc228778dde45b167f21b369ad386b60f2d81f6b16447ce077386b8532",
+    "code/src/ft_tc_deep_sides.py": "c7c0b493bab12c36624f70cfcb5ba19431156fab13cc7e155aaf489b07d0c71a",
+    "code/src/ft_tc_deep_protocol.py": "efa19592cdc43b5b4b31847a791aea594aafaa762077493ea86a00c33c265710",
+    "results/runs/2027-01-01-ft-tc-deep/center.json": "bd32e3d9924e27e9c2e731ad069761b9d6b540d8ac6da1e40a6f2d40999cac67",
+    "results/runs/2027-01-01-ft-tc-deep/sides.json": "27341311e37e44de1ff8442db9f9dacd888bddd0dc4056abd4ba1ac345c0e765",
+    "results/runs/2027-01-01-ft-tc-deep/adapt.json": "e6b5dc6264a8d773674ff81eef345f1f09d1385257556cc710aa4009f5e77d67",
+    "results/runs/2027-01-01-ft-tc-deep/infer.json": "8684268ef2ba334a2e5ca86b491102936bc413b4595f7dc738ecebce130d1dc6"
+  },
+  "passed": true,
+  "groups": {
+    ".05": [
+      {
+        "delta": "0.40005",
+        "tag": "P",
+        "plan": {
+          "left": ".5476",
+          "right": ".5478",
+          "threshold": ".006",
+          "pad": "9e-12",
+          "g_error": "1e-12",
+          "T_error": "1e-10",
+          "steps": 27,
+          "N": 8000000000000000
+        },
+        "temperature": "0.125537250023247722459942898333357593023031542588759964840225",
+        "offset": "0.000000000063242835806608611382741468947671260256925364754878",
+        "slope_step": "0.0014",
+        "independent_preparations": 263
+      },
+      {
+        "delta": "0.40005",
+        "tag": "Q",
+        "plan": {
+          "left": ".5476",
+          "right": ".5478",
+          "threshold": ".006",
+          "pad": "9e-12",
+          "g_error": "1e-12",
+          "T_error": "1e-10",
+          "steps": 27,
+          "N": 8000000000000000
+        },
+        "temperature": "0.131438121725122118087068058066448102956751547615502634322988",
+        "offset": "0.000000000047348818330732694485800003586525780725315107549433",
+        "slope_step": "0.0014",
+        "independent_preparations": 263
+      },
+      {
+        "delta": "0.4001",
+        "tag": "P",
+        "plan": {
+          "left": ".5476",
+          "right": ".5478",
+          "threshold": ".006",
+          "pad": "9e-12",
+          "g_error": "1e-12",
+          "T_error": "1e-10",
+          "steps": 27,
+          "N": 8000000000000000
+        },
+        "temperature": "0.125552145936360430269605419099587212038520023133563500917683",
+        "offset": "0.00000000003654816414163825373472735329641308626738218253813",
+        "slope_step": "0.0014",
+        "independent_preparations": 263
+      },
+      {
+        "delta": "0.4001",
+        "tag": "Q",
+        "plan": {
+          "left": ".5476",
+          "right": ".5478",
+          "threshold": ".006",
+          "pad": "9e-12",
+          "g_error": "1e-12",
+          "T_error": "1e-10",
+          "steps": 27,
+          "N": 8000000000000000
+        },
+        "temperature": "0.130420906478827953025551895197014806531203130458059532726902",
+        "offset": "0.000000000028484950553770878083621812294896533502930557925407",
+        "slope_step": "0.0014",
+        "independent_preparations": 263
+      },
+      {
+        "delta": "0.3995",
+        "tag": "fixed_T",
+        "plan": {
+          "left": ".5473",
+          "right": ".5478",
+          "threshold": ".014",
+          "pad": "2.5e-10",
+          "g_error": "2e-11",
+          "T_error": "5e-9",
+          "steps": 23,
+          "N": 50000000000000
+        },
+        "temperature": "0.125",
+        "offset": "0.000000000801639318999871189484531688768439432677673038201693",
+        "independent_preparations": 225
+      },
+      {
+        "delta": "0.3985",
+        "tag": "fixed_T",
+        "plan": {
+          "left": ".5473",
+          "right": ".5478",
+          "threshold": ".0215",
+          "pad": "1.15e-9",
+          "g_error": "1e-10",
+          "T_error": "3e-8",
+          "steps": 21,
+          "N": 5000000000000
+        },
+        "temperature": "0.125",
+        "offset": "0.000000004123127387767483339036824520879524602619898444628942",
+        "independent_preparations": 223
+      }
+    ],
+    ".02": [
+      {
+        "delta": "0.40005",
+        "tag": "P",
+        "plan": {
+          "left": ".5476",
+          "right": ".5478",
+          "threshold": ".006",
+          "pad": "3.5e-12",
+          "g_error": "4e-13",
+          "T_error": "4e-11",
+          "steps": 29,
+          "N": 22000000000000000
+        },
+        "temperature": "0.125537250023247722459942898333357593023031542588759964840225",
+        "offset": "0.000000000025297134322643444553096587579068504102770145901951",
+        "slope_step": "0.0014",
+        "independent_preparations": 265
+      },
+      {
+        "delta": "0.40005",
+        "tag": "Q",
+        "plan": {
+          "left": ".5476",
+          "right": ".5478",
+          "threshold": ".006",
+          "pad": "3.5e-12",
+          "g_error": "4e-13",
+          "T_error": "4e-11",
+          "steps": 29,
+          "N": 22000000000000000
+        },
+        "temperature": "0.131438121725122118087068058066448102956751547615502634322988",
+        "offset": "0.000000000018939527332293077794320001434610312290126043019772",
+        "slope_step": "0.0014",
+        "independent_preparations": 265
+      },
+      {
+        "delta": "0.4001",
+        "tag": "P",
+        "plan": {
+          "left": ".5476",
+          "right": ".5478",
+          "threshold": ".006",
+          "pad": "3.5e-12",
+          "g_error": "4e-13",
+          "T_error": "4e-11",
+          "steps": 29,
+          "N": 22000000000000000
+        },
+        "temperature": "0.125552145936360430269605419099587212038520023133563500917683",
+        "offset": "0.000000000014619265656655301493890941318565234506952873015251",
+        "slope_step": "0.0014",
+        "independent_preparations": 265
+      },
+      {
+        "delta": "0.4001",
+        "tag": "Q",
+        "plan": {
+          "left": ".5476",
+          "right": ".5478",
+          "threshold": ".006",
+          "pad": "3.5e-12",
+          "g_error": "4e-13",
+          "T_error": "4e-11",
+          "steps": 29,
+          "N": 22000000000000000
+        },
+        "temperature": "0.130420906478827953025551895197014806531203130458059532726902",
+        "offset": "0.000000000011393980221508351233448724917958613401172223170162",
+        "slope_step": "0.0014",
+        "independent_preparations": 265
+      },
+      {
+        "delta": "0.3995",
+        "tag": "fixed_T",
+        "plan": {
+          "left": ".5473",
+          "right": ".5478",
+          "threshold": ".014",
+          "pad": "9e-11",
+          "g_error": "1e-11",
+          "T_error": "2e-9",
+          "steps": 24,
+          "N": 150000000000000
+        },
+        "temperature": "0.125",
+        "offset": "0.000000000320655727599948475793812675507375773071069215280676",
+        "independent_preparations": 226
+      },
+      {
+        "delta": "0.3985",
+        "tag": "fixed_T",
+        "plan": {
+          "left": ".5473",
+          "right": ".5478",
+          "threshold": ".0215",
+          "pad": "4e-10",
+          "g_error": "4e-11",
+          "T_error": "1e-8",
+          "steps": 23,
+          "N": 15000000000000
+        },
+        "temperature": "0.125",
+        "offset": "0.000000001649250955106993335614729808351809841047959377851576",
+        "independent_preparations": 225
+      }
+    ]
+  },
+  "side_shots": 101,
+  "side_gain": "0.0002",
+  "center_gain": "0.005",
+  "slope_controls": {
+    "T_error": "0.0000001",
+    "g_error": "0.0000000005",
+    "gain": "0.005",
+    "steps": 17
+  },
+  "all_preparations": 3011,
+  "any_failure": "0.000000781924803389548979831765460280404523500010879574021447",
+  "scope": "Per-design runs. Separate slope measurements for each tolerance."
+}

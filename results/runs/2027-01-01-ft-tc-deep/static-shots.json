@@ -1,0 +1,508 @@
+{
+  "base": "894047b30871cb483e2f4f82dd1d74f0be1a599a",
+  "seed": 270101,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_deep_static.py": "177cb15465f8f115cb15b98954457359aff8d0a26610d1ac9dfd5d5018b09b77",
+    "code/src/ft_tc_deep_static_fit.py": "4a8d7f572f7f13deefd5a2bd21cc2f286edd7aade74991039bb8d4e10ccc4e1f",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "code/src/ft_tc_deep_static_shots.py": "784faefc06aee8afbc288bfb9b048b6ccb0a389b629e4fbe0d28033dd7cebb5b",
+    "results/runs/2027-01-01-ft-tc-lower/refined.json": "120f26d69d5fab48df26795257af495bf3c95cfc405b3ab09126a5851e005875",
+    "results/runs/2027-01-01-ft-tc-lower/moments.json": "f055a29a21154591f4420dda6c299a20a67b0331470cfd3e87fda8aa3dbb03f3",
+    "results/runs/2027-01-01-ft-tc-deep/peaks.json": "b66efaba124a947c0b1fbd76e0c49e3030fb9cd53f9c276954d1fd732168736e",
+    "results/runs/2027-01-01-ft-tc-deep/moments.json": "29a5292cab2e419723971541587c89bee2306600fbc58d412323ac9bc3250557",
+    "results/runs/2027-01-01-ft-tc-deep/static.json": "ee75b68c8ccb025e1ae354b2a5f7bae868b09baa7083bbd05db22e7780c510c6"
+  },
+  "passed": true,
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "repetitions": 128,
+  "scope": "Static independent synthetic samples only.",
+  "cases": [
+    {
+      "N": 2000000000000,
+      "shots_per_T": 4096,
+      "jitter": 0.0,
+      "readings_per_station": 544768,
+      "fields": [
+        {
+          "ids": [
+            "s1",
+            "s2"
+          ],
+          "step": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 0,
+            "P": {
+              "both_within_two_percent": 0,
+              "median_and_95th": [
+                0.14108787919540622,
+                0.1473167183491469
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 0,
+              "median_and_95th": [
+                0.1706922656571535,
+                0.18070410178584217
+              ]
+            }
+          },
+          "sextic": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 117,
+            "P": {
+              "both_within_two_percent": 128,
+              "median_and_95th": [
+                0.006889616623370065,
+                0.011641848884569327
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 117,
+              "median_and_95th": [
+                0.011357661032711852,
+                0.022313126101084935
+              ]
+            }
+          }
+        },
+        {
+          "ids": [
+            "s3",
+            "s4"
+          ],
+          "step": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 0,
+            "P": {
+              "both_within_two_percent": 0,
+              "median_and_95th": [
+                0.032225283931262005,
+                0.039182228130375564
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 0,
+              "median_and_95th": [
+                0.11806140313490021,
+                0.13135113446722957
+              ]
+            }
+          },
+          "sextic": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 99,
+            "P": {
+              "both_within_two_percent": 128,
+              "median_and_95th": [
+                0.0058778234843512855,
+                0.011799095618697955
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 99,
+              "median_and_95th": [
+                0.013494198699442406,
+                0.027155234366920807
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "N": 8000000000000,
+      "shots_per_T": 256,
+      "jitter": 0.0,
+      "readings_per_station": 34048,
+      "fields": [
+        {
+          "ids": [
+            "s1",
+            "s2"
+          ],
+          "step": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 0,
+            "P": {
+              "both_within_two_percent": 75,
+              "median_and_95th": [
+                0.017852082043325224,
+                0.03984498556571513
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 2,
+              "median_and_95th": [
+                0.0628641612165024,
+                0.11580215922340639
+              ]
+            }
+          },
+          "sextic": {
+            "rejections": 0,
+            "correct_rankings": 127,
+            "all_within_two_percent": 15,
+            "P": {
+              "both_within_two_percent": 68,
+              "median_and_95th": [
+                0.019004280649878025,
+                0.03865662585580483
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 15,
+              "median_and_95th": [
+                0.04576006637443708,
+                0.0969398909964934
+              ]
+            }
+          }
+        },
+        {
+          "ids": [
+            "s3",
+            "s4"
+          ],
+          "step": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 7,
+            "P": {
+              "both_within_two_percent": 62,
+              "median_and_95th": [
+                0.020464792960951494,
+                0.04169102827444123
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 13,
+              "median_and_95th": [
+                0.05091009858457579,
+                0.1078179259017546
+              ]
+            }
+          },
+          "sextic": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 13,
+            "P": {
+              "both_within_two_percent": 67,
+              "median_and_95th": [
+                0.018383532160751392,
+                0.04397575947664322
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 16,
+              "median_and_95th": [
+                0.05202616412309713,
+                0.11903150989203284
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "N": 8000000000000,
+      "shots_per_T": 4096,
+      "jitter": 0.0,
+      "readings_per_station": 544768,
+      "fields": [
+        {
+          "ids": [
+            "s1",
+            "s2"
+          ],
+          "step": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 0,
+            "P": {
+              "both_within_two_percent": 128,
+              "median_and_95th": [
+                0.004728921831138488,
+                0.009755825130794085
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 0,
+              "median_and_95th": [
+                0.05195649830222565,
+                0.06789746785909963
+              ]
+            }
+          },
+          "sextic": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 114,
+            "P": {
+              "both_within_two_percent": 128,
+              "median_and_95th": [
+                0.0046185753421439935,
+                0.010381606193122884
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 114,
+              "median_and_95th": [
+                0.011320675130490288,
+                0.02327967940968552
+              ]
+            }
+          }
+        },
+        {
+          "ids": [
+            "s3",
+            "s4"
+          ],
+          "step": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 88,
+            "P": {
+              "both_within_two_percent": 128,
+              "median_and_95th": [
+                0.005065751176922428,
+                0.010895143337870351
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 88,
+              "median_and_95th": [
+                0.015351193151511455,
+                0.032229555010158416
+              ]
+            }
+          },
+          "sextic": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 104,
+            "P": {
+              "both_within_two_percent": 128,
+              "median_and_95th": [
+                0.004744803811672582,
+                0.01055837054547426
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 104,
+              "median_and_95th": [
+                0.013195473801927537,
+                0.0254143503147474
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "N": 16000000000000,
+      "shots_per_T": 4096,
+      "jitter": 0.0,
+      "readings_per_station": 552960,
+      "fields": [
+        {
+          "ids": [
+            "s1",
+            "s2"
+          ],
+          "step": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 89,
+            "P": {
+              "both_within_two_percent": 128,
+              "median_and_95th": [
+                0.004718246130580861,
+                0.009554033322128846
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 89,
+              "median_and_95th": [
+                0.015212109799729756,
+                0.02972443631726279
+              ]
+            }
+          },
+          "sextic": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 110,
+            "P": {
+              "both_within_two_percent": 128,
+              "median_and_95th": [
+                0.004281944215425881,
+                0.009842313372385145
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 110,
+              "median_and_95th": [
+                0.010300336049827163,
+                0.026584362737341053
+              ]
+            }
+          }
+        },
+        {
+          "ids": [
+            "s3",
+            "s4"
+          ],
+          "step": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 110,
+            "P": {
+              "both_within_two_percent": 128,
+              "median_and_95th": [
+                0.0052645751478219704,
+                0.010505808985074912
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 110,
+              "median_and_95th": [
+                0.012332340695724031,
+                0.024210484086407063
+              ]
+            }
+          },
+          "sextic": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 112,
+            "P": {
+              "both_within_two_percent": 128,
+              "median_and_95th": [
+                0.0044681332964277565,
+                0.01068172130836865
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 112,
+              "median_and_95th": [
+                0.012862402710301202,
+                0.0251484306659372
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "N": 16000000000000,
+      "shots_per_T": 4096,
+      "jitter": 1e-08,
+      "readings_per_station": 552960,
+      "fields": [
+        {
+          "ids": [
+            "s1",
+            "s2"
+          ],
+          "unmodeled": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 0,
+            "P": {
+              "both_within_two_percent": 117,
+              "median_and_95th": [
+                0.015038112695783257,
+                0.02162930667145997
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 0,
+              "median_and_95th": [
+                0.09462735009877338,
+                0.10704148176862169
+              ]
+            }
+          },
+          "calibrated": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 75,
+            "P": {
+              "both_within_two_percent": 128,
+              "median_and_95th": [
+                0.00480807409901407,
+                0.010964580566826405
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 75,
+              "median_and_95th": [
+                0.01660210709285931,
+                0.03084047234293085
+              ]
+            }
+          }
+        },
+        {
+          "ids": [
+            "s3",
+            "s4"
+          ],
+          "unmodeled": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 0,
+            "P": {
+              "both_within_two_percent": 34,
+              "median_and_95th": [
+                0.021924911097335853,
+                0.027298668265558667
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 0,
+              "median_and_95th": [
+                0.1458911320945246,
+                0.16227400202192677
+              ]
+            }
+          },
+          "calibrated": {
+            "rejections": 0,
+            "correct_rankings": 128,
+            "all_within_two_percent": 78,
+            "P": {
+              "both_within_two_percent": 128,
+              "median_and_95th": [
+                0.005999809484691365,
+                0.012310254189674
+              ]
+            },
+            "Q": {
+              "both_within_two_percent": 78,
+              "median_and_95th": [
+                0.015815657936289362,
+                0.034609337261097654
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
