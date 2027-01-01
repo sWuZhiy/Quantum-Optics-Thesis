@@ -15,7 +15,13 @@ RUN = ROOT/"results/runs/2027-01-01-ft-tc-deep"
 class Design(unittest.TestCase):
     def test_combined_budget(self):
         record = run(RUN)
-        self.assertEqual(record,verified(RUN/"protocol.json"))
+        expected = verified(RUN/"protocol.json")
+        # A fresh checkout records its own HEAD and Python version. Keep
+        # every scientific value and source/input digest in the comparison.
+        for key in ("base","python"):
+            self.assertTrue(record.pop(key))
+            self.assertTrue(expected.pop(key))
+        self.assertEqual(record,expected)
         self.assertEqual(record["all_preparations"],3011)
         self.assertLess(float(record["any_failure"]),1e-6)
 
