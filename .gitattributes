@@ -85,3 +85,11 @@ code/src/ft_tc_strong_*.py text eol=lf
 results/runs/2027-01-01-ft-tc-strong/**/*.json -text whitespace=cr-at-eol
 results/runs/2027-01-01-ft-tc-strong/worker/*.ps1 text eol=lf
 results/runs/2027-01-01-ft-tc-strong/worker/**/*.log -text whitespace=cr-at-eol
+
+code/src/ft_tc_translation_ed.py text eol=lf
+code/src/ft_tc_scaleup_*.py text eol=lf
+results/runs/2027-01-01-ft-tc-scaleup/**/*.json -text whitespace=cr-at-eol
+results/runs/2027-01-01-ft-tc-scaleup/**/*.npz -text
+results/runs/2027-01-01-ft-tc-scaleup/**/*.ps1 text eol=lf
+results/runs/2027-01-01-ft-tc-scaleup/field/gaps/SHA256SUMS text eol=lf
+results/runs/2027-01-01-ft-tc-scaleup/**/*.log -text whitespace=cr-at-eol

@@ -1,0 +1,25 @@
+{
+  "base": "012d6d373903a877e8312bd5668531dc5ca9962d",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_scaleup_field_plot.py": "04742e560e6862684efe69842166455a9aa19b33ae6738e37c76f6cb1206ee88",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/fold.json": "a7ee0097c7fea19c5fe87c335b04bb7f076a5770f6180bfc6636d0c1039956e7",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/scan.json": "8383e769abc0af561f3702c8702af83d45887fc3645003574cfbf63ca5ddf4b6",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/sections.json": "7c422f3192dd5d0196c3cb7ae2c77549fe7b10814f70963b87050ab18f059152",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/witness.json": "9f09c12c935fa8d9163823bd5574c20d9f92c2574219f6353c1d0d13fe290796",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/10.json": "c5dff853ed80228e155404d89de842eea423fe9599e569267df491ce49ca11b1",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/14.json": "383c39a61e25437de1f943eb8d477a9361775d89ca61a3e320abdb0962b76413",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/22.json": "6b300e329a423df16f5051ceb61825364717fd2625db995836fe04a596c0d27b"
+  },
+  "passed": true,
+  "figures": {
+    "profiles.png": "fc16fe236f861f67698ba58ca7de481da8aefe3916448939d0ce2696ea66492d",
+    "topology.png": "307179dafd45ef54252d5812d2bf6fcd697fcaeaf540b8cca20229ff40f40364"
+  }
+}

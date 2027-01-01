@@ -1,6 +1,6 @@
 # 研究主张台账
 
-更新至 2027-01-01。以下历史条目按日期保留，C04 的现行口径见[强信号共存峰与有限尺寸辨识](#c04-强信号共存峰与有限尺寸辨识)。
+更新至 2027-01-02。以下历史条目按日期保留，C04 的现行口径见[读出规模与峰位分离的适用范围](#c04-读出规模与峰位分离的适用范围)。
 
 本文件只管理“现在允许对外说什么、还需验证什么、何时停止”。详细文献证据见 [`literature/reading-list.md`](../literature/reading-list.md)，方向变更理由见 [`decisions.md`](decisions.md)。状态含义：
 
@@ -197,3 +197,12 @@ DMRG / SSE）在已核文献中仍空缺。**C04 状态与证据等级不变**�
 2. **有限尺寸的反例及联合要求。** [有限环热谱](../manuscript/theory/finite-t-strong-discrimination.md)给出匹配一个目标、同窗另一信号显著失配的数值反例。对固定共存耦合和逐站选定的精确双温窗，要求空腔扣除后的光子差与扣去零场自旋背景的内能差同时逼近热力学跳幅，已有[联合必要界](../manuscript/theory/finite-t-strong-cold-variance.md)和[联合充分界](../manuscript/theory/finite-t-strong-size-mean.md)。两者适用于完整振子和精确平衡均值，未确定最小尺寸。若振子外力路径的正性、热响应积分或位移尾界被推翻，撤回相应必要界。小环截断对照另按数值证据处理。
 3. **不同读出任务。** [预设峰谷窗的概率反差](../manuscript/theory/finite-t-strong-size-bins.md)、[盲辨两种温度制备](../manuscript/theory/finite-t-strong-thermometry.md)和[三处光子跳幅与间接潜热排序](../manuscript/theory/finite-t-strong-size-slope.md)各自有条件保证。排序方案需要独立再热化、足够准确的耦合和增益标定，不等于直接量热、从零发现峰位或真实实验验证。温区、质心估计、尾概率或校准失效时相应保证作废。
 4. **投稿定位。** [先例对照](../literature/reading-list.md#有限尺寸伪信号与跳幅估计)支持把同一模型的强信号峰距、可检验的误判反例和有前提的尺寸限制放在一起讨论。新颖性为候选。高温[双连续重入的标度](../manuscript/theory/finite-t-strong-window-fold.md)是另一项模型内结果，与低温一级入口的两个峰分开报告。
+
+## C04 读出规模与峰位分离的适用范围
+
+2027-01-02。承接[强信号共存峰](#c04-强信号共存峰与有限尺寸辨识)。[运行、参数和图](../results/runs/2027-01-01-ft-tc-scaleup/README.md)按读出任务列出具体尺寸。均为一维周期平衡模型，有限温的有限系统只讨论平滑读数。
+
+1. **有限量子系统的条件界。** 在原折中温窗，$\Delta=0.3985$ 的光子对比度给出[必要条件](../manuscript/theory/finite-t-scaleup-exclude.md)，两项热均值有[充分条件](../manuscript/theory/finite-t-scaleup-bound.md)。另在 $\Delta=0.30$ 有[不截断振子的均值与有限抽样充分条件](../manuscript/theory/finite-t-scaleup-pressure.md)。改变温窗、背景定义或取样方式后须重算。若热迹余项、全场包围或非零模的路径界失效，撤回对应保证。
+2. **实际过线位置是数值估计。** [短环热谱和质心积分](../manuscript/theory/finite-t-scaleup-mixture.md)支持原窗口过线位置靠近必要界，另支持更低纵场能大幅降低恢复跳幅的代价。较平的低温光子峰使识别峰位额外需要更高精度。两处峰温需分别调耦合。若长环、动态修正或标定偏移改变结论，降级数值建议。没有对实验热化时间和噪声给出保证。
+3. **峰序有条件。** [零纵场解析反例](../manuscript/theory/finite-t-scaleup-field-zero.md)排除全纵场都有两个正温内峰的说法。[峰值比与斜率](../manuscript/theory/finite-t-scaleup-field.md)给出峰分离和排序的充分判据。多截面支持先光子、后正潜热的区域。尚未证明整个连续区间。有限环[低温能隙斜率](../manuscript/theory/finite-t-scaleup-field-gap.md)换号只诊断初始趋势，不能单独确定全温峰值。保留[不同耦合轴对照](../literature/reading-list.md#改变相互作用轴后的热峰对照)。
+4. **新增物理候选。** [热折返与变阶相交](../manuscript/theory/finite-t-scaleup-field-turn.md)由公共根局部唯一性、全场比较和两组有限温窗支持。相交处的潜热失去线性主项，重入两侧的转变阶数随纵场改变。它与高纵场四次系数切触是不同机制。若出现更低极小或控制导数符号失败，须重判局部拓扑。[尺寸标度](../manuscript/theory/finite-t-scaleup-limit.md)及[进一步相消](../manuscript/theory/finite-t-scaleup-dyn-tangent.md)只在所列渐近路径成立。优先核查相交机制及其可观测后果的新颖性，尚不主张首创。

@@ -1,0 +1,43 @@
+{
+  "base": "012d6d373903a877e8312bd5668531dc5ca9962d",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_scaleup_field_audit.py": "8c62273f091b8d0a47a205257852e7a8e05e311d4f593da7b21b776f3356a88b",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/fold.json": "a7ee0097c7fea19c5fe87c335b04bb7f076a5770f6180bfc6636d0c1039956e7",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/sections.json": "7c422f3192dd5d0196c3cb7ae2c77549fe7b10814f70963b87050ab18f059152",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/zero.json": "e7c8b1439fa9f8491ecddba69907eb8768366a2486ecca090904e2c4360247d4",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/witness_nodes.json": "86915285fbab7cfdd0d9e2a7e267ca6949187504a768c2f9f1463c3280d5fcb9",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/witness.json": "9f09c12c935fa8d9163823bd5574c20d9f92c2574219f6353c1d0d13fe290796",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/factor.json": "fb4dbc57e384b6200282230a902a84becbf4475a337ca59a9d6688abe4037a6a",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/scan.json": "8383e769abc0af561f3702c8702af83d45887fc3645003574cfbf63ca5ddf4b6",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/activation.json": "5886c8fe0f055849781c62d2da555446f4347d2d99d513c5c041503136f1bd12",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/plot.json": "a2e109acd229f1d8057760d118f0c6c353fe1f563030ed361212af28b20e33b5",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/profiles.png": "fc16fe236f861f67698ba58ca7de481da8aefe3916448939d0ce2696ea66492d",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/topology.png": "307179dafd45ef54252d5812d2bf6fcd697fcaeaf540b8cca20229ff40f40364",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/worker/register.ps1": "b900bfb5cd61ecf4bcfa33a72dea608ea3d6fbede42e4d4159a99f0f6d62a1a7",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/worker/run.ps1": "1d72021fff3b12e516e92bd8367f5fd97e7effe699e39ec4098e54f88d30606d",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/worker/watch.ps1": "3d55187b757094275c6feea6b3cac0ea73520157645f6a0639f13c2a850f161d",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/register.ps1": "8c424fea4d98f891b2af1ff595512dffaeb27accca594c26a07e2e9eb5ad5741",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/run.ps1": "fe718c4ab4520c30fe18ec7570c1e6e2e3b1fef470b3b9772a52594cd48997cb",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/watch.ps1": "af9c0edd99b0c2d58990d6389197765bb82b792db23769626de88aff968b8373"
+  },
+  "passed": true,
+  "replayed": [
+    "fold",
+    "sections",
+    "zero",
+    "witness_nodes",
+    "witness",
+    "factor",
+    "scan",
+    "activation"
+  ],
+  "scope": "Saved spin tables and gaps are hashed, not regenerated. Figure integrity is checked against its manifest. Replay checks deterministic reductions."
+}

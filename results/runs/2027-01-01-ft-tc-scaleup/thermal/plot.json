@@ -1,0 +1,22 @@
+{
+  "base": "012d6d373903a877e8312bd5668531dc5ca9962d",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_scaleup_plot.py": "3795a99255b9f811941b3f527dbe8fca3349fc8eeaf4d70f7f1649652f220875",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "results/runs/2027-01-01-ft-tc-scaleup/thermal/mixture.json": "6bd6da4d124cea8afdd27e73b9354dc7489e892b6ec4e7ed91a4cafb17fc719a",
+    "results/runs/2027-01-01-ft-tc-scaleup/thermal/screen.json": "61438e7bca1cfad2057260758198381b0de1befe584764ad2d903473fd2a7dc9",
+    "results/runs/2027-01-01-ft-tc-scaleup/thermal/exclude.json": "0dd1d7eeb496ec692a6c711bb438d8c6c550b8f1a6b682d6403626e6a7170094",
+    "results/runs/2027-01-01-ft-tc-scaleup/bound/means.json": "f4ce3a7ffc12bf632d7aa869dcb7672bb83752586449b466503d93a289166c17"
+  },
+  "passed": true,
+  "figures": {
+    "sizes.png": "c4b64308809ddc3dcd10c8111efb2827bc92a6048cde88cdab71663cc027668b"
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "base": "012d6d373903a877e8312bd5668531dc5ca9962d",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_scaleup_field_rings.py": "a7c05602dd99f40a342f899d26356839d562640e6e975996815955db9cb628b5",
+    "code/src/ft_tc_scaleup_field_gap.py": "d12fe6f645e60d72a76cb47b2852fdc11e148567571ae7310439b41e4fa5b971",
+    "code/src/ft_tc_scaleup_field_activation.py": "c4e7b92c6a53f0d9a80f094cf22a12b3bc859ef7e299e8361fcf076fd90504ca",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/SHA256SUMS": "a52bd56075c64c196fb12ac39c3130416292a3648d44a9f7b22363026446e4e8",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/9.json": "3cbba685386dcdc824b1bba7915ea046e3be1c5ca222cc32788ba6da279ea3c4",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/10.json": "c5dff853ed80228e155404d89de842eea423fe9599e569267df491ce49ca11b1",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/11.json": "b70fcba577619b2d6e1163df8eeaf715cdde7b6e02ccceec48b3b045a4900292",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/12.json": "560a753cb24ce8e230b1f0a039e9e35277b0c512a0ef8ef6616f20c080559319",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/13.json": "955f6ca370f9f48729e84c770bb64ee65395f463ef37272926e3261fa418d410",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/14.json": "383c39a61e25437de1f943eb8d477a9361775d89ca61a3e320abdb0962b76413",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/16.json": "430f3f942b98926541576a7a420e818ae1f12db0343f9dcf1d91fbb2d226b3ca",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/18.json": "82d84884a14f8e05fe2c611f0bce96886369a836a553ca4c803a2710169eae1f",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/20.json": "db82240c4cc3a16fb56123160e0420f5ab9e9e67b4dd85dd2ffd75ae06479668",
+    "results/runs/2027-01-01-ft-tc-scaleup/field/gaps/22.json": "6b300e329a423df16f5051ceb61825364717fd2625db995836fe04a596c0d27b"
+  },
+  "passed": true,
+  "thresholds": [
+    {
+      "n": 9,
+      "delta": 0.1483037188577389,
+      "h": 0.6539864167301284,
+      "gap": 0.5223308390383344
+    },
+    {
+      "n": 10,
+      "delta": 0.14787378041261184,
+      "h": 0.6541693004791399,
+      "gap": 0.5220408319968739
+    },
+    {
+      "n": 11,
+      "delta": 0.14773476136179822,
+      "h": 0.6542267014818061,
+      "gap": 0.522016758401408
+    },
+    {
+      "n": 12,
+      "delta": 0.14769593902543846,
+      "h": 0.654241660379099,
+      "gap": 0.5220506237423068
+    },
+    {
+      "n": 13,
+      "delta": 0.14768814473807126,
+      "h": 0.6542439335493322,
+      "gap": 0.5220835379461423
+    },
+    {
+      "n": 14,
+      "delta": 0.14768845290854687,
+      "h": 0.6542431871797605,
+      "gap": 0.52210512123875
+    },
+    {
+      "n": 16,
+      "delta": 0.1476913592947144,
+      "h": 0.6542414374401694,
+      "gap": 0.5221238296060899
+    },
+    {
+      "n": 18,
+      "delta": 0.14769258931638402,
+      "h": 0.6542407818293735,
+      "gap": 0.5221286531881602
+    },
+    {
+      "n": 20,
+      "delta": 0.1476929265753559,
+      "h": 0.6542406074544781,
+      "gap": 0.5221297572657251
+    },
+    {
+      "n": 22,
+      "delta": 0.1476930061133458,
+      "h": 0.6542405668392133,
+      "gap": 0.5221299939331856
+    }
+  ],
+  "comparisons": [
+    {
+      "n": 10,
+      "delta": 0.125,
+      "full_gap": 0.47281157462689904,
+      "full_derivative": 0.08832996485717093,
+      "single_level_limit": -0.0385616621521148,
+      "T_scale": -0.043243596326368455
+    },
+    {
+      "n": 10,
+      "delta": 0.145,
+      "full_gap": 0.5158335251570634,
+      "full_derivative": 0.01057558714886575,
+      "single_level_limit": -0.005695425414410324,
+      "T_scale": -0.004939501908606549
+    },
+    {
+      "n": 10,
+      "delta": 0.15,
+      "full_gap": 0.5266387981005201,
+      "full_derivative": -0.007740451333923204,
+      "single_level_limit": 0.0043910233901341515,
+      "T_scale": 0.0035697726539748583,
+      "T_linear": 0.003545897857079324,
+      "log10_increase": -69.03380253552392,
+      "scaled_increase": 2.936735253418841e-05
+    },
+    {
+      "n": 10,
+      "delta": 0.16,
+      "full_gap": 0.5483334274988287,
+      "full_derivative": -0.043265636441459865,
+      "single_level_limit": 0.02722370290255999,
+      "T_scale": 0.01943036196711498,
+      "T_linear": 0.01771523189412094,
+      "log10_increase": -16.433379937426363,
+      "scaled_increase": 0.001021378017292138
+    },
+    {
+      "n": 10,
+      "delta": 0.175,
+      "full_gap": 0.5811357451063239,
+      "full_derivative": -0.09425412023494628,
+      "single_level_limit": 0.06925738159244858,
+      "T_scale": 0.04054014148878027,
+      "T_linear": 0.030892017206690027,
+      "log10_increase": -10.484036350685388,
+      "scaled_increase": 0.004851128751622422
+    },
+    {
+      "n": 10,
+      "delta": 0.2,
+      "full_gap": 0.6367207886681303,
+      "full_derivative": -0.1749909071469964,
+      "single_level_limit": 0.16677412145325007,
+      "T_scale": 0.06931348424128876,
+      "T_linear": 0.04782898411729606,
+      "log10_increase": -7.527058449220757,
+      "scaled_increase": 0.017966503824618032
+    },
+    {
+      "n": 12,
+      "delta": 0.125,
+      "full_gap": 0.4733936218368502,
+      "full_derivative": 0.08614679831404315,
+      "single_level_limit": -0.031354444976173394,
+      "T_scale": -0.04217049569949757
+    },
+    {
+      "n": 12,
+      "delta": 0.145,
+      "full_gap": 0.5162485216289578,
+      "full_derivative": 0.009786660063782815,
+      "single_level_limit": -0.004393140218723637,
+      "T_scale": -0.004570663704110902
+    },
+    {
+      "n": 12,
+      "delta": 0.15,
+      "full_gap": 0.5270155687520166,
+      "full_derivative": -0.008281575218550774,
+      "single_level_limit": 0.003915733569033279,
+      "T_scale": 0.003819057064250409,
+      "T_linear": 0.0037917657750339137,
+      "log10_increase": -64.91563250180941,
+      "scaled_increase": 2.797264079407965e-05
+    },
+    {
+      "n": 12,
+      "delta": 0.16,
+      "full_gap": 0.5486395186391757,
+      "full_derivative": -0.043418538530909156,
+      "single_level_limit": 0.02276931778223729,
+      "T_scale": 0.01949787838972491,
+      "T_linear": 0.016667280542730378,
+      "log10_increase": -17.350079203517573,
+      "scaled_increase": 0.0008823912190531509
+    },
+    {
+      "n": 12,
+      "delta": 0.175,
+      "full_gap": 0.5813517630396863,
+      "full_derivative": -0.09405213525032785,
+      "single_level_limit": 0.05759361330643883,
+      "T_scale": 0.04045154431666734,
+      "T_linear": 0.029505941193695137,
+      "log10_increase": -10.95104155881651,
+      "scaled_increase": 0.0040346581247298965
+    },
+    {
+      "n": 12,
+      "delta": 0.2,
+      "full_gap": 0.6368296375448175,
+      "full_derivative": -0.17461293199005823,
+      "single_level_limit": 0.13867753588647255,
+      "T_scale": 0.06916222266605143,
+      "T_linear": 0.04738692542446799,
+      "log10_increase": -7.606471989294472,
+      "scaled_increase": 0.016981722414504418
+    },
+    {
+      "n": 14,
+      "delta": 0.125,
+      "full_gap": 0.4735197602604746,
+      "full_derivative": 0.08577757861146429,
+      "single_level_limit": -0.02676176615800005,
+      "T_scale": -0.04198908472460434
+    },
+    {
+      "n": 14,
+      "delta": 0.145,
+      "full_gap": 0.5163245967735595,
+      "full_derivative": 0.009734580560941009,
+      "single_level_limit": -0.0037456038512049482,
+      "T_scale": -0.004546295941739231
+    },
+    {
+      "n": 14,
+      "delta": 0.15,
+      "full_gap": 0.5270817298720889,
+      "full_derivative": -0.008289699856533161,
+      "single_level_limit": 0.0033596983989199742,
+      "T_scale": 0.0038227707550712482,
+      "T_linear": 0.003795027261478368,
+      "log10_increase": -64.93705938079759,
+      "scaled_increase": 2.4043731370171975e-05
+    },
+    {
+      "n": 14,
+      "delta": 0.16,
+      "full_gap": 0.5486887590447811,
+      "full_derivative": -0.0433688541527677,
+      "single_level_limit": 0.0194944071053563,
+      "T_scale": 0.01947544156361477,
+      "T_linear": 0.015726329324670146,
+      "log10_increase": -18.27908907831574,
+      "scaled_increase": 0.0007470782759533795
+    },
+    {
+      "n": 14,
+      "delta": 0.175,
+      "full_gap": 0.5813820902286118,
+      "full_derivative": -0.09396889464693636,
+      "single_level_limit": 0.04932234342326181,
+      "T_scale": 0.04041558245822913,
+      "T_linear": 0.02895320479550302,
+      "log10_increase": -11.15853263368751,
+      "scaled_increase": 0.0036486031751692257
+    },
+    {
+      "n": 14,
+      "delta": 0.2,
+      "full_gap": 0.6368416260328846,
+      "full_derivative": -0.17454303049100384,
+      "single_level_limit": 0.11881863926957327,
+      "T_scale": 0.0691344250163711,
+      "T_linear": 0.047314207091713925,
+      "log10_increase": -7.620863162672098,
+      "scaled_increase": 0.016775319125205322
+    }
+  ],
+  "scope": "First variation in the thermal pressure at fixed n. No error interval on the full finite-temperature maximum."
+}

@@ -39,6 +39,20 @@
 | [model.md](model.md) | 哈密顿量与符号、热力学自洽泛函、等能判据与有限搜索上界、正常态局部阈值、二/四/六阶 Landau 系数（含近邻双翻修正）、热三临界候选 |
 | [finite-t-quartic-mechanism.md](finite-t-quartic-mechanism.md) | 非邻两翻响应的条件方差、上支峰顶和两根间距 |
 | [zero-t-baselines.md](zero-t-baselines.md) | 已发表零温一级/连续/三临界条件与 AFM 共存内点的复现校准 |
+| [finite-t-scaleup-mixture.md](finite-t-scaleup-mixture.md) | 短环热谱、质心积分、两温均值与峰位辨识 |
+| [finite-t-scaleup-dyn.md](finite-t-scaleup-dyn.md) | 量子非零模的高斯行列式和热导数 |
+| [finite-t-scaleup-dyn-wick.md](finite-t-scaleup-dyn-wick.md) | 非高斯修正与虚时路径抽样 |
+| [finite-t-scaleup-exclude.md](finite-t-scaleup-exclude.md) | 逐段排除达不到光子读数的物理尺寸 |
+| [finite-t-scaleup-bound-modes.md](finite-t-scaleup-bound-modes.md) | 非零频率贡献的包围 |
+| [finite-t-scaleup-bound.md](finite-t-scaleup-bound.md) | 两温联合均值充分界 |
+| [finite-t-scaleup-bound-shots.md](finite-t-scaleup-bound-shots.md) | 固定温度的光场抽样充分界 |
+| [finite-t-scaleup-pressure.md](finite-t-scaleup-pressure.md) | 较低纵场的全量子均值与有限制备次数 |
+| [finite-t-scaleup-field.md](finite-t-scaleup-field.md) | 峰序判据与纵场扫描 |
+| [finite-t-scaleup-field-zero.md](finite-t-scaleup-field-zero.md) | 零纵场的全温反例 |
+| [finite-t-scaleup-field-gap.md](finite-t-scaleup-field-gap.md) | 发端的谱隙与微小峰 |
+| [finite-t-scaleup-field-turn.md](finite-t-scaleup-field-turn.md) | 三临界线与热折返的相交 |
+| [finite-t-scaleup-limit.md](finite-t-scaleup-limit.md) | 普通截面和折返截面的尺寸标度 |
+| [finite-t-scaleup-dyn-tangent.md](finite-t-scaleup-dyn-tangent.md) | 潜热进一步相消的路径及最优温窗 |
 | [numerics.md](numerics.md) | 全部求解器的方法清单、参数与误差边界 |
 
 论文与工作稿见[阶段索引](../notes/README.md)。文献核读仍在

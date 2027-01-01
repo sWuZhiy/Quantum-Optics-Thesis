@@ -1,0 +1,162 @@
+{
+  "base": "012d6d373903a877e8312bd5668531dc5ca9962d",
+  "python": "3.12.16",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "J": -0.2,
+  "omega": 1,
+  "seed": null,
+  "driver": "evr",
+  "threads": 1,
+  "n": 10,
+  "hashes": {
+    "code/src/ft_tc_scaleup_field_rings.py": "a7c05602dd99f40a342f899d26356839d562640e6e975996815955db9cb628b5"
+  },
+  "labels": [
+    "0",
+    "0.01",
+    "0.025",
+    "0.05",
+    "0.075",
+    "0.1",
+    "0.125",
+    "0.15",
+    "0.175",
+    "0.2",
+    "0.225",
+    "0.25",
+    "0.275",
+    "0.3",
+    "0.325",
+    "0.34",
+    "0.35",
+    "0.36",
+    "0.37",
+    "0.38",
+    "0.39",
+    "0.395",
+    "0.3985",
+    "0.3995",
+    "0.4",
+    "0.40005",
+    "0.4002",
+    "0.4003"
+  ],
+  "start": "2027-01-01T15:23:33.404431+00:00",
+  "samples": {
+    "0-10.npz": {
+      "sha256": "5d35c6bec89ed8911c235195494f2c045941ed734898af88673adc7e45359795",
+      "seconds": 0.235
+    },
+    "0p01-10.npz": {
+      "sha256": "04834dce0cdf893645b0047febe7a6ca71bf509ea7ef4d3c4a6eb43b7cc9d17d",
+      "seconds": 0.207
+    },
+    "0p025-10.npz": {
+      "sha256": "fa2ca2f31875d01207aa1040675071e369777db7cc3009d92c51c7a6a2ef9936",
+      "seconds": 0.241
+    },
+    "0p05-10.npz": {
+      "sha256": "732fc9944ae2b9b2597ef5839e3d3f507b2a5a412e14de6b673ca0c7ef7cd929",
+      "seconds": 0.186
+    },
+    "0p075-10.npz": {
+      "sha256": "d64b76e19c439e45812f1d91a9c177b53d53e67a52b908e83e624c328757a947",
+      "seconds": 0.217
+    },
+    "0p1-10.npz": {
+      "sha256": "be843b65799b8ea0b381165508ecf12b9d4df5f89ca54454c09140edb1e3b378",
+      "seconds": 0.241
+    },
+    "0p125-10.npz": {
+      "sha256": "7d194ea38af5a67728f7b9048531029a0eac24f85b23d81ddff29acfdbe9f0ae",
+      "seconds": 0.205
+    },
+    "0p15-10.npz": {
+      "sha256": "ee03b6814e6c0a2f9da144ecb7f4678eb550e11bb71aaa1c5c1e1c48d09ca102",
+      "seconds": 0.224
+    },
+    "0p175-10.npz": {
+      "sha256": "fb1bb8afc942e1a651eaf0addc1875c210ebcd18e0bf0bdf0e6012d244321abf",
+      "seconds": 0.223
+    },
+    "0p2-10.npz": {
+      "sha256": "1935a7decc4a61b95c87f92419a61711514e1d225d5d8ac6922e86347693cd2c",
+      "seconds": 0.236
+    },
+    "0p225-10.npz": {
+      "sha256": "f53de4510f36d17fc20dd5772942ab1cf8eb6d011bf3b6e625a28e9789112e59",
+      "seconds": 0.245
+    },
+    "0p25-10.npz": {
+      "sha256": "c84447ed3e14cf8148f2c14197c44b9af03347a7c63b7e0a367f1525f4ea481a",
+      "seconds": 0.157
+    },
+    "0p275-10.npz": {
+      "sha256": "85f09c0d3840e2ce930375e95473a6776b00302ab646647d41fa095ab32a2c41",
+      "seconds": 0.162
+    },
+    "0p3-10.npz": {
+      "sha256": "5475531e877991ae4f0b172fdebb015fb3a56c6f3c20b83dd4f2db8f0e7cfe51",
+      "seconds": 0.225
+    },
+    "0p325-10.npz": {
+      "sha256": "df04bde72abebc16644804ebb86f3f879da93228340dbca6f31c727fa2a69ac4",
+      "seconds": 0.202
+    },
+    "0p34-10.npz": {
+      "sha256": "30d7822361f46bdfd124cfeb30a5e3fb87af89fda3dd80c7f29b4d5e80dfbde5",
+      "seconds": 0.208
+    },
+    "0p35-10.npz": {
+      "sha256": "85017d0cebfdfbf9bebf5909082c0e12269900cb944fc59c94e0748ad4fca77a",
+      "seconds": 0.219
+    },
+    "0p36-10.npz": {
+      "sha256": "82f5184a68431bd08446f8f5c40da788f32496ea59914fd8e114e7f50350446d",
+      "seconds": 0.244
+    },
+    "0p37-10.npz": {
+      "sha256": "8ce1902a371293e73ac72bce0b2163189cbbaa8cde61fe885d093723ee402654",
+      "seconds": 0.182
+    },
+    "0p38-10.npz": {
+      "sha256": "7458a92a6e653f978e64b4f37087e936f4bb489e672eb2ab588aa34bda68b3fd",
+      "seconds": 0.169
+    },
+    "0p39-10.npz": {
+      "sha256": "1b28e710bca50c255090124f8802387824074354050fe346bb7da8566a5dc5db",
+      "seconds": 0.143
+    },
+    "0p395-10.npz": {
+      "sha256": "5dae4508677fd55970c0b271d3fc55934f341d976fa9dbb21a0a1be7213e38cf",
+      "seconds": 0.202
+    },
+    "0p3985-10.npz": {
+      "sha256": "419b7b00f205a2811ef3459ee451447c6425f441401c0c5a7ed1f8a943e695b3",
+      "seconds": 0.21
+    },
+    "0p3995-10.npz": {
+      "sha256": "bee3dbc07fe4691bbe3eb677736584d8b82b41dd265d32f2b6198220067023a6",
+      "seconds": 0.227
+    },
+    "0p4-10.npz": {
+      "sha256": "85b944cdceee88a7036a5f38537c8c349fc33de1a31848a2bbc536f84d35d2bd",
+      "seconds": 0.155
+    },
+    "0p40005-10.npz": {
+      "sha256": "336166008ee26003515f0b75b97a9459c869897c7fec6d087fcf9488ca4235c1",
+      "seconds": 0.188
+    },
+    "0p4002-10.npz": {
+      "sha256": "83597f2a0386a5944aa117ef37e1b92e65e351a9fa7f06d20b7be1e2d58decf6",
+      "seconds": 0.208
+    },
+    "0p4003-10.npz": {
+      "sha256": "345357e1505e46803a6f3689ca74a43ad2072be686da25b2142810a5d5e834cd",
+      "seconds": 0.26
+    }
+  },
+  "phase": "complete",
+  "end": "2027-01-01T15:23:39.243437+00:00"
+}

@@ -1,0 +1,52 @@
+{
+  "base": "012d6d373903a877e8312bd5668531dc5ca9962d",
+  "python": "3.12.16",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "J": -0.2,
+  "omega": 1,
+  "seed": null,
+  "driver": "evr",
+  "threads": 1,
+  "n": 14,
+  "hashes": {
+    "code/src/ft_tc_scaleup_field_rings.py": "a7c05602dd99f40a342f899d26356839d562640e6e975996815955db9cb628b5"
+  },
+  "labels": [
+    "0.025",
+    "0.1",
+    "0.175",
+    "0.25",
+    "0.325",
+    "0.3985"
+  ],
+  "start": "2027-01-01T15:23:33.935048+00:00",
+  "samples": {
+    "0p025-14.npz": {
+      "sha256": "19f29ef0c88c85bff868332b8607f25f1a75f9aa502eed86d3fb02526dfef3d9",
+      "seconds": 36.662
+    },
+    "0p1-14.npz": {
+      "sha256": "c933db5e69f81300fccd9d369f914efb7f5a1cec43ad0c91e94bfa67176acb3a",
+      "seconds": 38.028
+    },
+    "0p175-14.npz": {
+      "sha256": "c54285ea5935ac12761d0aac01f1387034b94c1eca85916a92b75cdfc77ce8e1",
+      "seconds": 37.92
+    },
+    "0p25-14.npz": {
+      "sha256": "d1932f2a45d490ffb6c4d5bf00432a69e8657aa581189ba3fa50628c9f2e19d4",
+      "seconds": 37.797
+    },
+    "0p325-14.npz": {
+      "sha256": "2b7b888848881422234f51fe9dcdcc4809dd3c810877c99ab11bc8cbec6a3637",
+      "seconds": 35.254
+    },
+    "0p3985-14.npz": {
+      "sha256": "29142c796bd66a91a72481692319e74ee01ab583d5a9a59e731a3ad37406ecb1",
+      "seconds": 35.134
+    }
+  },
+  "phase": "complete",
+  "end": "2027-01-01T15:27:14.733577+00:00"
+}
