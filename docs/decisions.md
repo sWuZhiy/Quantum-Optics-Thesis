@@ -269,3 +269,8 @@
 
 - 先在正常态局部失稳点检验[移位舒尔补与周期迹](../manuscript/theory/finite-t-global-schur.md)，再对[低温矩形](../manuscript/theory/finite-t-rectangle.md)做参数插值和带余项的连续覆盖。这样可直接排除任意位置的非零横场抢先，代价是要验证复域界与参数导数。充分不等式未通过的区域仍需其他方法。
 - 将起始阶数与共存坐标分开验收。只有[小场最优点](../manuscript/theory/finite-t-pocket-numeric.md)与外场排除相衔接才报告跳幅和深度。宽度按同一一级分支的变阶点计算，保留平方根预测和高阶修正各自与直接根的差异。
+
+## 2027-01-01　以上支已有截面界定连续验证窗口
+
+- 取能包含既有七条定温线、七个纵场截面和拱顶的闭矩形，按[分析与接缝](../manuscript/theory/finite-t-upper.md)拆成三个计算区域。用负四阶的充分条件节省重复求谱，把连续横场上界留给可能的连续起始。代价是一级区域内部仍需另算共存坐标。
+- 选用[周期环](../manuscript/theory/finite-t-independent-check.md)和[留数法](../manuscript/theory/finite-t-projection-audit.md)检验开段求解，并以有限横场直接对角化检验可分辨区。小环能恢复指定阶数的热力学系数，有限场整段验证仍须独立处理。

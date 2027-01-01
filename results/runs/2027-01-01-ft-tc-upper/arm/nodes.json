@@ -1,0 +1,32 @@
+{
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "q": "1.35",
+  "c": ".65",
+  "panel": "arm",
+  "grid": [
+    64,
+    32
+  ],
+  "bounds": [
+    ".185",
+    ".26",
+    ".30",
+    ".39"
+  ],
+  "degree": 40,
+  "workers": 12,
+  "base": "153013195d5836476517fc1ad24a164572397f66",
+  "source": {
+    "ft_tc_upper_nodes.py": "cdba0f84a2e28052be6455e592be671040cac2eb5b6f3c422f3f3bed72a7e1c0",
+    "ft_tc_rectangle_nodes.py": "f6e164941f47bcfac0aa0fb296fde9207bc3a6c7791defc7afe1aed01fd0fff9",
+    "ft_tc_global.py": "4414ecedcd6b388527731bc00ce08a6e8af7faf7f1e258d5f60af03c2904929e",
+    "ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "ft_tc_enclosure.py": "2cb9fcb2f30950afa9f240b4d207da462f6e261592fa3a9e0da17d21d7208c11",
+    "ft_tc_sextic_box.py": "9f8ad54a7f2361d1a877a32939c5651d6e669021c223f338dbbfa4f3cbfa1937"
+  },
+  "python": "3.12.16",
+  "seconds": 160.49308729171753,
+  "sha256": "7346b6dbf02ef8c12da2d958c047d257108ba8efc2ac7496b097d60081a1c06b"
+}

@@ -59,3 +59,10 @@ code/src/ft_tc_pocket_numeric.py text eol=lf
 results/runs/2027-01-01-ft-tc-global/**/*.json -text whitespace=cr-at-eol
 results/runs/2027-01-01-ft-tc-global/**/*.gz -text
 results/runs/2027-01-01-ft-tc-global/**/*.log -text whitespace=cr-at-eol
+code/src/ft_tc_upper*.py text eol=lf
+code/src/ft_tc_independent_rings.py text eol=lf
+code/src/ft_tc_projection_audit.py text eol=lf
+code/src/ft_tc_next_width.py text eol=lf
+results/runs/2027-01-01-ft-tc-upper/**/*.json -text whitespace=cr-at-eol
+results/runs/2027-01-01-ft-tc-upper/**/*.log -text whitespace=cr-at-eol
+results/runs/2027-01-01-ft-tc-upper/**/*.gz -text

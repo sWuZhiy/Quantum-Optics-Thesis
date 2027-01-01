@@ -6,6 +6,9 @@
 
 | 文件 | 内容 |
 | --- | --- |
+| [finite-t-upper.md](finite-t-upper.md) · [解析误差](finite-t-upper-analytic.md) | 上支的全横场判阶、三个区域的拼接及唯一拱顶 |
+| [finite-t-independent-check.md](finite-t-independent-check.md) · [周期环留数](finite-t-projection-audit.md) | 独立复核热力学系数、低温共存点与转折 |
+| [finite-t-width-next.md](finite-t-width-next.md) | 宽度的下一阶修正及适用边界 |
 | [model.md](model.md) | 哈密顿量与符号、热力学自洽泛函、等能判据与有限搜索上界、正常态局部阈值、二/四/六阶 Landau 系数（含近邻双翻修正）、热三临界候选 |
 | [finite-t-quartic-mechanism.md](finite-t-quartic-mechanism.md) | 非邻两翻响应的条件方差、上支峰顶和两根间距 |
 | [zero-t-baselines.md](zero-t-baselines.md) | 已发表零温一级/连续/三临界条件与 AFM 共存内点的复现校准 |
