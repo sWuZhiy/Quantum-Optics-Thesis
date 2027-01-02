@@ -1,0 +1,25 @@
+{
+  "base": "d936428c0795e8f384e37cf65675fd0e4776bb53",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_descent_plot.py": "3721a1ab195401b58fa55235c4cecb6c1dc830a7ee6fe125352a094167be241a",
+    "results/runs/2027-01-02-ft-tc-descent/field/windows.json": "18d4c3698dd77a91b340298e6fdd63f12af8fa02cc1186a02f065874cbb0060e",
+    "results/runs/2027-01-02-ft-tc-descent/field/cover.json": "8a918e839c79bf0a31535eb26bbed53e7848a3da75661ce9523101ec25f85651",
+    "results/runs/2027-01-02-ft-tc-descent/field/sharp.json": "9edccf5370224e3b31bd6b48219cf7416d64f7c021abf4aadcf63a0fbc5f1313",
+    "results/runs/2027-01-02-ft-tc-descent/frost/proof.json": "4fe2f8ac0ea365854df6000b709652d2a43a760d9467b106f537296a780a9f9c",
+    "results/runs/2027-01-02-ft-tc-descent/tangent/dispersion.json": "b10f29acce865f7260055e75e50545b468c41547ca32e988e439a9b62d09d192",
+    "results/runs/2027-01-02-ft-tc-descent/check/calibrated.json": "d2686c5fb2134830b5d0f1097a25521e0a7823aa1e8d7dbb5b344edd73eb91b7",
+    "results/runs/2027-01-02-ft-tc-descent/vote/votes.json": "088464fcfeef7bc05fa2744dca2bc28fee218e753e8149dbfd22d2d360cb7d5e"
+  },
+  "passed": true,
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "image": "summary.png",
+  "sha256": "e780ae8bc2b2ec756d9d4fdc5931bbc0983dae125d49455d8a23f7c8562605d0",
+  "scope": "Different evidence per panel. Spectral and median estimates are conditional."
+}

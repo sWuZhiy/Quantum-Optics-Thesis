@@ -1,0 +1,341 @@
+{
+  "base": "d936428c0795e8f384e37cf65675fd0e4776bb53",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_strong_moments.py": "f6457cce7e7cdbae86610e0bd3e43b782dd1f4cd7f0b80d2d8db9e0d29e3ef95",
+    "code/src/ft_tc_strong_trace.py": "294f8ff8df1164b5c60c85d8a51a7d39d7af0d6203ac308231ea48bd836f0c74",
+    "code/src/ft_tc_deep_trace.py": "c6eddbf128ac16a6942a4f358ff088eb681f97f521d8629b3d027d6d3323adaf",
+    "code/src/ft_tc_enclosure.py": "2cb9fcb2f30950afa9f240b4d207da462f6e261592fa3a9e0da17d21d7208c11",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "code/src/ft_tc_scale_coeff.py": "f92819d47ba5c878df0a0165da0ed3ef284c9a24db40db4ce811258f20def2a9",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_rectangle.py": "4e2dc8eaa4646342227328857549902f7352eca0d0cb297b317e8dc10de608bc",
+    "code/src/ft_tc_rectangle_nodes.py": "f6e164941f47bcfac0aa0fb296fde9207bc3a6c7791defc7afe1aed01fd0fff9",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "code/src/ft_tc_crossing_strip_nodes.py": "14d9a057839b35eabcaa8c14b6f8eb3a77d4d10195ce80aa1012874bca93de3c",
+    "code/src/ft_tc_strong_chart.py": "8f5fa0518bb12572114aaca72af3f28510a680b28db3884b481e8f59014a5162",
+    "code/src/ft_tc_low_surface.py": "c65efc9bbcf476fe8a11deafacbe948b7aeb819a3ed9c3aa1bca159d3dc13356",
+    "code/src/ft_tc_pair_trace.py": "77f48c3dba4bafa907d7d898d584ae7e9501b97ef02364b3460460726546a106",
+    "code/src/ft_tc_scale_series.py": "aeef212aea83e9c793682e8e33b9eba845a601c9ce93dc33ad4febcca3a6925d",
+    "code/src/ft_tc_upper_bounds.py": "2cbf51e01823a7522d68cad62c4a613409ed938424f5c70b2c68a21db4387f4b",
+    "code/src/ft_tc_crossing_strip_local.py": "c74e43520a781184db14102d83f4d1baffb9f22708db790df987d30c36fd0a86",
+    "code/src/ft_tc_crossing_strip_center.py": "e1220516121b33fd480662ca41b2aebf2b4691776c449b840145c91ed7d6ebbd",
+    "code/src/ft_tc_crossing_strip_cold.py": "345ed1e283bb64977d46c73aa9df175d1e8407267880ffb2c38b38a9f8298c0b",
+    "code/src/ft_tc_strong_cold.py": "f160b5f5e0d49e20a5eae63c5254cf2a6edf31e1786e204bee3a4eb81bc99ed4",
+    "code/src/ft_tc_low_peaks.py": "36baa0e8b10c0f5397d4c95208c6539b52957f70ab1ec5749d9ad5b7b82da078",
+    "code/src/ft_tc_return_ice.py": "4b09ee643b5332ca5a31bd3ee1e6cf3b05b965a5e58fca00fca7e58e4246eeea",
+    "code/src/ft_tc_descent_cold.py": "7e7c6a36110771c33ee7685f19e6a27c83b43d372463ba380042137831e623d6",
+    "code/src/ft_tc_crossing_fredholm.py": "fee62ae4d11cfa08f97eb30e9af1c3158c83d75530d9a2180caa4a603b6ac37b",
+    "code/src/ft_tc_crossing_moments.py": "6ee4b1c2c762bfe2470f962f278968c779dc5a619b5c636d630391043a2098ca",
+    "code/src/ft_tc_crossing_levels.py": "1f4b7bcf33c6a69ded940b4e394d5514e61ccd1d67a7c500360822c45bb443a3",
+    "code/src/ft_tc_review_baseline.py": "c91c3f7ba12a261a8e46bb55268fd6b1f4ca3ac5d94abfb2186b5fa1fcf6d7ae",
+    "code/src/ft_tc_review_witness.py": "de3974e4e34f05e5a0896ede014717ea21df79f24e899399dca5e075f431b031",
+    "code/src/ft_tc_strong_size_kernel.py": "8beb6348fc145e7240986e9b024bf20b472d5d0e179018c19ecaadd7ce1f79e1",
+    "code/src/ft_tc_return_size.py": "980e4420dbf1a0654cab8ecdff54f4ef9348f0192fff09ac93f6c962fb469d98",
+    "code/src/ft_tc_descent_size.py": "aa010e128e80d61e3d7572af081a561ac7c6d3e953c3a3c2739db8998333b678",
+    "code/src/ft_tc_descent_size_low.py": "31ad85254f963af3df3ec8b735a08f5e123de1d815b67d841f6915bec83ca8e0",
+    "code/src/ft_tc_descent_check.py": "31a1bdad68e163ddb2edb886a28a4342e78468414c8693541900f4a13e1135ae",
+    "code/src/ft_tc_descent_check_modes.py": "1545ebcb5cf872bb92bd3f7aabac78d48937d1e1dab56b947e6f43881a148457",
+    "code/src/ft_tc_descent_check_anchor.py": "d349b32e2a49adb0bce0cdb3cd04c83e399c3cf17cd882228a4046ba1bd85f22",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-1/record.json": "9cc0725b5eb3a1f72ea3652f17e8ea9e921312fdedba69400a0c5cf22bf62f8c",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-1/powers.z": "5f7f529bcc94f3508661a9f88665e23067ec349ae7610973acced92266261dac",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-2/record.json": "6d68d9176da7d7b611a3bcf5e129a1a7fcdd4d3b1568ae3baaa9d3ef9467f7ad",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-2/powers.z": "8fadb9afc5e8e7bbbace997f9fe23502c9b9220179b0a83858d0bf94c7cc35c0",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-3/record.json": "c3ee2b47f8614fc377b5a60d90014be9d9fd1b240bf05cf70d9c0a406c8f8083",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-3/powers.z": "c513abea5b9e28a0d1b8c62df5cf172331cdd3675373bab1b58da9d48f5ff332",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-4/record.json": "949a3145dfbe7e56ca34e76c17ef644eb17ad99e17548dad8cc8177cc47b551a",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-4/powers.z": "4102378c240d13679e0992e3670584a37c9bfc20c55083ea33ba9a23aba3ec90",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-5/record.json": "f92fc6835a439764229d624746f6a555076a5fedfd6a7fddfdb4d91649c46af1",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-5/powers.z": "e5c8202f5236076bd48ed7b02a9d6740cebccb49b17f179c47f3d73f3da67001",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-6/record.json": "14305548f9bef2562ad626f289a3986af782980b1d7cb3d1af31e29e9661c226",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-6/powers.z": "47f116ed525851a5b346ee9a588688613b85b24b960844861eb7266d2fdea20f",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-7/record.json": "58f7047226644980696bfe8f6b168265bacd5bd385ad120c7bc5ab886f8984ce",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-7/powers.z": "6abbaacba9d2a9d5c5451d542e7425e4f840cff6986c8b0a1a7f18fe79544ffe",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-8/record.json": "f2f5e25dcc2df5c3a906f80c9b560cf834e02c3a803d8118276c006e880cd2eb",
+    "results/runs/2027-01-02-ft-tc-crossing/moments/traces/strong-8/powers.z": "20ec77de164e0b50edb1650cd686e2a834dd7917ac72a7cd7457a097280203c2",
+    "results/runs/2027-01-02-ft-tc-descent/size/low.json": "a75b259ff9d57f054c887cbe6162903c935df4e6b32a08a975d55f21590e6ad2",
+    "results/runs/2027-01-02-ft-tc-descent/size/windows.json": "cce89f94c3dfd8033938c167a120615aa2ac3bdc12ff04a693a998685680b1d9",
+    "results/runs/2027-01-02-ft-tc-descent/bias/profiles.json": "cb853b6f0ae346bcfb5787278a0ace291e1b932980ca05690a4d8a1f38bdc604",
+    "results/runs/2027-01-02-ft-tc-descent/bias/late.json": "ff251da079db070c92ec8607c24b4e0993a42132bc4a23f35fc13468c2cc43eb"
+  },
+  "numpy": "2.5.3",
+  "threads": 1,
+  "passed": true,
+  "records": [
+    {
+      "delta": 0.39,
+      "T": 0.125,
+      "g": 0.5453889911618675,
+      "P0": [
+        "0.005337725827677119507596117599739657780119122571053720341519",
+        "0.005337740890517402580092244394604822240583208540284983420231"
+      ],
+      "trial": [
+        "0.02596629443000982",
+        "0.02596629443000982"
+      ],
+      "order": [
+        "0.210119947045264679683768947305230603188940390568468700873142",
+        "0.210119947047822313316573720127704101278127926109919275797437"
+      ],
+      "coupling": [
+        "0.545388991159516447286057879217045616495137501474601289401953",
+        "0.545388991162835754297034577819880002515444990014318177740117"
+      ],
+      "max_offset": 2.352052713942121e-12,
+      "root": [
+        "0.02580629443000982",
+        "0.02612629443000982"
+      ],
+      "contrast": [
+        "0.000084676328550769658986720850799608395419621462967430343376",
+        "0.000151929774512358918316406826233925523723440999973866417732"
+      ],
+      "sign": 1,
+      "sep": [
+        "0.406143511511191523091229954088981377766341391900600047300102",
+        "0.406143511511191523091229954088981377766341391900600047300102"
+      ],
+      "cells": [
+        9,
+        1
+      ],
+      "test": 26,
+      "far": {
+        "leaves": 1,
+        "highest_error": "0.000000000000000000000000000001064991205216436332840631505919",
+        "overlap": 22
+      }
+    },
+    {
+      "delta": 0.39,
+      "T": 0.15,
+      "g": 0.5452539773857852,
+      "P0": [
+        "0.005337725827677119507596117599739657780119122571053720341519",
+        "0.005337740890517402580092244394604822240583208540284983420231"
+      ],
+      "trial": [
+        "0.023397900107757084",
+        "0.023397900107757084"
+      ],
+      "order": [
+        "0.210224018179653116056721432475981889933588038722091401992116",
+        "0.210224018180862169361975298014730973211386236531480932029043"
+      ],
+      "coupling": [
+        "0.545253977384362116320621028553108112710912411724672895797049",
+        "0.545253977385930065428593690634043558218217036378923196468186"
+      ],
+      "max_offset": 1.4240836793789716e-12,
+      "root": [
+        "0.023237900107757084",
+        "0.023557900107757084"
+      ],
+      "contrast": [
+        "-0.000452576155807314248675349501085322516580774559212494919907",
+        "-0.000385289407121059422050947750277828392204208031727649246505"
+      ],
+      "sign": -1,
+      "sep": [
+        "0.496434437971533779971606278801711000189908502379077968538795",
+        "0.496434437971533779971606278801711000189908502379077968538795"
+      ],
+      "cells": [
+        9,
+        1
+      ],
+      "test": 23,
+      "far": {
+        "leaves": 1,
+        "highest_error": "0.000000000000000000000000000000000000000472810574193420294865",
+        "overlap": 22
+      }
+    },
+    {
+      "delta": 0.38,
+      "T": 0.12,
+      "g": 0.543076949649745,
+      "P0": [
+        "0.01062571299505797464856",
+        "0.01064563106474822768856"
+      ],
+      "trial": [
+        "0.05068139696945545",
+        "0.05068139696945545"
+      ],
+      "order": [
+        "0.211912842609388065251489369041245277001209453430115585630085",
+        "0.21191284279798216009097540388080053382985550145928215457307"
+      ],
+      "coupling": [
+        "0.543076949522894401914437198409318081408662181080563645941358",
+        "0.543076949764552964084407390113822522957149328166037015253951"
+      ],
+      "max_offset": 1.268515980855628e-10,
+      "root": [
+        "0.05052139696945545",
+        "0.05084139696945545"
+      ],
+      "contrast": [
+        "0.000060501779646400266347815026134882406604303851268589046736",
+        "0.000148231968560044729057730637932317845648308056732730498567"
+      ],
+      "sign": 1,
+      "sep": [
+        "0.363439576788904589534339059526207852112786679944601069152096",
+        "0.363439576788904589534339059526207852112786679944601069152096"
+      ],
+      "cells": [
+        10,
+        1
+      ],
+      "test": 21,
+      "far": {
+        "leaves": 1,
+        "highest_error": "0.000000000000000000000000000132367223765477968050661418235664",
+        "overlap": 22
+      }
+    },
+    {
+      "delta": 0.38,
+      "T": 0.15,
+      "g": 0.5429149313985452,
+      "P0": [
+        "0.01062571299505797464856",
+        "0.01064563106474822768856"
+      ],
+      "trial": [
+        "0.04744604906519816",
+        "0.04744604906519816"
+      ],
+      "order": [
+        "0.212039340854914040876929971096252961481601150764958575284974",
+        "0.212039340874846324479731552106242291759301042960919070162199"
+      ],
+      "coupling": [
+        "0.542914931384088831694152027767008345087250905478508480298452",
+        "0.542914931409606583118623396581887038089407552199297491940374"
+      ],
+      "max_offset": 1.4457368305847974e-11,
+      "root": [
+        "0.04728604906519816",
+        "0.04760604906519816"
+      ],
+      "contrast": [
+        "-0.000619128389330485589512263993833378182657019403320512442347",
+        "-0.000531357729617762785255229584742721761363296406161790773691"
+      ],
+      "sign": -1,
+      "sep": [
+        "0.482322979553922095901368631119726497524480435947824825920686",
+        "0.482322979553922095901368631119726497524480435947824825920686"
+      ],
+      "cells": [
+        10,
+        1
+      ],
+      "test": 23,
+      "far": {
+        "leaves": 1,
+        "highest_error": "0.000000000000000000000000000000000000000472728399096925818783",
+        "overlap": 22
+      }
+    },
+    {
+      "delta": 0.38,
+      "T": 0.16,
+      "g": 0.5428061039721214,
+      "P0": [
+        "0.01062571299505797464856",
+        "0.01064563106474822768856"
+      ],
+      "trial": [
+        "0.04374294087296545",
+        "0.04374294087296545"
+      ],
+      "order": [
+        "0.212124373098816727875472468167276531686851317458553509176246",
+        "0.212124373106229663033298021613024051364529350849400323885143"
+      ],
+      "coupling": [
+        "0.542806103966537302105068738801011696847512709730078333046182",
+        "0.542806103976021800263293698730133260930226494609623606963779"
+      ],
+      "max_offset": 5.585097894931261e-12,
+      "root": [
+        "0.04358294087296545",
+        "0.04390294087296545"
+      ],
+      "contrast": [
+        "-0.001400627054267635348390516630874309819826627483831490494484",
+        "-0.001312829184860311301541223361793329432862882921160349742035"
+      ],
+      "sign": -1,
+      "sep": [
+        "0.506359560281798424599088303444001088571636681130245594152574",
+        "0.506359560281798424599088303444001088571636681130245594152574"
+      ],
+      "cells": [
+        10,
+        1
+      ],
+      "test": 20,
+      "far": {
+        "leaves": 1,
+        "highest_error": "0.000000000000000000000000000000000000000000231316953442215011",
+        "overlap": 22
+      }
+    },
+    {
+      "delta": 0.38,
+      "T": 0.165,
+      "g": 0.5427389192390764,
+      "P0": [
+        "0.01062571299505797464856",
+        "0.01064563106474822768856"
+      ],
+      "trial": [
+        "0.04113161625312587",
+        "0.04113161625312587"
+      ],
+      "order": [
+        "0.212176893385406089385400008924163920091313014106239250197947",
+        "0.212176893389720718039497125678644556764762862371185744055312"
+      ],
+      "coupling": [
+        "0.542738919235921108049441367154644863417051862800522409631574",
+        "0.542738919241439420753651619369789032480191823872231743443542"
+      ],
+      "max_offset": 3.156291950558633e-12,
+      "root": [
+        "0.04097161625312587",
+        "0.04129161625312587"
+      ],
+      "contrast": [
+        "-0.001952400811180968658121553148985440188027281954512496098798",
+        "-0.001864586135429227678858506042601265261672965704063163910397"
+      ],
+      "sign": -1,
+      "sep": [
+        "0.516401842321112665071269559987351878620813669882145563705703",
+        "0.516401842321112665071269559987351878620813669882145563705703"
+      ],
+      "cells": [
+        10,
+        1
+      ],
+      "test": 25,
+      "far": {
+        "leaves": 1,
+        "highest_error": "0.000000000000000000000000000000000000000000006106608318943164",
+        "overlap": 22
+      }
+    }
+  ],
+  "scope": "Directed pressure, ground and coupling inputs. max_offset only rounds the interval endpoints for subsequent floating use."
+}

@@ -662,3 +662,10 @@ Czaban 等（2016），[论文](https://doi.org/10.1103/PhysRevD.93.054507)，`C
 ### 温窗闭合时的尺寸代价与相权重
 
 Borgs 与 Kotecký（1995），`Borgs1995Surface`，[第 2 页式 (1.1)–(1.2)](https://arxiv.org/pdf/cond-mat/9501074#page=2)回顾周期边界下的经典两相配分函数近似。两项的权重比含体积乘无量纲自由能密度差。论文主体另研究自由表面。由此可预期，若沿特殊温度路径自由能分裂是温宽的二次量，小窗口相权重会由体积乘温宽平方控制。这一句是这里的推断。量子腔中非零频率给出的相权重前因子、三个温度的同一光场判决和连续相界合并时的四次分布需要[另外推导](../manuscript/theory/finite-t-crossing-roots-resources.md)。不以指数相权重或普通一级相变的体积标度本身作为贡献。
+
+## 直接在无限链上求激发谱的方法依据
+
+- Zauner-Stauber、Vanderstraeten、Fishman、Verstraete 与 Haegeman（2018），[Phys. Rev. B 97, 045145](https://doi.org/10.1103/PhysRevB.97.045145)。[原文第 6 页，式 (18)–(22)](https://arxiv.org/pdf/1701.07035#page=6)讨论混合规范的等距约束与中心张量，通过分别取极分解避免在更新时把小施密特值平方。本项目的一站均匀基态迭代采用式 (21)–(22)。残差只检验数值自洽。
+- Vanderstraeten、Haegeman 与 Verstraete（2019），[SciPost Phys. Lect. Notes 7](https://doi.org/10.21468/SciPostPhysLectNotes.7)。[第 6.1 节，式 (176)–(177)](https://arxiv.org/pdf/1810.07006#page=38)给出动量叠加和规范自由度，[第 44 页](https://arxiv.org/pdf/1810.07006#page=44)讨论孤立支和散射连续谱的区别，[式 (208)](https://arxiv.org/pdf/1810.07006#page=47)扩展局部张量的支撑。本项目另用不重叠的整块平移检查带底收敛，需注意动量折叠。
+
+这两篇给出[均匀态与激发计算](../manuscript/theory/finite-t-descent-tangent.md)的方法先例。由激发隙场导数判断共存光子跳幅起始方向、再做低温热压积分，是本项目对特定模型的推断。上述方法文献没有代替这一热力学校验。

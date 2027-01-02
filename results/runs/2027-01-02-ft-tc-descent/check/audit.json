@@ -1,0 +1,702 @@
+{
+  "base": "d936428c0795e8f384e37cf65675fd0e4776bb53",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_scaleup_dyn.py": "61f9ae2b4830638b4ea0e3fd33de7029e95d0e9970c41daf38bfa5a6a828eb80",
+    "code/src/ft_tc_deep_light12.py": "8b9e1a505d9e7edfdea49384096aab1320cc7bc5c013a3002b1c7bb72b3138f0",
+    "code/src/ft_tc_deep_light.py": "5175feaffa01c1398b2451150fc7bc2154cd09373c4c4b4a4794337e58d4b359",
+    "code/src/ft_tc_low_photon.py": "e95e6b651b1695770cb33fcbbb443a0d0203d06bddc7789b1af3610cae1038ce",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "code/src/ft_tc_scaleup_rings.py": "684f3ff4aaf3eb2a3bae90874f34b82913b0ee023e7c4e02f5d1d2277093c45e",
+    "code/src/ft_tc_translation_ed.py": "dc3d0644eecf03442ddd261703019d785320a95781536b5eb2e512117946a5dc",
+    "code/src/ft_tc_return_size_modes.py": "fbbaefec67097c1b7da7fa23a27245881dd8cdbe72c303d1601608929f4e8539",
+    "code/src/ft_tc_scaleup_dyn_wick.py": "39abb0b73acea5192bdba2d8900d4e0250014b75f831fbc1ba6feb5cfda667f7",
+    "code/src/ft_tc_deep_light12_safe.py": "ad92bc74b0889f4d13f426f2946b38412f87db813d60984ad6c88ab7628dbc1c",
+    "code/src/ft_tc_descent_bias.py": "41e603024703081e774512eae1d7bb29cca061b36cac6831b4a25effdc043c6c",
+    "code/src/ft_tc_scaleup_field_rings.py": "a7c05602dd99f40a342f899d26356839d562640e6e975996815955db9cb628b5",
+    "code/src/ft_tc_return_mechanism_ring.py": "816664e5ec45ece3cec7b688c7b09e55cf89da78d6a074c593ce5e6636ae7604",
+    "code/src/ft_tc_descent_bias_profiles.py": "bd3bf1db93c913e14fb23d4c108072544cedd1c2f5e7b6b5d9bda3eae2bf540b",
+    "code/src/ft_tc_scaleup_dyn_bridge.py": "29016295de2e4575ab541dc23687966c141232a63fcd6810700c72ad845b7a57",
+    "code/src/ft_tc_descent_check.py": "31a1bdad68e163ddb2edb886a28a4342e78468414c8693541900f4a13e1135ae",
+    "code/src/ft_tc_descent_check_mix.py": "2c8eb65c0acaba6dada58e8719eed8b70666102863a398818c50c631dd6a3b07",
+    "code/src/ft_tc_descent_check_modes.py": "1545ebcb5cf872bb92bd3f7aabac78d48937d1e1dab56b947e6f43881a148457",
+    "code/src/ft_tc_descent_check_space.py": "d4f07309f741f2a6ea551a9595484d4d52a740c342c72d42a4d59365b1aed9a2",
+    "code/src/ft_tc_descent_check_gauss.py": "e9fbadd30a83438fd325f859ecec53f71fe343f589e0b2bf36320e23531bfaca",
+    "code/src/ft_tc_descent_check_bound.py": "a31868fd65625ac253afff854a84a585ca89c60ff7dfc68da224ff5fa0eb17af",
+    "code/src/ft_tc_descent_bias_readout.py": "1035170b18a6539ea04e2fe73d8f473a8bd0e10ffca7103bcad29121fd9d650d",
+    "code/src/ft_tc_descent_check_event.py": "56ec6d34239a62a05d03b5ddf9dea6c1e2cf5332be0ae3b76631dac581f01f16",
+    "code/src/ft_tc_descent_check_anchor.py": "d349b32e2a49adb0bce0cdb3cd04c83e399c3cf17cd882228a4046ba1bd85f22",
+    "code/src/ft_tc_descent_check_calibrated.py": "4942f173ea61d56b0b11d65b9f3ded4a5a72efa2e037dc7df3f46fe0763fa7dc",
+    "code/src/ft_tc_descent_check_audit.py": "fcee52b468ffbbecfe42688c97b1848e9a0534ae1cb674c71b647d2d6f02b983",
+    "results/runs/2027-01-02-ft-tc-descent/bias/profiles.json": "cb853b6f0ae346bcfb5787278a0ace291e1b932980ca05690a4d8a1f38bdc604",
+    "results/runs/2027-01-02-ft-tc-descent/bias/late.json": "ff251da079db070c92ec8607c24b4e0993a42132bc4a23f35fc13468c2cc43eb",
+    "results/runs/2027-01-02-ft-tc-descent/bias/readout.json": "523b81fb2e2e6d8a6173b15848412275f65e9fa540198dadfcbd50b8968a919c",
+    "results/runs/2027-01-02-ft-tc-descent/bias/small.json": "7dfd46ec713c205b422c5aa9401772ce04a533a2caf8aa2ee79795d33904fe9c",
+    "results/runs/2027-01-02-ft-tc-descent/check/point.json": "1bf9f93731f93b57e465eb96f49ffc9bb0b679047ca607767b27df932f3bf94c",
+    "results/runs/2027-01-02-ft-tc-descent/check/mix.json": "d0890f54a8c442b94ae66513351fe5012370729944eb0032796e4b1fe9a0c696",
+    "results/runs/2027-01-02-ft-tc-descent/check/modes.json": "34dcab209327215c0d30b8b14b2f7329c039548556d28e62456d74e1587a3cb6",
+    "results/runs/2027-01-02-ft-tc-descent/check/space.json": "c4de8fd3096dbec1e084026376443197ee911c33382284cd49a29ab8c17610ce",
+    "results/runs/2027-01-02-ft-tc-descent/check/gauss.json": "45d0dee34f55c7b88f7002689b8e2f3ba1e4b43b8b9e0764bc9e389d4a449d87",
+    "results/runs/2027-01-02-ft-tc-descent/check/bound.json": "e6c2021b159a5c6505bde2df04924090491d7292a9a14121f4d3615dabd774b7",
+    "results/runs/2027-01-02-ft-tc-descent/check/event.json": "8b7784340922e8531f09e180098ed0e7788191fabded28ba81d1de7af55646ae",
+    "results/runs/2027-01-02-ft-tc-descent/check/anchor.json": "d2e8febd328e731bb1272896b2afc911e89790402b6a3b44e9ea41f7bf53d4ab",
+    "results/runs/2027-01-02-ft-tc-descent/check/calibrated.json": "d2686c5fb2134830b5d0f1097a25521e0a7823aa1e8d7dbb5b344edd73eb91b7"
+  },
+  "threads": 1,
+  "passed": true,
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "disks": [
+    {
+      "delta": 0.39,
+      "T": 0.125,
+      "derivative": 0.0010506226699903225,
+      "second": 0.019386612895550777,
+      "slack": 0.0010486840087007674
+    },
+    {
+      "delta": 0.39,
+      "T": 0.15,
+      "derivative": 0.0009337817072259862,
+      "second": 0.01690235903793863,
+      "slack": 0.0009320914713221923
+    },
+    {
+      "delta": 0.38,
+      "T": 0.12,
+      "derivative": 0.0007112123412986026,
+      "second": 0.016455759434522065,
+      "slack": 0.0007095667653551504
+    },
+    {
+      "delta": 0.38,
+      "T": 0.15,
+      "derivative": 0.0006287612748961279,
+      "second": 0.014017043118318615,
+      "slack": 0.000627359570584296
+    },
+    {
+      "delta": 0.38,
+      "T": 0.16,
+      "derivative": 0.0006464115807893987,
+      "second": 0.013857707111885106,
+      "slack": 0.0006450258100782103
+    },
+    {
+      "delta": 0.38,
+      "T": 0.165,
+      "derivative": 0.0006657385172286975,
+      "second": 0.013908429606566332,
+      "slack": 0.0006643476742680408
+    }
+  ],
+  "records": [
+    {
+      "delta": 0.39,
+      "T": 0.125,
+      "N": 8000000,
+      "K": 16000000,
+      "gate": 0.04,
+      "output": [
+        {
+          "N": 8000000,
+          "probability": 0.00024154970770583046,
+          "quadrature_difference": 2.578048885482076e-12,
+          "quadrature_bound": 1.580119342823014e-10,
+          "guard": 1e-13,
+          "edge_slack": 9.896898342135179e-05
+        },
+        {
+          "N": 16000000,
+          "probability": 0.0003677335369644865,
+          "quadrature_difference": 5.629052779454469e-12,
+          "quadrature_bound": 2.4413919764530264e-10,
+          "guard": 1e-13,
+          "edge_slack": 9.896898342135179e-05
+        }
+      ]
+    },
+    {
+      "delta": 0.39,
+      "T": 0.15,
+      "N": 8000000,
+      "K": 16000000,
+      "gate": 0.04,
+      "output": [
+        {
+          "N": 8000000,
+          "probability": 0.0004922872073607833,
+          "quadrature_difference": 5.626943355707681e-12,
+          "quadrature_bound": 1.3530859682383788e-10,
+          "guard": 1e-13,
+          "edge_slack": 0.000541563767845709
+        },
+        {
+          "N": 16000000,
+          "probability": 0.0007514484797524028,
+          "quadrature_difference": 1.2085998868371917e-11,
+          "quadrature_bound": 1.9712144002481448e-10,
+          "guard": 1e-13,
+          "edge_slack": 0.000541563767845709
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.12,
+      "N": 2000000,
+      "K": 4000000,
+      "gate": 0.06875292896792738,
+      "output": [
+        {
+          "N": 2000000,
+          "probability": 0.00030758421543847095,
+          "quadrature_difference": 2.5172641748838487e-12,
+          "quadrature_bound": 1.6084157680821563e-10,
+          "guard": 1e-13,
+          "edge_slack": 5.990686310233459e-05
+        },
+        {
+          "N": 4000000,
+          "probability": 0.0003229652994909025,
+          "quadrature_difference": 5.353884002801124e-12,
+          "quadrature_bound": 2.463668800818455e-10,
+          "guard": 1e-13,
+          "edge_slack": 5.990686310233459e-05
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.15,
+      "N": 2000000,
+      "K": 4000000,
+      "gate": 0.06875292896792738,
+      "output": [
+        {
+          "N": 2000000,
+          "probability": 0.0004846522153077174,
+          "quadrature_difference": 4.555189558885786e-12,
+          "quadrature_bound": 1.3174663886783312e-10,
+          "guard": 1e-13,
+          "edge_slack": 0.0005281484404249213
+        },
+        {
+          "N": 4000000,
+          "probability": 0.0005420513680539968,
+          "quadrature_difference": 9.874046025259986e-12,
+          "quadrature_bound": 2.0293352712408533e-10,
+          "guard": 1e-13,
+          "edge_slack": 0.0005281484404249213
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.12,
+      "N": 700000,
+      "K": 1400000,
+      "gate": 0.05156469672594554,
+      "output": [
+        {
+          "N": 700000,
+          "probability": 0.0005106514811734243,
+          "quadrature_difference": 7.500666754367558e-13,
+          "quadrature_bound": 9.032792722470032e-11,
+          "guard": 1e-13,
+          "edge_slack": 9.408157521909391e-06
+        },
+        {
+          "N": 1400000,
+          "probability": 0.00033881968007752725,
+          "quadrature_difference": 1.6506795930126827e-12,
+          "quadrature_bound": 1.293719074242695e-10,
+          "guard": 1e-13,
+          "edge_slack": 9.408157521909391e-06
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.165,
+      "N": 700000,
+      "K": 1400000,
+      "gate": 0.05156469672594554,
+      "output": [
+        {
+          "N": 700000,
+          "probability": 0.0009902341878644547,
+          "quadrature_difference": 5.131450819817474e-13,
+          "quadrature_bound": 7.44773442980893e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.002822262495991594
+        },
+        {
+          "N": 1400000,
+          "probability": 0.0010225643556646302,
+          "quadrature_difference": 1.0413891970983968e-12,
+          "quadrature_bound": 9.326483415432505e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.002822262495991594
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.12,
+      "N": 1000000,
+      "K": 1250000,
+      "gate": 0.05156469672594554,
+      "output": [
+        {
+          "N": 1000000,
+          "probability": 0.00039802578409474365,
+          "quadrature_difference": 1.1197709426369329e-12,
+          "quadrature_bound": 1.0720958164050112e-10,
+          "guard": 1e-13,
+          "edge_slack": 2.0235043182032994e-05
+        },
+        {
+          "N": 1250000,
+          "probability": 0.00035513038861787925,
+          "quadrature_difference": 1.4473977572038166e-12,
+          "quadrature_bound": 1.2113914803643062e-10,
+          "guard": 1e-13,
+          "edge_slack": 2.0235043182032994e-05
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.165,
+      "N": 1000000,
+      "K": 1250000,
+      "gate": 0.05156469672594554,
+      "output": [
+        {
+          "N": 1000000,
+          "probability": 0.0009862365827729212,
+          "quadrature_difference": 7.329692408575283e-13,
+          "quadrature_bound": 8.261339448878216e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.0025537330901167863
+        },
+        {
+          "N": 1250000,
+          "probability": 0.0010057708596553868,
+          "quadrature_difference": 9.242606680004428e-13,
+          "quadrature_bound": 8.927856995151834e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.0025537330901167863
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.12,
+      "N": 1000000,
+      "K": 1300000,
+      "gate": 0.05053340279142663,
+      "output": [
+        {
+          "N": 1000000,
+          "probability": 0.00039802578409474365,
+          "quadrature_difference": 1.1149969836310447e-12,
+          "quadrature_bound": 1.0720958164050112e-10,
+          "guard": 1e-13,
+          "edge_slack": 1.8370536317261627e-05
+        },
+        {
+          "N": 1300000,
+          "probability": 0.00034912594942838475,
+          "quadrature_difference": 1.510569447304988e-12,
+          "quadrature_bound": 1.2389600184426605e-10,
+          "guard": 1e-13,
+          "edge_slack": 1.8370536317261627e-05
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.165,
+      "N": 1000000,
+      "K": 1300000,
+      "gate": 0.05053340279142663,
+      "output": [
+        {
+          "N": 1000000,
+          "probability": 0.0009862365827729212,
+          "quadrature_difference": 7.283063041541027e-13,
+          "quadrature_bound": 8.261339448878216e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.0025923111120686824
+        },
+        {
+          "N": 1300000,
+          "probability": 0.001011043803338721,
+          "quadrature_difference": 9.573453141342725e-13,
+          "quadrature_bound": 9.060772317375621e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.0025923111120686824
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.12,
+      "N": 1000000,
+      "K": 1350000,
+      "gate": 0.048470814922388805,
+      "output": [
+        {
+          "N": 1000000,
+          "probability": 0.00039802578409474365,
+          "quadrature_difference": 1.1043388425946432e-12,
+          "quadrature_bound": 1.0720958164050112e-10,
+          "guard": 1e-13,
+          "edge_slack": 2.5228515564809997e-05
+        },
+        {
+          "N": 1350000,
+          "probability": 0.00034369405864693835,
+          "quadrature_difference": 1.5677459330731836e-12,
+          "quadrature_bound": 1.2664058761715433e-10,
+          "guard": 1e-13,
+          "edge_slack": 2.5228515564809997e-05
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.165,
+      "N": 1000000,
+      "K": 1350000,
+      "gate": 0.048470814922388805,
+      "output": [
+        {
+          "N": 1000000,
+          "probability": 0.0009862365827729212,
+          "quadrature_difference": 7.179812300250887e-13,
+          "quadrature_bound": 8.261339448878216e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.0026334596128286154
+        },
+        {
+          "N": 1350000,
+          "probability": 0.0010166716358999668,
+          "quadrature_difference": 9.842127113302013e-13,
+          "quadrature_bound": 9.19364032109227e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.0026334596128286154
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.12,
+      "N": 950000,
+      "K": 1400000,
+      "gate": 0.048470814922388805,
+      "output": [
+        {
+          "N": 950000,
+          "probability": 0.00041022769153695925,
+          "quadrature_difference": 1.0408340855860843e-12,
+          "quadrature_bound": 1.0440286679267732e-10,
+          "guard": 1e-13,
+          "edge_slack": 4.898251768789552e-06
+        },
+        {
+          "N": 1400000,
+          "probability": 0.00033881968007752725,
+          "quadrature_difference": 1.6361356713900932e-12,
+          "quadrature_bound": 1.293719074242695e-10,
+          "guard": 1e-13,
+          "edge_slack": 4.898251768789552e-06
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.165,
+      "N": 950000,
+      "K": 1400000,
+      "gate": 0.048470814922388805,
+      "output": [
+        {
+          "N": 950000,
+          "probability": 0.0009841291080558753,
+          "quadrature_difference": 6.814548925149211e-13,
+          "quadrature_bound": 8.127277283834089e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.002683215123513891
+        },
+        {
+          "N": 1400000,
+          "probability": 0.0010225643556646302,
+          "quadrature_difference": 1.0238476733093194e-12,
+          "quadrature_bound": 9.326483415432505e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.002683215123513891
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.12,
+      "N": 900000,
+      "K": 1450000,
+      "gate": 0.049502108856907714,
+      "output": [
+        {
+          "N": 900000,
+          "probability": 0.000424165479769168,
+          "quadrature_difference": 9.837686221203512e-13,
+          "quadrature_bound": 1.0159201199672922e-10,
+          "guard": 1e-13,
+          "edge_slack": 4.456383285068519e-06
+        },
+        {
+          "N": 1450000,
+          "probability": 0.00033444869035103474,
+          "quadrature_difference": 1.7096324356202786e-12,
+          "quadrature_bound": 1.3208902792507138e-10,
+          "guard": 1e-13,
+          "edge_slack": 4.456383285068519e-06
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.165,
+      "N": 900000,
+      "K": 1450000,
+      "gate": 0.049502108856907714,
+      "output": [
+        {
+          "N": 900000,
+          "probability": 0.0009829056158135781,
+          "quadrature_difference": 6.499245586155666e-13,
+          "quadrature_bound": 7.992780387375911e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.002699559207269763
+        },
+        {
+          "N": 1450000,
+          "probability": 0.0010287418489870752,
+          "quadrature_difference": 1.0692557950164883e-12,
+          "quadrature_bound": 9.459319365621328e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.002699559207269763
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.12,
+      "N": 900000,
+      "K": 1500000,
+      "gate": 0.049502108856907714,
+      "output": [
+        {
+          "N": 900000,
+          "probability": 0.000424165479769168,
+          "quadrature_difference": 9.837686221203512e-13,
+          "quadrature_bound": 1.0159201199672922e-10,
+          "guard": 1e-13,
+          "edge_slack": 2.470294336822873e-05
+        },
+        {
+          "N": 1500000,
+          "probability": 0.00033050967370226335,
+          "quadrature_difference": 1.7791323969618134e-12,
+          "quadrature_bound": 1.347910832668436e-10,
+          "guard": 1e-13,
+          "edge_slack": 2.470294336822873e-05
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.165,
+      "N": 900000,
+      "K": 1500000,
+      "gate": 0.049502108856907714,
+      "output": [
+        {
+          "N": 900000,
+          "probability": 0.0009829056158135781,
+          "quadrature_difference": 6.499245586155666e-13,
+          "quadrature_bound": 7.992780387375911e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.002686404410672933
+        },
+        {
+          "N": 1500000,
+          "probability": 0.00103518100337233,
+          "quadrature_difference": 1.1090017792980689e-12,
+          "quadrature_bound": 9.592161979307338e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.002686404410672933
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.12,
+      "N": 850000,
+      "K": 1550000,
+      "gate": 0.049502108856907714,
+      "output": [
+        {
+          "N": 850000,
+          "probability": 0.000440331422805627,
+          "quadrature_difference": 9.2192919964873e-13,
+          "quadrature_bound": 9.877814660914986e-11,
+          "guard": 1e-13,
+          "edge_slack": 2.777395363464004e-05
+        },
+        {
+          "N": 1550000,
+          "probability": 0.0003269365952510882,
+          "quadrature_difference": 1.848410313698423e-12,
+          "quadrature_bound": 1.3747727673665842e-10,
+          "guard": 1e-13,
+          "edge_slack": 2.777395363464004e-05
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.165,
+      "N": 850000,
+      "K": 1550000,
+      "gate": 0.049502108856907714,
+      "output": [
+        {
+          "N": 850000,
+          "probability": 0.0009826268444438956,
+          "quadrature_difference": 6.130651541980114e-13,
+          "quadrature_bound": 7.857735022427725e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.002707541163656532
+        },
+        {
+          "N": 1550000,
+          "probability": 0.0010418572515700614,
+          "quadrature_difference": 1.149080830487037e-12,
+          "quadrature_bound": 9.72502167819376e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.002707541163656532
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.12,
+      "N": 850000,
+      "K": 1600000,
+      "gate": 0.05053340279142663,
+      "output": [
+        {
+          "N": 850000,
+          "probability": 0.000440331422805627,
+          "quadrature_difference": 9.270362255620057e-13,
+          "quadrature_bound": 9.877814660914986e-11,
+          "guard": 1e-13,
+          "edge_slack": 2.8866985986843174e-05
+        },
+        {
+          "N": 1600000,
+          "probability": 0.0003237302947414504,
+          "quadrature_difference": 1.922462189440921e-12,
+          "quadrature_bound": 1.4014688138414576e-10,
+          "guard": 1e-13,
+          "edge_slack": 2.8866985986843174e-05
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.165,
+      "N": 850000,
+      "K": 1600000,
+      "gate": 0.05053340279142663,
+      "output": [
+        {
+          "N": 850000,
+          "probability": 0.0009826268444438956,
+          "quadrature_difference": 6.177280909014371e-13,
+          "quadrature_bound": 7.857735022427725e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.0026773436197822815
+        },
+        {
+          "N": 1600000,
+          "probability": 0.0010487490818129955,
+          "quadrature_difference": 1.195377130613906e-12,
+          "quadrature_bound": 9.857905977341742e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.0026773436197822815
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.12,
+      "N": 850000,
+      "K": 1700000,
+      "gate": 0.05156469672594554,
+      "output": [
+        {
+          "N": 850000,
+          "probability": 0.000440331422805627,
+          "quadrature_difference": 9.318101845678939e-13,
+          "quadrature_bound": 9.877814660914986e-11,
+          "guard": 1e-13,
+          "edge_slack": 4.123967596786696e-05
+        },
+        {
+          "N": 1700000,
+          "probability": 0.0003182800770889186,
+          "quadrature_difference": 2.0670132272471164e-12,
+          "quadrature_bound": 1.4543376316495157e-10,
+          "guard": 1e-13,
+          "edge_slack": 4.123967596786696e-05
+        }
+      ]
+    },
+    {
+      "delta": 0.38,
+      "T": 0.165,
+      "N": 850000,
+      "K": 1700000,
+      "gate": 0.05156469672594554,
+      "output": [
+        {
+          "N": 850000,
+          "probability": 0.0009826268444438956,
+          "quadrature_difference": 6.221689829999377e-13,
+          "quadrature_bound": 7.857735022427725e-11,
+          "guard": 1e-13,
+          "edge_slack": 0.0026344023112530625
+        },
+        {
+          "N": 1700000,
+          "probability": 0.001063022093207431,
+          "quadrature_difference": 1.2828627049543684e-12,
+          "quadrature_bound": 1.01237662688396e-10,
+          "guard": 1e-13,
+          "edge_slack": 0.0026344023112530625
+        }
+      ]
+    }
+  ],
+  "scope": "Disk extension and event thresholds cross-checked in floating arithmetic."
+}

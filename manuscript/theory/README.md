@@ -88,6 +88,16 @@
 | [finite-t-return-hot.md](finite-t-return-hot.md) | 较低纵场接入高温连续侧的场与温度界 |
 | [finite-t-return-mechanism.md](finite-t-return-mechanism.md) | 潜热峰处热增量过零的条件与峰温移动的贡献 |
 | [finite-t-return-size.md](finite-t-return-size.md) | 真实量子腔中热增量的判别条件与有限尺寸偏差 |
+| [finite-t-descent-field.md](finite-t-descent-field.md) | 低场全局峰、光子读数穿越和共同温窗 |
+| [finite-t-descent-frost.md](finite-t-descent-frost.md) | 冷端全场比较与高阶正迹矩的尾界 |
+| [finite-t-descent-gap.md](finite-t-descent-gap.md) | 低温反转条件、有限环的动量误差与局部峰 |
+| [finite-t-descent-tangent.md](finite-t-descent-tangent.md) | 无限链变分激发谱、连续动量积分与极小峰高 |
+| [finite-t-descent-again.md](finite-t-descent-again.md) | 低温变号候选附近的全场排除与开链边界误判 |
+| [finite-t-descent-size.md](finite-t-descent-size.md) | 预选温度下有限腔的判号和制备代价 |
+| [finite-t-descent-vote.md](finite-t-descent-vote.md) | 带权窗口、未参与校准的温度反例与判别限制 |
+| [finite-t-descent-bias.md](finite-t-descent-bias.md) | 小环量子谱对照和两尺寸的非高斯偏差估计 |
+| [finite-t-descent-check.md](finite-t-descent-check.md) | 非高斯全阶比较与两尺寸外推的符号误差 |
+| [finite-t-descent-accuracy.md](finite-t-descent-accuracy.md) | 外推幅度的相对误差、基准与制备数 |
 | [numerics.md](numerics.md) | 全部求解器的方法清单、参数与误差边界 |
 
 论文与工作稿见[阶段索引](../notes/README.md)。文献核读仍在
