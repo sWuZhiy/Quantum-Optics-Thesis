@@ -1,0 +1,29 @@
+{
+  "base": "cd7bb03e3a5429990a30c8537a9323227088808a",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_crossing_fredholm.py": "fee62ae4d11cfa08f97eb30e9af1c3158c83d75530d9a2180caa4a603b6ac37b",
+    "code/src/ft_tc_crossing_moments.py": "6ee4b1c2c762bfe2470f962f278968c779dc5a619b5c636d630391043a2098ca",
+    "code/src/ft_tc_deep_trace.py": "c6eddbf128ac16a6942a4f358ff088eb681f97f521d8629b3d027d6d3323adaf",
+    "code/src/ft_tc_enclosure.py": "2cb9fcb2f30950afa9f240b4d207da462f6e261592fa3a9e0da17d21d7208c11",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_rectangle_nodes.py": "f6e164941f47bcfac0aa0fb296fde9207bc3a6c7791defc7afe1aed01fd0fff9",
+    "code/src/ft_tc_global.py": "4414ecedcd6b388527731bc00ce08a6e8af7faf7f1e258d5f60af03c2904929e",
+    "code/src/ft_tc_sextic_box.py": "9f8ad54a7f2361d1a877a32939c5651d6e669021c223f338dbbfa4f3cbfa1937",
+    "code/src/ft_tc_return_nodes.py": "99cdd594c1c1d5b72742ae39f24709578745bea286803cc2a93bdc58061acc55",
+    "code/src/ft_tc_return_tables.py": "4ce08ed868fc75b7345b88bda51a80fa2995992a22f82c25bf1af3f4d714af28",
+    "code/src/ft_tc_bridge_thermal.py": "934f3cdcd890d52e5fcd53fcf6bbb9c883befcffe7866cd0308ab5c45b006b5b",
+    "code/src/ft_tc_upper_bounds.py": "2cbf51e01823a7522d68cad62c4a613409ed938424f5c70b2c68a21db4387f4b",
+    "code/src/ft_tc_rectangle.py": "4e2dc8eaa4646342227328857549902f7352eca0d0cb297b317e8dc10de608bc",
+    "results/runs/2027-01-02-ft-tc-return/field/nodes.json": "3d2f777e1c158aebb43f4d0a7dee4943df6d3a8d6a1a21ce194ee03e1c18ad09",
+    "results/runs/2027-01-02-ft-tc-return/field/nodes.jsonl.gz": "c55d0cb78a0e0678d80dd22e0206be2ab6f81bd38e2c416827f356f69c86cc70"
+  },
+  "passed": true,
+  "price_order": 4,
+  "payload": "602a6b37fa451e236fad31d5c5745409471e6adb604270458bf50695ca90ed4d"
+}

@@ -1,0 +1,384 @@
+{
+  "base": "cd7bb03e3a5429990a30c8537a9323227088808a",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_scaleup_dyn.py": "61f9ae2b4830638b4ea0e3fd33de7029e95d0e9970c41daf38bfa5a6a828eb80",
+    "code/src/ft_tc_deep_light12.py": "8b9e1a505d9e7edfdea49384096aab1320cc7bc5c013a3002b1c7bb72b3138f0",
+    "code/src/ft_tc_deep_light.py": "5175feaffa01c1398b2451150fc7bc2154cd09373c4c4b4a4794337e58d4b359",
+    "code/src/ft_tc_low_photon.py": "e95e6b651b1695770cb33fcbbb443a0d0203d06bddc7789b1af3610cae1038ce",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "code/src/ft_tc_open_trace.py": "ccc8de75bf12ca8e7aa6602a25e0a84395ac1bec042dd407bb3f4a97446d7529",
+    "code/src/ft_tc_scaleup_rings.py": "684f3ff4aaf3eb2a3bae90874f34b82913b0ee023e7c4e02f5d1d2277093c45e",
+    "code/src/ft_tc_translation_ed.py": "dc3d0644eecf03442ddd261703019d785320a95781536b5eb2e512117946a5dc",
+    "code/src/ft_tc_return_size_modes.py": "fbbaefec67097c1b7da7fa23a27245881dd8cdbe72c303d1601608929f4e8539",
+    "code/src/ft_tc_return_size_bias.py": "a99153254e618f109620145766b70a3a2cf1dddfcfe3e1fe06be6d16038e0424",
+    "results/runs/2027-01-02-ft-tc-return/size/modes.json": "c61833805066b8fd519526b7ed262822ec8248dc4b732e4cb62676b8c7e84ba6"
+  },
+  "passed": true,
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "threads": 1,
+  "records": [
+    {
+      "T": 0.125,
+      "asymptotic": {
+        "s": 518.0139410050562,
+        "v": 0.2502549302634525,
+        "A2": 0.0019304499760369176,
+        "A3": 0.2359408325693157,
+        "K": -3137.0406308210395,
+        "determinant": -18.596642908134896,
+        "skew": -3118.4459114337697,
+        "blur": 0.001923520864974175,
+        "static_K": -3117.693189079288
+      },
+      "relative": 9.076607941849169e-05,
+      "doubled": [
+        {
+          "N": 500000,
+          "predicted": 0.004380834706312571,
+          "increment": -0.0009568986527846903,
+          "bias": -0.0010752017067906117,
+          "sign_consistent": false
+        },
+        {
+          "N": 1000000,
+          "predicted": 0.004439032981912487,
+          "increment": -0.0008987003771847744,
+          "bias": -0.0010170034311906958,
+          "sign_consistent": false
+        },
+        {
+          "N": 5000000,
+          "predicted": 0.005288811186465742,
+          "increment": -4.892217263151918e-05,
+          "bias": -0.0001672252266374406,
+          "sign_consistent": false
+        },
+        {
+          "N": 10000000,
+          "predicted": 0.0055072649225188725,
+          "increment": 0.00016953156342161112,
+          "bias": 5.12285094156897e-05,
+          "sign_consistent": true,
+          "tolerance": 5.425010029491556e-05,
+          "shots": [
+            24320,
+            10084
+          ]
+        },
+        {
+          "N": 15000000,
+          "predicted": 0.005506550325931259,
+          "increment": 0.00016881696683399786,
+          "bias": 5.051391282807644e-05,
+          "sign_consistent": true,
+          "tolerance": 5.4021429386879314e-05,
+          "shots": [
+            14734,
+            6206
+          ]
+        },
+        {
+          "N": 20000000,
+          "predicted": 0.005487608269834954,
+          "increment": 0.00014987491073769222,
+          "bias": 3.15718567317708e-05,
+          "sign_consistent": true,
+          "tolerance": 4.795997143606151e-05,
+          "shots": [
+            12881,
+            5678
+          ]
+        },
+        {
+          "N": 25000000,
+          "predicted": 0.005474804967000592,
+          "increment": 0.00013707160790333087,
+          "bias": 1.8768553897409446e-05,
+          "sign_consistent": true,
+          "tolerance": 4.386291452906588e-05,
+          "shots": [
+            11660,
+            5323
+          ]
+        },
+        {
+          "N": 30000000,
+          "predicted": 0.0054675799556854,
+          "increment": 0.00012984659658813857,
+          "bias": 1.1543542582217146e-05,
+          "sign_consistent": true,
+          "tolerance": 4.155091090820434e-05,
+          "shots": [
+            10458,
+            4884
+          ]
+        },
+        {
+          "N": 40000000,
+          "predicted": 0.005461258328865136,
+          "increment": 0.00012352496976787437,
+          "bias": 5.221915761952946e-06,
+          "sign_consistent": true,
+          "tolerance": 3.9527990325719795e-05,
+          "shots": [
+            8343,
+            3993
+          ]
+        },
+        {
+          "N": 50000000,
+          "predicted": 0.005458958734461098,
+          "increment": 0.00012122537536383635,
+          "bias": 2.9223213579149254e-06,
+          "sign_consistent": true,
+          "tolerance": 3.879212011642763e-05,
+          "shots": [
+            6797,
+            3292
+          ]
+        },
+        {
+          "N": 100000000,
+          "predicted": 0.005456636718276466,
+          "increment": 0.00011890335917920467,
+          "bias": 6.003051732832512e-07,
+          "sign_consistent": true,
+          "tolerance": 3.8049074937345494e-05,
+          "shots": [
+            3421,
+            1689
+          ]
+        },
+        {
+          "N": 150000000,
+          "predicted": 0.005456290245803403,
+          "increment": 0.00011855688670614137,
+          "bias": 2.5383270021994697e-07,
+          "sign_consistent": true,
+          "tolerance": 3.793820374596524e-05,
+          "shots": [
+            2274,
+            1129
+          ]
+        },
+        {
+          "N": 500000000,
+          "predicted": 0.005456057854778884,
+          "increment": 0.00011832449568162286,
+          "bias": 2.144167570144323e-08,
+          "sign_consistent": true,
+          "tolerance": 3.786383861811932e-05,
+          "shots": [
+            679,
+            341
+          ]
+        },
+        {
+          "N": 3000000000,
+          "predicted": 0.005456036997252956,
+          "increment": 0.00011830363815569424,
+          "bias": 5.841497728240053e-10,
+          "sign_consistent": true,
+          "tolerance": 3.785716420982216e-05,
+          "shots": [
+            117,
+            61
+          ]
+        }
+      ]
+    },
+    {
+      "T": 0.15,
+      "asymptotic": {
+        "s": 748.0465743886837,
+        "v": 0.2158749036706413,
+        "A2": 0.0013368151586246042,
+        "A3": 0.17198562672589499,
+        "K": -4517.597912214058,
+        "determinant": -17.20623498103144,
+        "skew": -4500.392806172617,
+        "blur": 0.001128939590594841,
+        "static_K": -4499.743714572574
+      },
+      "relative": 0.00017777929500240042,
+      "doubled": [
+        {
+          "N": 500000,
+          "predicted": 0.004116860872545155,
+          "increment": -0.0012208724865521063,
+          "bias": -0.000801939707331562,
+          "sign_consistent": true,
+          "tolerance": 0.00039067919569667404,
+          "shots": [
+            2337,
+            1766
+          ]
+        },
+        {
+          "N": 1000000,
+          "predicted": 0.004042102016977582,
+          "increment": -0.0012956313421196792,
+          "bias": -0.0008766985628991348,
+          "sign_consistent": true,
+          "tolerance": 0.0004146020294782973,
+          "shots": [
+            1571,
+            1199
+          ]
+        },
+        {
+          "N": 5000000,
+          "predicted": 0.004512393805224678,
+          "increment": -0.0008253395538725837,
+          "bias": -0.00040640677465203934,
+          "sign_consistent": true,
+          "tolerance": 0.0002641086572392268,
+          "shots": [
+            2051,
+            1357
+          ]
+        },
+        {
+          "N": 10000000,
+          "predicted": 0.004846141859014189,
+          "increment": -0.0004915915000830726,
+          "bias": -7.265872086252827e-05,
+          "sign_consistent": true,
+          "tolerance": 0.00015730928002658323,
+          "shots": [
+            3739,
+            1810
+          ]
+        },
+        {
+          "N": 15000000,
+          "predicted": 0.004942409899355953,
+          "increment": -0.00039532345974130877,
+          "bias": 2.3609319479235558e-05,
+          "sign_consistent": true,
+          "tolerance": 0.0001265035071172188,
+          "shots": [
+            3881,
+            1664
+          ]
+        },
+        {
+          "N": 20000000,
+          "predicted": 0.004959857849067719,
+          "increment": -0.00037787551002954264,
+          "bias": 4.105726919100168e-05,
+          "sign_consistent": true,
+          "tolerance": 0.00012092016320945364,
+          "shots": [
+            3029,
+            1274
+          ]
+        },
+        {
+          "N": 25000000,
+          "predicted": 0.004955636580267531,
+          "increment": -0.00038209677882973005,
+          "bias": 3.683600039081428e-05,
+          "sign_consistent": true,
+          "tolerance": 0.00012227096922551363,
+          "shots": [
+            2241,
+            959
+          ]
+        },
+        {
+          "N": 30000000,
+          "predicted": 0.004947451508206692,
+          "increment": -0.0003902818508905691,
+          "bias": 2.8650928329975248e-05,
+          "sign_consistent": true,
+          "tolerance": 0.0001248901922849821,
+          "shots": [
+            1706,
+            748
+          ]
+        },
+        {
+          "N": 40000000,
+          "predicted": 0.004934581196157625,
+          "increment": -0.0004031521629396361,
+          "bias": 1.578061628090821e-05,
+          "sign_consistent": true,
+          "tolerance": 0.00012900869214068356,
+          "shots": [
+            1122,
+            514
+          ]
+        },
+        {
+          "N": 50000000,
+          "predicted": 0.004927754299168329,
+          "increment": -0.00040997905992893203,
+          "bias": 8.953719291612296e-06,
+          "sign_consistent": true,
+          "tolerance": 0.00013119329917725826,
+          "shots": [
+            835,
+            393
+          ]
+        },
+        {
+          "N": 100000000,
+          "predicted": 0.004920339046757205,
+          "increment": -0.00041739431234005635,
+          "bias": 1.5384668804879764e-06,
+          "sign_consistent": true,
+          "tolerance": 0.00013356617994881803,
+          "shots": [
+            380,
+            187
+          ]
+        },
+        {
+          "N": 150000000,
+          "predicted": 0.0049194223910630245,
+          "increment": -0.00041831096803423683,
+          "bias": 6.218111863074902e-07,
+          "sign_consistent": true,
+          "tolerance": 0.0001338595097709558,
+          "shots": [
+            249,
+            125
+          ]
+        },
+        {
+          "N": 500000000,
+          "predicted": 0.004918850807679745,
+          "increment": -0.00041888255141751644,
+          "bias": 5.0227803027880213e-08,
+          "sign_consistent": true,
+          "tolerance": 0.00013404241645360526,
+          "shots": [
+            76,
+            40
+          ]
+        },
+        {
+          "N": 3000000000,
+          "predicted": 0.004918801927532135,
+          "increment": -0.0004189314315651265,
+          "bias": 1.3476554178160072e-09,
+          "sign_consistent": true,
+          "tolerance": 0.0001340580581008405,
+          "shots": [
+            17,
+            12
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Leading coefficient of the Gaussian diagnostic. No rigorous bias or budget."
+}

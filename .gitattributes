@@ -116,3 +116,9 @@ code/tests/test_ft_tc_excess_*.py text eol=lf
 results/runs/2027-01-02-ft-tc-excess/**/*.json -text whitespace=cr-at-eol
 results/runs/2027-01-02-ft-tc-excess/**/*.gz binary
 results/runs/2027-01-02-ft-tc-excess/**/*.png binary
+
+code/src/ft_tc_return_*.py text eol=lf
+code/tests/test_ft_tc_return_*.py text eol=lf
+results/runs/2027-01-02-ft-tc-return/**/*.json -text whitespace=cr-at-eol
+results/runs/2027-01-02-ft-tc-return/**/*.gz binary
+results/runs/2027-01-02-ft-tc-return/**/*.png binary

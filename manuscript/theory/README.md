@@ -83,6 +83,11 @@
 | [finite-t-excess-balance.md](finite-t-excess-balance.md) | 光子热增量过零及共同选温 |
 | [finite-t-excess-lower.md](finite-t-excess-lower.md) | 不要求峰位唯一的全温比较与光子跳幅回到零温基准 |
 | [finite-t-excess-lambda.md](finite-t-excess-lambda.md) | 独立核算双模三能级体系中的峰序与潜热方向 |
+| [finite-t-return-ice.md](finite-t-return-ice.md) | 六、七站环对较低纵场的冷端光子读数和潜热的限制 |
+| [finite-t-return-field.md](finite-t-return-field.md) | 较低纵场的全温比较、调节耦合的速率与共同温窗 |
+| [finite-t-return-hot.md](finite-t-return-hot.md) | 较低纵场接入高温连续侧的场与温度界 |
+| [finite-t-return-mechanism.md](finite-t-return-mechanism.md) | 潜热峰处热增量过零的条件与峰温移动的贡献 |
+| [finite-t-return-size.md](finite-t-return-size.md) | 真实量子腔中热增量的判别条件与有限尺寸偏差 |
 | [numerics.md](numerics.md) | 全部求解器的方法清单、参数与误差边界 |
 
 论文与工作稿见[阶段索引](../notes/README.md)。文献核读仍在

@@ -1,0 +1,21 @@
+{
+  "base": "cd7bb03e3a5429990a30c8537a9323227088808a",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_return_plot.py": "fd7c469285041dce264e71b1865ce1193a5f8af7fc63fe0f89a483d8ea2a6ea3",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "results/runs/2027-01-02-ft-tc-return/mechanism/crossing.json": "f15b546e8831b27736321d5cf15bccd204ddd0b0cd1ccf6ef593a6cb49e57a14",
+    "results/runs/2027-01-02-ft-tc-return/field/ramp.json": "02709c82d8dccfe69f016535ce5718206752d84a32d8469803bb21f14023db1a",
+    "results/runs/2027-01-02-ft-tc-return/size/modes.json": "c61833805066b8fd519526b7ed262822ec8248dc4b732e4cb62676b8c7e84ba6"
+  },
+  "passed": true,
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "image": "return.png",
+  "sha256": "71f3f4df35d9e60cc8ffeb570a2f995e77455cb20312941bdb0457e2f084cc12",
+  "scope": "Illustration. Last panel is a numerical Gaussian estimate only."
+}
