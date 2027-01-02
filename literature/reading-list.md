@@ -1,6 +1,20 @@
 # 超辐射相变选题文献综述与阅读清单
 
-更新于 2027-01-01。引用键对应 [references.bib](references.bib)，[本地 PDF 与来源索引](README.md)列出本地论文及辅助材料。在线核查与本地收录分开标记，各节注明核读范围。
+更新于 2027-01-02。引用键对应 [references.bib](references.bib)，[本地 PDF 与来源索引](README.md)列出本地论文及辅助材料。在线核查与本地收录分开标记，各节注明核读范围。
+
+## 光子热增量与同温读出的先例
+
+2027-01-02。交叉检索 arXiv 全文索引及期刊公开页。按 Dicke–Ising、ferromagnetic chain、nearest-neighbor exchange、tricritical、heating-induced、photon occupation jump、magnetization discontinuity、latent heat、normalized gains、max–min 检索，同时比较平衡磁系统和热力学优化中的相近问题。峰是指沿一级共存线改变温度时，跳幅或潜热各自出现的极大值。单个温度下的直方图双峰、受驱动系统的发光峰及固定耦合的升温入口须分开。
+
+**原文报告。**
+
+- [Hayn 与 Brandes（2017），Phys. Rev. E 95, 012153](https://doi.org/10.1103/PhysRevE.95.012153)（Hayn2017Thermodynamics）。[预印本第 2 页式 (1)、(5)–(6)](https://arxiv.org/pdf/1610.08051#page=2)采用两模耦合的三能级 $\Lambda$ 体系。[第 7 页末段及第 8 页图 8](https://arxiv.org/pdf/1610.08051#page=7)固定 $g_2=0.2g_{2,c}$，在不同温度下扫描 $g_1$。作者报告所示温度下第一模式的光子占据跳幅随升温增大，并说明每条曲线取一千点。图取 $\delta=0.1$，第 III.D 节的零温极限推导取 $\delta=0$。该工作已经涉及热增强。把有限温点的变化外推至全部正温或据此决定潜热峰位都需要进一步分析。
+- [Laliena、Campo 与 Kousaka（2017），Phys. Rev. B 95, 224410](https://doi.org/10.1103/PhysRevB.95.224410)（Laliena2017Helimagnets）。[预印本 v2 第 5 页图 3、4 附近](https://arxiv.org/pdf/1610.00996#page=5)在单轴螺旋磁体的连续介质变分平均场模型中，报告潜热在两条三临界线处消失，等温一级边界中间有极大值，并给出 $H_z=0$ 的变温曲线。图 5、6 另按场强和角度考察磁化。只据两端潜热消失推断内部有峰，已有直接物理先例。
+- 同轴链的最接近对照仍是 [Koziol 的式 (1)](https://arxiv.org/pdf/2605.27484#page=2)与[已有模型换算](../manuscript/theory/model.md)。核对 [Hörmann 第 77 页](https://arxiv.org/pdf/2606.26081#page=77)和 [Chen 等第 4 页图 2](https://arxiv.org/pdf/2611.35856#page=4)，前者把热相界列为延伸方向，后者的非单调量是 [Heisenberg 链热端点的位置](#chenwang-与-wu-的热端点)。Shu He 的订阅正文仍未取得，沿用[公开数据与复算的范围](#he-正式版和公开数据)。
+
+**优化方法的来源。** [Kalai 与 Smorodinsky（1975），第 516 页第 3 节定理及图 2](https://www.haverford.edu/sites/default/files/KalaiSmorodinsky1975.pdf#page=5)（Kalai1975Bargaining）提出从分歧点向理想点作线的两目标选取规则。[Binois 等（2020），第 4 页式 (2)、第 5 页图 1](https://www.jmlr.org/papers/volume21/18-212/18-212.pdf#page=4)（Binois2020Kalai）说明了归一化收益的最大最小值（max–min）、可行交点和参考点依赖。[Huruntz 等（2026），§7.1–7.2 式 (63)、(67)](https://www.mdpi.com/1099-4300/28/9/1023)（Huruntz2026Ecological）在有限时间热机中，用相反单调的功率保留和火用损失减免比例的交点选工况。其式 (62) 与图 3 的变号比较两种效率准则，物理对象和本链的零温参照不同。
+
+**本项目的判别。** [两种同温准则](../manuscript/theory/finite-t-review-peaks.md#1-同一光学跳幅有两种比较基准)分别以 $(0,0)$ 和 $(P_0,0)$ 作参考点，共用理想点 $(P_m,Q_m)$。交点最优性可直接由两峰之间的严格单调性推出，无需假定能够混合两个温度的状态。可重点检验同轴平衡量子链上非零的零温跳幅、光热峰序和按总跳幅选温时的热增量过零能否在同一连续纵场区间同时成立。所核范围内尚未发现这组定量结果。变号依赖读出方案，不能据此命名新的热力学相界。对前述三能级体系的[全温判定与峰位复算](../manuscript/theory/finite-t-excess-lambda.md)是本项目的分析。
 
 ## He 正式版和公开数据
 

@@ -78,6 +78,11 @@
 | [finite-t-review-tail.md](finite-t-review-tail.md) | 利用奇数条虚时间路径收紧全场自由能下界 |
 | [finite-t-review-peaks.md](finite-t-review-peaks.md) | 开链热谱与周期环复核两种光学选温准则 |
 | [finite-t-review-baseline.md](finite-t-review-baseline.md) | 零温共存跳幅的包围及正温热增量检验 |
+| [finite-t-excess-zero.md](finite-t-excess-zero.md) | 零温共存读数的唯一性和纵场导数 |
+| [finite-t-excess-outer.md](finite-t-excess-outer.md) | 较低纵场的远场和高温界 |
+| [finite-t-excess-balance.md](finite-t-excess-balance.md) | 光子热增量过零及共同选温 |
+| [finite-t-excess-lower.md](finite-t-excess-lower.md) | 不要求峰位唯一的全温比较与光子跳幅回到零温基准 |
+| [finite-t-excess-lambda.md](finite-t-excess-lambda.md) | 独立核算双模三能级体系中的峰序与潜热方向 |
 | [numerics.md](numerics.md) | 全部求解器的方法清单、参数与误差边界 |
 
 论文与工作稿见[阶段索引](../notes/README.md)。文献核读仍在

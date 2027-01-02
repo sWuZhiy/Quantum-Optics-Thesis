@@ -1,0 +1,20 @@
+{
+  "base": "122e9b869ef0142565eb20a9195d6152b44dd182",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_excess_plot.py": "2596a106238571e61de51e5035943e05323799017199ba72535e116d7746ee44",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "results/runs/2027-01-02-ft-tc-excess/near/optimum.json": "44f3b367ff41af53fedd3b3c59b99300c4eada34f092aab52246978b0f1562e6",
+    "results/runs/2027-01-02-ft-tc-excess/near/drift.json": "4da1eeb924a6dfc5ea96d656f81bc67e83fd79f0b71f046b79d7b505a6afa8ca"
+  },
+  "passed": true,
+  "image": "excess.png",
+  "sha256": "1f05853451fe32c102467bd6c03c30609c170dd34564b06484468243608c7fca",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "scope": "Visualization only. Panel a shows a derivative enclosure, panel b midpoints."
+}
