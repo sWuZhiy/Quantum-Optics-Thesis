@@ -1,0 +1,275 @@
+{
+  "base": "974e06f63d066d1d65d8e63ac7b6775f9d427819",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_scaleup_field_rings.py": "a7c05602dd99f40a342f899d26356839d562640e6e975996815955db9cb628b5",
+    "code/src/ft_tc_threshold_moments.py": "abbafc569b16ee2adaaf0208eead2417b3a4ed31d7abed1a823046cd1df3b22d",
+    "code/src/ft_tc_threshold_ritz.py": "e2e36f64ecdf3cf0036cd351d5bd4167bf2c44c9a5809782e8d9a0f7cf463c67",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/coarse.npz": "214089d9c5fe0c7b9be63d7a4492d7156de4510c64619579ac21affdb983eabc",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/coarse.json": "c0b5ec38cd557d1a8c6ca3c1dcb2137bc72578a7e712fa733e72322d68995612",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/coarse_coeff.npz": "d5da83932d5005e25c6f2b923702aa22749d4b9487ad2c33da798e99448fe441",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/fine.npz": "af386e01a801d3e35a3b308f34f6c491b903bbdf549044f5d8e3dc7ef232ac05",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/fine.json": "6a30a0074553c2776ee879ee6b264fe6e8347cdd12df7dc38c8c64b43560a841",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/fine_coeff.npz": "ba176c5a1c048e8effb498b1591b58682b3b8c9d6c1b4e7656e4d14206bebeca",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/cold.npz": "7be54608699567521dab7af3061029ccced0ae6e646ce416409a8924591544f0",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/cold.json": "39ab73e2c6eb8506672c8f18a8e5912cd8cdcb9f25403f53d0a6d3f88ad81619",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/cold_coeff.npz": "52f4f44da7333c598b39d3de210c83eac4c147b733e4ca7033f44186fb3dbab7"
+  },
+  "rows": [
+    {
+      "label": "coarse",
+      "grid": [
+        [
+          24,
+          0.14,
+          0.38
+        ],
+        [
+          48,
+          0.0,
+          1.64
+        ],
+        [
+          56,
+          0.032,
+          0.36
+        ]
+      ],
+      "methods": [
+        {
+          "n": 12,
+          "k": 4,
+          "neg": -1.084687895058778e-12,
+          "residual": 1.2972211305140036e-07,
+          "separation": 0.5016332444351035,
+          "condition": 3.275704103476342,
+          "comparison": 7.538983356648331e-09,
+          "zero": 3.603111963622272e-15,
+          "edges": [
+            6.653302586945897e-15,
+            9.003683423286778e-15,
+            1.0663194088973753e-16
+          ]
+        },
+        {
+          "n": 11,
+          "k": 4,
+          "neg": -8.271161533457416e-13,
+          "residual": 9.070139854738812e-07,
+          "separation": 0.5017526620941204,
+          "condition": 2.979270682059003,
+          "comparison": 5.0613197649821474e-08,
+          "zero": 2.6076278381895367e-15,
+          "edges": [
+            5.333273264699395e-15,
+            5.4046353173537056e-15,
+            8.972796861479767e-17
+          ]
+        },
+        {
+          "n": 10,
+          "k": 3,
+          "neg": -4.68292071786891e-13,
+          "residual": 8.945780528568648e-06,
+          "separation": 0.5019920526406808,
+          "condition": 2.374746295131485,
+          "comparison": 5.681326803052428e-07,
+          "zero": 7.256971983070208e-15,
+          "edges": [
+            3.720326009382363e-15,
+            4.9032132881432664e-15,
+            1.8120326114784317e-16
+          ]
+        },
+        {
+          "n": 12,
+          "k": 3,
+          "neg": -1.014521799902468e-12,
+          "residual": 3.6245991674732636e-07,
+          "separation": 0.5016332444280268,
+          "condition": 2.5930991923219078,
+          "comparison": 2.24950110278793e-08,
+          "zero": 1.1399268959832084e-14,
+          "edges": [
+            5.142490722088654e-15,
+            7.115425376971418e-15,
+            8.841978329122416e-17
+          ]
+        }
+      ]
+    },
+    {
+      "label": "fine",
+      "grid": [
+        [
+          32,
+          0.14,
+          0.38
+        ],
+        [
+          64,
+          0.0,
+          1.64
+        ],
+        [
+          72,
+          0.032,
+          0.36
+        ]
+      ],
+      "methods": [
+        {
+          "n": 12,
+          "k": 4,
+          "neg": -1.3204992654891612e-12,
+          "residual": 1.2923060555003474e-07,
+          "separation": 0.5016332444351035,
+          "condition": 3.279179745764945,
+          "comparison": 7.541921948122235e-09,
+          "zero": 3.68881264009375e-15,
+          "edges": [
+            4.908749522621391e-15,
+            4.074386043675867e-15,
+            8.235546659339253e-17
+          ]
+        },
+        {
+          "n": 11,
+          "k": 4,
+          "neg": -9.012790513907021e-13,
+          "residual": 9.056743630608821e-07,
+          "separation": 0.5017526620941204,
+          "condition": 2.9823156372142017,
+          "comparison": 5.0530086610510734e-08,
+          "zero": 2.6788433993374335e-15,
+          "edges": [
+            2.9671201712626594e-15,
+            3.772127587620904e-15,
+            5.78757919466469e-17
+          ]
+        },
+        {
+          "n": 10,
+          "k": 3,
+          "neg": -5.10924635932497e-13,
+          "residual": 8.946568159418078e-06,
+          "separation": 0.5019920526406808,
+          "condition": 2.375432565105419,
+          "comparison": 5.690552772277192e-07,
+          "zero": 7.3776252801875e-15,
+          "edges": [
+            2.2391660101927443e-15,
+            2.5846257796918843e-15,
+            4.993812634122268e-17
+          ]
+        },
+        {
+          "n": 12,
+          "k": 3,
+          "neg": -8.983924715266767e-13,
+          "residual": 3.614576722377194e-07,
+          "separation": 0.5016332444280268,
+          "condition": 2.5951094313320877,
+          "comparison": 2.2571776020926594e-08,
+          "zero": 1.1048644726985862e-14,
+          "edges": [
+            4.034253114632478e-15,
+            3.4819531429627994e-15,
+            7.019393198328687e-17
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cold",
+      "grid": [
+        [
+          14,
+          0.14,
+          0.2
+        ],
+        [
+          38,
+          0.25,
+          0.59
+        ],
+        [
+          44,
+          0.026,
+          0.094
+        ]
+      ],
+      "methods": [
+        {
+          "n": 12,
+          "k": 4,
+          "neg": 2.701217027833991e-11,
+          "residual": 1.7652239026055838e-07,
+          "separation": 0.5738920263262197,
+          "condition": 3.2795527165785594,
+          "comparison": 7.997292062332371e-09,
+          "zero": 0.0,
+          "edges": [
+            1.5198093600481354e-14,
+            2.1638090555548795e-14,
+            2.1546866755239096e-16
+          ]
+        },
+        {
+          "n": 11,
+          "k": 4,
+          "neg": 4.708269329967152e-10,
+          "residual": 1.2433879728046549e-06,
+          "separation": 0.5647331869530654,
+          "condition": 2.982275032686382,
+          "comparison": 5.724488668240386e-08,
+          "zero": 0.0,
+          "edges": [
+            1.021197173581048e-14,
+            7.49810594921724e-15,
+            1.8468327234941785e-16
+          ]
+        },
+        {
+          "n": 10,
+          "k": 3,
+          "neg": 2.3680498006939388e-08,
+          "residual": 1.1720431781103713e-05,
+          "separation": 0.5435968280130177,
+          "condition": 2.352541702859083,
+          "comparison": 5.696000159703537e-07,
+          "zero": 0.0,
+          "edges": [
+            3.3783586405062035e-15,
+            3.374680596897062e-15,
+            1.0148013067539813e-16
+          ]
+        },
+        {
+          "n": 12,
+          "k": 3,
+          "neg": 1.3843903801102897e-10,
+          "residual": 4.7520481682994387e-07,
+          "separation": 0.569367215637611,
+          "condition": 2.595333203912164,
+          "comparison": 2.2674755827275716e-08,
+          "zero": 0.0,
+          "edges": [
+            1.021769857986626e-14,
+            1.4996458144345206e-14,
+            1.4642368231815777e-16
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "penalty": 3e-12,
+  "scope": "Floating Ritz and residual estimates on grids. Polynomial verification needs separate control of interpolation and trace errors."
+}

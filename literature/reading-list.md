@@ -669,3 +669,20 @@ Borgs 与 Kotecký（1995），`Borgs1995Surface`，[第 2 页式 (1.1)–(1.2)]
 - Vanderstraeten、Haegeman 与 Verstraete（2019），[SciPost Phys. Lect. Notes 7](https://doi.org/10.21468/SciPostPhysLectNotes.7)。[第 6.1 节，式 (176)–(177)](https://arxiv.org/pdf/1810.07006#page=38)给出动量叠加和规范自由度，[第 44 页](https://arxiv.org/pdf/1810.07006#page=44)讨论孤立支和散射连续谱的区别，[式 (208)](https://arxiv.org/pdf/1810.07006#page=47)扩展局部张量的支撑。本项目另用不重叠的整块平移检查带底收敛，需注意动量折叠。
 
 这两篇给出[均匀态与激发计算](../manuscript/theory/finite-t-descent-tangent.md)的方法先例。由激发隙场导数判断共存光子跳幅起始方向、再做低温热压积分，是本项目对特定模型的推断。上述方法文献没有代替这一热力学校验。
+
+## 有限隙下热增量峰的消失与已有本质奇异性
+
+2027-01-02。按模型、观测量、控制路径及渐近极限分别查找。查询包括 Dicke–Ising、first-order photon jump、heating-induced superradiance、latent heat、activated gap、maximum、thermal enhancement、magnetocaloric sign 与 essential singularity。除题名、摘要外，核对下列原文的相应位置。
+
+### 文献已报告的内容
+
+- [Koziol（2026）第 2 页式 (1)](https://arxiv.org/pdf/2605.27484#page=2)及[第 4 页式 (12) 附近](https://arxiv.org/pdf/2605.27484#page=4)给出相同铁磁耦合轴的模型与零温变阶分析。[Gammelmark、Mølmer（2011）第 9 页式 (8)](https://arxiv.org/pdf/1102.1905#page=9)和[第 11 页图 4](https://arxiv.org/pdf/1102.1905#page=11)已给另一耦合轴的有限温一、二阶相图。[Otake、Bamba（2026）第 2 页式 (4)–(6)](https://arxiv.org/pdf/2507.01486#page=2)利用可解耦的光子位移及有效静态模型。上述结果限制了对模型与热相图本身的首创主张。
+- **最容易混淆的先例**是 [Hörmann（2026）第 17 页图 1 附近](https://arxiv.org/pdf/2606.26081#page=17)和[第 65 页的交替罗盘链](https://arxiv.org/pdf/2606.26081#page=65)。零温物质响应对数发散时已有本质奇异型的超辐射开启，控制的是耦合趋于零时序参量的产生。不能声称首次在腔耦合磁体中找到本质奇异性。
+- [Chen、Wang、Wu（2026）式 (14)](https://arxiv.org/pdf/2611.35856#page=3)、[图 2](https://arxiv.org/pdf/2611.35856#page=4)及[附录 E 式 (E.17)](https://arxiv.org/pdf/2611.35856#page=7)在腔耦合海森堡链中研究热端点漂移与跳幅消失。这限制了仅以非单调相界、热端点或共存跳幅标度作为创新的说法。
+- [Maeda、Hotta、Oshikawa（2007）预印本第 5 页式 (5)–(6)](https://arxiv.org/pdf/cond-mat/0703727#page=5)在外场关闭自旋隙后的无隙液体中，由速度对场的导数确定磁化的低温修正方向。[第 6 页式 (11)](https://arxiv.org/pdf/cond-mat/0703727#page=6)给出磁化最小温度随场偏移线性趋零。[Garst、Rosch（2005）第 2–3 页式 (11)–(12)](https://arxiv.org/pdf/cond-mat/0506336#page=3)联系恒熵曲线斜率、磁化温度导数和磁热响应符号。用低能参数的导数解释热响应方向已有明确先例。
+
+### 本项目的不同预测与反证
+
+本项目的[峰高预测](../manuscript/theory/finite-t-threshold-laplace.md)固定纵场后先沿相界重新调腔耦合，再对温度取极大。待检验的是低场一侧**零温光子跳幅和有序支能隙仍有限**，仅最优正温带来的额外增量按带幂次前因子的指数律消失。与之相联系的独立读数是潜热峰处的反号，以及保持同一基准时有限动量如何改变前因子。[全局排除](../manuscript/theory/finite-t-threshold-global.md)说明何时局部峰有资格代表该最优值。无隙液体的 $T^2$ 修正、零耦合下的序参量和热三临界点处跳幅本身趋零均有不同的测量路径与极限。
+
+本轮检索未在上述原文中定位到相同的联合预测。检索结果不排除别名、未收录预印本或更一般模型下的先例。He 的期刊全文此次仍未获得，维持本表原有的摘要与公开代码分级。若同一哈密顿量已有相同路径、峰高律和全局排除，撤回对应新颖性。若较大温度另有峰、激发带改变或不满足热压误差条件，应把主张退回局部低温响应。有限环次峰作为束缚态的身份仍须单独验证，没有据此提出首发现。

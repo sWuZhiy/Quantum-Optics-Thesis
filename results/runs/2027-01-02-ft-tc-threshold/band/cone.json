@@ -1,0 +1,201 @@
+{
+  "base": "974e06f63d066d1d65d8e63ac7b6775f9d427819",
+  "seed": 1807,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_descent_tangent.py": "4a4316e3a2a9434f0998628abd4d0e9af72c876df3a47386f314b2960fa303c1",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_scaleup_field_rings.py": "a7c05602dd99f40a342f899d26356839d562640e6e975996815955db9cb628b5",
+    "code/src/ft_tc_threshold_moments.py": "abbafc569b16ee2adaaf0208eead2417b3a4ed31d7abed1a823046cd1df3b22d",
+    "code/src/ft_tc_threshold_band.py": "740411aae2b5ae37078d26607d296cfe91f20039810e8906581c80256a1eaa9b",
+    "code/src/ft_tc_threshold_ritz.py": "e2e36f64ecdf3cf0036cd351d5bd4167bf2c44c9a5809782e8d9a0f7cf463c67",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "code/src/ft_tc_threshold_boxes.py": "a288f38bd4e393b1c520ae76b835e83544abf2bdc186fdcb82e22d135b964cc7",
+    "code/src/ft_tc_threshold_corridor.py": "abca3819e840b7cee7a68d2d42e2223987aec75fc2a2398021b86b93bf609d74",
+    "code/src/ft_tc_threshold_cone.py": "994d84628542a528f951d9a13f587735b39f4e58d7fbea4ec2b0d546d74f8f2e",
+    "results/runs/2027-01-02-ft-tc-threshold/band/branch.json": "4d7f8da5dc5bb2f387e2274140d50f1995a76dbf5c7c92999ce89a0901a45e95",
+    "results/runs/2027-01-02-ft-tc-threshold/band/cone.npz": "078a53ed637d874fbe98f39d1f23dfc70ab184165f9ae20e70c873143397c770"
+  },
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "threads": 1,
+  "passed": true,
+  "grids": [
+    {
+      "D": 5,
+      "m": 5,
+      "n": 14,
+      "r": 22,
+      "residual": 4.715640346703746e-15,
+      "proof": {
+        "disp_min": {
+          "count": 2,
+          "depth": 1,
+          "tree": "t11",
+          "min_slack": 1776835342374
+        },
+        "disp_max": {
+          "count": 5,
+          "depth": 4,
+          "tree": "t1t1xx111",
+          "min_slack": 4945151275334
+        },
+        "diff": {
+          "count": 2,
+          "depth": 1,
+          "tree": "t11",
+          "min_slack": 3393897521589
+        },
+        "slope": {
+          "count": 5,
+          "depth": 3,
+          "tree": "xx1t11x11",
+          "min_slack": 4196119671288
+        },
+        "x0": {
+          "count": 1,
+          "depth": 0,
+          "tree": "1",
+          "min_slack": 3630562324093
+        },
+        "length": {
+          "count": 1,
+          "depth": 0,
+          "tree": "1",
+          "min_slack": 9437621987200
+        },
+        "gap": {
+          "count": 1,
+          "depth": 0,
+          "tree": "1",
+          "min_slack": 1512923482190
+        }
+      },
+      "drift": {}
+    },
+    {
+      "D": 7,
+      "m": 8,
+      "n": 19,
+      "r": 30,
+      "residual": 5.697743626190868e-15,
+      "proof": {
+        "disp_min": {
+          "count": 2,
+          "depth": 1,
+          "tree": "t11",
+          "min_slack": 1776863437666
+        },
+        "disp_max": {
+          "count": 5,
+          "depth": 4,
+          "tree": "t1t1xx111",
+          "min_slack": 4945119989234
+        },
+        "diff": {
+          "count": 2,
+          "depth": 1,
+          "tree": "t11",
+          "min_slack": 3393877975091
+        },
+        "slope": {
+          "count": 5,
+          "depth": 3,
+          "tree": "xx1t11x11",
+          "min_slack": 4198216923549
+        },
+        "x0": {
+          "count": 1,
+          "depth": 0,
+          "tree": "1",
+          "min_slack": 3630562324093
+        },
+        "length": {
+          "count": 1,
+          "depth": 0,
+          "tree": "1",
+          "min_slack": 9437621987200
+        },
+        "gap": {
+          "count": 1,
+          "depth": 0,
+          "tree": "1",
+          "min_slack": 1512941646557
+        }
+      },
+      "drift": {
+        "disp_min": 1.1273640275629907e-06,
+        "disp_max": 1.1273640275629907e-06,
+        "diff": 1.0518430060641598e-06,
+        "slope": 0.00011246095871917652,
+        "x0": 0.0,
+        "length": 0.0,
+        "gap": 1.5929007884935565e-07
+      }
+    },
+    {
+      "D": 9,
+      "m": 10,
+      "n": 24,
+      "r": 40,
+      "residual": 7.512098190779206e-15,
+      "proof": {
+        "disp_min": {
+          "count": 2,
+          "depth": 1,
+          "tree": "t11",
+          "min_slack": 1776863447482
+        },
+        "disp_max": {
+          "count": 5,
+          "depth": 4,
+          "tree": "t1t1xx111",
+          "min_slack": 4945119834920
+        },
+        "diff": {
+          "count": 2,
+          "depth": 1,
+          "tree": "t11",
+          "min_slack": 3393877763172
+        },
+        "slope": {
+          "count": 5,
+          "depth": 3,
+          "tree": "xx1t11x11",
+          "min_slack": 4198221146047
+        },
+        "x0": {
+          "count": 1,
+          "depth": 0,
+          "tree": "1",
+          "min_slack": 3630562324093
+        },
+        "length": {
+          "count": 1,
+          "depth": 0,
+          "tree": "1",
+          "min_slack": 9437621987200
+        },
+        "gap": {
+          "count": 1,
+          "depth": 0,
+          "tree": "1",
+          "min_slack": 1512941677581
+        }
+      },
+      "drift": {
+        "disp_min": 3.3324993057743435e-09,
+        "disp_max": 3.3324993057743435e-09,
+        "diff": 1.9690302867721045e-08,
+        "slope": 9.397097166939437e-07,
+        "x0": 0.0,
+        "length": 0.0,
+        "gap": 3.1431579216215827e-10
+      }
+    }
+  ],
+  "scope": "Signs on interpolated one-band dispersion. No uniform bound on the full thermal pressure or the exact infinite dispersion."
+}

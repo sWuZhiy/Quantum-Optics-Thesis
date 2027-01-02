@@ -203,7 +203,7 @@ g_s = g[ω/(ω+4q)]^(1/4).
 [第四阶段笔记](../manuscript/notes/README.md)以后的证据见 [C04](claims.md#c04-低场反转与有限尺寸误判)。投稿图分开标注全场包围、有限环数值和局部渐近结果。
 
 1. **确定论文范围。** 按[低纵场的全温根数和对照模型](claims.md#c04-低纵场交点与连续纵场的峰序)复核主图。给出指定控制路径上的热信号、相界曲率和连续侧极限。进一步核查相同模型的独立工作，取得 He 正式版后对照图、式和轴约定。[二次响应、四次项和行列式的复核](../results/runs/2027-01-02-ft-tc-review/README.md)已分步完成。再核查交点温扫和读出规模律依赖的量子极限、判决优化和反向下界。
-2. **查明低温候选能否成为全局终点。** 在[已排除区间](../manuscript/theory/finite-t-descent-again.md)以下，优先检查 $0<T<4/45$。对[低能带](../manuscript/theory/finite-t-descent-tangent.md)核查最低激发身份、色散与多粒子余项，控制温度和横场导数，检验零温极值的全局性与延拓。候选下方须排除低温再次抬升，上方须验证严格正增量，并从候选上方逐段接入[已覆盖的低场段](../manuscript/theory/finite-t-descent-field.md)。峰高低于误差时报未分辨。另查 $[.38,.3975)$ 各峰唯一性、峰距导数及双模对照。
+2. **检验低温端点和连续区间。** 依[C04 分级](claims.md#c04-低温反转边缘与有隙光子峰)，优先把[式 (3) 的热压和场导数预算](../manuscript/theory/finite-t-threshold-global.md#3-允许多大的单带误差)转为与体积无关的界，先在对数中抵消非连通项，再按动量计入次峰和散射连续谱。独立核查零温正场全局唯一性、带底隔离及其场导数的简单零点。对剩余纵场用短环正迹或独立热算法核验[中温场斜率和潜热](../manuscript/theory/finite-t-threshold-corridor.md)，误差吞没微峰时报未分辨。另查 $[.37,.3975)$ 峰温唯一性、峰距导数及双模对照。
 3. **用未参与校准的温度检验可测性。** 保留[已知误判对照](../manuscript/theory/finite-t-descent-vote.md)，固定门限和权重，事先规定允许不作判断的信号范围。用独立温度、纵场与两侧单谷检验，纳入耦合盲定位、温漂、损耗和热化自相关。将[非高斯比较](../manuscript/theory/finite-t-descent-check.md)的浮点谱、分布和积分项转为有向舍入，复核[幅度精度](../manuscript/theory/finite-t-descent-accuracy.md)，针对[增益极差的充分条件](../manuscript/theory/finite-t-descent-accuracy.md#6-原制备预算还能容忍多大的增益漂移)联合分配统计和漂移余量，单独验证用同一增益测量零温基准的代价。并列报告最大环长、总制备数及标定代价。
 
 ### 全局相图与切触端点的验收门槛

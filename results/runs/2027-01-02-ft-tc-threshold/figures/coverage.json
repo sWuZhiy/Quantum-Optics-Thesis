@@ -1,0 +1,29 @@
+{
+  "base": "974e06f63d066d1d65d8e63ac7b6775f9d427819",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_threshold_moments.py": "abbafc569b16ee2adaaf0208eead2417b3a4ed31d7abed1a823046cd1df3b22d",
+    "code/src/ft_tc_threshold_evidence.py": "b9791f59335e0506a4e91a8846b41a3ca8b010da9fc675e1971575abb49b4c74",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "results/runs/2027-01-02-ft-tc-threshold/strip/audit.json": "f490d97b1eaf212013d8eba552e569783c2ab8615aaa2b6d0a485de4a76eeeea",
+    "results/runs/2027-01-02-ft-tc-threshold/strip/window.json": "315c2b37de3b0e856f9a865b948c067c1722ec6d5d6f9228e9726986071fc991",
+    "results/runs/2027-01-02-ft-tc-threshold/exclude/rect.json": "dde5e0786da7c928f9f1185a5456fcd6845a04bf18389627449e4318dbb2b7cc",
+    "results/runs/2027-01-02-ft-tc-threshold/exclude/sides.json": "b70023253a1333cd2d2009bbe19af0f24d9bb74e00182d682d8a8f2796f65fa1",
+    "results/runs/2027-01-02-ft-tc-threshold/exclude/heat.json": "6af525b30b97f10da875275731945d0b2fec31cfe81e55ab59cbe51ec8dc4c83",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/replay.json": "181dbf4679952bf3494524dc274124e3ed74358565c0d133de3ef5f08e7a43f7",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/corridor.json": "0a29bab1bb45264a2b97745200d153b100f6b73f702dfab96043a7c2f4cd05bd",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/witness.json": "07fc0b215c2fe4c6e85bb1ffbda047d5cc2a4ef7abc5ee09a714c551d94606f0",
+    "results/runs/2027-01-02-ft-tc-threshold/band/cone.json": "d970cdbe41ca94e592dde5b636d366195e4d63992944a43dcf6f1fa1380581a9",
+    "results/runs/2027-01-02-ft-tc-threshold/band/laplace.json": "958dc71e0a0daeabfd8f54501dee61695f8f8cb44eadca06653acb117fec1c44"
+  },
+  "image": "coverage.png",
+  "sha256": "f7fbbce374fa5eb61ffecaedd0b1c68c602416630fb1a1a126a115961a4afd3a",
+  "passed": true,
+  "font": "Microsoft YaHei",
+  "mpl": "3.11.2",
+  "scope": "Overview of comparison domains, not a phase diagram."
+}

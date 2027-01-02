@@ -98,6 +98,14 @@
 | [finite-t-descent-bias.md](finite-t-descent-bias.md) | 小环量子谱对照和两尺寸的非高斯偏差估计 |
 | [finite-t-descent-check.md](finite-t-descent-check.md) | 非高斯全阶比较与两尺寸外推的符号误差 |
 | [finite-t-descent-accuracy.md](finite-t-descent-accuracy.md) | 外推幅度的相对误差、基准与制备数 |
+| [finite-t-threshold-outer.md](finite-t-threshold-outer.md) | 高温四次迹排除、低温全场熵界 |
+| [finite-t-threshold-exclude.md](finite-t-threshold-exclude.md) | 候选邻域全部全局峰与中高温排除 |
+| [finite-t-threshold-strip.md](finite-t-threshold-strip.md) | 低场反转带的全局温差与场收缩 |
+| [finite-t-threshold-isolation.md](finite-t-threshold-isolation.md) | 零场端点联合极限与最近邻试态的严格间隔 |
+| [finite-t-threshold-gas.md](finite-t-threshold-gas.md) | 第一激发对称性、有限环热峰与次峰核查 |
+| [finite-t-threshold-laplace.md](finite-t-threshold-laplace.md) | 有隙光子峰的位置、前因子和首个指数修正 |
+| [finite-t-threshold-global.md](finite-t-threshold-global.md) | 低温全局排除的充分条件和谱余项预算 |
+| [finite-t-threshold-corridor.md](finite-t-threshold-corridor.md) | 连续纵场的热迹比较与基准错号检查 |
 | [numerics.md](numerics.md) | 全部求解器的方法清单、参数与误差边界 |
 
 论文与工作稿见[阶段索引](../notes/README.md)。文献核读仍在

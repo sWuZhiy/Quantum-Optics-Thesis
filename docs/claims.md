@@ -262,3 +262,9 @@ DMRG / SSE）在已核文献中仍空缺。**C04 状态与证据等级不变**�
 2. **低温抬升的候选边缘。** [环谱](../manuscript/theory/finite-t-descent-gap.md)和[无限链变分谱](../manuscript/theory/finite-t-descent-tangent.md)支持 $-x_0\partial_x\Gamma$ 在 $d\simeq .147693$ 附近改变符号。在最低孤立二次能带控制热修正的假设下，这决定极低温初始增量的符号，峰高可指数变小。若最低激发改变、导数未收敛或出现相同量级的其他热贡献，重审这一判断。[邻域全场排除](../manuscript/theory/finite-t-descent-again.md)已限制可能的正增量温区。极低温和通往 $.38$ 的连续区间仍有缺口，未确定全局终点。
 3. **已校准温度的识别。** 在 $d=.38$，[有限腔带权判读](../manuscript/theory/finite-t-descent-vote.md)给出区分两个预选温度的充分例，以及同一规则在第三个温度高置信错号的反例。规则若调用外部标签、控制漂移超限或制备相关，所报概率不适用。不得由该判别推断任意温度的增量、最低环长或实验可行性。
 4. **两尺寸的幅度。** [非高斯比较](../manuscript/theory/finite-t-descent-check.md)支持部分组合即使消去首阶偏差仍可能判错，也给出了能判号的组合。[相对误差检验](../manuscript/theory/finite-t-descent-accuracy.md)进一步区分幅度可估与仅能判号。即便有序读数理想集中，若允许两尺寸增益独立漂移，固定基准的线性外推仍有最坏相对误差下限。[每温两尺寸共用固定增益](../manuscript/theory/finite-t-descent-accuracy.md#5-同一增益下怎样保留真实的门限效应)能在部分设置下降低满足同一精度目标的充分预算。有限腔的比较属带浮点输入的条件数值支持。若谱、积分、标定和零温误差吞没比较余量，降为未分辨。
+
+## C04 低温反转边缘与有隙光子峰
+
+1. **无限链区间验证。** [完整反转](../manuscript/theory/finite-t-threshold-strip.md)从 $.38$ 接到 $.37$，新增区间上任意两全局峰温差大于 $.03$。[低场候选邻域](../manuscript/theory/finite-t-threshold-exclude.md)已验证 $H_Q<0$、两全局峰分离并排除足够高温的抬升。[两端温区](../manuscript/theory/finite-t-threshold-outer.md)另给出更广纵场的全场界。若热迹尾、零温比较或场与温区覆盖失效，撤回相应区间。
+2. **解析结果与条件性预测。** [零场隔离](../manuscript/theory/finite-t-threshold-isolation.md)排除 $0<d<.4$ 时最优场在降温极限退回原点。[低温谱](../manuscript/theory/finite-t-threshold-gas.md)区分有限环最低激发、次峰与有限尺寸前因子。在孤立二次带底、简单换号和热压余项等假设下，[局部光子峰](../manuscript/theory/finite-t-threshold-laplace.md)的额外增量随距边缘的纵场差按 $z^{5/2}\exp(-A/z)$ 压低。不能由有限环证明无限链的余项、最低带孤立性或次峰为稳定束缚态。
+3. **端点尚待核。** [全局充分条件](../manuscript/theory/finite-t-threshold-global.md)与[连续纵场检查](../manuscript/theory/finite-t-threshold-corridor.md)支持 $.147693$ 附近作为候选，给出条件性衔接。插值验证只能控制存档多项式。真实压强及导数超出预算、零温最优支改变、其他热峰或更低激发出现时重审。[新颖性对照](../literature/reading-list.md#有限隙下热增量峰的消失与已有本质奇异性)以沿共存线优化的增量及反号为对象。

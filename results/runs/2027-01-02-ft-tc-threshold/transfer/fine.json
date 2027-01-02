@@ -1,0 +1,78 @@
+{
+  "base": "974e06f63d066d1d65d8e63ac7b6775f9d427819",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_scaleup_field_rings.py": "a7c05602dd99f40a342f899d26356839d562640e6e975996815955db9cb628b5",
+    "code/src/ft_tc_threshold_moments.py": "abbafc569b16ee2adaaf0208eead2417b3a4ed31d7abed1a823046cd1df3b22d",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/fine.npz": "af386e01a801d3e35a3b308f34f6c491b903bbdf549044f5d8e3dc7ef232ac05"
+  },
+  "passed": true,
+  "grid": [
+    [
+      32,
+      0.14,
+      0.38
+    ],
+    [
+      64,
+      0.0,
+      1.64
+    ],
+    [
+      72,
+      0.032,
+      0.36
+    ]
+  ],
+  "checks": [
+    {
+      "n": 3,
+      "zero": 1.2357059737971185e-14
+    },
+    {
+      "n": 4,
+      "zero": 7.317449811323965e-15
+    },
+    {
+      "n": 5,
+      "zero": 1.661961525459723e-14
+    },
+    {
+      "n": 6,
+      "zero": 2.8421709430404004e-14
+    },
+    {
+      "n": 7,
+      "zero": 2.842170943040401e-14
+    },
+    {
+      "n": 8,
+      "zero": 1.4210854715202004e-14
+    },
+    {
+      "n": 9,
+      "zero": 2.843608217678652e-14
+    },
+    {
+      "n": 10,
+      "zero": 2.8424416485990313e-14
+    },
+    {
+      "n": 11,
+      "zero": 4.263256414560601e-14
+    },
+    {
+      "n": 12,
+      "zero": 5.684341886080802e-14
+    }
+  ],
+  "scipy": "1.18.1",
+  "numpy": "2.5.3",
+  "threads": 1,
+  "scope": "Log thermal traces of periodic rings 3..12. Point data, not directed intervals."
+}

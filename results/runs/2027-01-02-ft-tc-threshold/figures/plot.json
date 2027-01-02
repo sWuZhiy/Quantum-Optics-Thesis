@@ -1,0 +1,33 @@
+{
+  "base": "974e06f63d066d1d65d8e63ac7b6775f9d427819",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_descent_tangent.py": "4a4316e3a2a9434f0998628abd4d0e9af72c876df3a47386f314b2960fa303c1",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_scaleup_field_rings.py": "a7c05602dd99f40a342f899d26356839d562640e6e975996815955db9cb628b5",
+    "code/src/ft_tc_threshold_moments.py": "abbafc569b16ee2adaaf0208eead2417b3a4ed31d7abed1a823046cd1df3b22d",
+    "code/src/ft_tc_threshold_band.py": "740411aae2b5ae37078d26607d296cfe91f20039810e8906581c80256a1eaa9b",
+    "code/src/ft_tc_descent_dispersion.py": "4bef0093e9a11303f912f5cf4f470ec057cd28f5a427cbc9cfd808d489a80e25",
+    "code/src/ft_tc_threshold_ritz.py": "e2e36f64ecdf3cf0036cd351d5bd4167bf2c44c9a5809782e8d9a0f7cf463c67",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "code/src/ft_tc_threshold_boxes.py": "a288f38bd4e393b1c520ae76b835e83544abf2bdc186fdcb82e22d135b964cc7",
+    "code/src/ft_tc_threshold_corridor.py": "abca3819e840b7cee7a68d2d42e2223987aec75fc2a2398021b86b93bf609d74",
+    "code/src/ft_tc_threshold_laplace.py": "116cc0edaf1265569cd4aaad799ee59b1aabc1ceda4936b7a426369164c9909f",
+    "code/src/ft_tc_threshold_subleading.py": "41d0c2c67403552031de0a263c79057f73acf24df1702a075860fe97df654af8",
+    "code/src/ft_tc_threshold_plot.py": "4b5be55010f9fcc61b4f756ae96201b47db996fc5424bf83a80aae827c1712ac",
+    "results/runs/2027-01-02-ft-tc-threshold/band/branch.json": "4d7f8da5dc5bb2f387e2274140d50f1995a76dbf5c7c92999ce89a0901a45e95",
+    "results/runs/2027-01-02-ft-tc-threshold/band/laplace.json": "958dc71e0a0daeabfd8f54501dee61695f8f8cb44eadca06653acb117fec1c44",
+    "results/runs/2027-01-02-ft-tc-threshold/band/subleading.json": "711cee1eb66b125ae2a96ba96195d6be361d537ba5ab869d3108fa698433f754",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/thermal.json": "5da9489182bd2e515507371014b60886a37c1b7cc7536f819f41be7aeb25d767",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/insertions.json": "df393bcebfd3e2daabe9a685307ddf3817931a13c6bbc01cb5edcd66bd4c4406"
+  },
+  "passed": true,
+  "image": "threshold.png",
+  "sha256": "a6710bb00ab0cf0b010982f7e889bb6c98f92283aaa14b9385a65842eddc5804",
+  "mpl": "3.11.2",
+  "scope": "Research diagnostic. Panel D compares different approximations."
+}

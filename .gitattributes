@@ -128,3 +128,13 @@ code/tests/test_ft_tc_descent_*.py text eol=lf
 results/runs/2027-01-02-ft-tc-descent/**/*.json -text whitespace=cr-at-eol
 results/runs/2027-01-02-ft-tc-descent/**/*.gz binary
 results/runs/2027-01-02-ft-tc-descent/**/*.png binary
+
+code/src/ft_tc_threshold_*.py text eol=lf
+code/tests/test_ft_tc_threshold_*.py text eol=lf
+results/runs/2027-01-02-ft-tc-threshold/**/*.json -text whitespace=cr-at-eol
+results/runs/2027-01-02-ft-tc-threshold/**/*.gz binary
+results/runs/2027-01-02-ft-tc-threshold/**/*.png binary
+results/runs/2027-01-02-ft-tc-threshold/**/*.npz binary
+results/runs/2027-01-02-ft-tc-threshold/**/*.md text eol=lf
+results/runs/2027-01-02-ft-tc-threshold/**/SHA256SUMS text eol=lf
+manuscript/theory/finite-t-threshold-*.md text eol=lf

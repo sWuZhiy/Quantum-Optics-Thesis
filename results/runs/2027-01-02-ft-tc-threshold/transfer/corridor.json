@@ -1,0 +1,129 @@
+{
+  "base": "974e06f63d066d1d65d8e63ac7b6775f9d427819",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_descent_tangent.py": "4a4316e3a2a9434f0998628abd4d0e9af72c876df3a47386f314b2960fa303c1",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_scaleup_field_rings.py": "a7c05602dd99f40a342f899d26356839d562640e6e975996815955db9cb628b5",
+    "code/src/ft_tc_threshold_moments.py": "abbafc569b16ee2adaaf0208eead2417b3a4ed31d7abed1a823046cd1df3b22d",
+    "code/src/ft_tc_threshold_band.py": "740411aae2b5ae37078d26607d296cfe91f20039810e8906581c80256a1eaa9b",
+    "code/src/ft_tc_threshold_ritz.py": "e2e36f64ecdf3cf0036cd351d5bd4167bf2c44c9a5809782e8d9a0f7cf463c67",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "code/src/ft_tc_threshold_boxes.py": "a288f38bd4e393b1c520ae76b835e83544abf2bdc186fdcb82e22d135b964cc7",
+    "code/src/ft_tc_threshold_corridor.py": "abca3819e840b7cee7a68d2d42e2223987aec75fc2a2398021b86b93bf609d74",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/fit.json": "14edea534fbb63b492239c51b97c888fd71b113caeb30c9fdc41f26a5d651f12",
+    "results/runs/2027-01-02-ft-tc-threshold/band/branch.json": "4d7f8da5dc5bb2f387e2274140d50f1995a76dbf5c7c92999ce89a0901a45e95",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/coarse_coeff.npz": "d5da83932d5005e25c6f2b923702aa22749d4b9487ad2c33da798e99448fe441",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/fine_coeff.npz": "ba176c5a1c048e8effb498b1591b58682b3b8c9d6c1b4e7656e4d14206bebeca",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/corridor.npz": "d40fb930bf1540cadf58729ae9741d9801d601b024fc622089843562c171fc3b"
+  },
+  "passed": true,
+  "partitions": {
+    "all": {
+      "count": 3,
+      "depth": 2,
+      "tree": "d1d11",
+      "min_slack": 468020389283
+    },
+    "g0": {
+      "count": 3,
+      "depth": 2,
+      "tree": "d1d11",
+      "min_slack": 64123113040
+    },
+    "trial": {
+      "count": 52,
+      "depth": 16,
+      "tree": "xxxdxd11d1x11dx1xd1x1d1x12dx122xdx1d1x1d1x12xd1x1dx1d1x12xd1x1dx1222dxd1x1222xdxdx122211xdd222x21dx1111",
+      "min_slack": 268428557
+    },
+    "late": {
+      "count": 756,
+      "depth": 27,
+      "tree": "xxdx2xd2tx2d2tx2d2tx2dx2d211111dtx2dtx2tx2111txtd2x211t1111txdtx2dt21txd21111txdtxd2x21dx2111t1111dtxt1111t111xdx2td2x2td2x2dx2td2x2dx2t11xt1111xtd2xd2x2td211dxtd211111tdxdx2t11xt111111d211xtd2xd2x2td2x2d2x2td2x2d2x2tdx2d2tx211xd2t1111d21td211dx2td2xd2tx2d2xd2tx2d2x211dtx2dx2111t11x21dtxd2x2d2tx2dx2111dxd2tx2d2x211dtx2dx2111t11xdtxd2111t1111txdxdtx2d2x211txd2111dt111xdt111111t11xtdx2dx2t2t21xtd2x2dtx2d2x2td2111txd2x21dxt11111d21tdxd2tx2d2xt1111dtxd2x2t11dxt11111t11xdtxdx21111t1111xdx2tdx2d2tx2d2x2td2111xd2txd2x2d2t11dx2t1111dtxd2xtd2111dxt11111t111xtdx2dtx2d2xd2t21dt1111txdx2d2t11xdt111111xdtxd2x2d21dxd2t11111xtdxdt111111t11dt1111tdxdtxdxd2111111111dxtdxdtx2dx2td211xt1111txdxtd2111111dt111xdt11111t11xt1111tdxdtxdx2d2txd2x2t11dx2111xdtx2d2x211txdx2t11111dt111dxdtxdx2t11111t11111txdxdt1111111dt111xdxt111111d11tdxdtx2d2x2td2x2d2x2td2x211d2x21x21txd2x2d2txd2x2td2x211dxtd2x2d211tdx2111xtdxd2111111dxtd2x2d2xtd2x211t11d21tdxd2x2td211dxtd2x211t11xt111xdxtdx21111111xtdxdx2td2x211xtdx2d2111t11dxt111111t11xt111tdxdx2tdx2d2x2t11xd2xtd2x111t11dxt11111xtdx2dx2td211xtd2111xdx2tdx2111xt11111tdxdxt1111111dxtdxdxtd2111111111xdxt111111xdtxdxdtx2d2xtd2x2d211tdx2111x21txdx2td2x2dx2111xtdx2d2x21xd2111t11dxtdxd21111111dtxdxtdx2d21xd2111t11xt11111t11xdtxdxt111111t111dxdt111111t11dt1111dxtdxtd2x2dx2t21xtd2x2td2x2111tdx21111txdtx2d2xd2111txdxd211111dtxdxd21111111xtdxdx2td2x2td2x2111xtd2x2td2111tdxtd2x211111dxtdxtd2x211111t11xt111xdxtdxtdx2111111t11xt11111t111txdt11111xtdxt111111dxtxdxdtx111t111xd111d1111xd111x11",
+      "min_slack": 1673037
+    },
+    "early": {
+      "count": 55,
+      "depth": 15,
+      "tree": "xdxdx1t2t2dt2x122x1t2d22dxt2t2x211x11xdxd12dt2t22t2t2xd221xdx1t2d2t2x2t21xd2x2t2d2t2xt2d221t2dt2xd2t2x2111111",
+      "min_slack": 76745083
+    }
+  },
+  "scale": 140737488355328,
+  "budget_nanounits": {
+    "r0": 5000000,
+    "g": 2000,
+    "p": 30000,
+    "q": 1000
+  },
+  "domain": {
+    "all": [
+      0.032,
+      0.36
+    ],
+    "trial": [
+      0.177,
+      0.177
+    ],
+    "early": [
+      0.032,
+      0.145
+    ],
+    "late": [
+      0.145,
+      0.36
+    ]
+  },
+  "diagnostics": {
+    "coarse_coeff_p12_4": {
+      "all": 1.4699708117404953e-10,
+      "trial_g": 6.782658346082826e-08,
+      "g0": 6.700373944568128e-08,
+      "trial_q": 1.2001066806988092e-11,
+      "early_g": 8.19035648191857e-08,
+      "early_v": 9.422507218914689e-11,
+      "early_q": 9.421086133443168e-11,
+      "late_g": 1.527094468656287e-07,
+      "late_p": 4.8224535476038e-11
+    },
+    "fine_coeff_p11_4": {
+      "all": 4.552731525109266e-10,
+      "trial_g": 1.0348046686203816e-07,
+      "g0": 1.0113740245287772e-07,
+      "trial_q": 4.362888716968882e-09,
+      "early_g": 6.472742555274635e-07,
+      "early_v": 1.5059732305644502e-07,
+      "early_q": 1.5059732305644502e-07,
+      "late_g": 2.828253968800709e-07,
+      "late_p": 2.3029471662994183e-09
+    },
+    "fine_coeff_p12_3": {
+      "all": 1.8383161659585312e-10,
+      "trial_g": 6.562433441104076e-08,
+      "g0": 6.524260953710836e-08,
+      "trial_q": 1.6499654975632438e-09,
+      "early_g": 3.0578710408235565e-07,
+      "early_v": 6.654180140230892e-08,
+      "early_q": 6.654179429688156e-08,
+      "late_g": 1.6557221016455514e-07,
+      "late_p": 8.997105283015117e-10
+    },
+    "fine_coeff_p10_3": {
+      "all": 2.785967012641777e-10,
+      "trial_g": 2.769455846873825e-07,
+      "g0": 1.915957383857858e-07,
+      "trial_q": 2.583795506438946e-07,
+      "early_g": 7.468373866004185e-06,
+      "early_v": 2.1010465971471604e-06,
+      "early_q": 2.1010465971471604e-06,
+      "late_g": 8.244312894589712e-07,
+      "late_p": 1.2502235335887235e-07
+    }
+  },
+  "scope": "Rigorous implications for stored integer polynomials. Physical pressure, derivatives and reference jump have no certified error on this box."
+}

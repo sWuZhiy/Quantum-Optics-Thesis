@@ -1,0 +1,145 @@
+{
+  "base": "974e06f63d066d1d65d8e63ac7b6775f9d427819",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "python": "3.12.13",
+  "hashes": {
+    "code/src/ft_tc_descent_tangent.py": "4a4316e3a2a9434f0998628abd4d0e9af72c876df3a47386f314b2960fa303c1",
+    "code/src/ft_tc_scale_field.py": "5579bcccffdf099480bd001381a2c5acff9bd9906e35e88a117dffec3b723699",
+    "code/src/ft_tc_global_report.py": "7b5c68b5938210b38343fc7e9221a602d4996cfa926898240053e90ab9d7ca19",
+    "code/src/ft_tc_scaleup_field_rings.py": "a7c05602dd99f40a342f899d26356839d562640e6e975996815955db9cb628b5",
+    "code/src/ft_tc_threshold_moments.py": "abbafc569b16ee2adaaf0208eead2417b3a4ed31d7abed1a823046cd1df3b22d",
+    "code/src/ft_tc_threshold_band.py": "740411aae2b5ae37078d26607d296cfe91f20039810e8906581c80256a1eaa9b",
+    "code/src/ft_tc_threshold_ritz.py": "e2e36f64ecdf3cf0036cd351d5bd4167bf2c44c9a5809782e8d9a0f7cf463c67",
+    "code/src/ft_tc_upper_join.py": "3956dc15c91160e50a92b3f60bd6c02a70cfd64f8f224203bfb787a11a472493",
+    "code/src/ft_tc_threshold_boxes.py": "a288f38bd4e393b1c520ae76b835e83544abf2bdc186fdcb82e22d135b964cc7",
+    "code/src/ft_tc_threshold_corridor.py": "abca3819e840b7cee7a68d2d42e2223987aec75fc2a2398021b86b93bf609d74",
+    "code/src/ft_tc_threshold_witness.py": "d136768a527cfa18fc8b6f76c2ea923a73a1c8fcbcf29e3696303385a48a0a25",
+    "code/src/ft_tc_threshold_cone.py": "994d84628542a528f951d9a13f587735b39f4e58d7fbea4ec2b0d546d74f8f2e",
+    "code/src/ft_tc_return_mechanism_ring.py": "816664e5ec45ece3cec7b688c7b09e55cf89da78d6a074c593ce5e6636ae7604",
+    "code/src/ft_tc_threshold_residual.py": "d34ce7e2b2e08a88063d102ae8b46051883c95f294bb86f98a2654dc47d106e8",
+    "code/src/ft_tc_threshold_replay.py": "03e18b4c8aac5bf885c559041e88bba74249bab905f8ec63391a4230624ea514",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/corridor.json": "0a29bab1bb45264a2b97745200d153b100f6b73f702dfab96043a7c2f4cd05bd",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/witness.json": "07fc0b215c2fe4c6e85bb1ffbda047d5cc2a4ef7abc5ee09a714c551d94606f0",
+    "results/runs/2027-01-02-ft-tc-threshold/band/cone.json": "d970cdbe41ca94e592dde5b636d366195e4d63992944a43dcf6f1fa1380581a9",
+    "results/runs/2027-01-02-ft-tc-threshold/band/residual.json": "ed69a40f322c5a04f8576257a9ee375f0f29b5b4b6111af1385b3bd1d071b747",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/corridor.npz": "d40fb930bf1540cadf58729ae9741d9801d601b024fc622089843562c171fc3b",
+    "results/runs/2027-01-02-ft-tc-threshold/transfer/witness.npz": "178360fcb5781b8e075bb1a340e556f998fba8d81527c681842905365aa27830",
+    "results/runs/2027-01-02-ft-tc-threshold/band/cone.npz": "078a53ed637d874fbe98f39d1f23dfc70ab184165f9ae20e70c873143397c770"
+  },
+  "passed": true,
+  "moments_lower_1e8": [
+    48352975,
+    67303713
+  ],
+  "stronger_budget": {
+    "slope": 25,
+    "gain": 40,
+    "shape": 10000000
+  },
+  "stronger_proofs": [
+    {
+      "slope": {
+        "count": 2,
+        "depth": 1,
+        "tree": "d11",
+        "min_slack": 813890
+      },
+      "gain": {
+        "count": 2,
+        "depth": 1,
+        "tree": "d11",
+        "min_slack": 12247458
+      },
+      "shape": {
+        "count": 1,
+        "depth": 0,
+        "tree": "1",
+        "min_slack": 3725353671820
+      }
+    },
+    {
+      "slope": {
+        "count": 1,
+        "depth": 0,
+        "tree": "1",
+        "min_slack": 25967420
+      },
+      "gain": {
+        "count": 1,
+        "depth": 0,
+        "tree": "1",
+        "min_slack": 100717330
+      },
+      "shape": {
+        "count": 1,
+        "depth": 0,
+        "tree": "1",
+        "min_slack": 2656506382275
+      }
+    },
+    {
+      "slope": {
+        "count": 1,
+        "depth": 0,
+        "tree": "1",
+        "min_slack": 152412708
+      },
+      "gain": {
+        "count": 1,
+        "depth": 0,
+        "tree": "1",
+        "min_slack": 1052480945
+      },
+      "shape": {
+        "count": 1,
+        "depth": 0,
+        "tree": "1",
+        "min_slack": 2198295362876
+      }
+    },
+    {
+      "slope": {
+        "count": 1,
+        "depth": 0,
+        "tree": "1",
+        "min_slack": 294639953
+      },
+      "gain": {
+        "count": 1,
+        "depth": 0,
+        "tree": "1",
+        "min_slack": 2443917862
+      },
+      "shape": {
+        "count": 1,
+        "depth": 0,
+        "tree": "1",
+        "min_slack": 1702756536488
+      }
+    },
+    {
+      "slope": {
+        "count": 1,
+        "depth": 0,
+        "tree": "1",
+        "min_slack": 466786479
+      },
+      "gain": {
+        "count": 1,
+        "depth": 0,
+        "tree": "1",
+        "min_slack": 4575118505
+      },
+      "shape": {
+        "count": 1,
+        "depth": 0,
+        "tree": "1",
+        "min_slack": 1284233239457
+      }
+    }
+  ],
+  "fields_sampled": 447,
+  "scope": "Integer proof replay. Empirical drifts and finite spectra cannot certify the unknown physical infinite-chain errors."
+}
