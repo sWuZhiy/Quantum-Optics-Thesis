@@ -73,6 +73,11 @@
 | [finite-t-crossing-strip.md](finite-t-crossing-strip.md) | 共存线两峰的连续纵场证明与分段推导 |
 | [finite-t-crossing-strip-activation.md](finite-t-crossing-strip-activation.md) | 零温端点的激活规律与极限比值 |
 | [finite-t-crossing-strip-priority.md](finite-t-crossing-strip-priority.md) | 两峰的保留比例与实际信号强度 |
+| [finite-t-review-cold.md](finite-t-review-cold.md) | 以邻居条件响应复核全温转向与最高温度 |
+| [finite-t-review-determinant.md](finite-t-review-determinant.md) | 以完整自旋基底、对数坐标和翻转路径复核低纵场交点 |
+| [finite-t-review-tail.md](finite-t-review-tail.md) | 利用奇数条虚时间路径收紧全场自由能下界 |
+| [finite-t-review-peaks.md](finite-t-review-peaks.md) | 开链热谱与周期环复核两种光学选温准则 |
+| [finite-t-review-baseline.md](finite-t-review-baseline.md) | 零温共存跳幅的包围及正温热增量检验 |
 | [numerics.md](numerics.md) | 全部求解器的方法清单、参数与误差边界 |
 
 论文与工作稿见[阶段索引](../notes/README.md)。文献核读仍在

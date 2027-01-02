@@ -1,0 +1,21 @@
+{
+  "base": "ca03378e5086206ef07757d3a488561c06e707fc",
+  "python": "3.12.13",
+  "seed": null,
+  "J": "-0.2",
+  "omega": "1",
+  "hashes": {
+    "code/src/ft_tc_review_minors.py": "7efed85e0acffcd0ff1b28cf94be7581581e06dbfaea9b5ca0ff68949b601cc1",
+    "code/src/ft_tc_review_plot.py": "c27876e6ad072046bc2b88e62d79b8d7d82f08d9800aa9db83d76e9a413f7776",
+    "results/runs/2027-01-02-ft-tc-review/peaks/open.json": "f90c6a523a2d5a2a0a84d7d31c4dd6408ffbcd27582c2f05bf218617b0e90d58",
+    "results/runs/2027-01-02-ft-tc-review/peaks/periodic.json": "976287cbc3485781170f859543deea488dc3441f85ffeb207b8b6dbca9860766",
+    "results/runs/2027-01-02-ft-tc-review/peaks/baseline.json": "c7f9b0fcb8a6fc401222e413ead2c83a7a4d45230e21a33194aa4bfd1caae8fd"
+  },
+  "passed": true,
+  "matplotlib": "3.11.2",
+  "scipy": "1.18.1",
+  "numpy": "2.5.3",
+  "image": "retention.png",
+  "sha256": "732770dc3577058c711e88e6c0ece8b084823a9cba0a3d84a0deae5bbc322b9a",
+  "scope": "Display only. Numerical curves and two rounded interval checks."
+}

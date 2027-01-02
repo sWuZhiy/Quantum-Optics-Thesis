@@ -105,3 +105,8 @@ results/runs/2027-01-02-ft-tc-crossing/**/*.log -text whitespace=cr-at-eol
 results/runs/2027-01-02-ft-tc-crossing/**/*.npz -text
 results/runs/2027-01-02-ft-tc-crossing/**/*.svg binary
 docs/archive/2027-01-02-strip-frost/* -text whitespace=cr-at-eol
+
+code/src/ft_tc_review_*.py text eol=lf
+code/tests/test_ft_tc_review*.py text eol=lf
+results/runs/2027-01-02-ft-tc-review/**/*.json -text whitespace=cr-at-eol
+results/runs/2027-01-02-ft-tc-review/**/*.py text eol=lf
